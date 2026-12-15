@@ -1,0 +1,2708 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>移动端顶部栏设计集合 · Design Vault</title><style>.feature-header[data-astro-cid-b4vjjufr]{display:flex;align-items:end;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;margin-bottom:20px}.feature-label[data-astro-cid-b4vjjufr]{font-size:12px;color:var(--muted);letter-spacing:.08em}h1[data-astro-cid-b4vjjufr]{font-size:clamp(22px,4vw,36px);letter-spacing:-.035em;margin:6px 0 0;line-height:1.25;text-wrap:balance}.feature-header[data-astro-cid-b4vjjufr] a{font-size:14px;color:var(--accent);padding:10px 0}.feature-header[data-astro-cid-b4vjjufr] a:hover{text-decoration:underline}@media(max-width:700px){.feature-header[data-astro-cid-b4vjjufr]{gap:0;margin-bottom:4px}.feature-label[data-astro-cid-b4vjjufr]{display:none}h1[data-astro-cid-b4vjjufr]{margin-top:0}.feature-header[data-astro-cid-b4vjjufr] a{padding:11px 0;font-size:13px}}
+motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+.motion-card[data-astro-cid-qa4wznia]{padding:0;gap:0;overflow:hidden;min-width:0}.motion-card[data-astro-cid-qa4wznia]:hover{transform:none}.motion-link[data-astro-cid-qa4wznia]{padding:0 18px 18px;display:flex;flex-direction:column;flex:1;gap:8px}.motion-link[data-astro-cid-qa4wznia]:focus-visible{outline-offset:-3px}.motion-link[data-astro-cid-qa4wznia]:hover h3[data-astro-cid-qa4wznia],h3[data-astro-cid-qa4wznia] span[data-astro-cid-qa4wznia]{color:var(--accent)}h3[data-astro-cid-qa4wznia] span[data-astro-cid-qa4wznia]{float:right;font-weight:400}.chips[data-astro-cid-qa4wznia]{align-items:center;padding-top:3px}.card-en[data-astro-cid-qa4wznia]{margin:0}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.jJLSQSFD.css"></head> <body id="top" class="published"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"> <rect width="26" height="26" rx="7" fill="var(--accent)"></rect> <path d="M6 7h5a6 6 0 0 1 0 12H6V7ZM12 7h8l-4 9" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"></path> </svg> <span>Design Vault</span>  </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/topics/mobile-top-bar/" aria-current="page">专题</a> <a href="/design-vault-demo/patterns/mobile-scroll-header/">原型</a>  </nav> </div> </header> <main class="container"> <header class="feature-header" data-astro-cid-b4vjjufr> <div data-astro-cid-b4vjjufr> <span class="feature-label" data-astro-cid-b4vjjufr>专题研究</span> <h1 data-astro-cid-b4vjjufr>移动端顶部栏设计集合</h1> </div>  <a href="#guide">阅读选型指南 ↓</a>  </header> <section class="stage-wrap" aria-label="移动端顶部栏六模式交互对照"><div class="stage-bar"><a href="/design-vault-demo/patterns/mobile-scroll-header/">单独打开原型 →</a><div class="filter-pills" role="group" aria-label="预览宽度" hidden><button class="pill-btn" type="button" data-width="full" aria-pressed="true">标准宽度</button><button class="pill-btn" type="button" data-width="mobile" aria-pressed="false">窄屏视口</button></div></div><div class="stage-frame-box"><iframe class="stage-frame" title="移动端顶部栏六模式交互对照 实时演示" loading="lazy" sandbox="allow-scripts" srcdoc="<!doctype html>
+<html lang=&#34;zh-CN&#34;>
+<head>
+  <meta charset=&#34;utf-8&#34; />
+  <meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34; />
+  <title>移动端顶部栏 · 六模式交互对照原型</title>
+  <style>
+    :root {
+      --page-bg: #f3f2ed;
+      --panel-bg: #ffffff;
+      --panel-subtle: #f7f6f2;
+      --surface: #ffffff;
+      --surface-card: #fbfbf9;
+      --ink: #161614;
+      --ink-soft: #44433f;
+      --muted: #686760;
+      --line: rgba(22, 22, 20, 0.09);
+      --line-strong: rgba(22, 22, 20, 0.16);
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.09);
+      --accent-ink: #1e40af;
+      --warm: #c25e2a;
+      --sage: #2b6e55;
+      --header-h: 52px;
+      --status-h: 26px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+      --focus-ring: 0 0 0 2.5px rgba(29, 78, 216, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, &#34;SF Pro Text&#34;, &#34;PingFang SC&#34;, &#34;Hiragino Sans GB&#34;, &#34;Segoe UI&#34;, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ================= 整体工作台布局 ================= */
+    .workspace {
+      width: 100%;
+      min-height: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(290px, 370px) minmax(320px, 380px);
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* 左侧控制与导览面板 */
+    .console {
+      background: var(--panel-bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(22, 22, 20, 0.04);
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+    }
+
+    .console-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .console-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .console-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* 六模式选择器 */
+    .mode-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--panel-subtle);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--line-strong);
+      background: #ffffff;
+    }
+
+    .mode-btn[aria-pressed=&#34;true&#34;] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 22, 20, 0.16);
+    }
+
+    .mode-num {
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.55;
+    }
+
+    .mode-btn[aria-pressed=&#34;true&#34;] .mode-num {
+      opacity: 0.72;
+    }
+
+    .mode-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-tag {
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(22, 22, 20, 0.06);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .mode-btn[aria-pressed=&#34;true&#34;] .mode-tag {
+      background: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* 操作引导卡片 */
+    .guide-card {
+      background: var(--panel-subtle);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .guide-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .guide-metric {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guide-metric strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .guide-text {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* 底部工具栏：重置 + 模拟减少动态 */
+    .util-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+
+    .util-btn:hover {
+      background: var(--panel-subtle);
+    }
+
+    .util-btn:active {
+      transform: scale(0.97);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-subtle);
+      font-size: 12px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+      flex: 1 1 auto;
+    }
+
+    .toggle-pill input {
+      margin: 0;
+      width: 14px;
+      height: 14px;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .sys-motion-note {
+      display: none;
+      font-size: 11px;
+      color: var(--warm);
+      background: rgba(194, 94, 42, 0.09);
+      padding: 5px 8px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .sys-motion-note.is-visible {
+      display: block;
+    }
+
+    /* 无脚本兜底提示 */
+    .noscript-banner {
+      margin: 0 auto 10px;
+      max-width: 980px;
+      padding: 10px 14px;
+      background: #fff9ec;
+      border: 1px solid rgba(194, 94, 42, 0.25);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #6b3410;
+      line-height: 1.5;
+    }
+
+    /* ================= 手机交互容器 ================= */
+    .stage-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .phone {
+      width: 368px;
+      max-width: 100%;
+      height: min(608px, calc(100vh - 28px));
+      min-height: 440px;
+      background: var(--surface);
+      border-radius: 36px;
+      border: 6px solid #1b1b1d;
+      box-shadow:
+        0 20px 48px rgba(22, 22, 20, 0.14),
+        0 2px 8px rgba(22, 22, 20, 0.06);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+
+    /* 状态栏 */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--status-h);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      z-index: 40;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: saturate(170%) blur(12px);
+      -webkit-backdrop-filter: saturate(170%) blur(12px);
+      transition: color 180ms ease, background-color 180ms ease;
+      pointer-events: none;
+    }
+
+    .status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .phone[data-mode=&#34;glass&#34;] .status-bar {
+      background: rgba(255, 255, 255, var(--glass-alpha, 0));
+      backdrop-filter: saturate(175%) blur(var(--glass-blur, 0px));
+      -webkit-backdrop-filter: saturate(175%) blur(var(--glass-blur, 0px));
+      transition: color 180ms ease;
+    }
+
+    .phone[data-mode=&#34;glass&#34;]:not(.is-glass-solid) .status-bar {
+      color: #ffffff;
+    }
+
+    .phone[data-mode=&#34;glass&#34;].is-glass-solid .status-bar {
+      color: var(--ink);
+    }
+
+    /* 视口层 */
+    .viewport {
+      position: relative;
+      flex: 1 1 auto;
+      height: 100%;
+      overflow: hidden;
+      background: #f8f7f4;
+    }
+
+    /* ================= 顶部栏核心 ================= */
+    .app-header {
+      position: absolute;
+      top: var(--status-h);
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid transparent;
+      transform: translate3d(0, 0, 0);
+      transition:
+        transform 260ms var(--ease-out),
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 180ms ease;
+      will-change: transform;
+    }
+
+    .app-header.is-hidden {
+      transform: translate3d(0, calc(-100% - var(--status-h) - 2px), 0);
+    }
+
+    .app-header.is-frosted {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom-color: var(--line);
+    }
+
+    /* 模式 1：透明沉浸渐进毛玻璃 */
+    .phone[data-mode=&#34;glass&#34;] {
+      --glass-alpha: 0;
+      --glass-blur: 0px;
+    }
+
+    .phone[data-mode=&#34;glass&#34;] .app-header {
+      background: rgba(255, 255, 255, var(--glass-alpha));
+      backdrop-filter: saturate(175%) blur(var(--glass-blur));
+      -webkit-backdrop-filter: saturate(175%) blur(var(--glass-blur));
+      border-bottom-color: rgba(22, 22, 20, calc(var(--glass-alpha) * 0.1));
+      transition: color 180ms ease;
+    }
+
+    .phone[data-mode=&#34;glass&#34;]:not(.is-glass-solid) .app-header {
+      color: #ffffff;
+    }
+
+    .phone[data-mode=&#34;glass&#34;]:not(.is-glass-solid) .hdr-btn {
+      background: rgba(18, 22, 28, 0.34);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .phone[data-mode=&#34;glass&#34;]:not(.is-glass-solid) .hdr-title {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    .phone[data-mode=&#34;glass&#34;].is-glass-solid .hdr-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hdr-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(22, 22, 20, 0.05);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+      padding: 0;
+      transition: background-color 160ms ease, color 160ms ease, opacity 180ms ease, transform 160ms var(--ease-out);
+    }
+
+    .hdr-btn:hover {
+      background: rgba(22, 22, 20, 0.1);
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.94);
+    }
+
+    .hdr-center {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 40px;
+    }
+
+    .hdr-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 200ms ease, transform 220ms var(--ease-out);
+    }
+
+    /* 模式 3：大标题折叠 */
+    .phone[data-mode=&#34;collapse&#34;] .hdr-title {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .phone[data-mode=&#34;collapse&#34;].is-collapsed .hdr-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 模式 4：胶囊点按展开 */
+    .capsule-trigger {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      max-width: 214px;
+      padding: 0 12px 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #171719;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(18, 18, 22, 0.24);
+      transition: transform 200ms var(--ease-spring), background-color 160ms ease;
+    }
+
+    .capsule-trigger:hover {
+      background: #232327;
+    }
+
+    .capsule-trigger:active {
+      transform: scale(0.95);
+    }
+
+    .phone[data-mode=&#34;capsule&#34;] .hdr-title {
+      display: none;
+    }
+
+    .phone[data-mode=&#34;capsule&#34;] .capsule-trigger {
+      display: inline-flex;
+    }
+
+    .capsule-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      animation: pulse-dot 2s infinite;
+    }
+
+    .capsule-dot.is-paused {
+      background: #f59e0b;
+      animation: none;
+    }
+
+    .capsule-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .capsule-time {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* 胶囊展开浮层 */
+    .capsule-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 34;
+      background: rgba(16, 16, 18, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .phone.is-capsule-open .capsule-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .capsule-sheet {
+      position: absolute;
+      top: calc(var(--status-h) + 8px);
+      left: 12px;
+      right: 12px;
+      z-index: 36;
+      background: #17171a;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transform-origin: top center;
+      transform: translateY(-8px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms var(--ease-spring), opacity 180ms ease;
+    }
+
+    .phone.is-capsule-open .capsule-sheet {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .capsule-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .capsule-art {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2d5a4c, #1d3a5c 60%, #7d4e38);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .capsule-meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .capsule-meta-kicker {
+      font-size: 10.5px;
+      color: #6ee7b7;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .capsule-meta-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .capsule-meta-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 1px;
+    }
+
+    .capsule-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .capsule-progress-bar {
+      margin: 12px 0 10px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .capsule-progress-fill {
+      height: 100%;
+      width: 42%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #60a5fa);
+      transition: width 260ms var(--ease-out);
+    }
+
+    .capsule-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .capsule-act-btn {
+      flex: 1 1 auto;
+      min-height: 36px;
+      border-radius: 12px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .capsule-act-btn.primary {
+      background: #ffffff;
+      color: #151517;
+    }
+
+    /* 模式 5：搜索展开可输入筛选取消 */
+    .search-layer {
+      position: absolute;
+      inset: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.98);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(18px) scaleX(0.94);
+      transform-origin: right center;
+      transition: transform 240ms var(--ease-out), opacity 180ms ease;
+    }
+
+    .phone.is-search-open .search-layer {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scaleX(1);
+    }
+
+    .search-field {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 36px;
+      border-radius: 11px;
+      background: #f0efe9;
+      border: 1.5px solid transparent;
+      display: flex;
+      align-items: center;
+      padding: 0 6px 0 10px;
+      gap: 6px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .search-field:focus-within {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-field input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      outline: none;
+      color: var(--ink);
+    }
+
+    .search-field input::placeholder {
+      color: #8c8b83;
+    }
+
+    .search-clear {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(22, 22, 20, 0.12);
+      color: var(--ink);
+      display: none;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      flex: 0 0 auto;
+    }
+
+    .search-clear.is-visible {
+      display: grid;
+    }
+
+    .search-cancel {
+      min-height: 36px;
+      padding: 0 8px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    /* 搜索热词条 */
+    .search-suggest-bar {
+      position: absolute;
+      top: calc(var(--status-h) + var(--header-h));
+      left: 0;
+      right: 0;
+      z-index: 26;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-out), opacity 180ms ease;
+    }
+
+    .search-suggest-bar::-webkit-scrollbar { display: none; }
+
+    .phone.is-search-open .search-suggest-bar {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .suggest-label {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .suggest-chip {
+      border: 1px solid var(--line);
+      background: var(--panel-subtle);
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .suggest-chip:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* 搜索按钮高亮提示（在搜索模式时给予更明确信号） */
+    .phone[data-mode=&#34;search&#34;] #searchToggleBtn {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-color: rgba(29, 78, 216, 0.22);
+    }
+
+    /* 轻量 Toast 反馈 */
+    .mini-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      z-index: 45;
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(22, 22, 24, 0.9);
+      color: #ffffff;
+      font-size: 11.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 200ms var(--ease-out), opacity 180ms ease;
+    }
+
+    .mini-toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ================= 可滚动主内容区 ================= */
+    .scroller {
+      position: relative;
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      padding: 0 0 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .phone.is-search-open .standard-intro {
+      padding-top: calc(var(--status-h) + var(--header-h) + 50px);
+    }
+
+    .phone[data-mode=&#34;glass&#34;].is-search-open .immersive-hero {
+      padding-top: calc(var(--status-h) + var(--header-h) + 64px);
+    }
+
+    /* 模式 1 专属全出血封面头图 */
+    .immersive-hero {
+      display: none;
+      position: relative;
+      height: 236px;
+      padding: calc(var(--status-h) + var(--header-h) + 26px) 16px 18px;
+      color: #ffffff;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(244, 179, 126, 0.42), transparent 46%),
+        radial-gradient(circle at 18% 32%, rgba(96, 165, 250, 0.34), transparent 52%),
+        linear-gradient(155deg, #1b2838 0%, #243b4a 45%, #3b302a 100%);
+    }
+
+    .phone[data-mode=&#34;glass&#34;] .immersive-hero {
+      display: flex;
+    }
+
+    .immersive-hero::before {
+      content: &#34;&#34;;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 16, 22, 0.56) 0%, rgba(12, 16, 22, 0.14) 44%, rgba(12, 16, 22, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .hero-arch-svg {
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .immersive-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+    }
+
+    .immersive-hero h1 {
+      margin: 0 0 5px;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .immersive-hero p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* 常规/大标题首屏区 */
+    .standard-intro {
+      padding: calc(var(--status-h) + var(--header-h) + 12px) 16px 8px;
+    }
+
+    .phone[data-mode=&#34;glass&#34;] .standard-intro {
+      display: none;
+    }
+
+    .intro-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      letter-spacing: 0.02em;
+      margin-bottom: 3px;
+    }
+
+    .large-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      transform-origin: left top;
+      will-change: transform, opacity;
+    }
+
+    .phone:not([data-mode=&#34;collapse&#34;]) .large-title {
+      font-size: 21px;
+    }
+
+    .intro-sub {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* ================= 模式 6：分段吸顶条 ================= */
+    .seg-sticky-wrap {
+      position: relative;
+      z-index: 18;
+      padding: 8px 14px 10px;
+      background: #f8f7f4;
+      border-bottom: 1px solid transparent;
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .phone[data-mode=&#34;segmented&#34;] .seg-sticky-wrap {
+      position: sticky;
+      top: calc(var(--status-h) + var(--header-h));
+    }
+
+    .phone[data-mode=&#34;segmented&#34;].is-seg-stuck .app-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+    }
+
+    .phone[data-mode=&#34;segmented&#34;].is-seg-stuck .seg-sticky-wrap {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom-color: var(--line);
+      box-shadow: 0 4px 14px rgba(22, 22, 20, 0.05);
+    }
+
+    /* 仅在分段模式强化吸顶滑块感；其他模式作为轻频道条可点击筛选 */
+    .seg-scroll-shell {
+      position: relative;
+      border-radius: 12px;
+      background: rgba(22, 22, 20, 0.055);
+      padding: 3px;
+    }
+
+    .seg-scroll-shell::before,
+    .seg-scroll-shell::after {
+      content: &#34;&#34;;
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      width: 22px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    .seg-scroll-shell::before {
+      left: 3px;
+      border-radius: 9px 0 0 9px;
+      background: linear-gradient(90deg, #eae9e3 15%, rgba(234, 233, 227, 0));
+    }
+
+    .seg-scroll-shell::after {
+      right: 3px;
+      border-radius: 0 9px 9px 0;
+      background: linear-gradient(270deg, #eae9e3 15%, rgba(234, 233, 227, 0));
+    }
+
+    .seg-scroll-shell.has-left::before { opacity: 1; }
+    .seg-scroll-shell.has-right::after { opacity: 1; }
+
+    .seg-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .seg-track::-webkit-scrollbar { display: none; }
+
+    .seg-indicator {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      border-radius: 9px;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(22, 22, 20, 0.12);
+      transform-origin: left center;
+      transition: transform 240ms var(--ease-spring);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .seg-tab {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 550;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+
+    .seg-tab[aria-selected=&#34;true&#34;] {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    /* 搜索/筛选结果摘要条 */
+    .feed-meta-row {
+      padding: 6px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .feed-meta-row strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feed-clear-link {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    .feed-clear-link.is-visible {
+      display: inline;
+    }
+
+    /* 内容列表卡片 */
+    .feed {
+      padding: 2px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(22, 22, 20, 0.03);
+    }
+
+    .place-card[hidden] {
+      display: none;
+    }
+
+    .place-cover {
+      height: 92px;
+      position: relative;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .place-cover svg.geo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .cover-pill {
+      position: relative;
+      z-index: 2;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .fav-btn {
+      position: relative;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--ink-soft);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .fav-btn[aria-pressed=&#34;true&#34;] {
+      color: #d9483b;
+      background: #ffffff;
+    }
+
+    .place-body {
+      padding: 11px 13px 13px;
+    }
+
+    .place-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .place-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .place-dist {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .place-desc {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .place-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .place-tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--panel-subtle);
+      color: var(--ink-soft);
+    }
+
+    /* 封面色板 */
+    .tone-coffee { background: linear-gradient(135deg, #e7d5c0, #f4ece0 55%, #d6c0a9); }
+    .tone-book   { background: linear-gradient(135deg, #d8e4f5, #eef3fa 55%, #d8e5dd); }
+    .tone-arch   { background: linear-gradient(135deg, #dce0e6, #f0f1f4 55%, #e8dfd3); }
+    .tone-bar    { background: linear-gradient(135deg, #d7d2e8, #ebe7f5 55%, #f0d9cf); }
+
+    /* 空状态 */
+    .empty-state {
+      display: none;
+      margin: 8px 14px;
+      padding: 26px 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: 16px;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .empty-state p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .empty-reset {
+      border: 0;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* 列表底部收尾提示 */
+    .feed-end {
+      text-align: center;
+      font-size: 11px;
+      color: #8f8e86;
+      padding: 10px 0 4px;
+    }
+
+    /* ================= 减少动态降级 ================= */
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ================= 窄屏与 iframe 响应式适配（320px ~ 779px） ================= */
+    @media (max-width: 779px) {
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px 10px;
+        height: 100vh;
+        min-height: 540px;
+      }
+
+      .console {
+        width: 100%;
+        flex: 0 0 auto;
+        padding: 9px 10px;
+        border-radius: 14px;
+        gap: 7px;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .console-head {
+        display: none;
+      }
+
+      .mode-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+
+      .mode-btn {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 3px;
+        border-radius: 9px;
+      }
+
+      .mode-num, .mode-tag {
+        display: none;
+      }
+      .mode-name { white-space: normal; text-wrap: balance; font-size: 12px; }
+
+      .guide-card {
+        padding: 7px 10px;
+        gap: 4px;
+        border-radius: 10px;
+      }
+
+      .guide-text {
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+
+      .status-strip {
+        padding-top: 4px;
+        font-size: 11px;
+      }
+
+      .util-row {
+        gap: 6px;
+      }
+
+      .util-btn,
+      .toggle-pill {
+        min-height: 30px;
+        font-size: 11.5px;
+        padding: 0 9px;
+        border-radius: 8px;
+      }
+
+      .stage-col {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .phone {
+        width: min(380px, 100%);
+        height: 100%;
+        max-height: 560px;
+        min-height: 340px;
+        margin: 0 auto;
+        border-radius: 24px;
+        border-width: 4px;
+      }
+    }
+
+    /* 极窄屏（320px ~ 380px）：去掉多余壳厚，最大化内容可视区 */
+    @media (max-width: 380px) {
+      .workspace {
+        padding: 6px 6px 8px;
+        gap: 6px;
+      }
+
+      .console {
+        padding: 7px 8px;
+        gap: 5px;
+      }
+
+      .guide-head {
+        flex-wrap: wrap;
+      }
+
+      .phone {
+        width: 100%;
+        border-radius: 18px;
+        border-width: 2px;
+      }
+
+      .app-header {
+        padding: 0 6px;
+      }
+
+      .capsule-trigger {
+        max-width: 184px;
+        padding: 0 9px 0 7px;
+        font-size: 11.5px;
+      }
+
+      .feed {
+        padding: 2px 10px 14px;
+      }
+
+      .standard-intro {
+        padding: calc(var(--status-h) + var(--header-h) + 10px) 12px 6px;
+      }
+
+      .seg-sticky-wrap {
+        padding: 6px 10px 8px;
+      }
+    }
+    .mode-btn, .toggle-pill, .util-btn, .capsule-act-btn, .capsule-trigger, .search-cancel, .seg-tab {
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <style>
+      .seg-indicator { display: none; }
+      .seg-tab[aria-selected=&#34;true&#34;] {
+        background: #ffffff;
+        box-shadow: 0 1px 4px rgba(22, 22, 20, 0.12);
+      }
+      .console .util-row { opacity: 0.6; }
+      @media (max-width: 779px) {
+        .workspace { height: auto; }
+        .phone { height: 520px; }
+      }
+    </style>
+    <div class=&#34;noscript-banner&#34; role=&#34;status&#34;>
+      当前环境已禁用脚本：原型已自动降级为静态可读模式。下方手机视图展示「漫游志」完整地点列表与默认常驻顶栏；启用 JavaScript 后可交互对比 6 种顶部栏滚动与点按模式。
+    </div>
+  </noscript>
+
+  <div class=&#34;workspace&#34;>
+    <!-- 左侧（窄屏顶部）控制与对比台 -->
+    <aside class=&#34;console&#34; aria-label=&#34;顶部栏模式控制台&#34;>
+      <div class=&#34;console-head&#34;>
+        <div>
+          <h2 class=&#34;console-title&#34;>移动端顶部栏 · 6 模式对照</h2>
+          <p class=&#34;console-sub&#34;>同页切换对比滚动响应、点按展开与吸顶分段，支持真滚动与键盘操作。</p>
+        </div>
+      </div>
+
+      <div class=&#34;mode-list&#34; role=&#34;group&#34; aria-label=&#34;选择顶部栏交互模式&#34;>
+        <button type=&#34;button&#34; class=&#34;mode-btn&#34; data-mode=&#34;glass&#34; aria-pressed=&#34;true&#34;>
+          <span class=&#34;mode-num&#34;>01</span>
+          <span class=&#34;mode-name&#34;>透明沉浸渐进毛玻璃</span>
+          <span class=&#34;mode-tag&#34;>封面反色</span>
+        </button>
+        <button type=&#34;button&#34; class=&#34;mode-btn&#34; data-mode=&#34;hide&#34; aria-pressed=&#34;false&#34;>
+          <span class=&#34;mode-num&#34;>02</span>
+          <span class=&#34;mode-name&#34;>下滑隐藏上滑回弹</span>
+          <span class=&#34;mode-tag&#34;>死区防抖</span>
+        </button>
+        <button type=&#34;button&#34; class=&#34;mode-btn&#34; data-mode=&#34;collapse&#34; aria-pressed=&#34;false&#34;>
+          <span class=&#34;mode-num&#34;>03</span>
+          <span class=&#34;mode-name&#34;>大标题折叠</span>
+          <span class=&#34;mode-tag&#34;>连续收敛</span>
+        </button>
+        <button type=&#34;button&#34; class=&#34;mode-btn&#34; data-mode=&#34;capsule&#34; aria-pressed=&#34;false&#34;>
+          <span class=&#34;mode-num&#34;>04</span>
+          <span class=&#34;mode-name&#34;>胶囊点按展开</span>
+          <span class=&#34;mode-tag&#34;>原地变形</span>
+        </button>
+        <button type=&#34;button&#34; class=&#34;mode-btn&#34; data-mode=&#34;search&#34; aria-pressed=&#34;false&#34;>
+          <span class=&#34;mode-num&#34;>05</span>
+          <span class=&#34;mode-name&#34;>搜索展开筛选</span>
+          <span class=&#34;mode-tag&#34;>输入取消</span>
+        </button>
+        <button type=&#34;button&#34; class=&#34;mode-btn&#34; data-mode=&#34;segmented&#34; aria-pressed=&#34;false&#34;>
+          <span class=&#34;mode-num&#34;>06</span>
+          <span class=&#34;mode-name&#34;>分段吸顶可切换</span>
+          <span class=&#34;mode-tag&#34;>弹性滑块</span>
+        </button>
+      </div>
+
+      <section class=&#34;guide-card&#34; aria-live=&#34;polite&#34;>
+        <div class=&#34;guide-head&#34;>
+          <span class=&#34;guide-badge&#34; id=&#34;guideBadge&#34;>操作引导 · 01</span>
+          <span class=&#34;guide-metric&#34;>滚动 <strong id=&#34;posVal&#34;>0px</strong></span>
+        </div>
+        <p class=&#34;guide-text&#34; id=&#34;guideText&#34;>向下缓慢滚动手机画面，观察顶栏从透明覆图渐进浮现毛玻璃底色，并在越过封面后完成图标与标题明暗反色。</p>
+        <div class=&#34;status-strip&#34;>
+          <span>当前状态</span>
+          <strong id=&#34;stateVal&#34;>透明覆图 · 亮色反白</strong>
+        </div>
+      </section>
+
+      <div class=&#34;util-row&#34;>
+        <button type=&#34;button&#34; class=&#34;util-btn&#34; id=&#34;resetBtn&#34;>
+          <svg width=&#34;13&#34; height=&#34;13&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; stroke-linecap=&#34;round&#34; stroke-linejoin=&#34;round&#34; aria-hidden=&#34;true&#34;>
+            <path d=&#34;M3 12a9 9 0 1 0 3-6.7L3 8&#34; />
+            <path d=&#34;M3 3v5h5&#34; />
+          </svg>
+          <span>重置演示</span>
+        </button>
+        <label class=&#34;toggle-pill&#34; for=&#34;reduceMotion&#34;>
+          <input type=&#34;checkbox&#34; id=&#34;reduceMotion&#34; />
+          <span>模拟减少动态</span>
+        </label>
+      </div>
+
+      <div class=&#34;sys-motion-note&#34; id=&#34;sysMotionNote&#34; role=&#34;status&#34;>
+        检测到系统已开启「减少动态效果」，已自动采用低动效策略。
+      </div>
+    </aside>
+
+    <!-- 右侧（窄屏下方）手机交互画布 -->
+    <div class=&#34;stage-col&#34;>
+      <div class=&#34;phone&#34; id=&#34;phone&#34; data-mode=&#34;glass&#34; role=&#34;region&#34; aria-label=&#34;手机交互预览画布&#34;>
+        <div class=&#34;status-bar&#34; aria-hidden=&#34;true&#34;>
+          <span>9:41</span>
+          <span class=&#34;status-icons&#34;>
+            <span>5G</span>
+            <svg width=&#34;18&#34; height=&#34;10&#34; viewBox=&#34;0 0 20 11&#34; fill=&#34;none&#34;>
+              <rect x=&#34;0.75&#34; y=&#34;1&#34; width=&#34;15.5&#34; height=&#34;9&#34; rx=&#34;2.2&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;1.3&#34; />
+              <rect x=&#34;2.5&#34; y=&#34;2.8&#34; width=&#34;11&#34; height=&#34;5.4&#34; rx=&#34;1&#34; fill=&#34;currentColor&#34; />
+              <path d=&#34;M18 3.6v3.8&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;1.5&#34; stroke-linecap=&#34;round&#34; />
+            </svg>
+          </span>
+        </div>
+
+        <div class=&#34;viewport&#34;>
+          <!-- 顶部栏 -->
+          <header class=&#34;app-header&#34; id=&#34;appHeader&#34;>
+            <button type=&#34;button&#34; class=&#34;hdr-btn&#34; id=&#34;backBtn&#34; aria-label=&#34;返回顶部&#34;>
+              <svg width=&#34;18&#34; height=&#34;18&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; stroke-linecap=&#34;round&#34; stroke-linejoin=&#34;round&#34; aria-hidden=&#34;true&#34;>
+                <path d=&#34;M15 18l-6-6 6-6&#34; />
+              </svg>
+            </button>
+
+            <div class=&#34;hdr-center&#34;>
+              <span class=&#34;hdr-title&#34; id=&#34;hdrTitle&#34;>漫游志 · 城市散步</span>
+
+              <!-- 模式 4 胶囊按钮 -->
+              <button
+                type=&#34;button&#34;
+                class=&#34;capsule-trigger&#34;
+                id=&#34;capsuleTrigger&#34;
+                aria-expanded=&#34;false&#34;
+                aria-controls=&#34;capsuleSheet&#34;
+                aria-label=&#34;展开语音导览胶囊&#34;
+              >
+                <span class=&#34;capsule-dot&#34; id=&#34;capsuleDot&#34; aria-hidden=&#34;true&#34;></span>
+                <span class=&#34;capsule-label&#34; id=&#34;capsuleShortTitle&#34;>安福路清晨声景</span>
+                <span class=&#34;capsule-time&#34; id=&#34;capsuleShortState&#34;>播放中</span>
+              </button>
+            </div>
+
+            <button
+              type=&#34;button&#34;
+              class=&#34;hdr-btn&#34;
+              id=&#34;searchToggleBtn&#34;
+              aria-label=&#34;展开搜索&#34;
+              aria-expanded=&#34;false&#34;
+              aria-controls=&#34;searchLayer&#34;
+            >
+              <svg width=&#34;17&#34; height=&#34;17&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; stroke-linecap=&#34;round&#34; stroke-linejoin=&#34;round&#34; aria-hidden=&#34;true&#34;>
+                <circle cx=&#34;11&#34; cy=&#34;11&#34; r=&#34;7&#34; />
+                <path d=&#34;M20 20l-3.6-3.6&#34; />
+              </svg>
+            </button>
+
+            <!-- 模式 5 搜索展开层 -->
+            <div class=&#34;search-layer&#34; id=&#34;searchLayer&#34; role=&#34;search&#34; aria-hidden=&#34;true&#34;>
+              <div class=&#34;search-field&#34;>
+                <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;#686760&#34; stroke-width=&#34;2&#34; stroke-linecap=&#34;round&#34; stroke-linejoin=&#34;round&#34; aria-hidden=&#34;true&#34;>
+                  <circle cx=&#34;11&#34; cy=&#34;11&#34; r=&#34;7&#34; />
+                  <path d=&#34;M20 20l-3.6-3.6&#34; />
+                </svg>
+                <input
+                  type=&#34;search&#34;
+                  id=&#34;searchInput&#34;
+                  placeholder=&#34;搜咖啡、书店、建筑或街区…&#34;
+                  autocomplete=&#34;off&#34;
+                  aria-label=&#34;搜索城市地点&#34;
+                  tabindex=&#34;-1&#34;
+                />
+                <button type=&#34;button&#34; class=&#34;search-clear&#34; id=&#34;searchClearBtn&#34; aria-label=&#34;清空关键词&#34; tabindex=&#34;-1&#34;>
+                  <svg width=&#34;12&#34; height=&#34;12&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2.4&#34; stroke-linecap=&#34;round&#34; aria-hidden=&#34;true&#34;>
+                    <path d=&#34;M18 6L6 18M6 6l12 12&#34; />
+                  </svg>
+                </button>
+              </div>
+              <button type=&#34;button&#34; class=&#34;search-cancel&#34; id=&#34;searchCancelBtn&#34; tabindex=&#34;-1&#34;>取消</button>
+            </div>
+          </header>
+
+          <!-- 模式 5 搜索热词快捷条 -->
+          <div class=&#34;search-suggest-bar&#34; id=&#34;searchSuggestBar&#34; aria-hidden=&#34;true&#34;>
+            <span class=&#34;suggest-label&#34;>热词</span>
+            <button type=&#34;button&#34; class=&#34;suggest-chip&#34; data-keyword=&#34;手冲&#34; tabindex=&#34;-1&#34;>手冲</button>
+            <button type=&#34;button&#34; class=&#34;suggest-chip&#34; data-keyword=&#34;书店&#34; tabindex=&#34;-1&#34;>书店</button>
+            <button type=&#34;button&#34; class=&#34;suggest-chip&#34; data-keyword=&#34;建筑&#34; tabindex=&#34;-1&#34;>建筑</button>
+            <button type=&#34;button&#34; class=&#34;suggest-chip&#34; data-keyword=&#34;微醺&#34; tabindex=&#34;-1&#34;>微醺</button>
+            <button type=&#34;button&#34; class=&#34;suggest-chip&#34; data-keyword=&#34;老洋房&#34; tabindex=&#34;-1&#34;>老洋房</button>
+          </div>
+
+          <!-- 模式 4 胶囊展开卡片 -->
+          <div class=&#34;capsule-backdrop&#34; id=&#34;capsuleBackdrop&#34; aria-hidden=&#34;true&#34;></div>
+          <section class=&#34;capsule-sheet&#34; id=&#34;capsuleSheet&#34; aria-label=&#34;语音导览详情&#34; aria-hidden=&#34;true&#34;>
+            <div class=&#34;capsule-top&#34;>
+              <div class=&#34;capsule-art&#34; aria-hidden=&#34;true&#34;>
+                <svg width=&#34;20&#34; height=&#34;20&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;#ffffff&#34; stroke-width=&#34;1.9&#34; stroke-linecap=&#34;round&#34; stroke-linejoin=&#34;round&#34;>
+                  <path d=&#34;M9 18V5l12-2v13&#34; />
+                  <circle cx=&#34;6&#34; cy=&#34;18&#34; r=&#34;3&#34; />
+                  <circle cx=&#34;18&#34; cy=&#34;16&#34; r=&#34;3&#34; />
+                </svg>
+              </div>
+              <div class=&#34;capsule-meta&#34;>
+                <div class=&#34;capsule-meta-kicker&#34; id=&#34;capsuleKicker&#34;>街区语音导览 · 第 1 / 3 站</div>
+                <div class=&#34;capsule-meta-title&#34; id=&#34;capsuleFullTitle&#34;>安福路清晨声景与骑楼光影</div>
+                <div class=&#34;capsule-meta-sub&#34; id=&#34;capsuleSubtitle&#34;>梧桐街区 · 预计步行 14 分钟</div>
+              </div>
+              <button type=&#34;button&#34; class=&#34;capsule-close&#34; id=&#34;capsuleCloseBtn&#34; aria-label=&#34;收起胶囊&#34; tabindex=&#34;-1&#34;>
+                <svg width=&#34;14&#34; height=&#34;14&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2.2&#34; stroke-linecap=&#34;round&#34; aria-hidden=&#34;true&#34;>
+                  <path d=&#34;M18 6L6 18M6 6l12 12&#34; />
+                </svg>
+              </button>
+            </div>
+            <div class=&#34;capsule-progress-bar&#34; aria-hidden=&#34;true&#34;>
+              <div class=&#34;capsule-progress-fill&#34; id=&#34;capsuleProgressFill&#34;></div>
+            </div>
+            <div class=&#34;capsule-actions&#34;>
+              <button type=&#34;button&#34; class=&#34;capsule-act-btn primary&#34; id=&#34;capsulePlayBtn&#34; tabindex=&#34;-1&#34;>暂停导览</button>
+              <button type=&#34;button&#34; class=&#34;capsule-act-btn&#34; id=&#34;capsuleNextBtn&#34; tabindex=&#34;-1&#34;>下一站</button>
+            </div>
+          </section>
+
+          <!-- 可真实滚动正文区域 -->
+          <main class=&#34;scroller&#34; id=&#34;scroller&#34; tabindex=&#34;0&#34; aria-label=&#34;漫游志地点列表滚动区域&#34;>
+            <!-- 模式 1 沉浸封面 -->
+            <section class=&#34;immersive-hero&#34; aria-label=&#34;封面专题&#34;>
+              <svg class=&#34;hero-arch-svg&#34; viewBox=&#34;0 0 200 200&#34; fill=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                <path d=&#34;M35 190V96C35 58 65 28 103 28C141 28 171 58 171 96V190&#34; stroke=&#34;white&#34; stroke-width=&#34;2.5&#34; />
+                <path d=&#34;M62 190V104C62 81 80 63 103 63C126 63 144 81 144 104V190&#34; stroke=&#34;white&#34; stroke-width=&#34;1.5&#34; />
+                <circle cx=&#34;103&#34; cy=&#34;102&#34; r=&#34;18&#34; stroke=&#34;white&#34; stroke-width=&#34;1.5&#34; />
+                <line x1=&#34;16&#34; y1=&#34;190&#34; x2=&#34;188&#34; y2=&#34;190&#34; stroke=&#34;white&#34; stroke-width=&#34;1.5&#34; />
+              </svg>
+              <div class=&#34;immersive-hero-inner&#34;>
+                <span class=&#34;hero-eyebrow&#34;>秋日街区特辑 · 10 处示例</span>
+                <h1>漫游志 · 城市散步</h1>
+                <p>沿着老街梧桐与红砖拱廊，收集手冲吧台、独立书店与夜色微醺角落。</p>
+              </div>
+            </section>
+
+            <!-- 常规与大标题首屏 -->
+            <section class=&#34;standard-intro&#34; id=&#34;standardIntro&#34;>
+              <div class=&#34;intro-kicker&#34;>城市策展 · 示例地点</div>
+              <h1 class=&#34;large-title&#34; id=&#34;largeTitle&#34;>漫游志 · 城市散步</h1>
+              <p class=&#34;intro-sub&#34;>精选 10 处适合慢行与停留的独立空间，上下滚动体验不同顶栏交互策略。</p>
+            </section>
+
+            <!-- 模式 6 吸顶分段条（同时在其他模式也可筛选） -->
+            <div class=&#34;seg-sticky-wrap&#34; id=&#34;segStickyWrap&#34;>
+              <div class=&#34;seg-scroll-shell&#34; id=&#34;segScrollShell&#34;>
+                <div class=&#34;seg-track&#34; id=&#34;segTrack&#34; role=&#34;tablist&#34; aria-label=&#34;空间分类筛选&#34;>
+                  <div class=&#34;seg-indicator&#34; id=&#34;segIndicator&#34; aria-hidden=&#34;true&#34;></div>
+                  <button type=&#34;button&#34; class=&#34;seg-tab&#34; role=&#34;tab&#34; data-cat=&#34;all&#34; aria-selected=&#34;true&#34; tabindex=&#34;0&#34;>全部</button>
+                  <button type=&#34;button&#34; class=&#34;seg-tab&#34; role=&#34;tab&#34; data-cat=&#34;coffee&#34; aria-selected=&#34;false&#34; tabindex=&#34;-1&#34;>咖啡馆</button>
+                  <button type=&#34;button&#34; class=&#34;seg-tab&#34; role=&#34;tab&#34; data-cat=&#34;book&#34; aria-selected=&#34;false&#34; tabindex=&#34;-1&#34;>书店与展</button>
+                  <button type=&#34;button&#34; class=&#34;seg-tab&#34; role=&#34;tab&#34; data-cat=&#34;arch&#34; aria-selected=&#34;false&#34; tabindex=&#34;-1&#34;>建筑散步</button>
+                  <button type=&#34;button&#34; class=&#34;seg-tab&#34; role=&#34;tab&#34; data-cat=&#34;bar&#34; aria-selected=&#34;false&#34; tabindex=&#34;-1&#34;>夜间酒馆</button>
+                </div>
+              </div>
+            </div>
+
+            <div class=&#34;feed-meta-row&#34; aria-live=&#34;polite&#34;>
+              <span>当前显示 <strong id=&#34;resultCount&#34;>10</strong> 处空间</span>
+              <button type=&#34;button&#34; class=&#34;feed-clear-link&#34; id=&#34;clearFilterLink&#34;>恢复全部</button>
+            </div>
+
+            <!-- 真实内容列表 -->
+            <div class=&#34;feed&#34; id=&#34;feedList&#34;>
+              <article class=&#34;place-card&#34; data-cat=&#34;coffee&#34; data-search=&#34;白昼烘焙所 安福路 手冲 浅烘 咖啡馆 老洋房 阳光天井&#34;>
+                <div class=&#34;place-cover tone-coffee&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <circle cx=&#34;282&#34; cy=&#34;26&#34; r=&#34;46&#34; fill=&#34;rgba(255,255,255,0.34)&#34; />
+                    <path d=&#34;M18 96 L92 34 L172 96 Z&#34; fill=&#34;rgba(120,76,40,0.12)&#34; />
+                    <path d=&#34;M138 96 L220 22 L316 96 Z&#34; fill=&#34;rgba(120,76,40,0.08)&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>咖啡馆 · 安福路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏白昼烘焙所&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>白昼烘焙所 Daylight</h3>
+                    <span class=&#34;place-dist&#34;>步行 4 分钟 · 营业中</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>老洋房天井改建的浅烘手冲吧台，上午十点阳光刚好斜切过木质冲煮台。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>手冲单品</span>
+                    <span class=&#34;place-tag&#34;>老洋房天井</span>
+                    <span class=&#34;place-tag&#34;>靠窗办公</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;book&#34; data-search=&#34;梯田独立书店 永康路 书店 建筑画册 展览 纸质杂志 摄影集&#34;>
+                <div class=&#34;place-cover tone-book&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <rect x=&#34;220&#34; y=&#34;14&#34; width=&#34;90&#34; height=&#34;68&#34; rx=&#34;10&#34; fill=&#34;rgba(29,78,216,0.1)&#34; />
+                    <line x1=&#34;28&#34; y1=&#34;74&#34; x2=&#34;188&#34; y2=&#34;74&#34; stroke=&#34;rgba(29,78,216,0.22)&#34; stroke-width=&#34;2&#34; />
+                    <line x1=&#34;28&#34; y1=&#34;58&#34; x2=&#34;148&#34; y2=&#34;58&#34; stroke=&#34;rgba(29,78,216,0.15)&#34; stroke-width=&#34;2&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>书店与展 · 永康路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏梯田独立书店&#34; aria-pressed=&#34;true&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;currentColor&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>梯田独立书店 Terrace Books</h3>
+                    <span class=&#34;place-dist&#34;>步行 7 分钟 · 展期中</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>专注建筑画册、城市刊物与独立摄影集，二楼小展厅每月更新小型纸本装置。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>独立书店</span>
+                    <span class=&#34;place-tag&#34;>建筑画册</span>
+                    <span class=&#34;place-tag&#34;>免费小展</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;arch&#34; data-search=&#34;红砖弧廊邮局旧址 苏州河 建筑散步 装饰艺术 历史建筑 拱廊&#34;>
+                <div class=&#34;place-cover tone-arch&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <path d=&#34;M40 96V48a34 34 0 0 1 68 0v48&#34; stroke=&#34;rgba(22,22,20,0.18)&#34; stroke-width=&#34;2.5&#34; fill=&#34;none&#34; />
+                    <path d=&#34;M132 96V48a34 34 0 0 1 68 0v48&#34; stroke=&#34;rgba(22,22,20,0.18)&#34; stroke-width=&#34;2.5&#34; fill=&#34;none&#34; />
+                    <path d=&#34;M224 96V48a34 34 0 0 1 68 0v48&#34; stroke=&#34;rgba(22,22,20,0.18)&#34; stroke-width=&#34;2.5&#34; fill=&#34;none&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>建筑散步 · 苏州河畔</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏红砖弧廊旧址&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>红砖弧廊邮局旧址</h3>
+                    <span class=&#34;place-dist&#34;>步行 11 分钟 · 全天开放</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>1930 年代折衷主义转角立面与连绵拱廊，黄昏时河面反光会打亮整面红砖墙。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>历史建筑</span>
+                    <span class=&#34;place-tag&#34;>滨河散步</span>
+                    <span class=&#34;place-tag&#34;>日落机位</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;bar&#34; data-search=&#34;黑胶夜航室 巨鹿路 夜间酒馆 微醺 爵士 鸡尾酒 音响&#34;>
+                <div class=&#34;place-cover tone-bar&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <circle cx=&#34;268&#34; cy=&#34;48&#34; r=&#34;36&#34; stroke=&#34;rgba(60,40,95,0.22)&#34; stroke-width=&#34;2&#34; fill=&#34;rgba(60,40,95,0.06)&#34; />
+                    <circle cx=&#34;268&#34; cy=&#34;48&#34; r=&#34;18&#34; stroke=&#34;rgba(60,40,95,0.2)&#34; stroke-width=&#34;1.5&#34; fill=&#34;none&#34; />
+                    <circle cx=&#34;268&#34; cy=&#34;48&#34; r=&#34;5&#34; fill=&#34;rgba(60,40,95,0.3)&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>夜间酒馆 · 巨鹿路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏黑胶夜航室&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>黑胶夜航室 Vinyl Lounge</h3>
+                    <span class=&#34;place-dist&#34;>步行 9 分钟 · 19:00 营业</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>只有十二个吧台座位的爵士聆听室，主打低度茶酒与复古号角音响。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>爵士黑胶</span>
+                    <span class=&#34;place-tag&#34;>微醺特调</span>
+                    <span class=&#34;place-tag&#34;>安静聊天</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;coffee&#34; data-search=&#34;苔藓庭院咖啡 乌鲁木齐中路 咖啡馆 手冲 冷萃 抹茶 社区店&#34;>
+                <div class=&#34;place-cover tone-coffee&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <circle cx=&#34;64&#34; cy=&#34;78&#34; r=&#34;44&#34; fill=&#34;rgba(43,110,85,0.14)&#34; />
+                    <circle cx=&#34;122&#34; cy=&#34;84&#34; r=&#34;32&#34; fill=&#34;rgba(43,110,85,0.1)&#34; />
+                    <rect x=&#34;226&#34; y=&#34;18&#34; width=&#34;84&#34; height=&#34;60&#34; rx=&#34;30&#34; fill=&#34;rgba(255,255,255,0.32)&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>咖啡馆 · 乌鲁木齐中路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏苔藓庭院咖啡&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>苔藓庭院咖啡 Moss Yard</h3>
+                    <span class=&#34;place-dist&#34;>步行 6 分钟 · 营业中</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>藏在沿街门洞后的微缩植物院子，招牌水洗埃塞手冲与宇治焙茶拿铁稳定在线。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>庭院外摆</span>
+                    <span class=&#34;place-tag&#34;>手冲</span>
+                    <span class=&#34;place-tag&#34;>宠物友好</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;book&#34; data-search=&#34;印刷实验室与画廊 莫干山路 书店 展览 孔版印刷 Risograph 艺术书&#34;>
+                <div class=&#34;place-cover tone-book&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <circle cx=&#34;84&#34; cy=&#34;48&#34; r=&#34;28&#34; fill=&#34;rgba(29,78,216,0.14)&#34; />
+                    <circle cx=&#34;114&#34; cy=&#34;48&#34; r=&#34;28&#34; fill=&#34;rgba(194,94,42,0.14)&#34; />
+                    <line x1=&#34;184&#34; y1=&#34;26&#34; x2=&#34;306&#34; y2=&#34;26&#34; stroke=&#34;rgba(22,22,20,0.14)&#34; stroke-width=&#34;2&#34; />
+                    <line x1=&#34;184&#34; y1=&#34;46&#34; x2=&#34;274&#34; y2=&#34;46&#34; stroke=&#34;rgba(22,22,20,0.14)&#34; stroke-width=&#34;2&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>书店与展 · 莫干山路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏印刷实验室&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>斑点印刷实验室 Risograph Lab</h3>
+                    <span class=&#34;place-dist&#34;>步行 15 分钟 · 需预约工坊</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>兼具孔版印刷工坊与独立小志展售，能现场翻阅限量编号版画与手工装帧册。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>艺术书展</span>
+                    <span class=&#34;place-tag&#34;>孔版印刷</span>
+                    <span class=&#34;place-tag&#34;>文创小志</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;arch&#34; data-search=&#34;清水混凝土阶梯美术馆 徐汇滨江 建筑散步 清水混凝土 光影 步道&#34;>
+                <div class=&#34;place-cover tone-arch&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <path d=&#34;M20 82 H110 V58 H200 V34 H320&#34; stroke=&#34;rgba(22,22,20,0.2)&#34; stroke-width=&#34;2.5&#34; fill=&#34;none&#34; />
+                    <rect x=&#34;218&#34; y=&#34;46&#34; width=&#34;96&#34; height=&#34;36&#34; fill=&#34;rgba(22,22,20,0.07)&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>建筑散步 · 滨江步道</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏阶梯美术馆&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>清水混凝土阶梯美术馆</h3>
+                    <span class=&#34;place-dist&#34;>步行 18 分钟 · 开放中</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>由旧煤料码头改造的大跨度几何空间，沿户外长阶可以俯瞰整段滨江骑行线。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>建筑光影</span>
+                    <span class=&#34;place-tag&#34;>工业改造</span>
+                    <span class=&#34;place-tag&#34;>免费广场</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;bar&#34; data-search=&#34;桂花自然酒馆 延庆路 夜间酒馆 微醺 自然酒 露台 宵夜&#34;>
+                <div class=&#34;place-cover tone-bar&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <path d=&#34;M24 72 Q96 18 176 58 T324 38&#34; stroke=&#34;rgba(194,94,42,0.28)&#34; stroke-width=&#34;2.5&#34; fill=&#34;none&#34; />
+                    <circle cx=&#34;176&#34; cy=&#34;58&#34; r=&#34;14&#34; fill=&#34;rgba(194,94,42,0.16)&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>夜间酒馆 · 延庆路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏桂花自然酒馆&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>桂花自然酒馆 Osmanthus</h3>
+                    <span class=&#34;place-dist&#34;>步行 8 分钟 · 18:30 营业</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>街角老洋房二层小露台，按杯供应果香明亮的自然酒与现烤酸种面包小食。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>自然酒</span>
+                    <span class=&#34;place-tag&#34;>微醺夜游</span>
+                    <span class=&#34;place-tag&#34;>老洋房露台</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;coffee&#34; data-search=&#34;折纸咖啡亭 建国西路 咖啡馆 意式 冰博克 极简 社区拐角&#34;>
+                <div class=&#34;place-cover tone-coffee&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <polygon points=&#34;36,84 118,16 196,84&#34; fill=&#34;rgba(255,255,255,0.34)&#34; />
+                    <polygon points=&#34;164,84 246,24 316,84&#34; fill=&#34;rgba(120,76,40,0.12)&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>咖啡馆 · 建国西路</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏折纸咖啡亭&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>折纸咖啡亭 Origami Bar</h3>
+                    <span class=&#34;place-dist&#34;>步行 10 分钟 · 营业中</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>十平米极简立饮窗口，以干净利落的浅烘澳白与季节柑橘特调闻名街区。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>立饮窗口</span>
+                    <span class=&#34;place-tag&#34;>季节特调</span>
+                    <span class=&#34;place-tag&#34;>极简设计</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class=&#34;place-card&#34; data-cat=&#34;book&#34; data-search=&#34;旧地图与航海书室 外滩源 书店 历史地图 复古印刷 策展&#34;>
+                <div class=&#34;place-cover tone-book&#34;>
+                  <svg class=&#34;geo&#34; viewBox=&#34;0 0 340 96&#34; preserveAspectRatio=&#34;none&#34; aria-hidden=&#34;true&#34;>
+                    <path d=&#34;M18 30 Q120 74 220 26 T330 62&#34; stroke=&#34;rgba(29,78,216,0.22)&#34; stroke-width=&#34;2&#34; fill=&#34;none&#34; />
+                    <circle cx=&#34;220&#34; cy=&#34;26&#34; r=&#34;10&#34; stroke=&#34;rgba(29,78,216,0.26)&#34; stroke-width=&#34;1.6&#34; fill=&#34;none&#34; />
+                  </svg>
+                  <span class=&#34;cover-pill&#34;>书店与展 · 外滩源</span>
+                  <button type=&#34;button&#34; class=&#34;fav-btn&#34; aria-label=&#34;收藏旧地图书室&#34; aria-pressed=&#34;false&#34;>
+                    <svg width=&#34;15&#34; height=&#34;15&#34; viewBox=&#34;0 0 24 24&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;2&#34; aria-hidden=&#34;true&#34;><path d=&#34;M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z&#34;/></svg>
+                  </button>
+                </div>
+                <div class=&#34;place-body&#34;>
+                  <div class=&#34;place-head&#34;>
+                    <h3 class=&#34;place-title&#34;>旧地图与航海书室 Atlas Room</h3>
+                    <span class=&#34;place-dist&#34;>步行 13 分钟 · 营业中</span>
+                  </div>
+                  <p class=&#34;place-desc&#34;>收录东亚城市老地图、建筑测绘图与旅行文学，木质阅览长桌自带安静气场。</p>
+                  <div class=&#34;place-tags&#34;>
+                    <span class=&#34;place-tag&#34;>旧地图集</span>
+                    <span class=&#34;place-tag&#34;>阅览长桌</span>
+                    <span class=&#34;place-tag&#34;>复古装帧</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class=&#34;empty-state&#34; id=&#34;emptyState&#34;>
+              <p id=&#34;emptyText&#34;>没有找到匹配的地点，试试换个关键词。</p>
+              <button type=&#34;button&#34; class=&#34;empty-reset&#34; id=&#34;emptyResetBtn&#34;>清空筛选条件</button>
+            </div>
+
+            <div class=&#34;feed-end&#34;>— 已浏览全部推荐地点 · 点左上角返回顶部 —</div>
+          </main>
+
+          <div class=&#34;mini-toast&#34; id=&#34;miniToast&#34; role=&#34;status&#34; aria-live=&#34;polite&#34;></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const phone = document.getElementById('phone');
+      const header = document.getElementById('appHeader');
+      const scroller = document.getElementById('scroller');
+      const largeTitle = document.getElementById('largeTitle');
+      const posVal = document.getElementById('posVal');
+      const stateVal = document.getElementById('stateVal');
+      const guideBadge = document.getElementById('guideBadge');
+      const guideText = document.getElementById('guideText');
+      const reduceInput = document.getElementById('reduceMotion');
+      const sysMotionNote = document.getElementById('sysMotionNote');
+      const resetBtn = document.getElementById('resetBtn');
+      const backBtn = document.getElementById('backBtn');
+      const modeBtns = [...document.querySelectorAll('.mode-btn')];
+
+      // 胶囊相关
+      const capsuleTrigger = document.getElementById('capsuleTrigger');
+      const capsuleSheet = document.getElementById('capsuleSheet');
+      const capsuleBackdrop = document.getElementById('capsuleBackdrop');
+      const capsuleCloseBtn = document.getElementById('capsuleCloseBtn');
+      const capsulePlayBtn = document.getElementById('capsulePlayBtn');
+      const capsuleNextBtn = document.getElementById('capsuleNextBtn');
+      const capsuleDot = document.getElementById('capsuleDot');
+      const capsuleShortTitle = document.getElementById('capsuleShortTitle');
+      const capsuleShortState = document.getElementById('capsuleShortState');
+      const capsuleKicker = document.getElementById('capsuleKicker');
+      const capsuleFullTitle = document.getElementById('capsuleFullTitle');
+      const capsuleSubtitle = document.getElementById('capsuleSubtitle');
+      const capsuleProgressFill = document.getElementById('capsuleProgressFill');
+
+      // 搜索相关
+      const searchToggleBtn = document.getElementById('searchToggleBtn');
+      const searchLayer = document.getElementById('searchLayer');
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const searchCancelBtn = document.getElementById('searchCancelBtn');
+      const searchSuggestBar = document.getElementById('searchSuggestBar');
+      const suggestChips = [...document.querySelectorAll('.suggest-chip')];
+
+      // 分段与筛选相关
+      const standardIntro = document.getElementById('standardIntro');
+      const segScrollShell = document.getElementById('segScrollShell');
+      const segTrack = document.getElementById('segTrack');
+      const segIndicator = document.getElementById('segIndicator');
+      const segTabs = [...document.querySelectorAll('.seg-tab')];
+      const cards = [...document.querySelectorAll('.place-card')];
+      const resultCount = document.getElementById('resultCount');
+      const clearFilterLink = document.getElementById('clearFilterLink');
+      const emptyState = document.getElementById('emptyState');
+      const emptyText = document.getElementById('emptyText');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const miniToast = document.getElementById('miniToast');
+
+      const MODE_META = {
+        glass: {
+          num: '01',
+          guide: '向下缓慢滚动手机画面，观察顶栏从透明覆图渐进浮现毛玻璃底色，并在越过封面后完成图标与标题明暗反色。',
+        },
+        hide: {
+          num: '02',
+          guide: '下滑超过 64px 后顶栏按 12px 死区顺滑收起，释放阅读区；轻向上滑立即回弹展开，顶部安全区内不误隐藏。',
+        },
+        collapse: {
+          num: '03',
+          guide: '在 0–76px 区间缓慢滚动，感受首屏大标题平滑淡出并无缝收敛为顶栏居中紧凑标题。',
+        },
+        capsule: {
+          num: '04',
+          guide: '点按顶栏中央的深色动态胶囊原地展开语音导览卡，可切换播放/下一站；点外部、轻滑正文或按 Esc 收起。',
+        },
+        search: {
+          num: '05',
+          guide: '点按右上角搜索图标原地展开搜索框，输入关键词（如「手冲」「书店」「建筑」）或轻点热词实时筛选，点「取消」或按 Esc 恢复。',
+        },
+        segmented: {
+          num: '06',
+          guide: '向下滚动让分段栏贴合顶栏吸顶；点击不同频道或使用键盘左右方向键切换，观察弹性滑块、边缘渐隐与列表联动。',
+        },
+      };
+
+      const CAPSULE_TRACKS = [
+        {
+          short: '安福路清晨声景',
+          full: '安福路清晨声景与骑楼光影',
+          sub: '梧桐街区 · 预计步行 14 分钟',
+          progress: 42,
+        },
+        {
+          short: '苏州河红砖拱廊',
+          full: '苏州河畔红砖弧廊与旧码头故事',
+          sub: '滨河路线 · 预计步行 18 分钟',
+          progress: 68,
+        },
+        {
+          short: '巨鹿路爵士夜行',
+          full: '巨鹿路黑胶与夜间独立空间漫步',
+          sub: '夜游片区 · 预计步行 11 分钟',
+          progress: 86,
+        },
+      ];
+
+      const GLASS_RANGE = 132;
+      const HIDE_OFFSET = 64;
+      const DEADZONE = 12;
+      const COLLAPSE_RANGE = 76;
+
+      const mediaReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let mode = 'glass';
+      let lastY = 0;
+      let accum = 0;
+      let hidden = false;
+      let rafId = 0;
+      let capsuleOpen = false;
+      let capsuleOpenY = 0;
+      let capsulePlaying = true;
+      let capsuleTrackIdx = 0;
+      let searchOpen = false;
+      let searchQuery = '';
+      let activeCat = 'all';
+      let toastTimer = 0;
+      let suppressScrollEffects = false;
+
+      let hostReduced = false;
+      const isReduced = () => reduceInput.checked || mediaReduced.matches || hostReduced;
+
+      function showToast(msg) {
+        miniToast.textContent = msg;
+        miniToast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => miniToast.classList.remove('is-show'), 1800);
+      }
+
+      function syncMotionBanner() {
+        sysMotionNote.classList.toggle('is-visible', mediaReduced.matches || hostReduced);
+        document.body.classList.toggle('reduced-motion', isReduced());
+      }
+
+      /* ================= 胶囊状态管理 ================= */
+      function renderCapsuleTrack() {
+        const track = CAPSULE_TRACKS[capsuleTrackIdx];
+        capsuleShortTitle.textContent = track.short;
+        capsuleShortState.textContent = capsulePlaying ? '播放中' : '已暂停';
+        capsuleDot.classList.toggle('is-paused', !capsulePlaying);
+        capsuleKicker.textContent = `街区语音导览 · 第 ${capsuleTrackIdx + 1} / ${CAPSULE_TRACKS.length} 站`;
+        capsuleFullTitle.textContent = track.full;
+        capsuleSubtitle.textContent = track.sub;
+        capsulePlayBtn.textContent = capsulePlaying ? '暂停导览' : '继续播放';
+        capsuleProgressFill.style.width = `${track.progress}%`;
+      }
+
+      function setCapsuleOpen(open, restoreFocus = false) {
+        capsuleOpen = open;
+        if (open) capsuleOpenY = Math.max(0, scroller.scrollTop);
+        if (!open &#38;&#38; mode === 'capsule' &#38;&#38; (restoreFocus || capsuleSheet.contains(document.activeElement))) {
+          capsuleTrigger.focus({ preventScroll: true });
+        }
+        phone.classList.toggle('is-capsule-open', open);
+        capsuleSheet.inert = !open;
+        capsuleTrigger.setAttribute('aria-expanded', String(open));
+        capsuleSheet.setAttribute('aria-hidden', String(!open));
+        const focusables = [capsuleCloseBtn, capsulePlayBtn, capsuleNextBtn];
+        focusables.forEach((el) => { el.tabIndex = open ? 0 : -1; });
+        if (open) {
+          capsulePlayBtn.focus({ preventScroll: true });
+        }
+        updateScrollUI(true);
+      }
+
+      /* ================= 搜索状态管理 ================= */
+      function setSearchOpen(open, { clear = false, restoreFocus = false } = {}) {
+        searchOpen = open;
+        if (!open &#38;&#38; (restoreFocus || searchLayer.contains(document.activeElement) || searchSuggestBar.contains(document.activeElement))) {
+          searchToggleBtn.focus({ preventScroll: true });
+        }
+        phone.classList.toggle('is-search-open', open);
+        searchLayer.inert = searchSuggestBar.inert = !open;
+        searchToggleBtn.setAttribute('aria-expanded', String(open));
+        searchLayer.setAttribute('aria-hidden', String(!open));
+        searchSuggestBar.setAttribute('aria-hidden', String(!open));
+
+        const searchTabbables = [searchInput, searchClearBtn, searchCancelBtn, ...suggestChips];
+        searchTabbables.forEach((el) => { el.tabIndex = open ? 0 : -1; });
+
+        if (clear) {
+          searchQuery = '';
+          searchInput.value = '';
+          searchClearBtn.classList.remove('is-visible');
+          applyFilter();
+        }
+
+        if (open) {
+          setCapsuleOpen(false);
+          searchInput.focus({ preventScroll: true });
+        }
+        updateScrollUI(true);
+      }
+
+      /* ================= 分段滑块与列表过滤 ================= */
+      function updateSegEdgeFade() {
+        const left = segTrack.scrollLeft > 4;
+        const right = segTrack.scrollLeft + segTrack.clientWidth < segTrack.scrollWidth - 4;
+        segScrollShell.classList.toggle('has-left', left);
+        segScrollShell.classList.toggle('has-right', right);
+      }
+
+      function moveSegIndicator() {
+        const activeTab = segTabs.find((t) => t.dataset.cat === activeCat) || segTabs[0];
+        if (!activeTab) return;
+        const x = activeTab.offsetLeft;
+        const w = activeTab.offsetWidth;
+        segIndicator.style.width = `${w}px`;
+        segIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
+        updateSegEdgeFade();
+      }
+
+      function applyFilter() {
+        const q = searchQuery.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+          const haystack = (card.dataset.search || '') + ' ' + (card.textContent || '');
+          const matchQuery = !q || haystack.toLowerCase().includes(q);
+          const show = matchCat &#38;&#38; matchQuery;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        resultCount.textContent = String(visible);
+        const filtered = activeCat !== 'all' || q.length > 0;
+        clearFilterLink.classList.toggle('is-visible', filtered);
+
+        emptyState.classList.toggle('is-visible', visible === 0);
+        if (visible === 0) {
+          emptyText.textContent = q
+            ? `没有找到与「${searchQuery.trim()}」相关的空间，试试其他热词或清空筛选。`
+            : '当前分类下暂无匹配结果。';
+        }
+      }
+
+      function setCategory(cat, { scrollToAnchor = false } = {}) {
+        activeCat = cat;
+        segTabs.forEach((tab) => {
+          const selected = tab.dataset.cat === cat;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) {
+            tab.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+          }
+        });
+        moveSegIndicator();
+        applyFilter();
+
+        if (scrollToAnchor &#38;&#38; mode === 'segmented') {
+          const anchorTop = segmentAnchor();
+          if (scroller.scrollTop > anchorTop + 8) {
+            scroller.scrollTo({ top: anchorTop, behavior: isReduced() ? 'auto' : 'smooth' });
+          }
+        }
+        updateScrollUI(true);
+      }
+
+      /* ================= 滚动与六模式核心状态机 ================= */
+      function segmentAnchor() {
+        return Math.max(0, standardIntro.offsetHeight - header.offsetTop - header.offsetHeight);
+      }
+
+      function updateScrollUI(force = false) {
+        const y = Math.max(0, scroller.scrollTop);
+        const dy = y - lastY;
+        const reduced = isReduced();
+
+        posVal.textContent = `${Math.round(y)}px`;
+
+        if (mode === 'glass') {
+          header.classList.remove('is-hidden', 'is-frosted');
+          const progress = Math.min(1, y / GLASS_RANGE);
+          const solid = progress >= 0.56;
+          phone.classList.toggle('is-glass-solid', solid);
+          const alpha = reduced ? (solid ? 0.92 : 0) : Number((progress * 0.84).toFixed(3));
+          const blur = reduced ? (solid ? 12 : 0) : Math.round(progress * 18);
+          phone.style.setProperty('--glass-alpha', String(alpha));
+          phone.style.setProperty('--glass-blur', `${blur}px`);
+
+          if (y <= 4) stateVal.textContent = '透明覆图 · 亮色反白';
+          else if (!solid) stateVal.textContent = `渐进毛玻璃 ${Math.round(progress * 100)}%`;
+          else stateVal.textContent = '毛玻璃吸顶 · 墨色反色';
+        } else if (mode === 'hide') {
+          header.classList.toggle('is-frosted', y > 8);
+          if (reduced) {
+            hidden = false;
+            header.classList.remove('is-hidden');
+            stateVal.textContent = '常驻展开（减少动态）';
+          } else {
+            if (y <= HIDE_OFFSET) {
+              hidden = false;
+              accum = 0;
+            } else if (!force) {
+              if ((dy > 0 &#38;&#38; accum < 0) || (dy < 0 &#38;&#38; accum > 0)) accum = 0;
+              accum += dy;
+              if (accum > DEADZONE) {
+                hidden = true;
+                accum = 0;
+              } else if (accum < -DEADZONE) {
+                hidden = false;
+                accum = 0;
+              }
+            }
+            header.classList.toggle('is-hidden', hidden);
+            stateVal.textContent = hidden
+              ? '下滑已隐藏 · 释放阅读区'
+              : (y > 8 ? '上滑回弹展开 · 毛玻璃' : '顶部安全区 · 固定展开');
+          }
+        } else if (mode === 'collapse') {
+          header.classList.remove('is-hidden');
+          header.classList.toggle('is-frosted', y > 8);
+          const progress = Math.min(1, y / COLLAPSE_RANGE);
+          const collapsed = progress >= 0.72;
+          phone.classList.toggle('is-collapsed', collapsed);
+          if (reduced) {
+            largeTitle.style.opacity = collapsed ? '0' : '1';
+            largeTitle.style.transform = 'none';
+          } else {
+            largeTitle.style.opacity = String(Number((1 - progress).toFixed(3)));
+            largeTitle.style.transform = `translate3d(0, ${(-progress * 10).toFixed(1)}px, 0) scale(${(1 - progress * 0.08).toFixed(3)})`;
+          }
+          stateVal.textContent = collapsed
+            ? '大标题已折叠至顶栏'
+            : (y <= 2 ? '首屏大标题展开' : `折叠收敛中 ${Math.round(progress * 100)}%`);
+        } else if (mode === 'capsule') {
+          header.classList.remove('is-hidden');
+          header.classList.toggle('is-frosted', y > 8);
+          if (!force &#38;&#38; !suppressScrollEffects &#38;&#38; capsuleOpen &#38;&#38; Math.abs(y - capsuleOpenY) > 28) {
+            setCapsuleOpen(false);
+          }
+          stateVal.textContent = capsuleOpen
+            ? '胶囊已展开 · 可控导览卡'
+            : `胶囊常驻 · ${capsulePlaying ? '导览播放中' : '导览已暂停'}`;
+        } else if (mode === 'search') {
+          header.classList.remove('is-hidden');
+          header.classList.toggle('is-frosted', y > 8 || searchOpen);
+          if (searchOpen) {
+            const q = searchQuery.trim();
+            stateVal.textContent = q
+              ? `筛选「${q}」· 命中 ${resultCount.textContent} 项`
+              : '搜索栏已展开 · 等待输入';
+          } else {
+            stateVal.textContent = '紧凑顶栏 · 点右上角展开搜索';
+          }
+        } else if (mode === 'segmented') {
+          header.classList.remove('is-hidden');
+          const stuck = y >= segmentAnchor() - 1;
+          phone.classList.toggle('is-seg-stuck', stuck);
+          header.classList.toggle('is-frosted', y > 8 &#38;&#38; !stuck);
+          const activeLabel = (segTabs.find((t) => t.dataset.cat === activeCat) || segTabs[0]).textContent;
+          stateVal.textContent = stuck
+            ? `分段已吸顶 · 当前「${activeLabel}」`
+            : `分段随流 · 当前「${activeLabel}」`;
+        }
+
+        lastY = y;
+        rafId = 0;
+      }
+
+      /* ================= 模式切换与重置 ================= */
+      function setMode(nextMode, { preserveScroll = false } = {}) {
+        phone.style.removeProperty('--glass-alpha');
+        phone.style.removeProperty('--glass-blur');
+        phone.classList.remove('is-glass-solid', 'is-collapsed', 'is-seg-stuck');
+        largeTitle.style.opacity = '';
+        largeTitle.style.transform = '';
+        mode = nextMode;
+        phone.dataset.mode = nextMode;
+
+        modeBtns.forEach((btn) => {
+          const active = btn.dataset.mode === nextMode;
+          btn.setAttribute('aria-pressed', String(active));
+          if (active) {
+            btn.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+          }
+        });
+
+        const meta = MODE_META[nextMode];
+        guideBadge.textContent = `操作引导 · ${meta.num}`;
+        guideText.textContent = meta.guide;
+
+        hidden = false;
+        accum = 0;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (nextMode !== 'capsule' &#38;&#38; capsuleOpen) setCapsuleOpen(false);
+        if (nextMode !== 'search' &#38;&#38; searchOpen) setSearchOpen(false, { clear: true });
+
+        if (!preserveScroll) {
+          suppressScrollEffects = true;
+          scroller.scrollTop = 0;
+          lastY = 0;
+        }
+
+        updateScrollUI(true);
+        requestAnimationFrame(() => {
+          suppressScrollEffects = false;
+          moveSegIndicator();
+          updateScrollUI(true);
+        });
+      }
+
+      function resetDemo() {
+        hidden = false;
+        accum = 0;
+        capsulePlaying = true;
+        capsuleTrackIdx = 0;
+        renderCapsuleTrack();
+        setCapsuleOpen(false);
+        setSearchOpen(false, { clear: true });
+        setCategory('all');
+        scroller.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' });
+        lastY = 0;
+        requestAnimationFrame(() => updateScrollUI(true));
+        showToast('已重置当前模式与滚动位置');
+      }
+
+      /* ================= 事件绑定 ================= */
+      scroller.addEventListener('scroll', () => {
+        if (!rafId) rafId = requestAnimationFrame(() => updateScrollUI(false));
+      }, { passive: true });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      resetBtn.addEventListener('click', resetDemo);
+
+      backBtn.addEventListener('click', () => {
+        if (scroller.scrollTop > 4) {
+          scroller.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' });
+          showToast('已回到页面顶部');
+        } else {
+          showToast('已在列表首屏');
+        }
+      });
+
+      // 减少动态联动
+      window.addEventListener('message', event => {
+        if (event.source !== parent || event.data?.type !== 'vault:motion') return;
+        hostReduced = event.data.reduced === true;
+        syncMotionBanner();
+        updateScrollUI(true);
+      });
+      reduceInput.addEventListener('change', () => {
+        syncMotionBanner();
+        updateScrollUI(true);
+      });
+      if (typeof mediaReduced.addEventListener === 'function') {
+        mediaReduced.addEventListener('change', () => {
+          syncMotionBanner();
+          updateScrollUI(true);
+        });
+      }
+
+      // 胶囊交互
+      capsuleTrigger.addEventListener('click', () => setCapsuleOpen(!capsuleOpen));
+      capsuleBackdrop.addEventListener('click', () => setCapsuleOpen(false, true));
+      capsuleCloseBtn.addEventListener('click', () => setCapsuleOpen(false, true));
+      capsulePlayBtn.addEventListener('click', () => {
+        capsulePlaying = !capsulePlaying;
+        renderCapsuleTrack();
+        updateScrollUI(true);
+      });
+      capsuleNextBtn.addEventListener('click', () => {
+        capsuleTrackIdx = (capsuleTrackIdx + 1) % CAPSULE_TRACKS.length;
+        capsulePlaying = true;
+        renderCapsuleTrack();
+        updateScrollUI(true);
+      });
+
+      // 搜索交互
+      searchToggleBtn.addEventListener('click', () => {
+        if (mode !== 'search') {
+          setMode('search', { preserveScroll: true });
+        }
+        setSearchOpen(true);
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        searchClearBtn.classList.toggle('is-visible', searchQuery.length > 0);
+        applyFilter();
+        updateScrollUI(true);
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('is-visible');
+        applyFilter();
+        searchInput.focus({ preventScroll: true });
+        updateScrollUI(true);
+      });
+
+      searchCancelBtn.addEventListener('click', () => {
+        setSearchOpen(false, { clear: true, restoreFocus: true });
+      });
+
+      suggestChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const kw = chip.dataset.keyword || '';
+          searchQuery = kw;
+          searchInput.value = kw;
+          searchClearBtn.classList.add('is-visible');
+          applyFilter();
+          searchInput.focus({ preventScroll: true });
+          updateScrollUI(true);
+        });
+      });
+
+      clearFilterLink.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('is-visible');
+        setCategory('all');
+        showToast('已恢复全部 10 处空间');
+      });
+
+      emptyResetBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('is-visible');
+        setCategory('all');
+        if (searchOpen) searchInput.focus({ preventScroll: true });
+      });
+
+      // 分段交互与键盘方向键支持
+      segTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          setCategory(tab.dataset.cat, { scrollToAnchor: true });
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const delta = e.key === 'ArrowRight' ? 1 : -1;
+            const nextIdx = (idx + delta + segTabs.length) % segTabs.length;
+            const nextTab = segTabs[nextIdx];
+            setCategory(nextTab.dataset.cat, { scrollToAnchor: true });
+            nextTab.focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            setCategory(segTabs[0].dataset.cat, { scrollToAnchor: true });
+            segTabs[0].focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            const last = segTabs[segTabs.length - 1];
+            setCategory(last.dataset.cat, { scrollToAnchor: true });
+            last.focus();
+          }
+        });
+      });
+
+      segTrack.addEventListener('scroll', updateSegEdgeFade, { passive: true });
+
+      // 收藏按钮真实反馈
+      document.querySelectorAll('.fav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', next ? 'currentColor' : 'none');
+          showToast(next ? '已加入漫游清单' : '已移出漫游清单');
+        });
+      });
+
+      // 全局 Escape 键收起展开态
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (searchOpen) {
+            e.preventDefault();
+            setSearchOpen(false, { clear: true, restoreFocus: true });
+          } else if (capsuleOpen) {
+            e.preventDefault();
+            setCapsuleOpen(false, true);
+          }
+        }
+      });
+
+      // 视口尺寸变化时重算分段滑块位置
+      window.addEventListener('resize', () => {
+        requestAnimationFrame(() => {
+          moveSegIndicator();
+          updateScrollUI(true);
+        });
+      }, { passive: true });
+
+      // 初始化
+      syncMotionBanner();
+      renderCapsuleTrack();
+      applyFilter();
+      setMode('glass');
+    })();
+  </script>
+</body>
+</html>
+"></iframe></div></section><script type="module">document.querySelectorAll(".stage-wrap").forEach(e=>{const t=e.querySelector("iframe"),n=matchMedia("(prefers-reduced-motion: reduce)"),o=()=>t?.contentWindow?.postMessage({type:"vault:motion",reduced:n.matches},"*");t?.addEventListener("load",o),n.addEventListener("change",o),o(),e.querySelector(".filter-pills")?.removeAttribute("hidden");const c=e.querySelectorAll("[data-width]");for(const r of c)r.addEventListener("click",()=>{t?.classList.toggle("mobile-width",r.dataset.width==="mobile"),c.forEach(d=>d.setAttribute("aria-pressed",String(d===r)))})});</script><article class="prose" id="guide"><h2>顶部栏什么时候该让出空间？</h2>
+<p>一边读文章，一边随时能返回、搜索或切换分类，往往比多展示一行标题更重要。选方案时，先判断读者最常做的动作。长文需要连续阅读，筛选列表需要频繁切换，语音导览还要保留播放入口。</p>
+<h2>六种方案怎么选</h2>
+<p>在同一份城市散步清单里切换六种顶部栏，比较同一个手势在不同方案下的反应。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>主要作用</th>
+<th>适用场景</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>01 · 透明沉浸</strong></td>
+<td>在封面上显示透明顶栏，滚动时逐渐增加背景模糊，调整图标明暗</td>
+<td>活动封面、个人主页、商品详情</td>
+<td>复杂背景容易影响图标对比度</td>
+</tr>
+<tr>
+<td><strong>02 · 下滑隐藏</strong></td>
+<td>向下阅读时收起顶栏，轻轻回滑就能找回导航</td>
+<td>信息流、长文、商品列表</td>
+<td>表单提交等高频操作需要常驻入口</td>
+</tr>
+<tr>
+<td><strong>03 · 大标题折叠</strong></td>
+<td>首屏突出标题，滚动后收成一行</td>
+<td>一级列表、设置页</td>
+<td>首屏已有多层筛选时容易挤压内容</td>
+</tr>
+<tr>
+<td><strong>04 · 胶囊展开</strong></td>
+<td>展示当前状态，点开后处理一个简短任务</td>
+<td>语音导览、配送进度</td>
+<td>复杂表单更适合独立页面</td>
+</tr>
+<tr>
+<td><strong>05 · 搜索展开</strong></td>
+<td>轻点图标展开输入框，筛选后可一键返回</td>
+<td>内容列表、次级频道</td>
+<td>搜索是主要入口时，常驻搜索框更容易发现</td>
+</tr>
+<tr>
+<td><strong>06 · 分段吸顶</strong></td>
+<td>滚过导语后固定分类栏，方便来回切换</td>
+<td>资讯频道、精选清单</td>
+<td>分类太多时需要补充完整目录</td>
+</tr>
+</tbody></table>
+<h2>组合使用时的取舍</h2>
+<p>让一种行为主导滚动。如果顶栏正在隐藏，标题也在折叠，读者很难预判下一次回滑能找回什么。分段吸顶时，让分类栏始终贴着固定顶栏的下沿，就能保持位置稳定。</p>
+<p>展开后的行为取决于用户正在做什么。继续阅读时，导览卡片可以随滚动收起。正在输入搜索词时，保留文字和筛选结果，直到用户主动取消。</p>
+<h2>在演示里试一试</h2>
+<ol>
+<li><strong>慢滑和快滑</strong>　依次切换到 01、02、03，在同一份清单里上下滚动。比较图标变色、导航收起和大标题折叠的时机。</li>
+<li><strong>控制导览</strong>　切到 04，点开胶囊，试试暂停、继续和下一站，再滚动正文收起卡片。导览仅模拟播放状态，不会发出声音。</li>
+<li><strong>查找地点</strong>　切到 05，输入「手冲」或「书店」，留意列表变化。点「取消」或按 <code>Esc</code> 恢复全部地点。</li>
+<li><strong>切换分类</strong>　切到 06，往下滚动到分类栏吸顶。点击其他分类，或用键盘左右方向键切换，观察第一条内容的位置。</li>
+<li><strong>减少动态</strong>　打开「模拟减少动态」，重复前面的操作。随时可点「重置演示」回到起点。</li>
+</ol>
+<h2>实现时检查什么</h2>
+<ul>
+<li><strong>滚动方向</strong>　连续向同一方向移动一小段距离再切换显示状态。演示采用 <code>12px</code>，减少手指轻微抖动导致的误触发。</li>
+<li><strong>顶部回弹</strong>　将负滚动距离按零处理。回到页面顶部附近时优先显示导航，演示将这段范围设为 <code>64px</code>。</li>
+<li><strong>滚动性能</strong>　优先用 <code>transform</code> 和 <code>opacity</code> 改变位置与透明度。带有背景模糊的效果还需要在目标设备上检查流畅度。</li>
+<li><strong>阅读与点按</strong>　分别在明暗封面上检查图标对比度，为状态栏和触控区域留出空间。</li>
+<li><strong>键盘与降级</strong>　展开搜索或胶囊后移入焦点，收起后归还给触发按钮。系统要求减少动态时直接显示结果。禁用脚本时，列表和默认导航仍应可读。</li>
+</ul>
+</article> <footer class="topic-footer"> <span>Web · iOS · Android</span> <a href="#top">回到顶部 ↑</a> </footer> </main> <script type="module">document.querySelectorAll(".prose pre").forEach(e=>{if(e.querySelector(".copy-btn"))return;const t=document.createElement("button");t.type="button",t.className="copy-btn",t.textContent="复制",t.addEventListener("click",async()=>{const n=e.querySelector("code")?.textContent??e.textContent??"";try{await navigator.clipboard.writeText(n),t.textContent="已复制",setTimeout(()=>{t.textContent="复制"},1400)}catch{t.textContent="复制失败"}}),e.appendChild(t)});</script> </body> </html>
