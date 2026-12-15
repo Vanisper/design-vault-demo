@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D 跟随倾斜 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>3D 跟随倾斜 <span class="card-en">3D tilt</span></h1> <p>鼠标在卡片上移动，卡片朝鼠标那边立体地倾斜</p> </section> <motion-preview data-effect="tilt-3d" data-title="3D 跟随倾斜"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播3D 跟随倾斜" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>边上倾斜的角度</span><output>8°</output><input type="range" name="angle" min="2" max="20" value="8" step="1" aria-label="边上倾斜的角度" data-unit="°"></label><label><span>透视距离</span><output>1000px</output><input type="range" name="perspective" min="400" max="2000" value="1000" step="1" aria-label="透视距离" data-unit="px"></label><label><span>跟随和回正的时长</span><output>300ms</output><input type="range" name="duration" min="100" max="800" value="300" step="1" aria-label="跟随和回正的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/tilt-3d.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/tilt-3d/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 俏皮</span>  </div> <article class="prose">
+<ul>
+<li>俗称：卡片跟着鼠标立体地倾斜；鼠标在卡片上移动，卡片往那边歪过去；卡片有立体感地转向鼠标；视差倾斜卡片；3D 倾斜</li>
+<li>用在：卡片列表、图片（作品集、个人网站、品牌官网）</li>
+<li>触发：悬停</li>
+<li>感觉：高级、俏皮</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>按鼠标在卡片上的位置，算出卡片绕横轴、绕竖轴各转多少度（鼠标靠哪边，哪边往里压），配合透视让卡片立体地倾斜；鼠标离开时回正。</p>
+<p>适合：作品封面、名片、产品卡片这类一张一张展示的东西：像把卡片拿在手里转着看，比平平地变色更有分量。一屏放一两张就够，满屏都转会乱。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>angle</code></td>
+<td>边上倾斜的角度</td>
+<td>8°</td>
+<td>2–20°</td>
+</tr>
+<tr>
+<td><code>perspective</code></td>
+<td>透视距离</td>
+<td>1000px</td>
+<td>400–2000px</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>跟随和回正的时长</td>
+<td>300ms</td>
+<td>100–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.16, 1, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不倾斜，卡片保持平的（跟着鼠标的 3D 转动容易让人晕）。</li>
+<li>手机上：手机上没有悬停：手指按住时朝按的地方倾斜，松开回正；手指拖动照常滚动页面。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「3D 跟随倾斜」（3D tilt）效果：按鼠标在卡片上的位置，算出卡片绕横轴、绕竖轴各转多少度（鼠标靠哪边，哪边往里压），配合透视让卡片立体地倾斜；鼠标离开时回正。
+参数：边上倾斜的角度 8°，透视距离 1000px，跟随和回正的时长 300ms，缓动 cubic-bezier(0.16, 1, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/tilt-3d.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 3D 跟随倾斜：把要倾斜的卡片交给它（一屏一两张就够），脚本会给卡片加上 class=&quot;tilt&quot; --&gt;
+&lt;div class=&quot;works&quot;&gt;
+  &lt;a class=&quot;cover&quot; href=&quot;/works/poster&quot; data-tilt&gt;
+    &lt;img src=&quot;poster.jpg&quot; alt=&quot;海报设计&quot;&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;cover&quot; href=&quot;/works/app&quot; data-tilt&gt;
+    &lt;img src=&quot;app.jpg&quot; alt=&quot;记账小程序&quot;&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { tilt3d } from &#39;./tilt-3d.js&#39;;
+  tilt3d(document.querySelectorAll(&#39;[data-tilt]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 3D 跟随倾斜（3D tilt）的样式，配合 tilt-3d.js。脚本给卡片加上 class=&quot;tilt&quot;，再按参数设置下面这几个变量：
+   --tilt-x、--tilt-y 是绕横轴、绕竖轴转的角度（跟着鼠标变），--tilt-perspective 是透视距离，--tilt-duration、--tilt-easing 是跟随和回正的过渡。
+   透视写在卡片自己的 transform 里（perspective()），不用给外面套一层；只动 transform，不引起重新排版。
+   卡片原来的 transform 会被盖掉；想倾斜时顺便放大一点，在这一行最后加 scale(1.03)。
+   卡片原来的 transition 也会被盖掉（transition 只能写一行，后写的盖掉先写的）：原来就有过渡的（比如悬停变色），把原来的几项并进下面这一行。
+   卡片里的内容想浮在卡片上面（更立体），给卡片加 transform-style: preserve-3d、给内容加 translate: 0 0 30px；
+   卡片自己不能有 overflow: hidden，不然里面的立体层会被压平。 */
+.tilt {
+  transform: perspective(var(--tilt-perspective, 1000px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform var(--tilt-duration, 300ms) var(--tilt-easing, ease-out);
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 3D 跟随倾斜（3D tilt）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Parallax 3D Tilt（MIT License，Copyright (c) 2026 Matin Monshizadeh）：做法来自它——
+// 按鼠标在卡片上的位置算出绕横轴、绕竖轴各转多少，鼠标靠哪边哪边往里压，离开时回正。StyleKit 的 tilt-3d（MIT）是同一个算法。
+// cards 是一张或一组卡片（配合 tilt-3d.css）。鼠标在卡片上移动时，卡片朝鼠标那边倾斜，鼠标在边上时倾斜 angle 度（在角上两个方向各 angle 度）；
+// 鼠标离开时回正。跟着鼠标和回正都用 CSS 过渡（duration、easing），鼠标停下时卡片慢慢跟上。
+// 返回 { tilt(card, x, y), reset(card), destroy() }：x、y 是鼠标在卡片上的位置，从 -0.5（左边、上边）到 0.5（右边、下边）。
+// 卡片原来的 transform 会被盖掉（倾斜写在 transform 里）；想同时放大，把 scale() 加在 tilt-3d.css 那一行的最后。
+// 开启&quot;减少动态&quot;时：什么都不做，卡片保持平的（跟着鼠标的 3D 转动容易让人晕）。脚本没执行时卡片照常显示，只是不倾斜。
+// 手机上没有悬停：手指按住时朝按的地方倾斜，松开回正；手指拖动照常滚动页面（浏览器接手滚动时会发 pointercancel，卡片回正）。
+// listen 为 false 时不监听鼠标，只用 tilt / reset 自己控制（演示用）。ignoreReducedMotion 只给演示用，网站自己的卡片不要打开它。
+export function tilt3d(cards, {
+  angle = 8,
+  perspective = 1000,
+  duration = 300,
+  easing = &#39;cubic-bezier(0.16, 1, 0.3, 1)&#39;,
+  listen = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  // 减少动态时什么都不做：卡片保持原样
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return { tilt() {}, reset() {}, destroy() {} };
+  const list = cards instanceof Element ? [cards] : [...cards];
+  const edge = (v) =&gt; Math.max(-0.5, Math.min(0.5, v));
+
+  // 鼠标靠哪边哪边往里压：在上边时绕横轴正转（上边往里），在右边时绕竖轴正转（右边往里）
+  const tilt = (card, x, y) =&gt; {
+    card.style.setProperty(&#39;--tilt-x&#39;, `${(-2 * edge(y) * angle).toFixed(2)}deg`);
+    card.style.setProperty(&#39;--tilt-y&#39;, `${(2 * edge(x) * angle).toFixed(2)}deg`);
+  };
+  const reset = (card) =&gt; {
+    card.style.setProperty(&#39;--tilt-x&#39;, &#39;0deg&#39;);
+    card.style.setProperty(&#39;--tilt-y&#39;, &#39;0deg&#39;);
+  };
+  // 鼠标在卡片上的位置（-0.5 到 0.5）。卡片倾斜后画面上的框会变一点点（几度时不到 1%），直接用它
+  const local = (card, e) =&gt; {
+    const r = card.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5];
+  };
+  const listeners = (card) =&gt; {
+    let touching = false;
+    return [
+      [&#39;pointermove&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39; || touching) tilt(card, ...local(card, e)); }],
+      [&#39;pointerleave&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) reset(card); }],
+      [&#39;pointerdown&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) { touching = true; tilt(card, ...local(card, e)); } }],
+      [&#39;pointerup&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) { touching = false; reset(card); } }],
+      [&#39;pointercancel&#39;, () =&gt; { touching = false; reset(card); }],
+    ];
+  };
+
+  const state = new Map();
+  list.forEach((card) =&gt; {
+    card.classList.add(&#39;tilt&#39;);
+    card.style.setProperty(&#39;--tilt-perspective&#39;, `${perspective}px`);
+    card.style.setProperty(&#39;--tilt-duration&#39;, `${duration}ms`);
+    card.style.setProperty(&#39;--tilt-easing&#39;, easing);
+    reset(card);
+    const events = listen ? listeners(card) : [];
+    events.forEach(([type, fn]) =&gt; card.addEventListener(type, fn));
+    state.set(card, events);
+  });
+
+  return {
+    tilt,
+    reset,
+    destroy() {
+      state.forEach((events, card) =&gt; {
+        events.forEach(([type, fn]) =&gt; card.removeEventListener(type, fn));
+        card.classList.remove(&#39;tilt&#39;);
+        [&#39;--tilt-x&#39;, &#39;--tilt-y&#39;, &#39;--tilt-perspective&#39;, &#39;--tilt-duration&#39;, &#39;--tilt-easing&#39;].forEach((name) =&gt; card.style.removeProperty(name));
+      });
+      state.clear();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Parallax 3D Tilt（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/06-3d-advanced/parallax-3d-tilt%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E6%8C%89%E9%BC%A0%E6%A0%87%E5%9C%A8%E5%8D%A1%E7%89%87%E4%B8%8A%E7%9A%84%E4%BD%8D%E7%BD%AE%E7%AE%97%E7%BB%95%E6%A8%AA%E8%BD%B4%E3%80%81%E7%BB%95%E7%AB%96%E8%BD%B4%E7%9A%84%E8%A7%92%E5%BA%A6%EF%BC%8C%E9%BC%A0%E6%A0%87%E9%9D%A0%E5%93%AA%E8%BE%B9%E5%93%AA%E8%BE%B9%E5%BE%80%E9%87%8C%E5%8E%8B%EF%BC%8C%E7%A6%BB%E5%BC%80%E6%97%B6%E5%9B%9E%E6%AD%A3%EF%BC%9Bperspective">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/06-3d-advanced/parallax-3d-tilt，MIT）：改写自它的做法（按鼠标在卡片上的位置算绕横轴、绕竖轴的角度，鼠标靠哪边哪边往里压，离开时回正；perspective</a> 1000px）；参数改成边上倾斜的角度，跟着鼠标和回正用同一个过渡，手机上按住倾斜、不挡页面滚动，减少动态时不倾斜；没有用它的反光、内部视差和放大</li>
+<li>StyleKit · 3D Tilt（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/tilt-3d.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%AF%B9%E7%85%A7%E4%BA%86%E5%90%8C%E4%B8%80%E4%B8%AA%E7%AE%97%E6%B3%95%EF%BC%88rotateX">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/tilt-3d.ts，MIT）：对照了同一个算法（rotateX</a> = -y × 最大角度，rotateY = x × 最大角度）和它的提醒（角度保持在 5–15 度、只动 transform、离开时回正）；没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

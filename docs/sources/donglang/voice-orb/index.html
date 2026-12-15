@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>语音呼吸光球 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>语音呼吸光球 <span class="card-en">Voice halo orb</span></h1> <p>中央光球随呼吸节奏柔和舒张并旋转漫射，像正在聆听或思考的 AI 语音核</p> </section> <motion-preview data-effect="voice-orb" data-title="语音呼吸光球"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播语音呼吸光球" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>呼吸周期</span><output>3600ms</output><input type="range" name="duration" min="1600" max="7000" value="3600" step="1" aria-label="呼吸周期" data-unit="ms"></label><label><span>呼吸倍率</span><output>1.14倍</output><input type="range" name="amplitude" min="1.04" max="1.32" value="1.14" step="0.01" aria-label="呼吸倍率" data-unit="倍"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/voice-orb.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/voice-orb/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：语音对话呼吸光球；AI 声波呼吸圆球；OpenAI 语音光球；Voice Orb</li>
+<li>用在：背景、按钮（工具和应用、品牌官网、个人网站）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、科技感</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>用内层圆球（.vo-core）与外层渐变光晕（.vo-halo）叠出立体流光球体；CSS 关键帧仅驱动 scale 与 rotate 两个合成层属性，按 duration 周期在 1 与 amplitude 倍之间以 ease-in-out 平滑呼吸，JS 同时提供 setLevel(0..1) 按实时音量或活跃度调制光环扩放与亮度；减少动态时定格为静谧光球。</p>
+<p>适合：AI 语音对话待机态、智能助手唤起中心、生成式界面活跃状态指示器。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>呼吸周期</td>
+<td>3600ms</td>
+<td>1600–7000ms</td>
+</tr>
+<tr>
+<td><code>amplitude</code></td>
+<td>呼吸倍率</td>
+<td>1.14倍</td>
+<td>1.04–1.32倍</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭呼吸缩放与旋转循环，保留柔和清晰的光球视觉状态。</li>
+<li>手机上：全部动画运行在合成层 scale 与 rotate 上，避免模糊滤镜重绘导致掉帧。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「语音呼吸光球」（Voice halo orb）效果：用内层圆球（.vo-core）与外层渐变光晕（.vo-halo）叠出立体流光球体；CSS 关键帧仅驱动 scale 与 rotate 两个合成层属性，按 duration 周期在 1 与 amplitude 倍之间以 ease-in-out 平滑呼吸，JS 同时提供 setLevel(0..1) 按实时音量或活跃度调制光环扩放与亮度；减少动态时定格为静谧光球。
+参数：呼吸周期 3600ms，呼吸倍率 1.14倍。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/voice-orb.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;vo-orb&quot; role=&quot;status&quot; aria-label=&quot;AI 语音聆听中&quot;&gt;
+  &lt;span class=&quot;vo-halo&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;vo-core&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">.vo-orb {
+  --vo-duration: 3600ms;
+  --vo-amplitude: 1.14;
+  --vo-level: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.vo-halo,
+.vo-core {
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+
+.vo-halo {
+  width: 118%;
+  height: 118%;
+  background: conic-gradient(
+    from 0deg,
+    rgb(125 211 252 / 0.62),
+    rgb(56 189 248 / 0.78),
+    rgb(224 242 254 / 0.68),
+    rgb(37 99 235 / 0.62),
+    rgb(125 211 252 / 0.62)
+  );
+  opacity: calc(0.5 + var(--vo-level) * 0.35);
+  filter: blur(11px);
+  animation: vo-spin var(--vo-duration) linear infinite;
+}
+
+.vo-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 36% 26%, rgb(255 255 255 / 0.98) 0%, rgb(186 230 253 / 0.85) 26%, transparent 56%),
+    radial-gradient(circle at 66% 74%, rgb(29 78 216 / 0.95) 0%, rgb(14 116 244 / 0.9) 48%, rgb(125 211 252 / 0.88) 100%);
+  box-shadow: inset 0 -10px 24px rgb(12 45 128 / 0.38), inset 0 2px 12px rgb(255 255 255 / 0.72), 0 0 32px rgb(56 189 248 / 0.45);
+  animation: vo-breathe var(--vo-duration) ease-in-out infinite;
+}
+
+@keyframes vo-breathe {
+  0%, 100% {
+    scale: 1;
+  }
+  50% {
+    scale: var(--vo-amplitude);
+  }
+}
+
+@keyframes vo-spin {
+  0% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vo-halo,
+  .vo-core {
+    animation: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 语音呼吸光球（Voice halo orb）· 原生 JS，不依赖任何库。
+// 用法：const ctl = voiceOrb(root, { duration: 3600, amplitude: 1.14 });
+// 返回 { setLevel(level /* 0–1 */), destroy() }，可接实时音频能量调制外圈光晕。
+export function voiceOrb(root, { duration = 3600, amplitude = 1.14 } = {}) {
+  if (!root) return null;
+  const prevDuration = root.style.getPropertyValue(&#39;--vo-duration&#39;);
+  const prevAmplitude = root.style.getPropertyValue(&#39;--vo-amplitude&#39;);
+  const prevLevel = root.style.getPropertyValue(&#39;--vo-level&#39;);
+
+  root.classList.add(&#39;vo-orb&#39;);
+  root.style.setProperty(&#39;--vo-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--vo-amplitude&#39;, String(amplitude));
+
+  const setLevel = (level = 0) =&gt; {
+    const clamped = Math.max(0, Math.min(1, Number(level) || 0));
+    root.style.setProperty(&#39;--vo-level&#39;, clamped.toFixed(3));
+  };
+
+  return {
+    setLevel,
+    destroy() {
+      if (prevDuration) root.style.setProperty(&#39;--vo-duration&#39;, prevDuration);
+      else root.style.removeProperty(&#39;--vo-duration&#39;);
+      if (prevAmplitude) root.style.setProperty(&#39;--vo-amplitude&#39;, prevAmplitude);
+      else root.style.removeProperty(&#39;--vo-amplitude&#39;);
+      if (prevLevel) root.style.setProperty(&#39;--vo-level&#39;, prevLevel);
+      else root.style.removeProperty(&#39;--vo-level&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考对话式 AI 语音光球呼吸表现语言）</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

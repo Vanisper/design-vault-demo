@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>聚焦虚化卡片 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>聚焦虚化卡片 <span class="card-en">Focus cards</span></h1> <p>鼠标停在一张卡片上，其余的变模糊、变淡</p> </section> <motion-preview data-effect="focus-cards" data-title="聚焦虚化卡片"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播聚焦虚化卡片" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>300ms</output><input type="range" name="duration" min="100" max="600" value="300" step="1" aria-label="时长" data-unit="ms"></label><label><span>其余卡片的模糊</span><output>4px</output><input type="range" name="blur" min="1" max="10" value="4" step="1" aria-label="其余卡片的模糊" data-unit="px"></label><label><span>其余卡片的不透明度</span><output>60%</output><input type="range" name="dim" min="20" max="90" value="60" step="1" aria-label="其余卡片的不透明度" data-unit="%"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/focus-cards.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/focus-cards/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 柔和</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：鼠标停在一张卡片上，其他卡片变模糊；其余的卡片变淡、虚化，只有这一张是清楚的；一组照片里看哪张，别的就虚掉；悬停聚焦，其他变暗；聚焦卡片</li>
+<li>用在：卡片列表、图片（作品集、博物馆和展览、个人网站）</li>
+<li>触发：悬停</li>
+<li>感觉：高级、柔和</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>鼠标停在一组卡片中的一张上时，其余的卡片变模糊、变淡、缩小一点，只有这一张保持清楚；离开时都恢复。只用 CSS（:has() 选择器），不需要脚本。</p>
+<p>适合：作品集、相册、项目列表这类一组并排的卡片：鼠标停在哪张，哪张就是唯一清楚的，像聚光灯打在一件展品上。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>300ms</td>
+<td>100–600ms</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>其余卡片的模糊</td>
+<td>4px</td>
+<td>1–10px</td>
+</tr>
+<tr>
+<td><code>dim</code></td>
+<td>其余卡片的不透明度</td>
+<td>60%</td>
+<td>20–90%</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.16, 1, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：照样变模糊、变淡，但不做过渡，直接到位。</li>
+<li>手机上：手机上没有悬停：手指按住一张时其余的变淡（:active），松开恢复，点一下照常打开；iOS Safari 要页面上有触摸监听才认 :active。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「聚焦虚化卡片」（Focus cards）效果：鼠标停在一组卡片中的一张上时，其余的卡片变模糊、变淡、缩小一点，只有这一张保持清楚；离开时都恢复。只用 CSS（:has() 选择器），不需要脚本。
+参数：时长 300ms，其余卡片的模糊 4px，其余卡片的不透明度 60%，缓动 cubic-bezier(0.16, 1, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/focus-cards.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 聚焦虚化卡片：一组卡片放在同一个外框里，外框加上 class=&quot;focus-cards&quot;（卡片是它的直接子元素），不需要脚本 --&gt;
+&lt;div class=&quot;gallery focus-cards&quot;&gt;
+  &lt;a class=&quot;photo&quot; href=&quot;/photos/mountain&quot;&gt;
+    &lt;img src=&quot;mountain.jpg&quot; alt=&quot;雪山&quot;&gt;
+    &lt;span&gt;山&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;photo&quot; href=&quot;/photos/sea&quot;&gt;
+    &lt;img src=&quot;sea.jpg&quot; alt=&quot;傍晚的海&quot;&gt;
+    &lt;span&gt;海&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;photo&quot; href=&quot;/photos/city&quot;&gt;
+    &lt;img src=&quot;city.jpg&quot; alt=&quot;夜里的街道&quot;&gt;
+    &lt;span&gt;城&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 聚焦虚化卡片（Focus cards）· 只用 CSS，不需要脚本。
+   思路来自 Aceternity UI 的 Focus Cards（鼠标停在一张上，其余的变模糊、缩小一点）；没有用它的代码，这里用 :has() 自己写。
+   给一组卡片的外框加上 class=&quot;focus-cards&quot;（卡片是它的直接子元素）。鼠标停在一张上、或者键盘选中一张（或它里面的链接）时，
+   其余的变模糊（--focus-blur）、变淡（--focus-dim）、缩小一点；离开时都恢复。
+   - 鼠标在卡片之间的空隙里时，没有停在任何一张上，都恢复（过渡会把这一下抹平，不闪）。
+   - 悬停只在能悬停的设备上生效（手机点一下以后 :hover 会一直留着）；手机上手指按住一张时（:active）其余的变淡，松开恢复。
+     iOS Safari 要页面上有触摸监听才认 :active：页面里别处已经有就不用管，没有的话给 body 加 ontouchstart（空的就行）。
+   - 想让某一张一直处在聚焦的样子（比如用脚本挑一张），加 class=&quot;is-focus&quot;。
+   - 不认 :has() 的旧浏览器上什么都不发生，卡片照常显示。
+   - 卡片（外框的直接子元素）的 transition 会被重写（transition 只能写一行，后写的盖掉先写的）：元素原来就有过渡的（比如悬停变色），把原来的几项并进这一行。
+   - 开启&quot;减少动态&quot;时：照样变模糊、变淡，不做过渡。 */
+.focus-cards {
+  --focus-duration: 300ms;
+  --focus-blur: 4px;
+  --focus-dim: 60%;
+  --focus-easing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.focus-cards &gt; * {
+  transition:
+    filter var(--focus-duration) var(--focus-easing),
+    opacity var(--focus-duration) var(--focus-easing),
+    scale var(--focus-duration) var(--focus-easing);
+}
+/* 有一张&quot;被看着&quot;时，其余的变淡。被看着：鼠标停着、键盘选中了它或它里面的东西、加了 is-focus、手指按着 */
+@media (hover: hover) {
+  .focus-cards:is(:has(&gt; :hover), :has(:focus-visible), :has(&gt; .is-focus)) &gt; :not(:hover, :focus-within, .is-focus) {
+    filter: blur(var(--focus-blur));
+    opacity: var(--focus-dim);
+    scale: 0.98;
+  }
+}
+@media (hover: none) {
+  .focus-cards:is(:has(&gt; :active), :has(:focus-visible), :has(&gt; .is-focus)) &gt; :not(:active, :focus-within, .is-focus) {
+    filter: blur(var(--focus-blur));
+    opacity: var(--focus-dim);
+    scale: 0.98;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-cards &gt; * { transition: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>本站自己实现：思路来自 Aceternity UI 的 Focus Cards（<a href="https://ui.aceternity.com/components/focus-cards%EF%BC%89%EF%BC%8C%E5%8F%AA%E5%8F%82%E8%80%83%E6%80%9D%E8%B7%AF%EF%BC%8C%E6%B2%A1%E6%9C%89%E7%94%A8%E5%AE%83%E7%9A%84%E4%BB%A3%E7%A0%81%EF%BC%9B%E7%94%A8">https://ui.aceternity.com/components/focus-cards），只参考思路，没有用它的代码；用</a> CSS 的 :has() 写，加了变淡、键盘选中和手机上按住。</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

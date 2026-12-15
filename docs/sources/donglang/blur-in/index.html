@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>模糊到清晰 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>入场与退场</span> </div> <section class="hero"> <h1>模糊到清晰 <span class="card-en">Blur in</span></h1> <p>先是一团模糊，再慢慢变清楚</p> </section> <motion-preview data-effect="blur-in" data-title="模糊到清晰"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播模糊到清晰" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>700ms</output><input type="range" name="duration" min="200" max="1500" value="700" step="1" aria-label="时长" data-unit="ms"></label><label><span>起始模糊</span><output>14px</output><input type="range" name="blur" min="2" max="30" value="14" step="1" aria-label="起始模糊" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/blur-in.md</code>（版本 v1，更新于 2026-10-15）。
+ <a href="https://donglang.linter.top/lab/blur-in/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>入场与退场</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 首屏标题</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：先是一团模糊，慢慢变清楚；从模糊变清楚；虚化渐显；朦胧到清晰</li>
+<li>用在：首屏标题、图片（作品集、品牌官网、博客）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-10-15</li>
+</ul>
+<h2>原理</h2>
+<p>元素从模糊加透明开始，模糊程度和透明度一起回到正常。</p>
+<p>适合：首屏的副标题、配图、弹窗内容出现时，比单纯淡入更柔和。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>700ms</td>
+<td>200–1500ms</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>起始模糊</td>
+<td>14px</td>
+<td>2–30px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.16, 1, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播放动画，直接显示清楚的最终状态。</li>
+<li>手机上：和桌面一样；大面积模糊在低端手机上可能掉帧，大图可以把起始模糊调小。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给首屏标题加上「模糊到清晰」（Blur in）效果：元素从模糊加透明开始，模糊程度和透明度一起回到正常。
+参数：时长 700ms，起始模糊 14px，缓动 cubic-bezier(0.16, 1, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/blur-in.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 模糊到清晰：给要出现的元素调用一次，比如首屏的配图 --&gt;
+&lt;img class=&quot;cover&quot; id=&quot;cover&quot; src=&quot;cover.jpg&quot; alt=&quot;封面图&quot;&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { blurInOnEnter } from &#39;./blur-in.js&#39;;
+  blurInOnEnter(document.getElementById(&#39;cover&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 模糊到清晰不需要额外的样式：元素默认就是清楚的，动画开始前那一瞬才由脚本变模糊 */
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 模糊到清晰（Blur in）· 原生 JS，不依赖任何库。
+// 改写自 StyleKit 的 blur-in（MIT License，Copyright (c) 2026 AnxForever）：动作来自它，默认值调过（原版 500ms、10px）。
+// el 从模糊、透明开始，回到清楚、不透明。返回一个清理函数：调用它会停掉动画，元素回到最终状态。
+// 开启&quot;减少动态&quot;时不播放，直接显示；动画用 fill: &#39;backwards&#39;，脚本出错或没执行时内容照样可见。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的元素不要打开它。
+export function blurIn(el, {
+  duration = 700,
+  blur = 14,
+  easing = &#39;cubic-bezier(0.16, 1, 0.3, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return () =&gt; {};
+  const animation = el.animate(
+    [{ opacity: 0, filter: `blur(${blur}px)` }, { opacity: 1, filter: &#39;blur(0px)&#39; }],
+    { duration, easing, fill: &#39;backwards&#39; },
+  );
+  return () =&gt; animation.cancel();
+}
+
+// 元素进入屏幕时播放一次。
+// 离屏幕底边还有 40px 时就开始（碰到一点就算）：动画的第一帧是藏起来的，等露出一截再开始，会先完整露一下、再消失、再进场；
+// 按露出的比例算，比屏幕还高的元素可能永远够不到比例、一直不播。root: document 让提前量按元素所在页面自己的视口算，放在 iframe 里也管用
+export function blurInOnEnter(el, options) {
+  const io = new IntersectionObserver(([entry]) =&gt; {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    blurIn(el, options);
+  }, { root: document, threshold: 0, rootMargin: &#39;0px 0px 40px 0px&#39; });
+  io.observe(el);
+  return () =&gt; io.disconnect();
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Blur In（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/blur-in.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%8A%A8%E4%BD%9C%EF%BC%88%E4%BB%8E%E6%A8%A1%E7%B3%8A%E3%80%81%E9%80%8F%E6%98%8E%E5%BC%80%E5%A7%8B%E5%9B%9E%E5%88%B0%E6%B8%85%E6%A5%9A%EF%BC%8Cease-out%EF%BC%89%EF%BC%9B%E6%94%B9%E6%88%90%E5%8E%9F%E7%94%9F">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/blur-in.ts，MIT）：改写自它的动作（从模糊、透明开始回到清楚，ease-out）；改成原生</a> JS，内容默认可见，脚本出错时不会把内容藏住；默认值从 500ms、10px 调成 700ms、14px，看得出模糊的过程</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

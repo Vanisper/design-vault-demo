@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>签名逐笔写出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>签名逐笔写出 <span class="card-en">Hand-drawn signature</span></h1> <p>一组手写的笔画按顺序一笔一笔写出来，像本人当场签名</p> </section> <motion-preview data-effect="signature-draw" data-title="签名逐笔写出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播签名逐笔写出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>每一笔的时长</span><output>620ms</output><input type="range" name="duration" min="200" max="2000" value="620" step="1" aria-label="每一笔的时长" data-unit="ms"></label><label><span>笔与笔之间停多久</span><output>160ms</output><input type="range" name="gap" min="0" max="800" value="160" step="1" aria-label="笔与笔之间停多久" data-unit="ms"></label><label><span>线宽</span><output>3px</output><input type="range" name="thickness" min="1" max="8" value="3" step="1" aria-label="线宽" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.45, 0, 0.55, 1)">默认 · cubic-bezier(0.45, 0, 0.55, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/signature-draw.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/signature-draw/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 页脚</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：签名一笔一笔写出来；手写签名按笔画顺序画出来；落款签名慢慢写出来的动画；Signature handwriting animation</li>
+<li>用在：正文、页脚（个人网站、品牌官网、工具和应用）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>签名是 SVG 里的几条 path（每一笔一条，按书写顺序排，pathLength=&quot;1&quot;、stroke-dasharray: 1），脚本把每一笔的 stroke-dashoffset 从 1 拨到 0：第 i 笔晚 i × (duration + gap) 开始，都用 duration 和同一个缓动（起笔慢、行笔快、收笔慢）。没有脚本、开启&quot;减少动态&quot;时 stroke-dashoffset 就是 0，签名是写好的。SVG 写 role=&quot;img&quot; 和 aria-label（纯装饰就 aria-hidden），线条不挡点击。</p>
+<p>适合：文章末尾的作者落款、合同或确认页的签名处、个人站页脚的名字、开屏落款式的 logo：比直接摆一张签名图多一层&quot;正在写&quot;的仪式感。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>每一笔的时长</td>
+<td>620ms</td>
+<td>200–2000ms</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>笔与笔之间停多久</td>
+<td>160ms</td>
+<td>0–800ms</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>线宽</td>
+<td>3px</td>
+<td>1–8px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.45, 0, 0.55, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播写的过程，签名直接是写好的样子。</li>
+<li>手机上：线条随 SVG 等比缩放，窄屏自动变小；只动 stroke-dashoffset，不引起重新排版。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「签名逐笔写出」（Hand-drawn signature）效果：签名是 SVG 里的几条 path（每一笔一条，按书写顺序排，pathLength=&quot;1&quot;、stroke-dasharray: 1），脚本把每一笔的 stroke-dashoffset 从 1 拨到 0：第 i 笔晚 i × (duration + gap) 开始，都用 duration 和同一个缓动（起笔慢、行笔快、收笔慢）。没有脚本、开启&quot;减少动态&quot;时 stroke-dashoffset 就是 0，签名是写好的。SVG 写 role=&quot;img&quot; 和 aria-label（纯装饰就 aria-hidden），线条不挡点击。
+参数：每一笔的时长 620ms，笔与笔之间停多久 160ms，线宽 3px，缓动 cubic-bezier(0.45, 0, 0.55, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/signature-draw.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 签名逐笔写出：签名是一张 SVG（role=&quot;img&quot; 加 aria-label，纯装饰就改成 aria-hidden），每一笔是一条 .sg-path（pathLength=&quot;1&quot;），按书写顺序排。
+     没有脚本时签名是写好的。下面这四笔是本站原创的示例笔迹（一个带圈的起笔、两个拱、一个收尾、一条下划线），换成自己的签名时
+     把每一笔的 d 换掉就行（每笔一条 path，长短相近的笔用同样的时长看起来最自然） --&gt;
+&lt;div class=&quot;sg-sign&quot;&gt;
+  &lt;svg class=&quot;sg&quot; viewBox=&quot;0 0 340 140&quot; role=&quot;img&quot; aria-label=&quot;手写签名&quot;&gt;
+    &lt;path class=&quot;sg-path&quot; pathLength=&quot;1&quot; d=&quot;M34 112 C46 94 64 42 84 24 C94 14 104 22 98 38 C92 54 96 90 100 104 C104 92 114 62 128 62 C140 62 144 86 147 104&quot;&gt;&lt;/path&gt;
+    &lt;path class=&quot;sg-path&quot; pathLength=&quot;1&quot; d=&quot;M152 104 C158 86 168 62 180 62 C192 62 194 86 198 104 C204 88 216 64 232 64 C246 64 252 80 242 94 C234 104 220 104 223 90 C226 78 238 72 252 76&quot;&gt;&lt;/path&gt;
+    &lt;path class=&quot;sg-path&quot; pathLength=&quot;1&quot; d=&quot;M256 78 C260 86 261 96 259 104 C266 88 278 66 290 66 C300 66 298 88 296 104 C298 98 306 94 314 96&quot;&gt;&lt;/path&gt;
+    &lt;path class=&quot;sg-path&quot; pathLength=&quot;1&quot; d=&quot;M58 122 C120 128 200 128 262 118 C280 114 298 114 308 118&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { signatureDrawInView } from &#39;./signature-draw.js&#39;;
+  // 整个露在屏幕里时写一遍（只写一次）；想一打开就写，换成 signatureDraw(document.querySelector(&#39;.sg&#39;))
+  signatureDrawInView(document.querySelectorAll(&#39;.sg&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 签名逐笔写出的样式，配合 signature-draw.js。
+   签名是一张 SVG（.sg）：里面每一笔是一条 .sg-path，pathLength=&quot;1&quot; 要写在每一笔上（没写脚本会补）。
+   stroke-dasharray: 1 配上 pathLength=&quot;1&quot; 就是&quot;一整条虚线正好一笔长&quot;；平时 stroke-dashoffset 是 0，签名是写好的（没有脚本时也是），
+   脚本用 fill: backwards 在每一笔开始前把它拨到 1、再拨回 0，线就从起笔画到收笔。
+   颜色用 --sg-ink（默认跟随文字颜色），线宽 --sg-thickness（脚本按参数写进来）。圆头、圆角：笔头是圆的，转折是顺的。
+   .sg 的 viewBox 按笔迹的坐标写，宽度跟着容器走（等比缩放）；overflow: visible 让起收笔的圆头不被裁。 */
+.sg {
+  --sg-thickness: 3px;
+  --sg-ink: currentColor;
+  display: block;
+  overflow: visible;
+}
+.sg-path {
+  fill: none;
+  stroke: var(--sg-ink);
+  stroke-width: var(--sg-thickness);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 签名逐笔写出（Hand-drawn signature）· 原生 JS，不依赖任何库。本站原创实现（画线的做法是通行的 stroke-dashoffset），没有复制第三方代码。
+// 用法：签名是一张 SVG（class=&quot;sg&quot;，写 role=&quot;img&quot; 和 aria-label，纯装饰就 aria-hidden），里面每一笔是一条
+// &lt;path class=&quot;sg-path&quot; pathLength=&quot;1&quot; d=&quot;…&quot;&gt;，按书写顺序排；配合 signature-draw.css（stroke-dasharray: 1，平时 stroke-dashoffset 是 0：
+// 没有脚本时签名是写好的）。调 signatureDraw(svg) 就按顺序一笔一笔写出来：第 i 笔晚 i × (duration + gap) 开始，
+// 用 duration 把 stroke-dashoffset 从 1 拨到 0，缓动是起笔慢、行笔快、收笔慢。没写 pathLength 的笔脚本会补上。
+// 每一笔的时长一样：想让长短不同的笔画用时不同，把长笔拆成几条、或者给每一笔单独调 duration 再分几次调用。
+// 返回 { animations(), destroy() }：animations 是它加的、还没被取消的动画；destroy 停掉动画（签名一下子是写好的）、拿掉写上的样式。
+// 页面上的动画被外部全部取消时（比如暂停、滑出屏幕）写了一半的笔会直接是写好的样子。
+// signatureDrawInView(els, options)：签名整个露在屏幕里时才写（只写一次），root 是滚动的那个框，默认整个页面；返回停止函数。
+// 开启&quot;减少动态&quot;时不播，签名直接是写好的。ignoreReducedMotion 只给演示用。
+// 对同一张 SVG 重复调用，先 destroy 旧的。
+
+const prevs = new WeakMap();
+
+export function signatureDraw(svg, {
+  duration = 620,
+  gap = 160,
+  thickness = 3,
+  easing = &#39;cubic-bezier(0.45, 0, 0.55, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(svg)?.destroy();
+  const none = { animations: () =&gt; [], destroy() {} };
+  if (!svg) return none;
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const paths = [...svg.querySelectorAll(&#39;.sg-path&#39;)];
+  if (!paths.length) return none;
+
+  const style = svg.getAttribute(&#39;style&#39;);
+  svg.style.setProperty(&#39;--sg-thickness&#39;, `${thickness}px`);
+  // 原来没有 style 属性就拿掉它。先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute，之后会补回一个空的 style=&quot;&quot;
+  const restyle = () =&gt; {
+    if (style === null) { void svg.getAttribute(&#39;style&#39;); svg.removeAttribute(&#39;style&#39;); }
+    else svg.setAttribute(&#39;style&#39;, style);
+  };
+  const anims = [];
+  if (!reduce) {
+    try {
+      paths.forEach((path, i) =&gt; {
+        if (!path.hasAttribute(&#39;pathLength&#39;)) path.setAttribute(&#39;pathLength&#39;, &#39;1&#39;);
+        anims.push(path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, delay: i * (duration + gap), easing, fill: &#39;backwards&#39; }));
+      });
+    } catch (err) {
+      // 动画起不来（比如脚本出错）：签名直接是写好的
+      anims.forEach((a) =&gt; a.cancel());
+      restyle();
+      throw err;
+    }
+  }
+  const ctl = {
+    animations: () =&gt; anims.filter((a) =&gt; a.playState !== &#39;idle&#39;),
+    destroy() {
+      anims.forEach((a) =&gt; a.cancel());
+      restyle();
+      if (prevs.get(svg) === ctl) prevs.delete(svg);
+    },
+  };
+  prevs.set(svg, ctl);
+  return ctl;
+}
+
+// 一个或几张签名：各自整个露在屏幕里时开始写（只写一次）。root 是滚动的那个框，默认整个页面
+/**
+ * @param {Element | Iterable&lt;Element&gt;} els
+ * @param {{ root?: Document | Element, duration?: number, gap?: number, thickness?: number, easing?: string, ignoreReducedMotion?: boolean }} [options]
+ */
+export function signatureDrawInView(els, { root = document, ...options } = {}) {
+  const list = els instanceof Element ? [els] : [...els];
+  const io = new IntersectionObserver((entries) =&gt; {
+    entries.forEach((entry) =&gt; {
+      // 差一点点算整个露出来（有小数的位置，比例可能停在 0.99 几）
+      if (!entry.isIntersecting || entry.intersectionRatio &lt; 0.98) return;
+      io.unobserve(entry.target);
+      signatureDraw(entry.target, options);
+    });
+  }, { root, threshold: [0, 0.98, 1] });
+  list.forEach((el) =&gt; io.observe(el));
+  return () =&gt; io.disconnect();
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：stroke-dashoffset 从 1 拨到 0 画线是通行做法，笔迹（四条三次贝塞尔）、每笔固定时长加间隔、平时写好的默认状态都是本站自己定的，没有用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

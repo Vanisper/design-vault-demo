@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>点阵近邻高亮 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>点阵近邻高亮 <span class="card-en">Proximity dot matrix</span></h1> <p>暗夜背景中的圆点矩阵随鼠标靠近逐颗亮起并放大，离开后回落成静谧网格</p> </section> <motion-preview data-effect="proximity-grid" data-title="点阵近邻高亮"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播点阵近邻高亮" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>感应半径</span><output>88px</output><input type="range" name="radius" min="40" max="180" value="88" step="1" aria-label="感应半径" data-unit="px"></label><label><span>最大倍率</span><output>2.2倍</output><input type="range" name="maxScale" min="1.3" max="3.5" value="2.2" step="0.01" aria-label="最大倍率" data-unit="倍"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/proximity-grid.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/proximity-grid/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 科技感</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点阵矩阵随鼠标变大；近邻感应圆点网格；Linear 点阵光波；Dot Matrix Hover</li>
+<li>用在：背景、卡片列表（品牌官网、工具和应用、个人网站）</li>
+<li>触发：悬停</li>
+<li>感觉：科技感、利落</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>按行列摆好等距圆点网格；监听指针移动并计算每颗圆点中心到指针坐标的欧氏距离 dist，按半径 radius 算出衰减系数 k = max(0, 1 - dist / radius)，同步把每颗圆点的 scale 映射到 1 至 maxScale、opacity 映射到 0.24 至 1；只改合成层属性 scale 与 opacity，离场或触屏松手后复位，减少动态时保持静谧网格。</p>
+<p>适合：暗色科技官网背景、特性介绍区底座纹理、交互式工程感装饰墙。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>radius</code></td>
+<td>感应半径</td>
+<td>88px</td>
+<td>40–180px</td>
+</tr>
+<tr>
+<td><code>maxScale</code></td>
+<td>最大倍率</td>
+<td>2.2倍</td>
+<td>1.3–3.5倍</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭随指针扩散放大计算，保持静态均布细点阵底纹。</li>
+<li>手机上：移动端触按点附近局部点亮，松手后恢复均匀网格，不影响纵向滑动。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「点阵近邻高亮」（Proximity dot matrix）效果：按行列摆好等距圆点网格；监听指针移动并计算每颗圆点中心到指针坐标的欧氏距离 dist，按半径 radius 算出衰减系数 k = max(0, 1 - dist / radius)，同步把每颗圆点的 scale 映射到 1 至 maxScale、opacity 映射到 0.24 至 1；只改合成层属性 scale 与 opacity，离场或触屏松手后复位，减少动态时保持静谧网格。
+参数：感应半径 88px，最大倍率 2.2倍。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/proximity-grid.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;pg-grid&quot; data-matrix&gt;
+  &lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;
+  &lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;
+  &lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;pg-dot&quot;&gt;&lt;/i&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">.pg-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  place-items: center;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.pg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.24;
+  transform-origin: 50% 50%;
+  will-change: scale, opacity;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 点阵近邻高亮（Proximity dot matrix）· 原生 JS，不依赖任何库。
+// 用法：const ctl = proximityGrid(root, { radius: 88, maxScale: 2.2 });
+// 返回 { update(x, y), reset(), destroy() }，坐标相对 root 左上角像素。
+export function proximityGrid(root, {
+  radius = 88,
+  maxScale = 2.2,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!root) return null;
+  const dots = [...root.querySelectorAll(&#39;.pg-dot&#39;)];
+  if (!dots.length) return null;
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const baseOpacity = 0.24;
+
+  const reset = () =&gt; {
+    for (const dot of dots) {
+      dot.style.scale = &#39;1&#39;;
+      dot.style.opacity = String(baseOpacity);
+    }
+  };
+
+  const update = (x, y) =&gt; {
+    if (reduce) return;
+    const area = root.getBoundingClientRect();
+    const rLimit = Math.max(1, radius);
+    const sx = area.width ? root.offsetWidth / area.width : 1;
+    const sy = area.height ? root.offsetHeight / area.height : 1;
+    for (const dot of dots) {
+      const box = dot.getBoundingClientRect();
+      const cx = (box.left - area.left + box.width / 2) * sx;
+      const cy = (box.top - area.top + box.height / 2) * sy;
+      const dist = Math.hypot(cx - x, cy - y);
+      const k = Math.max(0, 1 - dist / rLimit);
+      const s = 1 + (maxScale - 1) * k;
+      const op = baseOpacity + (1 - baseOpacity) * k;
+      dot.style.scale = s.toFixed(4);
+      dot.style.opacity = op.toFixed(4);
+    }
+  };
+
+  const local = (e) =&gt; {
+    const r = root.getBoundingClientRect();
+    const kx = r.width ? root.offsetWidth / r.width : 1;
+    const ky = r.height ? root.offsetHeight / r.height : 1;
+    return [(e.clientX - r.left) * kx - root.clientLeft, (e.clientY - r.top) * ky - root.clientTop];
+  };
+
+  const listeners = [
+    [&#39;pointerenter&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) update(...local(e)); }],
+    [&#39;pointermove&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) update(...local(e)); }],
+    [&#39;pointerleave&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) reset(); }],
+    [&#39;pointerdown&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) update(...local(e)); }],
+    [&#39;pointerup&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) reset(); }],
+    [&#39;pointercancel&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) reset(); }],
+  ];
+  listeners.forEach(([type, fn]) =&gt; root.addEventListener(type, fn));
+  reset();
+
+  return {
+    update,
+    reset,
+    destroy() {
+      listeners.forEach(([type, fn]) =&gt; root.removeEventListener(type, fn));
+      for (const dot of dots) {
+        dot.style.removeProperty(&#39;scale&#39;);
+        dot.style.removeProperty(&#39;opacity&#39;);
+      }
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考暗夜精密点阵近邻高亮交互原理）</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>波浪动态进度条 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>波浪动态进度条 <span class="card-en">Wavy progress track</span></h1> <p>已加载一段化作连续向前起伏的正弦波浪轨道，比直线条更直观灵动</p> </section> <motion-preview data-effect="wavy-progress" data-title="波浪动态进度条"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播波浪动态进度条" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>波浪周期</span><output>1200ms</output><input type="range" name="duration" min="500" max="3000" value="1200" step="1" aria-label="波浪周期" data-unit="ms"></label><label><span>单个波长</span><output>24px</output><input type="range" name="wavelength" min="14" max="48" value="24" step="1" aria-label="单个波长" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/wavy-progress.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/wavy-progress/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：Material 波浪进度条；起伏正弦加载条；波浪式进度动画；Wavy Progress</li>
+<li>用在：正文、按钮（工具和应用、个人网站、品牌官网）</li>
+<li>触发：一直循环</li>
+<li>感觉：俏皮、利落</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>外层进度填充按真实百分比更新宽度并裁切多余波形；内部波浪条多铺出整整一个波长（width: calc(100% + wavelength)）并用重复正弦波 SVG 遮罩着色，通过 CSS 关键帧仅动画合成层 translate 属性，按 duration 线性向左平移整整一个波长后循环，达到零跳变无缝滚动；减少动态时定格清晰波形，状态仍准确可见。</p>
+<p>适合：音频/播客播放进度条、文件上传进行中提示、引导任务完成度指示。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>波浪周期</td>
+<td>1200ms</td>
+<td>500–3000ms</td>
+</tr>
+<tr>
+<td><code>wavelength</code></td>
+<td>单个波长</td>
+<td>24px</td>
+<td>14–48px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：停止波浪横向流动，静止呈现当前进度百分比对应的波形轨道。</li>
+<li>手机上：波浪流动完全运行在合成层 translate 上，无布局重排与重绘负担。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「波浪动态进度条」（Wavy progress track）效果：外层进度填充按真实百分比更新宽度并裁切多余波形；内部波浪条多铺出整整一个波长（width: calc(100% + wavelength)）并用重复正弦波 SVG 遮罩着色，通过 CSS 关键帧仅动画合成层 translate 属性，按 duration 线性向左平移整整一个波长后循环，达到零跳变无缝滚动；减少动态时定格清晰波形，状态仍准确可见。
+参数：波浪周期 1200ms，单个波长 24px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/wavy-progress.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;wp-track&quot; role=&quot;progressbar&quot; aria-label=&quot;上传进度&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;68&quot;&gt;
+  &lt;div class=&quot;wp-fill&quot;&gt;
+    &lt;span class=&quot;wp-wave&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span class=&quot;wp-rest&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">.wp-track {
+  --wp-duration: 1200ms;
+  --wp-wavelength: 24px;
+  --wp-value: 68;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 16px;
+}
+
+.wp-fill {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(var(--wp-value) * 1%);
+  height: 100%;
+  overflow: hidden;
+}
+
+.wp-wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% + var(--wp-wavelength));
+  height: 100%;
+  background: currentColor;
+  -webkit-mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 12&#39; preserveAspectRatio=&#39;none&#39;%3E%3Cpath d=&#39;M0 6 Q6 1 12 6 T24 6&#39; fill=&#39;none&#39; stroke=&#39;black&#39; stroke-width=&#39;3.2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E&quot;);
+  mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 12&#39; preserveAspectRatio=&#39;none&#39;%3E%3Cpath d=&#39;M0 6 Q6 1 12 6 T24 6&#39; fill=&#39;none&#39; stroke=&#39;black&#39; stroke-width=&#39;3.2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E&quot;);
+  -webkit-mask-size: var(--wp-wavelength) 100%;
+  mask-size: var(--wp-wavelength) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  animation: wp-flow var(--wp-duration) linear infinite;
+}
+
+.wp-rest {
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+@keyframes wp-flow {
+  0% {
+    translate: 0 0;
+  }
+  100% {
+    translate: calc(var(--wp-wavelength) * -1) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-wave {
+    animation: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 波浪动态进度条（Wavy progress track）· 原生 JS，不依赖任何库。
+// 用法：const ctl = wavyProgress(root, { duration: 1200, wavelength: 24 });
+// 返回 { setValue(percent), destroy() }。
+export function wavyProgress(root, { duration = 1200, wavelength = 24 } = {}) {
+  if (!root) return null;
+  const prevDuration = root.style.getPropertyValue(&#39;--wp-duration&#39;);
+  const prevWavelength = root.style.getPropertyValue(&#39;--wp-wavelength&#39;);
+  const prevValue = root.style.getPropertyValue(&#39;--wp-value&#39;);
+
+  root.classList.add(&#39;wp-track&#39;);
+  root.style.setProperty(&#39;--wp-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--wp-wavelength&#39;, `${wavelength}px`);
+
+  const setValue = (percent) =&gt; {
+    const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
+    root.style.setProperty(&#39;--wp-value&#39;, String(clamped));
+    root.setAttribute(&#39;aria-valuenow&#39;, String(Math.round(clamped)));
+  };
+
+  return {
+    setValue,
+    destroy() {
+      if (prevDuration) root.style.setProperty(&#39;--wp-duration&#39;, prevDuration);
+      else root.style.removeProperty(&#39;--wp-duration&#39;);
+      if (prevWavelength) root.style.setProperty(&#39;--wp-wavelength&#39;, prevWavelength);
+      else root.style.removeProperty(&#39;--wp-wavelength&#39;);
+      if (prevValue) root.style.setProperty(&#39;--wp-value&#39;, prevValue);
+      else root.style.removeProperty(&#39;--wp-value&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考 Material 3 Expressive 波浪进度条语言，CSS Mask 无缝循环）</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

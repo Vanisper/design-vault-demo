@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>流光边框 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>流光边框 <span class="card-en">Border beam</span></h1> <p>一道光沿着元素的边框一直转圈</p> </section> <motion-preview data-effect="border-beam" data-title="流光边框"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播流光边框" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>转一圈多久</span><output>4000ms</output><input type="range" name="duration" min="1500" max="10000" value="4000" step="1" aria-label="转一圈多久" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/border-beam.md</code>（版本 v1，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/border-beam/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 科技感</span><span class="stat-pill">气质: 高级</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：一道光沿着卡片的边一直转圈；边框上有流动的光；按钮边上跑马灯一样的光；卡片描边会发光转动</li>
+<li>用在：卡片列表、按钮（个人网站、作品集、工具和应用）</li>
+<li>触发：一直循环</li>
+<li>感觉：科技感、高级</li>
+<li>版本：1，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>在元素里面贴边铺一层画着锥形渐变的方块，用遮罩只露出边上一圈；方块一直匀速转，露出来的那一段光就沿着边框跑。</p>
+<p>适合：一页里最想让人看到的那一个：重点卡片、主按钮、&quot;正在招人&quot;之类的标记；一屏只放一两个。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>转一圈多久</td>
+<td>4000ms</td>
+<td>1500–10000ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不转，光停在边框的一个地方（一段静止的渐变）。</li>
+<li>手机上：和桌面一样；手机上一屏更小，更要只放一个。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「流光边框」（Border beam）效果：在元素里面贴边铺一层画着锥形渐变的方块，用遮罩只露出边上一圈；方块一直匀速转，露出来的那一段光就沿着边框跑。
+参数：转一圈多久 4000ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/border-beam.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 流光边框：给重点卡片（或主按钮）加 class=&quot;beam-host&quot;，里面放一层 .beam（读屏读不到它） --&gt;
+&lt;article class=&quot;beam-host&quot; style=&quot;border-radius: 16px; padding: 24px; background: #111; color: #fff&quot;&gt;
+  &lt;span class=&quot;beam&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;h3&gt;精选作品&lt;/h3&gt;
+  &lt;p&gt;一句话介绍……&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 流光边框（Border beam）· 只用 CSS，不需要脚本。一道光沿着元素的边框一直转圈。
+   做法改写自 Animation Handbook 的 Gradient Border（MIT License，Copyright (c) 2026 Matin Monshizadeh）：
+   转的是一层画着锥形渐变的方块，只动它的 rotate（交给显卡，不用每帧重画），不转渐变自己的角度（那样每帧都要重画）；
+   默认一圈 4 秒来自它（StyleKit 的 border-beam 也是 4 秒）。边框那一圈用遮罩（mask）抠出来，元素自己的背景和内容不用改。
+   用法：给元素加 class=&quot;beam-host&quot;（圆角写在它上面），里面放 &lt;span class=&quot;beam&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;。
+   - 光画在元素里面贴边的一圈，宽 --beam-width；元素自己有边框时，画在边框里面。
+   - 转的那层是元素宽的 2 倍的正方形；元素比宽的 1.7 倍还高时盖不住四个角，把 .beam &gt; i 的 width 改大（比如 300%）。
+   - 颜色：--beam-color 是光最亮的那一头，--beam-tail 是光往后淡掉之前的颜色。
+   - 一屏只放一两个（重点卡片、主按钮），满屏都在转会很乱。
+   - 开启&quot;减少动态&quot;时：不转，光停在一个地方（边框上一段静止的渐变）。
+   - 滑出屏幕时浏览器照样在转（只是不画）：一页上很多个、又在意耗电的话，看不见时给 .beam 加 is-paused。 */
+/* 元素自己写了定位（absolute、sticky 这些）就用它的：这一条写在 :where() 里，不和网站自己的写法比谁更具体 */
+:where(.beam-host) { position: relative; }
+.beam {
+  --beam-duration: 4000ms;
+  --beam-width: 2px;
+  --beam-color: #38bdf8;
+  --beam-tail: #7c3aed;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: var(--beam-width);
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.beam &gt; i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  background: conic-gradient(transparent 0 62%, var(--beam-tail) 84%, var(--beam-color) 99%, transparent);
+  translate: -50% -50%;
+  animation: beam-turn var(--beam-duration) linear infinite;
+}
+.beam.is-paused &gt; i { animation-play-state: paused; }
+@keyframes beam-turn {
+  to { rotate: 1turn; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam &gt; i { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Gradient Border（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/gradient-border%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E8%BD%AC%E4%B8%80%E5%B1%82%E7%94%BB%E7%9D%80%E9%94%A5%E5%BD%A2%E6%B8%90%E5%8F%98%E3%80%81%E4%B8%A4%E5%80%8D%E5%AE%BD%E7%9A%84%E6%96%B9%E5%9D%97%EF%BC%8C%E5%8F%AA%E5%8A%A8">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/gradient-border，MIT）：改写自它的做法和默认值（转一层画着锥形渐变、两倍宽的方块，只动</a> transform 不转渐变的角度；一圈 4 秒；一屏一两个；减少动态时停住）；改成用遮罩抠出边上一圈（元素自己的背景不用改），用 rotate 属性，没有用它的模糊光晕</li>
+<li>StyleKit · Border Beam（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/border-beam/index.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%AD%A6%E5%AE%83%E7%9A%84%E6%A0%B7%E5%AD%90%EF%BC%88%E5%A4%A7%E5%8D%8A%E5%9C%88%E9%80%8F%E6%98%8E%E3%80%81%E6%9C%80%E5%90%8E%E4%B8%80%E6%AE%B5%E7%94%B1%E7%B4%AB%E5%88%B0%E9%9D%92%E4%BA%AE%E8%B5%B7%E6%9D%A5%E7%9A%84%E5%85%89%EF%BC%9B%E8%BE%B9%E6%A1%86">https://github.com/AnxForever/stylekit/blob/main/lib/animations/border-beam/index.ts，MIT）：学它的样子（大半圈透明、最后一段由紫到青亮起来的光；边框</a> 2px；用遮罩只露出边上一圈）；没有复制代码，没有用它&quot;转渐变的角度&quot;的写法</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

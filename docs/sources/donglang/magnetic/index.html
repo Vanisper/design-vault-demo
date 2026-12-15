@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>磁吸按钮 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>磁吸按钮 <span class="card-en">Magnetic button</span></h1> <p>鼠标靠近时，按钮被吸过去一点，离开时弹回原位</p> </section> <motion-preview data-effect="magnetic" data-title="磁吸按钮"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播磁吸按钮" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>吸力</span><output>35%</output><input type="range" name="strength" min="10" max="60" value="35" step="1" aria-label="吸力" data-unit="%"></label><label><span>吸的半径</span><output>160px</output><input type="range" name="reach" min="60" max="400" value="160" step="1" aria-label="吸的半径" data-unit="px"></label><label><span>跟随和弹回的时长</span><output>550ms</output><input type="range" name="duration" min="200" max="1000" value="550" step="1" aria-label="跟随和弹回的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/magnetic.md</code>（版本 v1，更新于 2026-10-19）。
+ <a href="https://donglang.linter.top/lab/magnetic/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：鼠标靠近，按钮被吸过去；按钮像磁铁一样吸住鼠标；鼠标一靠近按钮就往鼠标那边挪；按钮跟着鼠标轻轻移动，离开弹回去</li>
+<li>用在：按钮（个人网站、作品集、品牌官网）</li>
+<li>触发：悬停</li>
+<li>感觉：俏皮、高级</li>
+<li>版本：1，更新于 2026-10-19</li>
+</ul>
+<h2>原理</h2>
+<p>鼠标进到以按钮中心为圆心、&quot;吸的半径&quot;为半径的圈里时，按钮朝鼠标挪过去一段（鼠标离按钮中心的距离 × 吸力，越往外吸得越弱，到圈的边上为零），按钮里的字再多挪一点；鼠标离开这个圈时按钮弹回原位。</p>
+<p>适合：首屏的主按钮、&quot;联系我&quot;&quot;开始合作&quot;这类一屏只有一两个的大按钮：让它显得会回应人。每个按钮都吸会很吵。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>strength</code></td>
+<td>吸力</td>
+<td>35%</td>
+<td>10–60%</td>
+</tr>
+<tr>
+<td><code>reach</code></td>
+<td>吸的半径</td>
+<td>160px</td>
+<td>60–400px</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>跟随和弹回的时长</td>
+<td>550ms</td>
+<td>200–1000ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：按钮不动（跟着鼠标挪动的按钮会让人分心）。</li>
+<li>手机上：手机上没有悬停：不吸，点按钮照常按下；键盘选中时也不动。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「磁吸按钮」（Magnetic button）效果：鼠标进到以按钮中心为圆心、&quot;吸的半径&quot;为半径的圈里时，按钮朝鼠标挪过去一段（鼠标离按钮中心的距离 × 吸力，越往外吸得越弱，到圈的边上为零），按钮里的字再多挪一点；鼠标离开这个圈时按钮弹回原位。
+参数：吸力 35%，吸的半径 160px，跟随和弹回的时长 550ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/magnetic.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 磁吸按钮：一屏一两个就够（首屏的主按钮、&quot;联系我&quot;）；按钮里的字包一层 class=&quot;magnetic-label&quot;，字会多挪一点 --&gt;
+&lt;section class=&quot;contact&quot;&gt;
+  &lt;h2&gt;有想法？一起做点什么&lt;/h2&gt;
+  &lt;a class=&quot;cta&quot; href=&quot;/contact&quot; data-magnetic&gt;&lt;span class=&quot;magnetic-label&quot;&gt;联系我&lt;/span&gt;&lt;/a&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { magnetic } from &#39;./magnetic.js&#39;;
+  magnetic(document.querySelectorAll(&#39;[data-magnetic]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 磁吸按钮（Magnetic button）的样式，配合 magnetic.js。脚本给按钮加上 class=&quot;magnetic&quot;，按参数设置 --magnetic-duration、--magnetic-easing，
+   再跟着鼠标改按钮和里面那层字的 translate；这里只写过渡（跟着鼠标和弹回都靠它）。
+   按钮里的字想多挪一点、像浮在按钮上，就把字包一层 class=&quot;magnetic-label&quot;（它要是 inline-block 才挪得动）。
+   按钮原来的 transition 会被盖掉（transition 只能写一行，后写的盖掉先写的）：原来就有过渡的（比如悬停变色），把原来的几项并进下面这一行。 */
+.magnetic,
+.magnetic .magnetic-label {
+  transition: translate var(--magnetic-duration, 550ms) var(--magnetic-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.magnetic .magnetic-label { display: inline-block; }
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 磁吸按钮（Magnetic button）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Magnetic Button（MIT License，Copyright (c) 2026 Matin Monshizadeh）：做法和默认值来自它。
+// buttons 是一个或一组按钮（配合 magnetic.css）。鼠标离按钮中心不到 reach 像素时，按钮朝鼠标挪过去：
+// 挪的距离 = 鼠标到按钮中心的距离 × strength% × (1 - 这个距离 / reach)，越往外越弱，到 reach 为零（挪得最多时是 strength% × reach ÷ 4）。
+// 按钮里 class=&quot;magnetic-label&quot; 的那层字再多挪 35%，像浮在按钮上（没有这一层也行）。鼠标走出这个圈时弹回原位。
+// 跟着鼠标和弹回都用 CSS 过渡（duration、easing）：鼠标挪得再快，按钮也是滑过去的。
+// 返回 { pull(button, x, y), home(button), destroy() }：x、y 是鼠标离按钮中心多远（按钮自己的像素，往右、往下是正）。
+// 只用 translate 属性，不盖掉按钮原来的 transform；按钮在排版里的位置不变，旁边的东西不会被挤动。
+// 开启&quot;减少动态&quot;时：按钮不动（什么都不做）。脚本没执行时按钮照常显示、照常能按。
+// 只认鼠标和笔：手机上没有悬停，不吸；键盘选中时不动。
+// 只在鼠标移动时算：鼠标不动、滚动页面时，按钮跟着内容走了，吸的量要等鼠标再动一下才重算（在意的话监听 scroll，用最后一次的鼠标位置再算一遍）。
+// listen 为 false 时不监听鼠标，只用 pull / home 自己控制（演示用）。ignoreReducedMotion 只给演示用，网站自己的按钮不要打开它。
+export function magnetic(buttons, {
+  strength = 35,
+  reach = 160,
+  duration = 550,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  listen = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return { pull() {}, home() {}, destroy() {} };
+  const list = buttons instanceof Element ? [buttons] : [...buttons];
+  const LABEL = 0.35;
+  const labelOf = (button) =&gt; button.querySelector(&#39;.magnetic-label&#39;);
+
+  const pull = (button, x, y) =&gt; {
+    const dist = Math.hypot(x, y);
+    if (dist &gt;= reach) { home(button); return; }
+    const k = (strength / 100) * (1 - dist / reach);
+    button.style.translate = `${(x * k).toFixed(2)}px ${(y * k).toFixed(2)}px`;
+    const label = labelOf(button);
+    if (label) label.style.translate = `${(x * k * LABEL).toFixed(2)}px ${(y * k * LABEL).toFixed(2)}px`;
+  };
+  const home = (button) =&gt; {
+    button.style.translate = &#39;&#39;;
+    const label = labelOf(button);
+    if (label) label.style.translate = &#39;&#39;;
+  };
+
+  // 鼠标离按钮&quot;没被吸动时&quot;的中心多远：画面上的框是挪过的，中心要退回正在挪的那一段（弹回途中也对），
+  // 鼠标离它的距离就是&quot;离现在的中心多远&quot;加上这一段。外面有缩放时（比如整块放大显示），画面上的像素换回按钮所在那一层的像素：
+  // 按外面那一层量（按钮自己转了、放大了，它的框会变大，不能拿它来量）
+  const offset = (button, e) =&gt; {
+    const r = button.getBoundingClientRect();
+    const parent = button.parentElement;
+    const pw = parent?.getBoundingClientRect().width ?? 0;
+    const k = parent?.offsetWidth &amp;&amp; pw ? parent.offsetWidth / pw : 1;
+    const t = getComputedStyle(button).translate;
+    const [tx = 0, ty = 0] = t === &#39;none&#39; ? [] : t.split(&#39; &#39;).map(parseFloat);
+    return [(e.clientX - r.left - r.width / 2) * k + tx, (e.clientY - r.top - r.height / 2) * k + ty];
+  };
+  const onMove = (e) =&gt; {
+    if (e.pointerType === &#39;touch&#39;) return;
+    list.forEach((button) =&gt; pull(button, ...offset(button, e)));
+  };
+  // 鼠标离开窗口时都弹回去
+  const onOut = (e) =&gt; { if (!e.relatedTarget) list.forEach(home); };
+
+  list.forEach((button) =&gt; {
+    button.classList.add(&#39;magnetic&#39;);
+    button.style.setProperty(&#39;--magnetic-duration&#39;, `${duration}ms`);
+    button.style.setProperty(&#39;--magnetic-easing&#39;, easing);
+  });
+  if (listen) {
+    document.addEventListener(&#39;pointermove&#39;, onMove, { passive: true });
+    document.addEventListener(&#39;pointerout&#39;, onOut);
+  }
+
+  return {
+    pull,
+    home,
+    destroy() {
+      document.removeEventListener(&#39;pointermove&#39;, onMove);
+      document.removeEventListener(&#39;pointerout&#39;, onOut);
+      list.forEach((button) =&gt; {
+        home(button);
+        button.classList.remove(&#39;magnetic&#39;);
+        button.style.removeProperty(&#39;--magnetic-duration&#39;);
+        button.style.removeProperty(&#39;--magnetic-easing&#39;);
+      });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Magnetic Button（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/magnetic-button%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E6%8C%89%E9%92%AE%E6%9C%9D%E9%BC%A0%E6%A0%87%E6%8C%AA%E8%BF%87%E5%8E%BB%EF%BC%8C%E7%A6%BB%E4%B8%AD%E5%BF%83%E8%B6%8A%E8%BF%9C%E5%90%B8%E5%BE%97%E8%B6%8A%E5%BC%B1%E3%80%81%E5%88%B0%E8%8C%83%E5%9B%B4%E8%BE%B9%E4%B8%8A%E4%B8%BA%E9%9B%B6%EF%BC%9B%E5%AD%97%E5%A4%9A%E6%8C%AA">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/magnetic-button，MIT）：改写自它的做法和默认值（按钮朝鼠标挪过去，离中心越远吸得越弱、到范围边上为零；字多挪</a> 35%；吸力 35%、范围 160px；弹回 550ms cubic-bezier(.22, 1, .36, 1)）；改成量按钮没被吸动时的位置，只用 translate 属性，键盘选中和手机上不动，减少动态时不动</li>
+<li>StyleKit · Magnetic Hover（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/magnetic-hover.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%AF%B9%E7%85%A7%E4%BA%86%E5%90%8C%E4%B8%80%E4%B8%AA%E5%81%9A%E6%B3%95%EF%BC%88%E6%8C%89%E9%92%AE%E6%8C%AA%E8%BF%87%E5%8E%BB%E9%BC%A0%E6%A0%87%E5%88%B0%E4%B8%AD%E5%BF%83%E8%B7%9D%E7%A6%BB%E7%9A%84">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/magnetic-hover.ts，MIT）：对照了同一个做法（按钮挪过去鼠标到中心距离的</a> 30%，离开弹回）和它的提醒（只动 transform、减少动态时关掉）；没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

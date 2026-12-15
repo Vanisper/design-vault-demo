@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>平滑折叠展开 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>平滑折叠展开 <span class="card-en">Smooth accordion</span></h1> <p>点一下标题，下面的内容平滑地展开；再点一下收起来</p> </section> <motion-preview data-effect="accordion" data-title="平滑折叠展开"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播平滑折叠展开" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>300ms</output><input type="range" name="duration" min="150" max="600" value="300" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="ease-in-out">默认 · ease-in-out</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/accordion.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/accordion/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点标题下面的内容展开，再点收起来；常见问题点开看答案；经历一条条点开看详情；内容平滑地展开收起，不是一下子冒出来</li>
+<li>用在：正文（个人网站、博客、作品集）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>用原生的 details：点标题时先量出开着和关着两个高度，让整块的高度在这两个真实值之间平滑地变，收起来时等高度收完再真正关上；没有脚本时浏览器照样能开合。</p>
+<p>适合：个人网站的经历、常见问题、作品说明里&quot;展开看更多&quot;；一项内容不长时最合适。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>300ms</td>
+<td>150–600ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>ease-in-out</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：直接展开、收起，不做高度动画；箭头直接换方向。</li>
+<li>手机上：和桌面一样，手指点标题开合；标题行留够高度（至少 44px）好点。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「平滑折叠展开」（Smooth accordion）效果：用原生的 details：点标题时先量出开着和关着两个高度，让整块的高度在这两个真实值之间平滑地变，收起来时等高度收完再真正关上；没有脚本时浏览器照样能开合。
+参数：时长 300ms，缓动 ease-in-out。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/accordion.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 平滑折叠展开：每一项是一个原生的 &lt;details&gt;，加 class=&quot;acc&quot;。没有脚本时照样点得开（只是没有动画） --&gt;
+&lt;section aria-labelledby=&quot;faq-title&quot;&gt;
+  &lt;h2 id=&quot;faq-title&quot;&gt;常见问题&lt;/h2&gt;
+  &lt;details class=&quot;acc&quot;&gt;
+    &lt;summary&gt;你平时做什么？&lt;span class=&quot;acc-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/summary&gt;
+    &lt;p&gt;写代码，也写文章……&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;details class=&quot;acc&quot;&gt;
+    &lt;summary&gt;可以找你合作吗？&lt;span class=&quot;acc-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/summary&gt;
+    &lt;p&gt;可以，发邮件给我……&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { accordion } from &#39;./accordion.js&#39;;
+  accordion(document.querySelectorAll(&#39;details.acc&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 平滑折叠展开（Smooth accordion）的样式，配合 accordion.js。每一项是一个原生的 &lt;details&gt;，加 class=&quot;acc&quot;。
+   改写自 Animation Handbook 的 Accordion Open/Close（MIT License，Copyright (c) 2026 Matin Monshizadeh）。
+   - details 用 display: flow-root（自己成为一个独立的排版块）：里面段落的上下外边距留在 details 里面、不和外面的合并，
+     开着的高度量得准，动完不会跳一下。
+   - 标题右边的小箭头：summary 里放 &lt;span class=&quot;acc-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;，开着时转过来朝上。
+     有脚本时看 is-open（一按就转，关的时候不等收完）；没有脚本时看 [open]。浏览器自带的小三角去掉了。
+   - 时长和缓动写在 --acc-duration、--acc-easing 上，脚本会按参数改成和高度动画一样的。
+   - 开启&quot;减少动态&quot;时：箭头直接换方向，不转。 */
+.acc {
+  --acc-duration: 300ms;
+  --acc-easing: ease-in-out;
+  display: flow-root;
+}
+.acc &gt; summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  cursor: pointer;
+  list-style: none;
+}
+.acc &gt; summary::-webkit-details-marker { display: none; }
+.acc-arrow {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate var(--acc-duration) var(--acc-easing), translate var(--acc-duration) var(--acc-easing);
+}
+.acc:not(.acc-js)[open] .acc-arrow,
+.acc.is-open .acc-arrow {
+  rotate: 225deg;
+  translate: 0 25%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc-arrow { transition: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 平滑折叠展开（Smooth accordion）· 原生 JS，不依赖任何库。用原生的 &lt;details&gt;：没有脚本时照样点得开（浏览器自己开合，只是没有动画），
+// 键盘（回车、空格）、读屏、页面里搜文字时自动展开，都是浏览器自带的；脚本只负责让高度平滑地变。
+// 做法改写自 Animation Handbook 的 Accordion Open/Close（MIT License，Copyright (c) 2026 Matin Monshizadeh）：
+// 量出内容真正的高度、让高度在两个真实值之间走（不用 max-height 设个大数，那样缓动会先花在用不上的那一截上），默认时长和缓动来自它。
+// 本站改成：动的是整个 details 的高度（标题加内容），开的时候先把 open 打开、量出开着的高度，从关着的高度长到它；
+// 关的时候先从开着的高度缩到关着的高度，缩完才把 open 关上（关上以后内容就不显示了，所以要最后关）。
+// items 是一个或一组 &lt;details&gt;（配合 accordion.css：它让 details 自己成为一个独立的排版块，里面段落的上下外边距不会&quot;漏&quot;出去，
+// 高度量得准、动完不跳）。正在开合的时候又点：从此刻的高度掉头，不会先跳回去。
+// 动的那一会儿 details 加 overflow: hidden、box-sizing: border-box（高度按整个框算，details 有 padding、边框也不跳），动完还原成它原来的；
+// 标题上的小箭头由 CSS 按 is-open 转过来（关的时候一按就转回去，不等收完）。标题里放了链接、按钮的，点它们照原样（不开合）。
+// 动的那一会儿里面的内容变高（图片晚加载、改了窗口大小）：这一下可能先被裁住、结尾跳一下，动完不留写死的高度，马上按真实的高度排。
+// 要一次只开一个：别用 details 的 name 属性（浏览器会直接把别的关掉、没有动画），自己在开一个时把别的也调一次 close。
+// 返回 { open(details), close(details), destroy() }。开启&quot;减少动态&quot;时：直接开合，不做高度动画。ignoreReducedMotion 只给演示用。
+/**
+ * @param {HTMLDetailsElement | Iterable&lt;HTMLDetailsElement&gt;} items
+ * @param {{ duration?: number, easing?: string, ignoreReducedMotion?: boolean }} [options]
+ */
+export function accordion(items, {
+  duration = 300,
+  easing = &#39;ease-in-out&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = items instanceof Element ? [items] : [...items];
+  const moving = new WeakMap(); // details → 正在播的高度动画
+  const saved = new WeakMap(); // details → 动之前它自己行内写的 overflow、box-sizing（动完还原）
+  const restore = (el) =&gt; {
+    if (!saved.has(el)) return;
+    [el.style.overflow, el.style.boxSizing] = saved.get(el);
+    saved.delete(el);
+  };
+
+  // 从 from 高度动到 to 高度；播完（或者被掉头取消）以后的收尾由调用的人做。
+  // 量的高度是整个框（包括 padding 和边框），动的时候按 border-box 算：details 有 padding、边框时开头结尾不跳
+  const glide = (el, from, to) =&gt; {
+    moving.get(el)?.cancel();
+    if (!saved.has(el)) saved.set(el, [el.style.overflow, el.style.boxSizing]);
+    el.style.overflow = &#39;hidden&#39;;
+    el.style.boxSizing = &#39;border-box&#39;;
+    const anim = el.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing });
+    moving.set(el, anim);
+    return anim.finished.then(() =&gt; true, () =&gt; false).then((done) =&gt; {
+      if (moving.get(el) === anim) {
+        moving.delete(el);
+        restore(el);
+      }
+      return done;
+    });
+  };
+  // 此刻在画面上的高度（正在动的算上动画）
+  const now = (el) =&gt; el.getBoundingClientRect().height;
+
+  const open = (el) =&gt; {
+    el.classList.add(&#39;is-open&#39;);
+    if (reduce) { el.open = true; return Promise.resolve(true); }
+    const from = now(el);
+    el.open = true;
+    moving.get(el)?.cancel(); // 量开着的高度时不能带着正在播的动画
+    const to = el.offsetHeight;
+    return glide(el, from, to);
+  };
+  const close = (el) =&gt; {
+    el.classList.remove(&#39;is-open&#39;);
+    if (reduce) { el.open = false; return Promise.resolve(true); }
+    const from = now(el);
+    moving.get(el)?.cancel();
+    el.open = false;
+    const to = el.offsetHeight; // 关着的高度：只剩标题
+    el.open = true; // 收的时候内容还要看得见，收完再关
+    return glide(el, from, to).then((done) =&gt; {
+      if (done) el.open = false;
+      return done;
+    });
+  };
+
+  // 点标题（鼠标、手指、回车、空格都会触发 click）：不让浏览器直接开合，改成自己动。
+  // 点的是标题里的链接、按钮、输入框：照原样（浏览器自己也不开合，链接照常打开）
+  const onClick = (e) =&gt; {
+    const el = e.currentTarget.parentElement;
+    const inner = e.target.closest(&#39;a[href], button, input, select, textarea, label&#39;);
+    if (e.defaultPrevented || (inner &amp;&amp; e.currentTarget.contains(inner))) return;
+    e.preventDefault();
+    (el.classList.contains(&#39;is-open&#39;) ? close : open)(el);
+  };
+  // 别的原因开合（页面里搜到了里面的字、脚本直接改 open）：箭头跟上
+  const onToggle = (e) =&gt; {
+    const el = e.currentTarget;
+    if (!moving.has(el)) el.classList.toggle(&#39;is-open&#39;, el.open);
+  };
+  const summaries = list.map((el) =&gt; {
+    // acc-js：箭头改看 is-open；时长、缓动写到 CSS 变量上，箭头和高度一起动
+    el.classList.add(&#39;acc-js&#39;);
+    el.style.setProperty(&#39;--acc-duration&#39;, `${duration}ms`);
+    el.style.setProperty(&#39;--acc-easing&#39;, easing);
+    el.classList.toggle(&#39;is-open&#39;, el.open);
+    const summary = el.querySelector(&#39;:scope &gt; summary&#39;);
+    summary?.addEventListener(&#39;click&#39;, onClick);
+    el.addEventListener(&#39;toggle&#39;, onToggle);
+    return summary;
+  });
+
+  return {
+    open,
+    close,
+    destroy() {
+      list.forEach((el, i) =&gt; {
+        summaries[i]?.removeEventListener(&#39;click&#39;, onClick);
+        el.removeEventListener(&#39;toggle&#39;, onToggle);
+        moving.get(el)?.cancel();
+        moving.delete(el);
+        restore(el);
+        el.style.removeProperty(&#39;--acc-duration&#39;);
+        el.style.removeProperty(&#39;--acc-easing&#39;);
+        el.classList.remove(&#39;is-open&#39;, &#39;acc-js&#39;);
+      });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Accordion Open/Close（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/accordion%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E9%87%8F%E5%87%BA%E7%9C%9F%E5%AE%9E%E9%AB%98%E5%BA%A6%E5%86%8D%E5%8A%A8%EF%BC%8C%E4%B8%8D%E7%94%A8">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/accordion，MIT）：改写自它的做法和默认值（量出真实高度再动，不用</a> max-height；箭头开着时转过来；减少动态时不动；300ms、ease-in-out）；改成原生的 details（没有脚本也能开合、键盘和读屏是浏览器自带的），动整个 details 的高度，收完再关上，正在开合时从此刻的高度掉头，details 用 flow-root 让里面的外边距不漏出去</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

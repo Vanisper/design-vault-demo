@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>原地交叉淡化 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>原地交叉淡化 <span class="card-en">Crossfade</span></h1> <p>换图、换内容时，新的在原地慢慢盖上来，不挪位置</p> </section> <motion-preview data-effect="crossfade" data-title="原地交叉淡化"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播原地交叉淡化" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>500ms</output><input type="range" name="duration" min="200" max="1500" value="500" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/crossfade.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/crossfade/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 图片</span><span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：换图时新旧两张在原地一出一进；图片原地淡入淡出切换；轮播图淡入淡出换图；两张图叠在一起慢慢换</li>
+<li>用在：图片、页面切换（个人网站、作品集、博客）</li>
+<li>触发：点击</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>几张叠在同一个 grid 格子里（高度取最高的那张），当前那张看得见，别的藏起来（visibility: hidden、inert、aria-hidden）；换的时候新的一张放在上面从透明淡入，旧的保持不透明不动，淡完才把旧的藏起来，中间不会两张都半透明、透出底色；淡入没走完又换，先把上一次提交；减少动态时直接换；没有脚本时几张竖着排、都看得见。</p>
+<p>适合：作品集的大图轮播、&quot;前后对比&quot;的两张图、标签页切换内容：位置不动，只换内容，比滑动更安静。两张最好一样大、不透明。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>500ms</td>
+<td>200–1500ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不淡入，直接换成新的一张；事件照发。</li>
+<li>手机上：和桌面一样；手机上图大，时长可以短一点（300ms 左右）。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「原地交叉淡化」（Crossfade）效果：几张叠在同一个 grid 格子里（高度取最高的那张），当前那张看得见，别的藏起来（visibility: hidden、inert、aria-hidden）；换的时候新的一张放在上面从透明淡入，旧的保持不透明不动，淡完才把旧的藏起来，中间不会两张都半透明、透出底色；淡入没走完又换，先把上一次提交；减少动态时直接换；没有脚本时几张竖着排、都看得见。
+参数：时长 500ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/crossfade.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 原地交叉淡化：容器里每个子元素是一张；两张一样大、不透明时最好看。没有脚本时几张竖着排、都看得见 --&gt;
+&lt;div class=&quot;cf-stack&quot; id=&quot;gallery&quot;&gt;
+  &lt;figure&gt;&lt;img src=&quot;sea.jpg&quot; alt=&quot;海边&quot;&gt;&lt;figcaption&gt;海边的周末&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src=&quot;city.jpg&quot; alt=&quot;城市夜景&quot;&gt;&lt;figcaption&gt;城市夜跑&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; id=&quot;next-photo&quot;&gt;下一张&lt;/button&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { crossfade } from &#39;./crossfade.js&#39;;
+  const gallery = crossfade(document.getElementById(&#39;gallery&#39;), { duration: 500 });
+  document.getElementById(&#39;next-photo&#39;).addEventListener(&#39;click&#39;, () =&gt; gallery.next());
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 原地交叉淡化的样式，配合 crossfade.js。脚本装好以后（容器带 data-cf-ready）几张叠在同一个 grid 格子里，高度取最高的那张，不用 position: absolute；
+   没有脚本时几张按正常顺序竖着排，内容都看得见。藏起来、淡入、谁在上面都由脚本写在每张的行内样式上。 */
+[data-cf-ready] {
+  display: grid;
+}
+[data-cf-ready] &gt; * {
+  grid-area: 1 / 1;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 原地交叉淡化（Crossfade）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 crossfade、Animation Handbook 的 crossfade、Motion Lexicon 的 crossfade 的做法（都是 MIT），自己实现，没有复制代码。
+// 用法：crossfade(容器)，容器的每个子元素是一张&quot;幻灯片&quot;（配合 crossfade.css）。返回 { show(index), next(), prev(), index, destroy() }。
+// 装上以后给容器加 data-cf-ready：CSS 把几张叠在同一个 grid 格子里（高度取最高的那张，不用 position: absolute）。
+// 当前那张（开始是第一张，或者带 data-current 的那张）看得见；别的 opacity: 0、visibility: hidden，加 inert 和 aria-hidden（里面的链接、按钮 Tab 不到、读屏读不到）。
+// 切换用的按钮放在容器外面（放在幻灯片里面的话，那张被藏起来时按钮跟着变成 inert，焦点会丢）。
+// 焦点在要藏起来的那张里时，藏起来以后焦点会回到页面开头（浏览器处理 inert 的方式），脚本不替你挪；要自动切换的轮播，记得焦点在里面时先停一停。
+// show(i)：越界或就是当前，什么都不做、返回 false。新的一张变成看得见、加 class=&quot;is-entering&quot;、放在旧的上面（z-index: 1），用 element.animate 从透明淡入；
+// 旧的一直不透明不动（先不淡出：两张都半透明时底色会透出来，中间一下变暗），淡完才把旧的藏起来，新的成为当前，最后在容器上发
+// CustomEvent(&#39;crossfade&#39;, { detail: { from, to } })（下标从 0 起；样式清好、状态还好以后再发）。返回 true。
+// 上一次淡入还没走完又来一次：先把上一次提交（立刻到终点、发事件），再开始新的，不丢。页面上的动画被外部全部取消时也当成走完了，提交。
+// 提交时发的事件里页面又切了一次（回调里调 show、next、prev）：以回调里那一次为准，外面这次什么都不做、返回 false；回调里 destroy() 了也返回 false。
+// 减少动态时没有淡入，提交是同步的，这条规则一样适用：回调里 destroy() 或又切了别的，外面这次返回 false。
+// next()、prev()：循环切换，返回值和 show 一样。选项：duration 毫秒、easing CSS 缓动，和数据里一样。
+// 两张一样大、不透明时最好看（有透明区域的内容，淡入过程中会透出下面那张）。
+// 幻灯片上网站自己写的 transition（比如 opacity、all）不用去掉：脚本改样式（藏起来、放到上面、还原）的那一下会先关掉它们——
+// 写好样式、强制回流、再还原，不然&quot;藏起来&quot;会变成一段慢慢的淡出、还原时会淡入一截。淡入本身用的是 element.animate，别再给幻灯片写 opacity 的动画去和它抢。
+// 开启&quot;减少动态&quot;时不淡，直接换（照样提交、发事件）；ignoreReducedMotion 只给演示强制播放用。
+// 只认容器里的 HTML 元素当幻灯片（SVG 元素、文字节点不算）；装上以后新加进容器的子元素不归它管。
+// 没有脚本时几张按正常顺序竖着排，内容都看得见。destroy()：取消还在播的淡入（不提交、不发事件），拿掉 data-cf-ready，原样恢复每张的 inert、aria-hidden、行内样式、class，
+// 回到没有脚本时的样子；之后 show()、next()、prev() 返回 false、不改页面（index 还是最后一次的下标）；对同一个容器重复调用 crossfade()，先 destroy 旧的。
+
+// 每个容器现在装着的控制对象（对同一个容器重复调用时先拆旧的）
+const prevs = new WeakMap();
+
+export function crossfade(stack, {
+  duration = 500,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(stack)?.destroy();
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const slides = [...stack.children].filter((el) =&gt; el instanceof HTMLElement);
+  // 装之前每张的样子（destroy() 原样还原：行内样式、inert、aria-hidden、class 属性的原文）
+  const saved = slides.map((el) =&gt; ({ el, style: el.getAttribute(&#39;style&#39;), inert: el.hasAttribute(&#39;inert&#39;), hidden: el.getAttribute(&#39;aria-hidden&#39;), cls: el.getAttribute(&#39;class&#39;) }));
+  const hadReady = stack.hasAttribute(&#39;data-cf-ready&#39;);
+  let current = Math.max(0, slides.findIndex((el) =&gt; el.hasAttribute(&#39;data-current&#39;)));
+  let running = null; // 正在淡入的那一次：{ from, to, animation }
+  let dead = false;
+
+  // 改幻灯片样式的那一下先关掉它们身上的过渡：write() 里写样式，写完强制回流让它们在没有过渡的情况下先落定，再还原每张原来的行内 transition
+  const quiet = (write) =&gt; {
+    const held = slides.map((el) =&gt; [el.style.getPropertyValue(&#39;transition&#39;), el.style.getPropertyPriority(&#39;transition&#39;)]);
+    slides.forEach((el) =&gt; el.style.setProperty(&#39;transition&#39;, &#39;none&#39;, &#39;important&#39;));
+    write();
+    if (dead) return; // write() 里的步骤可能同步触发页面的回调，里面 destroy() 了：页面已经原样还原，不再回流、不再写回过渡
+    void stack.offsetHeight;
+    slides.forEach((el, k) =&gt; {
+      if (held[k][0]) el.style.setProperty(&#39;transition&#39;, held[k][0], held[k][1]);
+      else el.style.removeProperty(&#39;transition&#39;);
+    });
+  };
+  const conceal = (el) =&gt; {
+    el.style.opacity = &#39;0&#39;;
+    el.style.visibility = &#39;hidden&#39;;
+    el.style.zIndex = &#39;&#39;;
+    el.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    // inert 放在最后一步：加 inert 会让里面的焦点掉出去，有的浏览器同步触发页面的 blur 回调，里面可能 destroy()——
+    // 到这一步以后这个函数就不再改页面了
+    el.setAttribute(&#39;inert&#39;, &#39;&#39;);
+  };
+  const reveal = (el) =&gt; {
+    el.style.visibility = &#39;&#39;;
+    el.removeAttribute(&#39;inert&#39;);
+    el.removeAttribute(&#39;aria-hidden&#39;);
+  };
+  quiet(() =&gt; {
+    stack.setAttribute(&#39;data-cf-ready&#39;, &#39;&#39;);
+    slides.forEach((el, i) =&gt; {
+      if (i === current) { reveal(el); el.style.opacity = &#39;1&#39;; } else conceal(el);
+    });
+  });
+
+  // 提交：旧的藏起来，新的成为当前（先写好不透明，再取消淡入动画、释放 forwards），最后发事件
+  const commit = () =&gt; {
+    if (!running) return;
+    const { from, to, animation } = running;
+    running = null;
+    const entering = slides[to];
+    quiet(() =&gt; {
+      entering.style.opacity = &#39;1&#39;;
+      entering.style.zIndex = &#39;&#39;;
+      entering.classList.remove(&#39;is-entering&#39;);
+      animation?.cancel();
+      // 最后才藏旧的：加 inert 会让里面的焦点掉出去，有的浏览器同步触发页面的 blur 回调，里面可能 destroy()
+      conceal(slides[from]);
+    });
+    if (dead) return; // 销毁了：不再发事件（destroy() 已经把页面还原成没有脚本的样子）
+    current = to;
+    stack.dispatchEvent(new CustomEvent(&#39;crossfade&#39;, { detail: { from, to } }));
+  };
+  // 先把还没走完的那一次提交；提交时的事件回调里 destroy() 了、或者又开始了新的一次，返回 false（外面这次不做了）
+  const settle = () =&gt; {
+    if (running) commit();
+    return !dead &amp;&amp; !running;
+  };
+
+  const start = (i) =&gt; {
+    if (!Number.isInteger(i) || i &lt; 0 || i &gt;= slides.length || i === current) return false;
+    const entering = slides[i];
+    // 先建淡入动画再改页面：建动画出错时（浏览器不支持、脚本出错）页面一点没动，还停在当前那张
+    const animation = reduce ? null : entering.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing, fill: &#39;forwards&#39; });
+    quiet(() =&gt; {
+      reveal(entering);
+      entering.style.opacity = &#39;0&#39;;
+      entering.style.zIndex = &#39;1&#39;;
+      entering.classList.add(&#39;is-entering&#39;);
+    });
+    running = { from: current, to: i, animation };
+    if (!animation) {
+      commit();
+      // 提交是同步的，事件回调里可能已经 destroy() 了、或者又切到了别的一张：那样这一次就不算数
+      return !dead &amp;&amp; current === i;
+    }
+    // 走完、或者被外部取消（页面暂停时全部动画被取消）：都提交（提交、destroy() 先把 running 换掉，不会提交两次）
+    const done = () =&gt; { if (running &amp;&amp; running.animation === animation) commit(); };
+    animation.finished.then(done, done);
+    return true;
+  };
+
+  const ctl = {
+    get index() { return current; },
+    show(i) { return settle() &amp;&amp; start(i); },
+    next() { return settle() &amp;&amp; start((current + 1) % slides.length); },
+    prev() { return settle() &amp;&amp; start((current - 1 + slides.length) % slides.length); },
+    destroy() {
+      if (dead) return;
+      dead = true;
+      const animation = running?.animation;
+      running = null;
+      animation?.cancel();
+      if (!hadReady) stack.removeAttribute(&#39;data-cf-ready&#39;);
+      const put = (el, name, value) =&gt; { if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); };
+      // 还原也先关过渡（理由同 quiet）：先换成&quot;原来的样式 + transition: none !important&quot;，强制回流，再换回原样
+      for (const { el, style, inert, hidden, cls } of saved) {
+        el.setAttribute(&#39;style&#39;, `${style ?? &#39;&#39;};transition: none !important`);
+        el.toggleAttribute(&#39;inert&#39;, inert);
+        put(el, &#39;aria-hidden&#39;, hidden);
+        put(el, &#39;class&#39;, cls);
+      }
+      void stack.offsetHeight;
+      for (const { el, style } of saved) put(el, &#39;style&#39;, style);
+      if (prevs.get(stack) === ctl) prevs.delete(stack);
+    },
+  };
+  prevs.set(stack, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit crossfade、Animation Handbook crossfade、Motion Lexicon crossfade 的做法（新旧内容在原地一出一进），自己实现，没有复制代码；叠在 grid 格子里、新的在上面淡入而旧的不动、淡完才藏旧的、淡入中途再换先提交、藏起来的加 inert 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数字滚轮切换 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>数字滚轮切换 <span class="card-en">Number roll</span></h1> <p>数字变化时，每个数位在定高裁切窗口里纵向平滑滚动到新值，并带轻微错峰节奏</p> </section> <motion-preview data-effect="number-flow" data-title="数字滚轮切换"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播数字滚轮切换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚动时长</span><output>600ms</output><input type="range" name="duration" min="150" max="1000" value="600" step="1" aria-label="滚动时长" data-unit="ms"></label><label><span>相邻位间隔</span><output>100ms</output><input type="range" name="stagger" min="0" max="240" value="100" step="1" aria-label="相邻位间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/number-flow.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/number-flow/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：价格月付年付数字滚动；NumberFlow 数字翻滚；余额变化滚轮动画；数字上下滚动切换</li>
+<li>用在：正文、卡片列表（工具和应用、SaaS 官网）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、高级</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>为每个数位建一个 overflow: hidden 的定高裁切槽 .nf-slot，内部滚轮 .nf-reel 在切换时通过伪元素承载旧值、主体承载新值，高度设为两倍槽高；切换瞬间把 translateY 从 0% 过渡到 -50%，按数位索引乘以 stagger 错峰落位，并配合等宽数字（tabular-nums）防止宽度抖动；减少动态下直接替换数字，不做滚动过渡。</p>
+<p>适合：SaaS 定价页月付/年付切换、App 账户余额刷新、点赞或购物车数量变化。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>滚动时长</td>
+<td>600ms</td>
+<td>150–1000ms</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td>相邻位间隔</td>
+<td>100ms</td>
+<td>0–240ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：数位直接更新为新数字，不做纵向滚动与错峰过渡。</li>
+<li>手机上：必须开启 font-variant-numeric: tabular-nums 保证每位数字等宽，避免金额切换时左右跳动。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「数字滚轮切换」（Number roll）效果：为每个数位建一个 overflow: hidden 的定高裁切槽 .nf-slot，内部滚轮 .nf-reel 在切换时通过伪元素承载旧值、主体承载新值，高度设为两倍槽高；切换瞬间把 translateY 从 0% 过渡到 -50%，按数位索引乘以 stagger 错峰落位，并配合等宽数字（tabular-nums）防止宽度抖动；减少动态下直接替换数字，不做滚动过渡。
+参数：滚动时长 600ms，相邻位间隔 100ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/number-flow.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;nf-value&quot; data-nf aria-label=&quot;128&quot;&gt;
+  &lt;span class=&quot;nf-slot&quot;&gt;&lt;span class=&quot;nf-reel&quot;&gt;1&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;nf-slot&quot;&gt;&lt;span class=&quot;nf-reel&quot;&gt;2&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;nf-slot&quot;&gt;&lt;span class=&quot;nf-reel&quot;&gt;8&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { numberFlow } from &#39;./number-flow.js&#39;;
+  const ctl = numberFlow(document.querySelector(&#39;[data-nf]&#39;));
+  ctl?.prepare(&#39;128&#39;, &#39;256&#39;);
+  requestAnimationFrame(() =&gt; ctl?.settle());
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 数字滚轮切换（Number roll）的样式，配合 number-flow.js。
+   参数变量 --nf-duration、--nf-stagger、--nf-easing 由脚本写在 .nf-value 上，
+   默认值写在子元素 var() 第二项，不要写在 .nf-value 自身上。 */
+.nf-value {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--nf-ink, #141519);
+}
+
+.nf-slot {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.nf-reel {
+  display: grid;
+  height: 1.2em;
+  transform: translateY(0);
+}
+
+.nf-reel.is-rolling {
+  height: 2.4em;
+  grid-template-rows: 1.2em 1.2em;
+  transform: translateY(0);
+  transition-property: transform;
+  transition-duration: var(--nf-duration, 600ms);
+  transition-timing-function: var(--nf-easing, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: calc(var(--nf-index, 0) * var(--nf-stagger, 100ms));
+}
+
+.nf-reel.is-rolling::before {
+  content: attr(data-prev);
+  display: grid;
+  place-items: center;
+  height: 1.2em;
+}
+
+.nf-reel.is-rolling.is-settled {
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-value:not(.nf-force) .nf-reel.is-rolling {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 数字滚轮切换（Number roll）：挂载到 .nf-value 上。
+export function numberFlow(root, { duration = 600, stagger = 100, easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+  root.style.setProperty(&#39;--nf-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--nf-stagger&#39;, `${stagger}ms`);
+  root.style.setProperty(&#39;--nf-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;nf-force&#39;);
+  else root.classList.remove(&#39;nf-force&#39;);
+
+  const reels = [...root.querySelectorAll(&#39;.nf-reel&#39;)];
+
+  const prepare = (fromStr, toStr) =&gt; {
+    const a = String(fromStr).padStart(reels.length, &#39;0&#39;);
+    const b = String(toStr).padStart(reels.length, &#39;0&#39;);
+    reels.forEach((reel, i) =&gt; {
+      reel.style.setProperty(&#39;--nf-index&#39;, String(i));
+      reel.dataset.prev = a[i] ?? &#39;0&#39;;
+      reel.textContent = b[i] ?? &#39;0&#39;;
+      reel.classList.add(&#39;is-rolling&#39;);
+      reel.classList.remove(&#39;is-settled&#39;);
+    });
+  };
+
+  const settle = () =&gt; {
+    reels.forEach((reel) =&gt; reel.classList.add(&#39;is-settled&#39;));
+  };
+
+  const resetTo = (str) =&gt; {
+    const s = String(str).padStart(reels.length, &#39;0&#39;);
+    reels.forEach((reel, i) =&gt; {
+      reel.classList.remove(&#39;is-rolling&#39;, &#39;is-settled&#39;);
+      delete reel.dataset.prev;
+      reel.textContent = s[i] ?? &#39;0&#39;;
+    });
+  };
+
+  return {
+    prepare,
+    settle,
+    resetTo,
+    destroy() {},
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按数位滚轮过渡通用做法自己编写，没有复制第三方代码；默认 600ms 时长与 100ms 间隔由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

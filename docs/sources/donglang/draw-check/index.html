@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>勾线绘入 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>勾线绘入 <span class="card-en">Drawn checkbox mark</span></h1> <p>勾上复选框时，那道勾像用笔画出来的一样从起笔绘到收笔；取消时原路收回去</p> </section> <motion-preview data-effect="draw-check" data-title="勾线绘入"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播勾线绘入" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>画一笔和收回去的时长</span><output>260ms</output><input type="range" name="duration" min="100" max="800" value="260" step="1" aria-label="画一笔和收回去的时长" data-unit="ms"></label><label><span>勾线多粗</span><output>3px</output><input type="range" name="strokeWidth" min="1.5" max="5" value="3" step="0.01" aria-label="勾线多粗" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/draw-check.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/draw-check/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 按钮</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 俏皮</span>  </div> <article class="prose">
+<ul>
+<li>俗称：勾选复选框时那道勾画出来；打勾的痕迹像手写一样绘出；复选框勾号描边动画；取消勾选时勾线原路收回</li>
+<li>用在：按钮、卡片列表（工具和应用、品牌官网、个人网站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、俏皮</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>复选框还是原生 input（空格、表单、读屏都不变），视觉上换成一条 SVG 勾：pathLength 设为 1、stroke-dasharray 为 1，勾上时 stroke-dashoffset 用过渡从 1 拨到 0，线就从起笔一路绘到收笔，取消时同一段过渡反过来收回（不是淡出）；勾是 aria-hidden 加 inert 的装饰，状态由原生复选框自己报；脚本把状态同步到 data-checked 上、发 drawcheck 事件、表单 reset 之后补一次同步；脚本出错或没执行时，勾上的就是画好的样子。</p>
+<p>适合：待办勾完、同意条款、多选筛选：勾本身就是一个动效，比&quot;啪&quot;地出现一个方块更有&quot;记下了&quot;的确认感；一页里别到处用，留给真正要确认的那几处。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>画一笔和收回去的时长</td>
+<td>260ms</td>
+<td>100–800ms</td>
+</tr>
+<tr>
+<td><code>strokeWidth</code></td>
+<td>勾线多粗</td>
+<td>3px</td>
+<td>1.5–5px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：勾直接出现、直接消失，不画过程；复选框的状态、读屏和表单都一样。</li>
+<li>手机上：整行 label 都能点，可点区域至少 44px 高；勾线别细过 2px，小屏幕上才看得清。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「勾线绘入」（Drawn checkbox mark）效果：复选框还是原生 input（空格、表单、读屏都不变），视觉上换成一条 SVG 勾：pathLength 设为 1、stroke-dasharray 为 1，勾上时 stroke-dashoffset 用过渡从 1 拨到 0，线就从起笔一路绘到收笔，取消时同一段过渡反过来收回（不是淡出）；勾是 aria-hidden 加 inert 的装饰，状态由原生复选框自己报；脚本把状态同步到 data-checked 上、发 drawcheck 事件、表单 reset 之后补一次同步；脚本出错或没执行时，勾上的就是画好的样子。
+参数：画一笔和收回去的时长 260ms，勾线多粗 3px，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/draw-check.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 勾线绘入：一个复选框 = label.dc 里先放原生 &lt;input type=&quot;checkbox&quot; class=&quot;dc-input&quot;&gt;，再放装饰用的方框（里面那条勾 pathLength=&quot;1&quot;），最后是文字。
+     方框标了 aria-hidden 和 inert：勾只是装饰，状态由原生复选框自己报；点在方框上等于点 label。 --&gt;
+&lt;fieldset class=&quot;dc-list&quot; id=&quot;notify&quot;&gt;
+  &lt;label class=&quot;dc&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; class=&quot;dc-input&quot; name=&quot;reply&quot; checked&gt;
+    &lt;span class=&quot;dc-box&quot; aria-hidden=&quot;true&quot; inert&gt;
+      &lt;svg class=&quot;dc-svg&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;dc-mark&quot; d=&quot;M5 12.5 10 17.5 19 6.5&quot; pathLength=&quot;1&quot;/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;dc-text&quot;&gt;有人回复我&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;dc&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; class=&quot;dc-input&quot; name=&quot;mention&quot;&gt;
+    &lt;span class=&quot;dc-box&quot; aria-hidden=&quot;true&quot; inert&gt;
+      &lt;svg class=&quot;dc-svg&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;dc-mark&quot; d=&quot;M5 12.5 10 17.5 19 6.5&quot; pathLength=&quot;1&quot;/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;dc-text&quot;&gt;有人 @ 我&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { drawCheck } from &#39;./draw-check.js&#39;;
+  const list = document.getElementById(&#39;notify&#39;);
+  const ctl = drawCheck(list, { duration: 260, strokeWidth: 3, easing: &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39; });
+  // 勾选状态变了（点、按空格、用代码切换）会发事件，发的时候 data-checked 已经是新的
+  list.addEventListener(&#39;drawcheck&#39;, (e) =&gt; console.log(`${e.detail.input.name}：${e.detail.checked ? &#39;勾上&#39; : &#39;取消&#39;}`));
+  // 用代码切换：ctl.setChecked(某个复选框, true) 画上去，加 { animate: false } 直接到位
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 勾线绘入（Drawn checkbox mark）的样式，配合 draw-check.js。
+   一个复选框：label.dc 里先放原生 &lt;input type=&quot;checkbox&quot; class=&quot;dc-input&quot;&gt;，再放 .dc-box（里面是一条 SVG 勾 .dc-mark），最后是文字。
+   原生复选框还在原位、只是看不见（opacity: 0）：键盘能到、读屏能念、表单能提交；视觉交给 .dc-box。
+   勾是一条 pathLength=&quot;1&quot; 的线（stroke-dasharray: 1）：勾上时 stroke-dashoffset 用过渡从 1 拨到 0，线从起笔绘到收笔；
+   取消时同一段过渡反过来收回。底色、边框一起换。没有脚本时勾上的就是画好的样子。
+   .dc-box 标了 aria-hidden 和 inert：它只是装饰，不挡点击（点在框上等于点 label）。
+   --dc-duration 画一笔和收回去的时长、--dc-stroke-width 勾线多粗、--dc-easing 缓动（脚本按参数写在容器上）；
+   --dc-size 方框多大、--dc-box 底色、--dc-line 边框、--dc-on 勾上后的底色和边框、--dc-mark 勾的颜色、--dc-ink 文字的颜色。
+   这些变量的默认值写在用到它的地方（var() 的第二项，和 effect.ts 里的参数默认值一致）；要换就在容器或它外面任意一层上写，
+   会一层层传下来。**别把默认值写在 .dc 自己身上**：元素自己写的值盖得住容器上传下来的，脚本写在容器上的参数就到不了方框和勾
+   （默认值也不写在 :root 上：这段样式放进带作用域的样式或 Shadow DOM 里照样能用）。
+   开启&quot;减少动态&quot;时：勾直接出现、直接消失，不画过程（脚本的 ignoreReducedMotion 选项会给容器加 dc-force，有它就不关）。 */
+.dc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px; /* 整行都好点（手机上也是） */
+  color: var(--dc-ink, #1a1a1a);
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dc-input {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--dc-size, 22px);
+  height: var(--dc-size, 22px);
+  margin: calc(var(--dc-size, 22px) / -2) 0 0;
+  opacity: 0;
+}
+/* 底色、边框一起换（分开写 transition-…：时长和缓动各写一次，默认值才不用跟着重复） */
+.dc-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--dc-size, 22px);
+  height: var(--dc-size, 22px);
+  border: 2px solid var(--dc-line, rgb(0 0 0 / 0.32));
+  border-radius: 6px;
+  background: var(--dc-box, #fff);
+  transition-property: background-color, border-color;
+  transition-duration: var(--dc-duration, 260ms);
+  transition-timing-function: var(--dc-easing, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.dc-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dc-mark {
+  fill: none;
+  stroke: var(--dc-mark, #fff);
+  stroke-width: var(--dc-stroke-width, 3px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition-property: stroke-dashoffset;
+  transition-duration: var(--dc-duration, 260ms);
+  transition-timing-function: var(--dc-easing, cubic-bezier(0.4, 0, 0.2, 1));
+}
+/* 勾上：那道勾从起笔绘到收笔 */
+.dc-input:checked + .dc-box { background: var(--dc-on, #1a1a1a); border-color: var(--dc-on, #1a1a1a); }
+.dc-input:checked + .dc-box .dc-mark { stroke-dashoffset: 0; }
+/* 半选（indeterminate）：底色一样换，勾只画起笔那一段 */
+.dc-input:indeterminate + .dc-box { background: var(--dc-on, #1a1a1a); border-color: var(--dc-on, #1a1a1a); }
+.dc-input:indeterminate + .dc-box .dc-mark { stroke-dashoffset: 0.6; }
+.dc-input:focus-visible + .dc-box { outline: 3px solid var(--dc-line, rgb(0 0 0 / 0.32)); outline-offset: 3px; }
+/* 开启&quot;减少动态&quot;时：勾直接出现、直接消失，不画过程。脚本的 ignoreReducedMotion 选项（演示强制播放）会给容器加 dc-force，
+   有它就不关（容器不一定是 .dc，所以这条按&quot;有没有 dc-force 的后代&quot;写）：把上面关掉的过渡按参数写回来 */
+@media (prefers-reduced-motion: reduce) {
+  :where(.dc) .dc-mark,
+  :where(.dc) .dc-box { transition: none; }
+  .dc-force .dc-mark { transition-property: stroke-dashoffset; }
+  .dc-force .dc-box { transition-property: background-color, border-color; }
+  .dc-force .dc-mark,
+  .dc-force .dc-box {
+    transition-duration: var(--dc-duration, 260ms);
+    transition-timing-function: var(--dc-easing, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 勾线绘入（Drawn checkbox mark）· 原生 JS，不依赖任何库。
+// 用法：一个复选框写成
+//   &lt;label class=&quot;dc&quot;&gt;
+//     &lt;input type=&quot;checkbox&quot; class=&quot;dc-input&quot;&gt;
+//     &lt;span class=&quot;dc-box&quot; aria-hidden=&quot;true&quot; inert&gt;&lt;svg class=&quot;dc-svg&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;
+//       &lt;path class=&quot;dc-mark&quot; d=&quot;M5 12.5 10 17.5 19 6.5&quot; pathLength=&quot;1&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+//     &lt;span class=&quot;dc-text&quot;&gt;同意服务条款&lt;/span&gt;
+//   &lt;/label&gt;
+// 把这样几个放在一个容器里（一般是 &lt;fieldset&gt; 或一个列表），调 drawCheck(容器)，配合 draw-check.css。
+// 勾的画法在 CSS 里：pathLength=&quot;1&quot; 加 stroke-dasharray: 1，勾上时 stroke-dashoffset 用过渡从 1 拨到 0——线从起笔一路绘到收笔；
+// 取消勾选时同一段过渡反过来收回（不是淡出）。复选框还是原生 input：键盘空格能勾、表单能提交、读屏念得出&quot;已勾选&quot;，
+// 画出来的勾只是装饰（aria-hidden + inert，不挡点击：点在框上等于点 label）。没有脚本时勾上的就是画好的样子。
+// 脚本做的事（CSS 管不了的那几样）：
+// - 把参数（duration、strokeWidth、easing）写进容器的 CSS 变量，画勾、收勾、底色都按它来；
+// - 给没有 pathLength 的 .dc-mark 补上 pathLength=&quot;1&quot;（dasharray 的写法靠它把不同长度的路径归一）；
+// - 把状态同步到 label 的 data-checked（半选是 data-mixed）上，页面别的样式（整行高亮、按钮变可用）能跟着走；
+// - 勾选状态变了在复选框上发 drawcheck 事件（detail.checked、detail.input，会冒泡），发的时候 data-checked 已经是新的；
+// - 表单 reset 不发 change 事件：监听 reset，下一轮再同步一次；
+// - 提供 setChecked(复选框, 勾不勾, { animate })、toggle(复选框, { animate })：用代码切换，animate 为 false 时勾直接到位
+//   （不画过程——从服务器拿到默认值时用）。它和直接改 .checked 一样不发 change 事件，只发 drawcheck。
+// 选项：duration（画一笔、收回去的时长，ms）、strokeWidth（勾线多粗，px）、easing（缓动）；
+// 开启&quot;减少动态&quot;时：勾直接出现、直接消失，不画过程。ignoreReducedMotion 只给演示强制播放用（给容器加上 dc-force）。
+// 支持的布局：容器里若干 .dc，每个 .dc 里一个 .dc-input（复选框）加一个 .dc-box（里面 .dc-mark 是那条勾）；
+// 容器里找不到这样的复选框时返回 null。返回 { setChecked, toggle, sync, destroy() }：destroy 摘掉监听、清掉定时器和
+// 加上的属性，之后 setChecked() 不做事。对同一个容器重复调用，先 destroy 旧的（不会重复监听）。
+
+const prevs = new WeakMap();
+
+export function drawCheck(root, {
+  duration = 260,
+  strokeWidth = 3,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(root)?.destroy();
+  if (!(root instanceof Element)) return null;
+  const items = [...root.querySelectorAll(&#39;.dc&#39;)].flatMap((box) =&gt; {
+    const input = box.querySelector(&#39;.dc-input&#39;);
+    return input instanceof HTMLInputElement
+      ? [{ box, input, deco: box.querySelector(&#39;.dc-box&#39;), mark: box.querySelector(&#39;.dc-mark&#39;) }]
+      : [];
+  });
+  if (!items.length) return null;
+  const style = root.getAttribute(&#39;style&#39;);
+  const marks = items.map((f) =&gt; [f.box.getAttribute(&#39;data-checked&#39;), f.box.getAttribute(&#39;data-mixed&#39;)]);
+  root.style.setProperty(&#39;--dc-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--dc-stroke-width&#39;, `${strokeWidth}px`);
+  root.style.setProperty(&#39;--dc-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;dc-force&#39;);
+  for (const f of items) {
+    if (f.mark &amp;&amp; !f.mark.getAttribute(&#39;pathLength&#39;)) f.mark.setAttribute(&#39;pathLength&#39;, &#39;1&#39;);
+  }
+
+  let dead = false;
+  let timer = 0;
+  const sync = (input) =&gt; {
+    for (const f of items) {
+      if (input &amp;&amp; f.input !== input) continue;
+      f.box.setAttribute(&#39;data-checked&#39;, String(f.input.checked));
+      f.box.setAttribute(&#39;data-mixed&#39;, String(f.input.indeterminate));
+    }
+  };
+  items.forEach((f) =&gt; sync(f.input));
+
+  const setChecked = (input, value, { animate = true } = {}) =&gt; {
+    const f = items.find((x) =&gt; x.input === input);
+    if (dead || !f) return false;
+    const next = Boolean(value);
+    if (next === f.input.checked) { sync(f.input); return true; }
+    // 不画过程：先把这条勾和方框底色的过渡关掉、改状态、强制回流，再把过渡放回来
+    const layers = [f.mark, f.deco].filter(Boolean);
+    if (!animate) layers.forEach((el) =&gt; { el.style.transition = &#39;none&#39;; });
+    f.input.checked = next;
+    sync(f.input);
+    if (!animate) {
+      if (f.mark) void f.mark.getBoundingClientRect();
+      layers.forEach((el) =&gt; { el.style.transition = &#39;&#39;; });
+    }
+    f.input.dispatchEvent(new CustomEvent(&#39;drawcheck&#39;, { detail: { checked: next, input: f.input }, bubbles: true }));
+    return true;
+  };
+  const toggle = (input, options) =&gt; setChecked(input, !input.checked, options);
+
+  // 真人在页面上勾（点 label、按空格）：change 之后状态已经是新的，同步并发事件
+  const onChange = (e) =&gt; {
+    const f = items.find((x) =&gt; x.input === e.target);
+    if (!f) return;
+    sync(f.input);
+    f.input.dispatchEvent(new CustomEvent(&#39;drawcheck&#39;, { detail: { checked: f.input.checked, input: f.input }, bubbles: true }));
+  };
+  // 表单 reset：复选框清掉了但不发 change，下一轮再同步一次
+  const form = root.closest(&#39;form&#39;) ?? root.querySelector(&#39;form&#39;);
+  const onReset = () =&gt; {
+    clearTimeout(timer);
+    timer = setTimeout(() =&gt; { if (!dead) sync(); }, 0);
+  };
+  root.addEventListener(&#39;change&#39;, onChange);
+  if (form) form.addEventListener(&#39;reset&#39;, onReset);
+
+  const ctl = {
+    setChecked,
+    toggle,
+    sync: () =&gt; sync(),
+    destroy() {
+      if (dead) return;
+      dead = true;
+      clearTimeout(timer);
+      root.removeEventListener(&#39;change&#39;, onChange);
+      form?.removeEventListener(&#39;reset&#39;, onReset);
+      root.classList.remove(&#39;dc-force&#39;);
+      items.forEach((f, k) =&gt; {
+        for (const el of [f.mark, f.deco]) if (el) el.style.transition = &#39;&#39;;
+        if (marks[k][0] === null) f.box.removeAttribute(&#39;data-checked&#39;);
+        else f.box.setAttribute(&#39;data-checked&#39;, marks[k][0]);
+        if (marks[k][1] === null) f.box.removeAttribute(&#39;data-mixed&#39;);
+        else f.box.setAttribute(&#39;data-mixed&#39;, marks[k][1]);
+      });
+      root.style.removeProperty(&#39;--dc-duration&#39;);
+      root.style.removeProperty(&#39;--dc-stroke-width&#39;);
+      root.style.removeProperty(&#39;--dc-easing&#39;);
+      // 原来没有 style 属性就拿掉它（先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute 会补回一个空的 style=&quot;&quot;）
+      if (style === null) { void root.getAttribute(&#39;style&#39;); root.removeAttribute(&#39;style&#39;); }
+      else root.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(root) === ctl) prevs.delete(root);
+    },
+  };
+  prevs.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Animation Handbook svg-checkbox、StyleKit hand-drawn-annotation（都是 MIT）的做法，自己实现，没有复制代码；pathLength 归一加 dashoffset 过渡、取消时原路收回、原生复选框配 inert 的装饰层、260ms 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

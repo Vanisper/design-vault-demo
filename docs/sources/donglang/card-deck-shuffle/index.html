@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>叠牌抽换 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>叠牌抽换 <span class="card-en">Stacked card shuffle</span></h1> <p>点击或触发切牌时，最前面的卡片横向滑出淡隐，后面叠放的卡片顺势放大前移补位</p> </section> <motion-preview data-effect="card-deck-shuffle" data-title="叠牌抽换"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播叠牌抽换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>抽换时长</span><output>560ms</output><input type="range" name="duration" min="180" max="900" value="560" step="1" aria-label="抽换时长" data-unit="ms"></label><label><span>滑出距离</span><output>110px</output><input type="range" name="offset" min="60" max="200" value="110" step="1" aria-label="滑出距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/card-deck-shuffle.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/card-deck-shuffle/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 俏皮</span>  </div> <article class="prose">
+<ul>
+<li>俗称：叠放卡片抽走切换；扑克牌式卡片轮换；卡片堆叠甩牌切换；点击切牌动效</li>
+<li>用在：卡片列表（工具和应用、SaaS 官网、个人网站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、俏皮</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>三张卡片绝对定位叠在同一个舞台里，后两张通过微小的 translateY 和 scale 露出层级边缘；点击切牌时顶层卡片按 offset 向右平移并把透明度降到 0，中层卡片同步把 scale 从 0.94 推到 1、translateY 归零顶上；动画结束后或减少动态下直接轮换层级，不阻塞连续点击。</p>
+<p>适合：SaaS 产品亮点展示、精选语录轮换、App 新手引导卡或每日推荐卡片堆。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>抽换时长</td>
+<td>560ms</td>
+<td>180–900ms</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>滑出距离</td>
+<td>110px</td>
+<td>60–200px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：直接切换顶层与下层卡片位置，不做横向滑出和缩放过渡。</li>
+<li>手机上：移动端可配合横向滑动手势触发切牌，卡片左右留足边距防止贴边裁切。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「叠牌抽换」（Stacked card shuffle）效果：三张卡片绝对定位叠在同一个舞台里，后两张通过微小的 translateY 和 scale 露出层级边缘；点击切牌时顶层卡片按 offset 向右平移并把透明度降到 0，中层卡片同步把 scale 从 0.94 推到 1、translateY 归零顶上；动画结束后或减少动态下直接轮换层级，不阻塞连续点击。
+参数：抽换时长 560ms，滑出距离 110px，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/card-deck-shuffle.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;deck-stage&quot; data-deck style=&quot;width: 240px; height: 150px;&quot;&gt;
+  &lt;div class=&quot;deck-card deck-back&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;deck-card deck-mid&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;button class=&quot;deck-card deck-top&quot; type=&quot;button&quot;&gt;
+    &lt;strong&gt;01 · 实时预览&lt;/strong&gt;
+    &lt;span&gt;点击抽走看下一张&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { cardDeckShuffle } from &#39;./card-deck-shuffle.js&#39;;
+  cardDeckShuffle(document.querySelector(&#39;[data-deck]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 叠牌抽换（Stacked card shuffle）的样式，配合 card-deck-shuffle.js。
+   参数变量 --cds-duration、--cds-offset、--cds-easing 由脚本写在 .deck-stage 上，
+   默认值写在子元素 var() 第二项，不要写在 .deck-stage 自身上。 */
+.deck-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 1.5px solid var(--cds-line, rgb(0 0 0 / 0.14));
+  background: var(--cds-bg, #fff);
+  box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.35);
+  transition-property: transform, opacity;
+  transition-duration: var(--cds-duration, 560ms);
+  transition-timing-function: var(--cds-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.deck-back {
+  z-index: 1;
+  transform: translateY(14px) scale(0.88);
+  opacity: 0.72;
+}
+
+.deck-mid {
+  z-index: 2;
+  transform: translateY(7px) scale(0.94);
+  opacity: 0.9;
+}
+
+.deck-top {
+  z-index: 3;
+  display: grid;
+  align-content: space-between;
+  padding: 16px 18px;
+  transform: translateX(0);
+  opacity: 1;
+  cursor: pointer;
+}
+
+.deck-stage.is-shuffling .deck-top {
+  transform: translateX(var(--cds-offset, 110px));
+  opacity: 0;
+}
+
+.deck-stage.is-shuffling .deck-mid {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.deck-stage.is-shuffling .deck-back {
+  transform: translateY(7px) scale(0.94);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-stage:not(.cds-force) .deck-card {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 叠牌抽换（Stacked card shuffle）：挂载到 .deck-stage 上。
+export function cardDeckShuffle(root, { duration = 560, offset = 110, easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+  root.style.setProperty(&#39;--cds-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--cds-offset&#39;, `${offset}px`);
+  root.style.setProperty(&#39;--cds-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;cds-force&#39;);
+  else root.classList.remove(&#39;cds-force&#39;);
+
+  const setShuffling = (active) =&gt; {
+    root.classList.toggle(&#39;is-shuffling&#39;, Boolean(active));
+  };
+
+  const toggle = () =&gt; setShuffling(!root.classList.contains(&#39;is-shuffling&#39;));
+  const onClick = () =&gt; toggle();
+  root.addEventListener(&#39;click&#39;, onClick);
+
+  return {
+    setShuffling,
+    toggle,
+    destroy() {
+      root.removeEventListener(&#39;click&#39;, onClick);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按叠放卡片切牌通用做法自己编写，没有复制第三方代码；默认 560ms 时长与 110px 位移由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

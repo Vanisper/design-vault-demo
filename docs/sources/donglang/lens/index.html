@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>放大镜 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>放大镜 <span class="card-en">Magnifier lens</span></h1> <p>鼠标移到图上（手机上按住），出现一个圆形放大镜看细节</p> </section> <motion-preview data-effect="lens" data-title="放大镜"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播放大镜" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>放大倍数</span><output>2.5倍</output><input type="range" name="zoom" min="1.2" max="4" value="2.5" step="0.01" aria-label="放大倍数" data-unit="倍"></label><label><span>镜片直径</span><output>100px</output><input type="range" name="size" min="60" max="240" value="100" step="1" aria-label="镜片直径" data-unit="px"></label><label><span>出现时的起始大小</span><output>58%</output><input type="range" name="from" min="30" max="100" value="58" step="1" aria-label="出现时的起始大小" data-unit="%"></label><label><span>出现时长</span><output>300ms</output><input type="range" name="duration" min="0" max="600" value="300" step="1" aria-label="出现时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="ease-out">默认 · ease-out</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/lens.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/lens/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：鼠标移到图上出现一个圆形放大镜；图片局部放大跟着鼠标走；鼠标停在图上放大看细节</li>
+<li>用在：图片（作品集、电商、博物馆和展览）</li>
+<li>触发：悬停</li>
+<li>感觉：俏皮、科技感</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>在内容上面叠一份放大的副本，只露出鼠标周围的一个圆，圆跟着鼠标移动。</p>
+<p>适合：作品图、商品图、长图里的细节，让人凑近看清楚。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>zoom</code></td>
+<td>放大倍数</td>
+<td>2.5倍</td>
+<td>1.2–4倍</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>镜片直径</td>
+<td>100px</td>
+<td>60–240px</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>出现时的起始大小</td>
+<td>58%</td>
+<td>30–100%</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>出现时长</td>
+<td>300ms</td>
+<td>0–600ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>ease-out</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：放大镜照样跟着鼠标（是用户自己在移动），出现和消失不做缩放动画。</li>
+<li>手机上：手指按住的地方出现放大镜，松开就消失；拖动照常滚动页面。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「放大镜」（Magnifier lens）效果：在内容上面叠一份放大的副本，只露出鼠标周围的一个圆，圆跟着鼠标移动。
+参数：放大倍数 2.5倍，镜片直径 100px，出现时的起始大小 58%，出现时长 300ms，缓动 ease-out。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/lens.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 放大镜：把要放大的内容放进一个容器，脚本会给它加上 class=&quot;lens&quot; 和放大镜 --&gt;
+&lt;div class=&quot;artwork&quot; id=&quot;artwork&quot;&gt;
+  &lt;img src=&quot;artwork.jpg&quot; alt=&quot;作品图&quot;&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { lens } from &#39;./lens.js&#39;;
+  lens(document.getElementById(&#39;artwork&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 放大镜（Magnifier lens）的样式，配合 lens.js。--lens-x、--lens-y、--lens-size、--lens-zoom 由脚本设置。
+   跟着鼠标变的只有位置变量，用在 transform-origin、translate、遮罩上，不会引起重新排版。 */
+/* 容器要有定位（镜片按它来摆）：原来没有定位的，脚本会补上 position: relative；原来是 absolute、sticky 的不动 */
+.lens { overflow: hidden; }
+.lens-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: var(--lens-x) var(--lens-y);
+}
+.lens.is-on .lens-glass { opacity: 1; }
+/* 只露出鼠标周围的一个圆 */
+.lens-zoom {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle calc(var(--lens-size) / 2) at var(--lens-x) var(--lens-y), #000 100%, transparent 100%);
+  mask-image: radial-gradient(circle calc(var(--lens-size) / 2) at var(--lens-x) var(--lens-y), #000 100%, transparent 100%);
+}
+/* 放大的副本：以鼠标位置为中心放大，鼠标下面的那一点不动 */
+.lens-inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--lens-zoom));
+  transform-origin: var(--lens-x) var(--lens-y);
+}
+/* 镜片的边：一圈细白边加一点投影，看得出是一块镜片 */
+.lens-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--lens-size);
+  height: var(--lens-size);
+  border-radius: 50%;
+  translate: calc(var(--lens-x) - var(--lens-size) / 2) calc(var(--lens-y) - var(--lens-size) / 2);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.9), 0 6px 16px rgb(0 0 0 / 0.22);
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 放大镜（Magnifier lens）· 原生 JS，不依赖任何库。
+// 原理和出现动画参考 Inspira UI 的 Lens（MIT License，Copyright (c) 2024-2026 rahulv.dev），原设计来自 Aceternity UI。
+// root 里放要放大的内容（图片或任何元素），配合 lens.css。在内容上面叠一份放大的副本，只露出鼠标周围的一个圆。
+// 返回 { show(x, y), move(x, y), hide(), refresh(), destroy() }，坐标是相对 root 左上角的像素。
+// 副本是调用时的快照：内容变了（比如换了图片）调用 refresh()。
+// 开启&quot;减少动态&quot;时：放大镜照样跟着鼠标（是用户自己在移动），出现和消失不做缩放动画。
+// 脚本出错或没执行时：内容原样显示，只是没有放大镜。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的放大镜不要打开它。
+export function lens(root, {
+  zoom = 2.5,
+  size = 100,
+  from = 58,
+  duration = 300,
+  easing = &#39;ease-out&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+
+  const glass = document.createElement(&#39;div&#39;);
+  glass.className = &#39;lens-glass&#39;;
+  glass.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  glass.inert = true;
+  const zoomLayer = document.createElement(&#39;div&#39;);
+  zoomLayer.className = &#39;lens-zoom&#39;;
+  const inner = document.createElement(&#39;div&#39;);
+  inner.className = &#39;lens-inner&#39;;
+  const ring = document.createElement(&#39;span&#39;);
+  ring.className = &#39;lens-ring&#39;;
+  zoomLayer.append(inner);
+  glass.append(zoomLayer, ring);
+
+  // 放大的副本：屏幕阅读器和键盘都跳过它（inert、aria-hidden）；去掉 id，免得页面上出现重复的 id；
+  // 表单控件去掉 name 并禁用，免得提交表单时多出一份
+  const refresh = () =&gt; {
+    inner.replaceChildren(...[...root.childNodes].filter((node) =&gt; node !== glass).map((node) =&gt; node.cloneNode(true)));
+    inner.querySelectorAll(&#39;[id]&#39;).forEach((el) =&gt; el.removeAttribute(&#39;id&#39;));
+    inner.querySelectorAll(&#39;input, select, textarea, button&#39;).forEach((el) =&gt; {
+      el.removeAttribute(&#39;name&#39;);
+      el.removeAttribute(&#39;form&#39;);
+      el.disabled = true;
+    });
+  };
+  refresh();
+  root.append(glass);
+  // 镜片按容器来摆：容器没有定位时补上 relative（不改变位置）；原来是 absolute、sticky 的不动
+  const position = root.style.position;
+  if (getComputedStyle(root).position === &#39;static&#39;) root.style.position = &#39;relative&#39;;
+  root.classList.add(&#39;lens&#39;);
+  root.style.setProperty(&#39;--lens-zoom&#39;, String(zoom));
+  root.style.setProperty(&#39;--lens-size&#39;, `${size}px`);
+
+  // 出现、消失：动画还没播完又反过来时，从当前状态倒回去，不跳
+  const grow = [{ opacity: 0, scale: from / 100 }, { opacity: 1, scale: 1 }];
+  let anim = null;
+  const turn = (frames) =&gt; {
+    if (anim &amp;&amp; anim.playState === &#39;running&#39;) anim.reverse();
+    else anim = glass.animate(frames, { duration, easing });
+    return anim.finished.then(() =&gt; undefined, () =&gt; undefined);
+  };
+  const move = (x, y) =&gt; {
+    root.style.setProperty(&#39;--lens-x&#39;, `${x}px`);
+    root.style.setProperty(&#39;--lens-y&#39;, `${y}px`);
+  };
+  const show = (x, y) =&gt; {
+    move(x, y);
+    if (root.classList.contains(&#39;is-on&#39;)) return;
+    root.classList.add(&#39;is-on&#39;);
+    if (!reduce) turn(grow);
+  };
+  const hide = () =&gt; {
+    if (!root.classList.contains(&#39;is-on&#39;)) return Promise.resolve();
+    root.classList.remove(&#39;is-on&#39;);
+    if (reduce) return Promise.resolve();
+    return turn([...grow].reverse());
+  };
+
+  // 鼠标位置换成 root 里的像素（root 被缩放过也对，横竖分开算）
+  const local = (e) =&gt; {
+    const r = root.getBoundingClientRect();
+    const kx = r.width ? root.offsetWidth / r.width : 1;
+    const ky = r.height ? root.offsetHeight / r.height : 1;
+    return [(e.clientX - r.left) * kx, (e.clientY - r.top) * ky];
+  };
+  const onEnter = (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) show(...local(e)); };
+  const onMove = (e) =&gt; { if (e.pointerType !== &#39;touch&#39; || root.classList.contains(&#39;is-on&#39;)) move(...local(e)); };
+  const onLeave = (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) hide(); };
+  const onDown = (e) =&gt; { if (e.pointerType === &#39;touch&#39;) show(...local(e)); };
+  const onUp = (e) =&gt; { if (e.pointerType === &#39;touch&#39;) hide(); };
+  const events = [[&#39;pointerenter&#39;, onEnter], [&#39;pointermove&#39;, onMove], [&#39;pointerleave&#39;, onLeave], [&#39;pointerdown&#39;, onDown], [&#39;pointerup&#39;, onUp], [&#39;pointercancel&#39;, onUp]];
+  events.forEach(([type, fn]) =&gt; root.addEventListener(type, fn));
+
+  return {
+    show,
+    move,
+    hide,
+    refresh,
+    destroy() {
+      events.forEach(([type, fn]) =&gt; root.removeEventListener(type, fn));
+      glass.remove();
+      root.style.position = position;
+      root.classList.remove(&#39;lens&#39;, &#39;is-on&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Inspira UI · Lens（<a href="https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/lens/Lens.vue%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%8F%82%E8%80%83%E4%BA%86%E5%8E%9F%E7%90%86%EF%BC%88%E6%94%BE%E5%A4%A7%E7%9A%84%E5%89%AF%E6%9C%AC%E5%8A%A0%E5%9C%86%E5%BD%A2%E9%81%AE%E7%BD%A9%EF%BC%8C%E4%BB%A5%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE%E4%B8%BA%E4%B8%AD%E5%BF%83%EF%BC%89%E5%92%8C%E5%87%BA%E7%8E%B0%E5%8A%A8%E7%94%BB%EF%BC%88%E4%BB%8E">https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/lens/Lens.vue，MIT）：参考了原理（放大的副本加圆形遮罩，以鼠标位置为中心）和出现动画（从</a> 0.58 倍放大、0.3 秒）；代码是本站用原生 JS 重写的。原设计来自 Aceternity UI 的 Lens</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

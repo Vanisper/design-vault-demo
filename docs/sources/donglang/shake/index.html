@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>左右抖动提示 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>左右抖动提示 <span class="card-en">Shake</span></h1> <p>输错了或者不能点时，按钮左右抖几下</p> </section> <motion-preview data-effect="shake" data-title="左右抖动提示"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>留空后提交，试试错误提示</span><button type="button" data-replay aria-label="重播左右抖动提示" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>抖多远</span><output>10px</output><input type="range" name="distance" min="4" max="24" value="10" step="1" aria-label="抖多远" data-unit="px"></label><label><span>抖多久</span><output>500ms</output><input type="range" name="duration" min="250" max="1000" value="500" step="1" aria-label="抖多久" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/shake.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/shake/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：输错了让按钮左右抖一下；不能点的时候左右晃动提醒；表单出错抖动提示；像摇头一样左右抖</li>
+<li>用在：按钮（个人网站、工具站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、戏剧化</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>用 element.animate 在 translate 属性上做几段左右来回（越抖越小，每段 ease-in-out），叠加在元素原来的位置上，不碰 transform；又抖一次时先停掉上一次；抖动不能是唯一的提示，要配 role=&quot;alert&quot; 的错误文字和 aria-invalid；减少动态时不抖，改成边框外圈闪一下红色。</p>
+<p>适合：登录密码错了、表单没填完就提交、按钮暂时不能点：让按钮或输入框左右抖几下，一眼就知道&quot;不对&quot;。一定要同时显示错误文字，抖动只是加强。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>distance</code></td>
+<td>抖多远</td>
+<td>10px</td>
+<td>4–24px</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>抖多久</td>
+<td>500ms</td>
+<td>250–1000ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不抖动，改成元素外圈闪一下红色的描边；错误文字照常显示。</li>
+<li>手机上：和桌面一样；手机上抖的距离小一点（6–8px），免得像页面坏了。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「左右抖动提示」（Shake）效果：用 element.animate 在 translate 属性上做几段左右来回（越抖越小，每段 ease-in-out），叠加在元素原来的位置上，不碰 transform；又抖一次时先停掉上一次；抖动不能是唯一的提示，要配 role=&quot;alert&quot; 的错误文字和 aria-invalid；减少动态时不抖，改成边框外圈闪一下红色。
+参数：抖多远 10px，抖多久 500ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/shake.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 左右抖动提示：提交失败时抖按钮，同时显示错误文字（role=&quot;alert&quot;）、给输入框加 aria-invalid——抖动不能是唯一的提示 --&gt;
+&lt;form id=&quot;login&quot; novalidate&gt;
+  &lt;label for=&quot;password&quot;&gt;密码&lt;/label&gt;
+  &lt;input id=&quot;password&quot; type=&quot;password&quot; aria-describedby=&quot;password-error&quot;&gt;
+  &lt;button type=&quot;submit&quot; id=&quot;login-button&quot;&gt;登录&lt;/button&gt;
+  &lt;p class=&quot;form-error&quot; id=&quot;password-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { shake } from &#39;./shake.js&#39;;
+  const form = document.getElementById(&#39;login&#39;);
+  const input = document.getElementById(&#39;password&#39;);
+  const error = document.getElementById(&#39;password-error&#39;);
+  form.addEventListener(&#39;submit&#39;, (event) =&gt; {
+    event.preventDefault();
+    if (input.value === &#39;&#39;) {
+      input.setAttribute(&#39;aria-invalid&#39;, &#39;true&#39;);
+      // 同一句错误连续出现两次：和现在的字一样时在句尾加一个零宽空格，读屏才会再念一次
+      const message = &#39;请先填密码&#39;;
+      error.textContent = error.textContent === message ? `${message}\u200b` : message;
+      shake(document.getElementById(&#39;login-button&#39;), { distance: 10, duration: 500 });
+    }
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 左右抖动提示不需要额外的样式：抖动由 shake.js 用 element.animate 叠加在元素的 translate 上。
+   错误文字的样式由页面自己写（structure.html 里的 .form-error 只是例子）。 */
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 左右抖动提示（Shake）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 shake、Animation Handbook 的 error-shake、Motion Lexicon 的 shake-wiggle 的做法（都是 MIT），自己实现，没有复制代码。
+// 用法：提交失败时 shake(按钮或输入框)，返回这次的 Animation。选项：distance 抖多远（px，默认 10），duration 抖多久（毫秒，默认 500）。
+// 动法：在 translate 属性上做几段左右来回，越抖越小：位置 0、0.15、0.35、0.55、0.75、0.9、1 对应横向位移
+// 0、-distance、+distance、-0.6×distance、+0.6×distance、-0.2×distance、0；每一段 ease-in-out，整个动画 linear；
+// composite: &#39;add&#39; 叠加在元素原来的 translate 上（比如用 translate 居中的元素照样抖），不碰 transform；抖完回到原位，不留行内样式。
+// 又抖一次（上一次还没抖完）：先停掉上一次再开始，每个元素同时只有一个抖动。
+// 只抖不够：抖动不能是出错的唯一提示——色觉不同、开了减少动态、用读屏的人都看不到它。要同时显示错误文字（role=&quot;alert&quot; 或 aria-live），
+// 出错的输入框加 aria-invalid=&quot;true&quot;（structure.html 里有完整的例子）；没有脚本时错误文字由页面自己决定怎么显示。
+// 开启&quot;减少动态&quot;时不位移：改成元素外圈闪一下红色描边（outline，600ms 淡出），返回值的类型不变（还是 Animation）；
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用。没有监听器、没有定时器，所以没有 destroy()。
+
+// 每个元素现在的抖动（又抖一次时先停掉它）
+const running = new WeakMap();
+
+export function shake(el, {
+  distance = 10,
+  duration = 500,
+  ignoreReducedMotion = false,
+} = {}) {
+  running.get(el)?.cancel();
+  let animation;
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) {
+    animation = el.animate(
+      [
+        { outlineStyle: &#39;solid&#39;, outlineWidth: &#39;2px&#39;, outlineOffset: &#39;2px&#39;, outlineColor: &#39;#e5484d&#39; },
+        { outlineStyle: &#39;solid&#39;, outlineWidth: &#39;2px&#39;, outlineOffset: &#39;2px&#39;, outlineColor: &#39;rgb(229 72 77 / 0)&#39; },
+      ],
+      { duration: 600, easing: &#39;ease-out&#39; },
+    );
+  } else {
+    const offsets = [0, 0.15, 0.35, 0.55, 0.75, 0.9, 1];
+    const xs = [0, -1, 1, -0.6, 0.6, -0.2, 0];
+    animation = el.animate(
+      offsets.map((offset, k) =&gt; ({ offset, translate: `${xs[k] * distance}px 0px`, easing: &#39;ease-in-out&#39; })),
+      { duration, easing: &#39;linear&#39;, composite: &#39;add&#39; },
+    );
+  }
+  running.set(el, animation);
+  const forget = () =&gt; { if (running.get(el) === animation) running.delete(el); };
+  animation.finished.then(forget, forget);
+  return animation;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit shake、Animation Handbook error-shake、Motion Lexicon shake-wiggle 的做法（左右来回、越抖越小），自己实现，没有复制代码；叠加在原来的位置上、又抖先停上一次、减少动态改成描边闪一下、必须配错误文字是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

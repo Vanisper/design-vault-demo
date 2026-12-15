@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>顶栏取色 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>顶栏取色 <span class="card-en">Adaptive header color</span></h1> <p>滚动经过不同颜色的封面区块时，顶栏背景色跟着变，文字也自动切换深色或浅色保持清晰</p> </section> <motion-preview data-effect="adaptive-header-color" data-title="顶栏取色"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播顶栏取色" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>变色时长</span><output>320ms</output><input type="range" name="duration" min="120" max="700" value="320" step="1" aria-label="变色时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/adaptive-header-color.md</code>（版本 v1，更新于 2026-12-01）。
+ <a href="https://donglang.linter.top/lab/adaptive-header-color/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 背景</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：顶栏颜色跟着封面自动变；导航栏随封面取色并切换文字深浅；顶部导航跟随内容区换色；自适应深浅文字的取色顶栏</li>
+<li>用在：导航、背景（作品集、产品官网、电商展示、个人网站）</li>
+<li>触发：滚动</li>
+<li>感觉：高级、柔和</li>
+<li>版本：1，更新于 2026-12-01</li>
+</ul>
+<h2>原理</h2>
+<p>每个内容区在 data-header-color 标出主题色；脚本在滚动时定位顶栏探针点所在的区块并更新 --ahc-bg，优先使用 CSS contrast-color() 计算前景色，同时用 CIE XYZ 相对亮度公式（阈值 0.17913）算出 #000000 或 #ffffff 作为全浏览器兜底，并通过 CSS 过渡平滑换色；减少动态时直接切色。</p>
+<p>适合：作品集长卷、展览官网、品牌主题页：每个章节有自己的主题背景色，顶栏一路平滑换色并与当前章节保持高对比度。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>变色时长</td>
+<td>320ms</td>
+<td>120–700ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：取消颜色过渡动画，跨过封面边界时直接切换顶栏背景与对比文字颜色。</li>
+<li>手机上：与桌面一致；各封面区块与顶栏留出足够内边距，确保标题不被重叠的顶栏遮住。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「顶栏取色」（Adaptive header color）效果：每个内容区在 data-header-color 标出主题色；脚本在滚动时定位顶栏探针点所在的区块并更新 --ahc-bg，优先使用 CSS contrast-color() 计算前景色，同时用 CIE XYZ 相对亮度公式（阈值 0.17913）算出 #000000 或 #ffffff 作为全浏览器兜底，并通过 CSS 过渡平滑换色；减少动态时直接切色。
+参数：变色时长 320ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/adaptive-header-color.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 顶栏取色：每个封面区块用 data-header-color 指定颜色，顶栏自动取色并切换黑/白文字 --&gt;
+&lt;header class=&quot;ahc-bar&quot; style=&quot;display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 24px;&quot;&gt;
+  &lt;strong&gt;动廊展厅&lt;/strong&gt;
+  &lt;span&gt;精选&lt;/span&gt;
+&lt;/header&gt;
+&lt;section data-header-color=&quot;#1e2942&quot; style=&quot;min-height: 70vh; padding: 72px 24px; background: #1e2942; color: #fff;&quot;&gt;深蓝封面&lt;/section&gt;
+&lt;section data-header-color=&quot;#f4e8c1&quot; style=&quot;min-height: 70vh; padding: 72px 24px; background: #f4e8c1; color: #141519;&quot;&gt;暖白封面&lt;/section&gt;
+&lt;section data-header-color=&quot;#184237&quot; style=&quot;min-height: 70vh; padding: 72px 24px; background: #184237; color: #fff;&quot;&gt;墨绿封面&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { adaptiveHeaderColor } from &#39;./adaptive-header-color.js&#39;;
+  adaptiveHeaderColor(document.querySelector(&#39;.ahc-bar&#39;), { duration: 320 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 顶栏取色（Adaptive header color）：配合 adaptive-header-color.js。
+   优先用现代 CSS contrast-color() 自动取反差文字色，同时由脚本注入高对比 --ahc-fg 作为全浏览器兜底。 */
+:where(.ahc-bar) {
+  --ahc-duration: 320ms;
+  --ahc-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --ahc-bg: #1e2942;
+  --ahc-fg: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--ahc-bg);
+  color: var(--ahc-fg);
+  transition:
+    background-color var(--ahc-duration) var(--ahc-easing),
+    color var(--ahc-duration) var(--ahc-easing);
+}
+
+@supports (color: contrast-color(red)) {
+  .ahc-bar {
+    color: contrast-color(var(--ahc-bg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahc-bar:not(.ahc-force) {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 顶栏取色（Adaptive header color）· 原生 JS，不依赖任何库。
+// 用法：吸顶顶栏加 class=&quot;ahc-bar&quot;，各封面区块写 data-header-color=&quot;#1e2942&quot;，
+// 调用 adaptiveHeaderColor(header, { duration: 320, easing: &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;, root })。
+// 返回 { update(), destroy() }。
+
+/**
+ * @param {HTMLElement} header
+ * @param {{ duration?: number, easing?: string, root?: Window | HTMLElement | null, ignoreReducedMotion?: boolean }} [options]
+ */
+export function adaptiveHeaderColor(header, {
+  duration = 320,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  root = null,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(header instanceof Element)) return null;
+  let destroyed = false;
+  const dur = Math.max(0, Number(duration) || 320);
+  const easeStr = String(easing);
+  const container = root || header.closest(&#39;.ahc-view&#39;) || document;
+  const scroller = root || header.closest(&#39;.ahc-view&#39;) || window;
+
+  header.classList.add(&#39;ahc-bar&#39;);
+  if (ignoreReducedMotion) header.classList.add(&#39;ahc-force&#39;);
+  header.style.setProperty(&#39;--ahc-duration&#39;, `${dur}ms`);
+  header.style.setProperty(&#39;--ahc-easing&#39;, easeStr);
+
+  const parseRgb = (color) =&gt; {
+    const s = String(color || &#39;&#39;).trim();
+    const hex3 = /^#([0-9a-f]{3})$/i.exec(s);
+    if (hex3) {
+      const [r, g, b] = hex3[1].split(&#39;&#39;).map((c) =&gt; parseInt(c + c, 16));
+      return [r, g, b];
+    }
+    const hex6 = /^#([0-9a-f]{6})$/i.exec(s);
+    if (hex6) {
+      const n = parseInt(hex6[1], 16);
+      return [(n &gt;&gt; 16) &amp; 255, (n &gt;&gt; 8) &amp; 255, n &amp; 255];
+    }
+    const rgb = /^rgba?\(\s*(\d+)\s*[,\s]\s*(\d+)\s*[,\s]\s*(\d+)/i.exec(s);
+    if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+    return null;
+  };
+
+  const contrastFor = (color) =&gt; {
+    const rgb = parseRgb(color);
+    if (!rgb) return { fg: &#39;#ffffff&#39;, tone: &#39;dark&#39; };
+    const lin = (c) =&gt; {
+      const v = c / 255;
+      return v &lt;= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+    return lum &gt; 0.17913 ? { fg: &#39;#000000&#39;, tone: &#39;light&#39; } : { fg: &#39;#ffffff&#39;, tone: &#39;dark&#39; };
+  };
+
+  const update = () =&gt; {
+    if (destroyed) return;
+    const sections = [...container.querySelectorAll(&#39;[data-header-color]&#39;)];
+    if (sections.length === 0) return;
+    const hr = header.getBoundingClientRect();
+    const probeY = hr.top + hr.height * 0.5;
+    let active = sections[0];
+    for (const sec of sections) {
+      const sr = sec.getBoundingClientRect();
+      if (sr.top &lt;= probeY &amp;&amp; sr.bottom &gt; probeY) {
+        active = sec;
+        break;
+      }
+      if (sr.top &lt;= probeY) active = sec;
+    }
+    const bg = active.getAttribute(&#39;data-header-color&#39;);
+    if (!bg) return;
+    const { fg, tone } = contrastFor(bg);
+    header.style.setProperty(&#39;--ahc-bg&#39;, bg);
+    header.style.setProperty(&#39;--ahc-fg&#39;, fg);
+    header.dataset.tone = tone;
+  };
+
+  let ticking = false;
+  const onScroll = () =&gt; {
+    if (ticking || destroyed) return;
+    ticking = true;
+    requestAnimationFrame(() =&gt; {
+      ticking = false;
+      update();
+    });
+  };
+
+  const ro = new ResizeObserver(update);
+  ro.observe(header);
+  scroller.addEventListener(&#39;scroll&#39;, onScroll, { passive: true });
+  update();
+
+  return {
+    update,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      scroller.removeEventListener(&#39;scroll&#39;, onScroll);
+      ro.disconnect();
+      header.classList.remove(&#39;ahc-force&#39;);
+      header.style.removeProperty(&#39;--ahc-duration&#39;);
+      header.style.removeProperty(&#39;--ahc-easing&#39;);
+      header.style.removeProperty(&#39;--ahc-bg&#39;);
+      header.style.removeProperty(&#39;--ahc-fg&#39;);
+      delete header.dataset.tone;
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：结合 contrast-color() 渐进增强与 WCAG 相对亮度阈值计算自动对比色，未使用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>边缘渐隐 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>边缘渐隐 <span class="card-en">Scroll edge fade</span></h1> <p>横向标签超出容器时，左右两边按还能继续滚的距离渐隐淡出，提示后面还有内容</p> </section> <motion-preview data-effect="scroll-edge-fade" data-title="边缘渐隐"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>左右滑动频道条，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播边缘渐隐" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>渐隐宽度</span><output>36px</output><input type="range" name="fadeSize" min="16" max="72" value="36" step="1" aria-label="渐隐宽度" data-unit="px"></label><label><span>过渡时长</span><output>200ms</output><input type="range" name="duration" min="80" max="500" value="200" step="1" aria-label="过渡时长" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/scroll-edge-fade.md</code>（版本 v1，更新于 2026-12-01）。
+ <a href="https://donglang.linter.top/lab/scroll-edge-fade/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 导航</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：标签太多时两头淡出；横向滚动条两侧边缘渐隐；滚动容器两头半透明渐变提示；标签栏溢出渐隐遮罩</li>
+<li>用在：导航（内容站、个人网站、工具站）</li>
+<li>触发：滚动</li>
+<li>感觉：柔和、利落</li>
+<li>版本：1，更新于 2026-12-01</li>
+</ul>
+<h2>原理</h2>
+<p>在滚动容器自身上叠一层三段式 CSS mask：中间实色区域减去左右两条线性渐变透明带，渐变宽度用 @property 注册为长度变量；随横向滚动位置把左侧带宽从 0 拉到 fadeSize、右侧带宽在滚到头时收回到 0，支持双向切换与 RTL 排版；减少动态时直接切换带宽，无脚本时由 CSS scroll(self inline) 渐进增强。</p>
+<p>适合：多标签分类栏、筛选胶囊条、横向工具栏：不放丑陋的左右箭头，也不用实色遮罩挡住渐变或花纹背景。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fadeSize</code></td>
+<td>渐隐宽度</td>
+<td>36px</td>
+<td>16–72px</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>过渡时长</td>
+<td>200ms</td>
+<td>80–500ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：取消渐隐带宽的过渡时间，仍按当前可滚状态静态保留或隐藏边缘提示。</li>
+<li>手机上：移动端横向标签条最常用；设置 scroll-padding-inline 避免焦点或吸附项停在渐隐区里。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「边缘渐隐」（Scroll edge fade）效果：在滚动容器自身上叠一层三段式 CSS mask：中间实色区域减去左右两条线性渐变透明带，渐变宽度用 @property 注册为长度变量；随横向滚动位置把左侧带宽从 0 拉到 fadeSize、右侧带宽在滚到头时收回到 0，支持双向切换与 RTL 排版；减少动态时直接切换带宽，无脚本时由 CSS scroll(self inline) 渐进增强。
+参数：渐隐宽度 36px，过渡时长 200ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/scroll-edge-fade.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 边缘渐隐：横向可滚容器加 class=&quot;sef&quot;，溢出时两头按可滚距离淡出 --&gt;
+&lt;div class=&quot;sef chip-bar&quot; role=&quot;region&quot; aria-label=&quot;频道筛选&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;is-on&quot;&gt;推荐&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;设计&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;动效&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;字体&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;排版&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;交互&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;品牌&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;专题&lt;/button&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { scrollEdgeFade } from &#39;./scroll-edge-fade.js&#39;;
+  scrollEdgeFade(document.querySelector(&#39;.chip-bar&#39;), { fadeSize: 36, duration: 200 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 边缘渐隐（Scroll edge fade）：配合 scroll-edge-fade.js。
+   使用 @property 注册 --sef-left / --sef-right 以便在 mask 宽度变化时平滑过渡，不裁切焦点外框，
+   并在任何渐变或纹理背景上都自然透出底层背景。 */
+@property --sef-left {
+  syntax: &quot;&lt;length&gt;&quot;;
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --sef-right {
+  syntax: &quot;&lt;length&gt;&quot;;
+  inherits: false;
+  initial-value: 0px;
+}
+
+:where(.sef) {
+  --sef-fade-size: 36px;
+  --sef-duration: 200ms;
+  --sef-dir: right;
+  --sef-start-pos: 0;
+  --sef-end-pos: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--sef-fade-size);
+}
+
+.sef::-webkit-scrollbar {
+  display: none;
+}
+
+.sef:dir(rtl) {
+  --sef-dir: left;
+  --sef-start-pos: 100%;
+  --sef-end-pos: 0;
+}
+
+.sef {
+  -webkit-mask:
+    linear-gradient(#000, #000) no-clip subtract,
+    linear-gradient(to var(--sef-dir), #000, transparent) var(--sef-start-pos) 0 / var(--sef-left) 100% no-repeat no-clip,
+    linear-gradient(to var(--sef-dir), transparent, #000) var(--sef-end-pos) 0 / var(--sef-right) 100% no-repeat no-clip;
+  mask:
+    linear-gradient(#000, #000) no-clip subtract,
+    linear-gradient(to var(--sef-dir), #000, transparent) var(--sef-start-pos) 0 / var(--sef-left) 100% no-repeat no-clip,
+    linear-gradient(to var(--sef-dir), transparent, #000) var(--sef-end-pos) 0 / var(--sef-right) 100% no-repeat no-clip;
+}
+
+.sef.sef-js {
+  transition: --sef-left var(--sef-duration) ease-out, --sef-right var(--sef-duration) ease-out;
+}
+
+@supports (animation-timeline: scroll()) {
+  .sef:not(.sef-js) {
+    animation: sef-reveal-start linear both, sef-hide-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--sef-fade-size), calc(100% - var(--sef-fade-size)) 100%;
+  }
+
+  @keyframes sef-reveal-start {
+    to {
+      --sef-left: var(--sef-fade-size);
+    }
+  }
+
+  @keyframes sef-hide-end {
+    from {
+      --sef-right: var(--sef-fade-size);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sef:not(.sef-force) {
+    animation: none;
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 边缘渐隐（Scroll edge fade）· 原生 JS，不依赖任何库。
+// 用法：横向滚动容器加上 class=&quot;sef&quot;，调用 scrollEdgeFade(scroller, { fadeSize: 36, duration: 200 })。
+// 容器右侧还有可滚内容时右侧渐隐；往右滚后左侧出现渐隐；滚到尽头时对应一侧收回到 0px。
+// 返回 { update(), destroy() }。
+
+/**
+ * @param {HTMLElement} scroller
+ * @param {{ fadeSize?: number, duration?: number, ignoreReducedMotion?: boolean }} [options]
+ */
+export function scrollEdgeFade(scroller, {
+  fadeSize = 36,
+  duration = 200,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(scroller instanceof Element)) return null;
+  let destroyed = false;
+  const size = Math.max(0, Number(fadeSize) || 36);
+  const dur = Math.max(0, Number(duration) || 200);
+
+  scroller.classList.add(&#39;sef&#39;, &#39;sef-js&#39;);
+  if (ignoreReducedMotion) scroller.classList.add(&#39;sef-force&#39;);
+  scroller.style.setProperty(&#39;--sef-fade-size&#39;, `${size}px`);
+  scroller.style.setProperty(&#39;--sef-duration&#39;, `${dur}ms`);
+
+  const update = () =&gt; {
+    if (destroyed) return;
+    const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    if (max &lt;= 1 || size &lt;= 0) {
+      scroller.style.setProperty(&#39;--sef-left&#39;, &#39;0px&#39;);
+      scroller.style.setProperty(&#39;--sef-right&#39;, &#39;0px&#39;);
+      return;
+    }
+    const pos = Math.min(Math.max(scroller.scrollLeft, 0), max);
+    const left = Math.round(size * Math.min(1, pos / size));
+    const right = Math.round(size * Math.min(1, (max - pos) / size));
+    scroller.style.setProperty(&#39;--sef-left&#39;, `${left}px`);
+    scroller.style.setProperty(&#39;--sef-right&#39;, `${right}px`);
+  };
+
+  let ticking = false;
+  const onScroll = () =&gt; {
+    if (ticking || destroyed) return;
+    ticking = true;
+    requestAnimationFrame(() =&gt; {
+      ticking = false;
+      update();
+    });
+  };
+
+  const ro = new ResizeObserver(update);
+  ro.observe(scroller);
+  scroller.addEventListener(&#39;scroll&#39;, onScroll, { passive: true });
+  update();
+
+  return {
+    update,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      scroller.removeEventListener(&#39;scroll&#39;, onScroll);
+      ro.disconnect();
+      scroller.classList.remove(&#39;sef-js&#39;, &#39;sef-force&#39;);
+      scroller.style.removeProperty(&#39;--sef-fade-size&#39;);
+      scroller.style.removeProperty(&#39;--sef-duration&#39;);
+      scroller.style.removeProperty(&#39;--sef-left&#39;);
+      scroller.style.removeProperty(&#39;--sef-right&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：遵循 scroll-driven mask 渐进增强与 ResizeObserver/scroll 双端兜底方案，未使用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

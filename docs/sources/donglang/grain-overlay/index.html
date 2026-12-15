@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>动态噪点颗粒 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>动态噪点颗粒 <span class="card-en">Grain overlay</span></h1> <p>画面上盖一层细细的噪点，一直轻轻地抖，像老胶片的颗粒</p> </section> <motion-preview data-effect="grain-overlay" data-title="动态噪点颗粒"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播动态噪点颗粒" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一圈抖动多久</span><output>800ms</output><input type="range" name="duration" min="300" max="3000" value="800" step="1" aria-label="一圈抖动多久" data-unit="ms"></label><label><span>噪点浓度</span><output>12%</output><input type="range" name="intensity" min="2" max="40" value="12" step="1" aria-label="噪点浓度" data-unit="%"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/grain-overlay.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/grain-overlay/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 戏剧化</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：给背景加一层胶片颗粒；画面上细细的噪点在抖动；老胶片质感的背景；颗粒感噪点背景</li>
+<li>用在：背景（个人网站、作品集）</li>
+<li>触发：一直循环</li>
+<li>感觉：高级、戏剧化</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>区块里盖一层比区块大一倍的噪点图（SVG 的 feTurbulence 生成，去掉颜色、拉开明暗，平铺），透明度就是浓度；这一层一圈里跳 8 个位置（steps(1, end)：每个位置停住，到下一段才跳），首尾都回到原位；跳的距离比伸出去的部分小，边永远露不出来；不挡点击、读屏读不到，区块把伸出去的部分裁掉。</p>
+<p>适合：作品集、摄影集、个人网站的首屏和封面：纯色、渐变的背景加一层颗粒，显得有质感；深色背景上最明显，浓度别太高，免得字看不清。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一圈抖动多久</td>
+<td>800ms</td>
+<td>300–3000ms</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>噪点浓度</td>
+<td>12%</td>
+<td>2–40%</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不抖，噪点留着（静止的颗粒）。</li>
+<li>手机上：和桌面一样；噪点图是当图片用的 SVG，浏览器只画一次、缓存起来平铺，动起来只挪位置，不每帧重算滤镜。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「动态噪点颗粒」（Grain overlay）效果：区块里盖一层比区块大一倍的噪点图（SVG 的 feTurbulence 生成，去掉颜色、拉开明暗，平铺），透明度就是浓度；这一层一圈里跳 8 个位置（steps(1, end)：每个位置停住，到下一段才跳），首尾都回到原位；跳的距离比伸出去的部分小，边永远露不出来；不挡点击、读屏读不到，区块把伸出去的部分裁掉。
+参数：一圈抖动多久 800ms，噪点浓度 12%。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/grain-overlay.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 动态噪点颗粒：区块加 class=&quot;grain&quot;，内容照常写，最后放噪点层 --&gt;
+&lt;section class=&quot;grain&quot; style=&quot;background: #1f2430; color: #f5f1e8&quot;&gt;
+  &lt;h1&gt;夜行&lt;/h1&gt;
+  &lt;p&gt;2026 年的街头摄影&lt;/p&gt;
+  &lt;span class=&quot;gr-noise&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;/section&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 动态噪点颗粒（Grain overlay）· 只用 CSS，不需要脚本。画面上盖一层细细的噪点，一直轻轻地抖，像老胶片的颗粒。
+   参考 Animation Handbook 的 grain-overlay 的做法（MIT），自己实现，没有复制代码。
+   用法：区块加 class=&quot;grain&quot;，最后放 &lt;span class=&quot;gr-noise&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;。
+   - 噪点图是 SVG 的 feTurbulence 生成的：去掉颜色、整张不透明、把明暗拉开（颗粒更清楚，浅色背景上也看得出来），
+     写在下面的 background-image 里，200px 一块平铺，不用另外的图片文件。SVG 是当图片用的：浏览器画好一块缓存起来平铺，
+     动起来只挪位置（交给显卡），不会每一帧重算滤镜，手机上也不费电。
+   - 噪点层上下左右各比区块多出一半（一共大一倍），一圈里跳 8 个位置（每个位置停住，到下一段才跳，steps(1, end)），首尾都回到原位；
+     跳的距离最多是自己宽高的 6%，比多出来的那一半小得多，边永远露不出来；区块把多出来的部分裁掉（overflow: hidden）。
+   - 噪点层盖在内容上面（区块是一个独立的层叠上下文），不挡点击（pointer-events: none），读屏读不到（aria-hidden）。
+   - 区块要有定位（relative、absolute、sticky 都行）：默认的 position: relative 写在 :where() 里，网站自己写的定位优先；
+     但别在区块上写 position: static（噪点层会跑到更外层的定位祖先里，可能溢出 overflow: hidden）。
+   - --gr-intensity：噪点浓度，就是噪点层的透明度（12% 很淡；深色背景上最明显，太浓字会看不清）；--gr-duration：一圈抖动多久。
+   - 开启&quot;减少动态&quot;时：不抖，噪点留着（静止的颗粒）。 */
+/* 默认值和定位写在 :where() 里（不占优先级）：网站自己在 .grain 上改的变量、区块自己写的定位（absolute、sticky 这些），
+   不管写在这段代码前面还是后面，都用网站自己的 */
+:where(.grain) {
+  --gr-duration: 800ms;
+  --gr-intensity: 12%;
+  position: relative;
+}
+.grain {
+  overflow: hidden;
+  isolation: isolate;
+}
+.gr-noise {
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;200&#39; height=&#39;200&#39;%3E%3Cfilter id=&#39;g&#39;%3E%3CfeTurbulence type=&#39;fractalNoise&#39; baseFrequency=&#39;0.85&#39; numOctaves=&#39;3&#39; stitchTiles=&#39;stitch&#39;/%3E%3CfeColorMatrix type=&#39;matrix&#39; values=&#39;0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1&#39;/%3E%3CfeComponentTransfer%3E%3CfeFuncR type=&#39;linear&#39; slope=&#39;3&#39; intercept=&#39;-1&#39;/%3E%3CfeFuncG type=&#39;linear&#39; slope=&#39;3&#39; intercept=&#39;-1&#39;/%3E%3CfeFuncB type=&#39;linear&#39; slope=&#39;3&#39; intercept=&#39;-1&#39;/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width=&#39;100%25&#39; height=&#39;100%25&#39; filter=&#39;url(%23g)&#39;/%3E%3C/svg%3E&quot;);
+  background-size: 200px;
+  opacity: var(--gr-intensity);
+  animation: gr-jitter var(--gr-duration) steps(1, end) infinite;
+}
+/* 8 个位置（自己宽高的百分比），每段停在自己开头的位置，到下一段才跳；100% 回到原位，一圈接得上 */
+@keyframes gr-jitter {
+  0% { translate: 0 0; }
+  12.5% { translate: -3% 4%; }
+  25% { translate: 5% -3%; }
+  37.5% { translate: -4% -6%; }
+  50% { translate: 6% 2%; }
+  62.5% { translate: -2% 5%; }
+  75% { translate: 3% -5%; }
+  87.5% { translate: -5% 3%; }
+  100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr-noise { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>参考 Animation Handbook grain-overlay 的做法（一层噪点盖在画面上、跳着换位置），自己实现，没有复制代码；8 个位置、每段停住到下一段才跳、层比区块大一倍、默认 800ms 和 12% 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

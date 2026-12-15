@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>下滑隐藏顶栏 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>下滑隐藏顶栏 <span class="card-en">Hide-on-scroll header</span></h1> <p>往下滑时顶栏藏起来，往上滑一点又出来</p> </section> <motion-preview data-effect="hide-on-scroll-header" data-title="下滑隐藏顶栏"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播下滑隐藏顶栏" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>300ms</output><input type="range" name="duration" min="150" max="700" value="300" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.2, 0.7, 0.3, 1)">默认 · cubic-bezier(0.2, 0.7, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/hide-on-scroll-header.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/hide-on-scroll-header/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 导航</span> <span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：往下滑导航栏藏起来，往上滑又出来；滚动时顶部导航自动隐藏；看文章时顶栏收起来让出地方；智能隐藏的顶栏</li>
+<li>用在：导航（个人网站、博客、作品集）</li>
+<li>触发：滚动</li>
+<li>感觉：利落</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>每次滚动都和上一次算数的位置比：往下滑（超过几像素）就把顶栏往上推出屏幕，往上滑就拉回来；离页面顶上很近时一直显示。滑动用 CSS 过渡，只动位移。</p>
+<p>适合：个人网站、博客的顶栏；长文章页和手机上最有用：读的时候让出地方，想去别的页面时往上一滑就在。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>300ms</td>
+<td>150–700ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.2, 0.7, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不滑动，改成淡出淡入；藏着时鼠标点不到，键盘选中顶栏里的链接时马上出现。</li>
+<li>手机上：手机上最有用（屏幕小，让出地方给内容）；位置限制在能滚的范围里，iOS 滚过头回弹不会让它冒出来。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「下滑隐藏顶栏」（Hide-on-scroll header）效果：每次滚动都和上一次算数的位置比：往下滑（超过几像素）就把顶栏往上推出屏幕，往上滑就拉回来；离页面顶上很近时一直显示。滑动用 CSS 过渡，只动位移。
+参数：时长 300ms，缓动 cubic-bezier(0.2, 0.7, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/hide-on-scroll-header.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 下滑隐藏顶栏：顶栏加 class=&quot;autohide&quot;（放在 body 的最前面，sticky 才贴得住顶上）；往下滑藏起来，往上滑出现 --&gt;
+&lt;header class=&quot;autohide&quot; style=&quot;display: flex; align-items: center; gap: 24px; height: 56px; padding: 0 24px; background: #fff; border-bottom: 1px solid #eee&quot;&gt;
+  &lt;a href=&quot;/&quot;&gt;北煜ii&lt;/a&gt;
+  &lt;nav style=&quot;display: flex; gap: 16px; margin-left: auto&quot;&gt;
+    &lt;a href=&quot;/posts/&quot;&gt;文章&lt;/a&gt;
+    &lt;a href=&quot;/works/&quot;&gt;作品&lt;/a&gt;
+    &lt;a href=&quot;/about/&quot;&gt;关于&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;……&lt;/main&gt;
+&lt;style&gt;
+  /* 页内链接跳到标题时不被顶栏挡住 */
+  html { scroll-padding-top: 56px; }
+&lt;/style&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { hideOnScroll } from &#39;./hide-on-scroll-header.js&#39;;
+  hideOnScroll(document.querySelector(&#39;.autohide&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 下滑隐藏顶栏（Hide-on-scroll header）的样式，配合 hide-on-scroll-header.js。
+   改写自 Animation Handbook 的 Hide-on-Scroll Header（MIT License，Copyright (c) 2026 Matin Monshizadeh）。
+   顶栏加 class=&quot;autohide&quot;，默认用 position: sticky 放在顶上；顶栏自己写了 position（比如 fixed）就用它自己的（这几样默认值写在 :where() 里，
+   什么选择器都盖得过它；用 fixed 的话页面上面要留出顶栏的高度）。
+   藏起来是往上推出它自己的高度再多 2px（下边框一起出去；顶栏有往下的影子时，把 2px 改成影子伸出来的距离，不然藏起来时屏幕顶上会留一道影子），
+   只动 translate，不盖掉顶栏原来的 transform。
+   - 键盘选中顶栏里的链接时一直在（:focus-within）。顶栏里有悬停展开的菜单时，菜单开着别藏：把 :hover（或者菜单打开时加的 class）
+     并进下面的 :not()，比如 .autohide.is-away:not(:focus-within, :hover)。
+   - 点页内链接跳到某个标题时别被顶栏挡住：给 html 加 scroll-padding-top，值是顶栏的高度。
+   - 顶栏里有这一页最要紧的按钮（结账、保存）时，别用这个效果。
+   - 这个 class 会重写顶栏的 transition（transition 只能写一行，后写的盖掉先写的）：顶栏原来就有过渡的，把原来的几项并进这一行。
+   - 开启&quot;减少动态&quot;时：不滑动，淡出淡入；藏着时鼠标点不到（pointer-events: none），键盘照样能选中、选中就出现。 */
+:where(.autohide) {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.autohide {
+  --autohide-duration: 300ms;
+  --autohide-easing: cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition: translate var(--autohide-duration) var(--autohide-easing);
+}
+.autohide.is-away:not(:focus-within) {
+  translate: 0 calc(-100% - 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .autohide { transition: opacity var(--autohide-duration) linear; }
+  .autohide.is-away:not(:focus-within) { translate: none; opacity: 0; pointer-events: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 下滑隐藏顶栏（Hide-on-scroll header）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Hide-on-Scroll Header（MIT License，Copyright (c) 2026 Matin Monshizadeh）：
+// 往下滑把顶栏整条推出屏幕，往上滑拉回来；离页面顶上不到两条顶栏高时一直在。滑动不到 threshold 像素的抖动（触控板、手指常有）不算，
+// 只有算数的那一次才记下位置，所以慢慢滑也会累积起来；位置先限制在 0 到能滚的最大值之间（iOS 滚过头回弹的那一下不算往上滑）。
+// 默认的时长和缓动来自它。
+// bar 是顶栏（配合 hide-on-scroll-header.css）：顶栏加 class=&quot;autohide&quot;，用 position: sticky（或 fixed）放在顶上。
+// 脚本只切换 class=&quot;is-away&quot;、把时长和缓动写到顶栏的 CSS 变量上；滑动本身是 CSS 过渡，只动 translate，不引起重新排版。
+// 键盘选中顶栏里的链接时顶栏一直在（CSS 的 :focus-within）。root 是滚动的容器，默认整个页面（window）。
+// 返回 { update(), destroy() }。
+// 开启&quot;减少动态&quot;时：脚本照常判断往哪边滑，CSS 让顶栏淡出淡入、不滑动。
+/**
+ * @param {HTMLElement} bar
+ * @param {{ duration?: number, easing?: string, threshold?: number, root?: Window | HTMLElement }} [options]
+ */
+export function hideOnScroll(bar, {
+  duration = 300,
+  easing = &#39;cubic-bezier(0.2, 0.7, 0.3, 1)&#39;,
+  threshold = 6,
+  root = window,
+} = {}) {
+  bar.style.setProperty(&#39;--autohide-duration&#39;, `${duration}ms`);
+  bar.style.setProperty(&#39;--autohide-easing&#39;, easing);
+  // 现在滚到哪里：限制在 0 到能滚的最大值之间
+  const position = () =&gt; {
+    const y = root === window ? scrollY : root.scrollTop;
+    const max = root === window ? document.documentElement.scrollHeight - innerHeight : root.scrollHeight - root.clientHeight;
+    return Math.min(Math.max(y, 0), Math.max(max, 0));
+  };
+  let near = bar.offsetHeight * 2; // 离顶上多近时一直显示：两条顶栏高
+  let away = false;
+  let last = position();
+  const set = (on) =&gt; {
+    if (on === away) return;
+    away = on;
+    bar.classList.toggle(&#39;is-away&#39;, on);
+  };
+  const update = () =&gt; {
+    const y = position();
+    if (y &lt;= near) { set(false); last = y; return; }
+    const dy = y - last;
+    if (Math.abs(dy) &lt; threshold) return; // 抖动不算；last 不变，慢慢滑会累积起来
+    set(dy &gt; 0);
+    last = y;
+  };
+  let ticking = false;
+  const schedule = () =&gt; {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() =&gt; {
+      ticking = false;
+      update();
+    });
+  };
+  root.addEventListener(&#39;scroll&#39;, schedule, { passive: true });
+  // 顶栏变高（换行、字体换了）时，&quot;离顶上多近&quot;跟着变
+  const resized = new ResizeObserver(() =&gt; { near = bar.offsetHeight * 2; });
+  resized.observe(bar);
+  update();
+
+  return {
+    update,
+    destroy() {
+      root.removeEventListener(&#39;scroll&#39;, schedule);
+      resized.disconnect();
+      bar.classList.remove(&#39;is-away&#39;);
+      bar.style.removeProperty(&#39;--autohide-duration&#39;);
+      bar.style.removeProperty(&#39;--autohide-easing&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Hide-on-Scroll Header（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/01-scroll-based/hide-on-scroll-header%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E5%BE%80%E4%B8%8B%E6%BB%91%E8%97%8F%E8%B5%B7%E6%9D%A5%E3%80%81%E5%BE%80%E4%B8%8A%E6%BB%91%E5%87%BA%E7%8E%B0%E3%80%81%E7%A6%BB%E9%A1%B6%E4%B8%8A%E4%B8%A4%E6%9D%A1%E9%A1%B6%E6%A0%8F%E9%AB%98%E4%BB%A5%E5%86%85%E4%B8%80%E7%9B%B4%E5%9C%A8%EF%BC%9B6px">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/01-scroll-based/hide-on-scroll-header，MIT）：改写自它的做法和默认值（往下滑藏起来、往上滑出现、离顶上两条顶栏高以内一直在；6px</a> 以内的抖动不算、只有算数的一次才记下位置；位置限制在能滚的范围里；藏起来推出自身高度再多 2px；键盘选中时出现；减少动态时淡出淡入；300ms、cubic-bezier(0.2, 0.7, 0.3, 1)）；改用 translate 属性，不盖掉顶栏原来的 transform，减少动态时藏着的顶栏点不到</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

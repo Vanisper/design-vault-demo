@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>打字机 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>打字机 <span class="card-en">Typewriter</span></h1> <p>文字一个字一个字打出来，后面跟着光标</p> </section> <motion-preview data-effect="typewriter" data-title="打字机"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播打字机" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>每个字间隔</span><output>100ms</output><input type="range" name="interval" min="30" max="300" value="100" step="1" aria-label="每个字间隔" data-unit="ms"></label><label><span>标点后多停</span><output>400ms</output><input type="range" name="pause" min="0" max="1200" value="400" step="1" aria-label="标点后多停" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/typewriter.md</code>（版本 v1，更新于 2026-10-17）。
+ <a href="https://donglang.linter.top/lab/typewriter/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：文字一个字一个字打出来；像打字一样逐字出现；标题后面跟着一闪一闪的光标；逐字打出来的标题</li>
+<li>用在：首屏标题（个人网站、作品集、工具和应用）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：俏皮、科技感</li>
+<li>版本：1，更新于 2026-10-17</li>
+</ul>
+<h2>原理</h2>
+<p>整句先排好、没轮到的字透明，按固定的间隔一个接一个出现，遇到标点多停一会儿；最后一个字后面跟着光标，打完闪两下收起来。</p>
+<p>适合：首屏的一句自我介绍、口号：像有人正在敲给你看。只适合十几个字以内的短句，长段落要等太久。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>interval</code></td>
+<td>每个字间隔</td>
+<td>100ms</td>
+<td>30–300ms</td>
+</tr>
+<tr>
+<td><code>pause</code></td>
+<td>标点后多停</td>
+<td>400ms</td>
+<td>0–1200ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不打字，整句直接显示，也没有光标。</li>
+<li>手机上：和桌面一样；手机上一行放的字少，句子会换行，换行的位置一开始就定好，打的时候不跳。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给首屏标题加上「打字机」（Typewriter）效果：整句先排好、没轮到的字透明，按固定的间隔一个接一个出现，遇到标点多停一会儿；最后一个字后面跟着光标，打完闪两下收起来。
+参数：每个字间隔 100ms，标点后多停 400ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/typewriter.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 打字机：首屏的一句话，进入屏幕时（首屏就是一打开）一个字一个字打出来。不要给它加 aria-live（会一个字一个字地报） --&gt;
+&lt;h1 class=&quot;hello&quot;&gt;你好，我是北煜ii。&lt;/h1&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { typewriterOnEnter } from &#39;./typewriter.js&#39;;
+  typewriterOnEnter(document.querySelector(&#39;.hello&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 打字机的样式，配合 typewriter.js。脚本只在打字的时候临时把字拆开，打完换回原来的文字；平时这几条都用不上。
+   打完以后闪的光标：一条和字一样高的竖线（宽度用负的右边距抵掉，不挤动后面的字），平时看不见，只在闪的时候亮 */
+.tw-caret {
+  border-left: 0.07em solid;
+  margin-right: -0.07em;
+  opacity: 0;
+}
+/* 给读屏读的整句：看不见，也不会被选中复制（看得见的字已经是完整的一句） */
+.tw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 打字机（Typewriter）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Typewriter Effect（MIT License，Copyright (c) 2026 Matin Monshizadeh）：一个字一个字地出现，
+// 最后一个字后面跟着光标；读屏软件一次读整句，不一个字一个字地念。
+// 和它不同：字一开始就全排好了（没轮到的透明），打的过程中排版不跳、换行的位置不变；节奏不靠随机，遇到标点多停一会儿，像人在打一句话。
+// el 里放一段文字（可以夹 &lt;br&gt;、&lt;em&gt; 这类标签，不要放链接和按钮）。返回一个清理函数：调用它会停掉动画，文字回到原样。
+// 每个字一个动画：轮到它的那一刻一下子出现（step-start），出现以后右边带着光标（box-shadow），下一个字出现时光标跟过去；
+// 打完以后，光标在最后一个字后面闪两下再收起来（一直闪不符合无障碍要求）。打完、被停掉时都换回原来的文字。
+// 开启&quot;减少动态&quot;时不打字，直接显示整句；没轮到的字由动画藏着（fill: &#39;backwards&#39;），脚本出错或没执行时整句照样可见。
+// 拆字按&quot;字&quot;来（Intl.Segmenter）：表情、带声调的字母是好几个码点，按码点拆会拆坏；浏览器没有 Intl.Segmenter 时也是直接显示整句。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的元素不要打开它。
+const PUNCT = /[，。！？；：、,.!?;:…]/;
+const CARET = &#39;0.07em 0 0 currentColor&#39;;
+const BLINK = 1000; // 打完以后光标闪一下多久（亮一半、灭一半），闪两下
+const BLINKS = 2;
+
+export function typewriter(el, {
+  interval = 100,
+  pause = 400,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return () =&gt; {};
+  if (typeof Intl.Segmenter !== &#39;function&#39;) return () =&gt; {};
+  const text = el.textContent ?? &#39;&#39;;
+  if (!text.trim()) return () =&gt; {};
+
+  // 读屏读这一份整句（&lt;br&gt; 换成空格，不然 Hello&lt;br&gt;world 读成 Helloworld）；看得见的字都标 aria-hidden（拆成一个个 span 以后，有的读屏会一个字一个字地念）
+  const sr = document.createElement(&#39;span&#39;);
+  sr.className = &#39;tw-sr&#39;;
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll(&#39;br&#39;).forEach((br) =&gt; br.replaceWith(&#39; &#39;));
+  sr.textContent = (copy.textContent ?? &#39;&#39;).replace(/\s+/g, &#39; &#39;).trim();
+  // 按&quot;字&quot;拆，连着的空白合成一段、不占打字的时间；记下原来的文字节点，打完换回去
+  const segmenter = new Intl.Segmenter(undefined, { granularity: &#39;grapheme&#39; });
+  const graphemes = (s) =&gt; [...segmenter.segment(s)].map((x) =&gt; x.segment);
+  const nodes = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+  const swaps = [];
+  const chars = [];
+  nodes.forEach((node) =&gt; {
+    const parts = [];
+    graphemes(node.data).forEach((ch) =&gt; {
+      const prev = parts[parts.length - 1];
+      if (/^\s+$/.test(ch)) {
+        if (prev instanceof Text) prev.data += ch;
+        else parts.push(document.createTextNode(ch));
+        return;
+      }
+      const span = document.createElement(&#39;span&#39;);
+      span.className = &#39;tw-char&#39;;
+      span.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      span.textContent = ch;
+      chars.push(span);
+      parts.push(span);
+    });
+    if (!parts.length) return;
+    node.replaceWith(...parts);
+    swaps.push([node, parts]);
+  });
+  const caret = document.createElement(&#39;span&#39;);
+  caret.className = &#39;tw-caret&#39;;
+  caret.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  el.prepend(sr);
+  chars[chars.length - 1].after(caret);
+
+  const anims = [];
+  let done = false;
+  const restore = () =&gt; {
+    if (done) return;
+    done = true;
+    anims.forEach((a) =&gt; a.cancel());
+    // 这段文字已经被别的脚本换掉了（比如换成了下一句）：不动它
+    if (sr.parentNode !== el) return;
+    swaps.forEach(([node, parts]) =&gt; { parts[0].before(node); parts.forEach((p) =&gt; p.remove()); });
+    caret.remove();
+    sr.remove();
+  };
+  try {
+    let t = 0;
+    chars.forEach((ch, i) =&gt; {
+      const last = i === chars.length - 1;
+      const slot = interval + (!last &amp;&amp; PUNCT.test(ch.textContent ?? &#39;&#39;) ? pause : 0);
+      anims.push(ch.animate([{ opacity: 0, boxShadow: CARET }, { opacity: 1, boxShadow: CARET }], { delay: t, duration: slot, easing: &#39;step-start&#39;, fill: &#39;backwards&#39; }));
+      t += slot;
+    });
+    anims.push(caret.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { delay: t, duration: BLINK, iterations: BLINKS }));
+  } catch (err) {
+    // 动画起不来（比如脚本出错）：换回原来的文字，整句看得见
+    restore();
+    throw err;
+  }
+  Promise.all(anims.map((a) =&gt; a.finished)).then(restore, restore);
+  return restore;
+}
+
+// 一个或一组元素：各自快进入屏幕时开始打（只打一次）。
+// 离屏幕底边还有 40px 时就开始：没轮到的字是藏起来的，等露出一截再开始，会先看到整句、再消失、再一个字一个字打出来。
+// 调用时已经在屏幕里的（首屏的标题）马上开始：等观察器报告要晚一帧，那一帧整句已经露过了。已经滚过去的、往回滚从上边进来的不打。
+// root 是滚动的那个框，默认整个页面（document 让提前量按元素所在页面自己的视口算，放在 iframe 里也管用）。
+/**
+ * @param {Element | Iterable&lt;Element&gt;} els
+ * @param {{ root?: Document | Element, interval?: number, pause?: number, ignoreReducedMotion?: boolean }} [options]
+ */
+export function typewriterOnEnter(els, { root = document, ...options } = {}) {
+  const list = els instanceof Element ? [els] : [...els];
+  const io = new IntersectionObserver((entries) =&gt; {
+    entries.forEach((entry) =&gt; {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      if (entry.boundingClientRect.top &gt;= (entry.rootBounds?.top ?? 0)) typewriter(entry.target, options);
+    });
+  }, { root, threshold: 0, rootMargin: &#39;0px 0px 40px 0px&#39; });
+  const view = root === document ? { top: 0, bottom: innerHeight } : root.getBoundingClientRect();
+  list.forEach((el) =&gt; {
+    const r = el.getBoundingClientRect();
+    if (r.bottom &lt;= view.top) return;
+    if (r.top &lt; view.bottom) typewriter(el, options);
+    else io.observe(el);
+  });
+  return () =&gt; io.disconnect();
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Typewriter Effect（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/05-text-typography/typewriter-effect%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E4%B8%80%E4%B8%AA%E5%AD%97%E4%B8%80%E4%B8%AA%E5%AD%97%E5%9C%B0%E5%87%BA%E7%8E%B0%EF%BC%8C%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%AD%97%E5%90%8E%E9%9D%A2%E8%B7%9F%E7%9D%80%E5%85%89%E6%A0%87%EF%BC%9B%E8%AF%BB%E5%B1%8F%E8%AF%BB%E6%95%B4%E5%8F%A5%EF%BC%8C%E6%89%93%E5%AD%97%E7%9A%84%E9%82%A3%E4%BB%BD%E4%B8%8D%E7%BB%99%E8%AF%BB%E5%B1%8F%EF%BC%89%EF%BC%9B%E6%94%B9%E6%88%90%E5%8E%9F%E7%94%9F">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/05-text-typography/typewriter-effect，MIT）：改写自它的做法（一个字一个字地出现，最后一个字后面跟着光标；读屏读整句，打字的那份不给读屏）；改成原生</a> JS 的 Web Animations，字一开始就排好、没轮到的透明，遇到标点多停一会儿（原版是随机快慢），打完光标闪两下收起，打完换回原来的文字</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

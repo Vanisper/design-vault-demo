@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>彩纸礼花爆开 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>彩纸礼花爆开 <span class="card-en">Confetti burst</span></h1> <p>点一下按钮，喷出一把彩纸，散开、翻转、落下</p> </section> <motion-preview data-effect="confetti-burst" data-title="彩纸礼花爆开"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播彩纸礼花爆开" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>每片飞多久</span><output>1600ms</output><input type="range" name="duration" min="800" max="3000" value="1600" step="1" aria-label="每片飞多久" data-unit="ms"></label><label><span>扩散的角度</span><output>70°</output><input type="range" name="spread" min="30" max="180" value="70" step="1" aria-label="扩散的角度" data-unit="°"></label><label><span>喷出的力度</span><output>700px/s</output><input type="range" name="power" min="300" max="1200" value="700" step="1" aria-label="喷出的力度" data-unit="px/s"></label><label><span>飞完时落在起点下方多远</span><output>260px</output><input type="range" name="fall" min="100" max="600" value="260" step="1" aria-label="飞完时落在起点下方多远" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/confetti-burst.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/confetti-burst/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点一下按钮喷出彩纸；完成时撒花庆祝；提交成功放礼花；彩带爆开</li>
+<li>用在：按钮（个人网站、作品集、工具站）</li>
+<li>触发：点击</li>
+<li>感觉：俏皮、戏剧化</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>每片彩纸是一个小元素，各有一个动画：关键帧按物理公式算好（朝上散开的初速度、重力让它在飞完时正好落在起点下方一段、边飞边转、后三成时间淡出）；不用 canvas，所以每片的动画都能被读到；飞完整层拿掉；开启减少动态时什么都不画。</p>
+<p>适合：提交成功、完成任务、领取奖励的按钮：点完以后用一把彩纸庆祝一下，也很适合拍成短视频。按钮上要有文字或颜色的变化表示&quot;完成了&quot;，彩纸只是锦上添花。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>每片飞多久</td>
+<td>1600ms</td>
+<td>800–3000ms</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>扩散的角度</td>
+<td>70°</td>
+<td>30–180°</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td>喷出的力度</td>
+<td>700px/s</td>
+<td>300–1200px/s</td>
+</tr>
+<tr>
+<td><code>fall</code></td>
+<td>飞完时落在起点下方多远</td>
+<td>260px</td>
+<td>100–600px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：什么都不画（不建彩纸层、不播动画）；按钮自己用文字或颜色的变化表示&quot;完成了&quot;。</li>
+<li>手机上：手机上由调用方把 count 设成一半（18）：实现不看屏幕大小，不会自己减半；页面上同时最多 300 片（maxParticles），狂点也不会把页面卡死。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「彩纸礼花爆开」（Confetti burst）效果：每片彩纸是一个小元素，各有一个动画：关键帧按物理公式算好（朝上散开的初速度、重力让它在飞完时正好落在起点下方一段、边飞边转、后三成时间淡出）；不用 canvas，所以每片的动画都能被读到；飞完整层拿掉；开启减少动态时什么都不画。
+参数：每片飞多久 1600ms，扩散的角度 70°，喷出的力度 700px/s，飞完时落在起点下方多远 260px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/confetti-burst.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 彩纸礼花爆开：按钮平时什么样就什么样，点的时候才从它中心喷出彩纸；彩纸盖在页面上、不挡点击 --&gt;
+&lt;!-- 减少动态时彩纸什么都不画，所以按钮自己要用文字或颜色表示&quot;完成了&quot;（下面点完把文字改成&quot;已完成&quot;） --&gt;
+&lt;button type=&quot;button&quot; id=&quot;done&quot;&gt;完成&lt;/button&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { confettiBurst } from &#39;./confetti-burst.js&#39;;
+  const button = document.getElementById(&#39;done&#39;);
+  button.addEventListener(&#39;click&#39;, () =&gt; {
+    button.textContent = &#39;已完成&#39;; // 不依赖彩纸：没有彩纸（减少动态、脚本出错）时这句也在
+    confettiBurst(button, { duration: 1600, spread: 70, power: 700, fall: 260 });
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 彩纸礼花爆开的基本样式，配合 confetti-burst.js：彩纸层盖在页面上、不挡点击；彩纸片是一个小长方形，位置和旋转由动画给。
+   放在 document.body 里的层是 fixed（用视口坐标）；放在别的容器里的层（.cf-local）是 absolute、盖满容器并裁掉伸出去的部分——容器要有定位。 */
+.cf-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cf-layer.cf-local {
+  position: absolute;
+  z-index: 5;
+}
+.cf-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  margin: -6px 0 0 -4px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 彩纸礼花爆开（Confetti burst）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 confetti-burst、Animation Handbook 的 success-confetti 的做法（都是 MIT），自己实现，没有复制代码：
+// 从一个元素（或一个点）喷出一把彩纸，朝上散开、边飞边转、受重力落下、淡出，飞完以后整层拿掉。
+// 不用 canvas：每片彩纸是一个 &lt;i class=&quot;cf-piece&quot;&gt;，恰好一个 WAAPI 动画（位移、旋转、透明度写在同一组关键帧里），
+// 关键帧按物理公式算好：方向 = 正上方加上 [-spread/2, spread/2] 里的随机角度，初速度在 [0.6, 1] × power 里随机，
+// x(t) = vx·t，y(t) = vy·t + ½·g·t²，g 取到&quot;飞完（t = T）时正好落在起点下方 fall 处&quot;；飞完时总共转 ±(360–1080)°；
+// 前 70% 的时间不透明，后 30% 线性降到 0。
+// 用法：const burst = confettiBurst(按钮元素, { container: 按钮所在的有定位的容器 }); burst.cancel() 立刻中止并拿掉，burst.finished 是飞完或取消后 resolve 的 Promise。
+// origin：一个元素（从它的中心喷出）或一个点 { x, y }（视口坐标）。
+// 选项（和数据里一样的数：spread 是度数、power 是 px/s、duration 和 fall 是 ms 和 px）：
+//   duration 每片飞多久（默认 1600）；spread 扩散的总角度，以正上方为中心张开这么大（默认 70）；power 喷出的最大初速度（默认 700）；
+//   fall 飞完时落在起点下方多远（默认 260）；count 片数（默认 36，手机上由调用方设成一半：实现不看屏幕大小）；colors 颜色数组；
+//   random 随机数函数，默认 Math.random（传一个固定种子的，每次结果一样）；
+//   container 放彩纸层的元素，默认 document.body（彩纸层 position: fixed、用视口坐标）；传了别的元素时彩纸层是它里面的 position: absolute、
+//   坐标相对它，彩纸不会飞出它（它要有定位：position 不是 static）；
+//   maxParticles 页面上同时最多这么多片（默认 300），再喷会超出时这一次什么都不做；ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用。
+// 彩纸层 aria-hidden、pointer-events: none，不挡点击；开启&quot;减少动态&quot;时什么都不画（不建彩纸层），返回的 finished 已经 resolve，
+// 调用方自己用文字或颜色表示&quot;完成了&quot;。没有监听器、没有定时器；页面上的动画被外部全部取消时（比如暂停）不会报未处理的 Promise 拒绝，彩纸层照样拿掉。
+// 页面上现在有几片彩纸在飞（所有彩纸层加起来，给 maxParticles 用）
+let live = 0;
+
+export function confettiBurst(origin, {
+  duration = 1600,
+  spread = 70,
+  power = 700,
+  fall = 260,
+  count = 36,
+  colors = [&#39;#ff5a5f&#39;, &#39;#ffb400&#39;, &#39;#00a699&#39;, &#39;#3b82f6&#39;, &#39;#a855f7&#39;],
+  random = Math.random,
+  container = document.body,
+  maxParticles = 300,
+  ignoreReducedMotion = false,
+} = {}) {
+  const nothing = { cancel() {}, finished: Promise.resolve() };
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return nothing;
+  if (live + count &gt; maxParticles) return nothing;
+
+  // 起点（彩纸层里的坐标）：元素取中心；放在 body 上的层是 fixed，用视口坐标；放在别的容器里的层是 absolute，减掉容器的左上角
+  const center = origin instanceof Element
+    ? (({ left, top, width, height }) =&gt; ({ x: left + width / 2, y: top + height / 2 }))(origin.getBoundingClientRect())
+    : origin;
+  const local = container !== document.body;
+  const box = local ? container.getBoundingClientRect() : { left: 0, top: 0 };
+  // 彩纸层是 inset: 0，相对容器的内边距框（边框里面）：容器有边框时再减掉边框的宽度
+  const edge = local ? { x: container.clientLeft, y: container.clientTop } : { x: 0, y: 0 };
+  const ox = center.x - box.left - edge.x;
+  const oy = center.y - box.top - edge.y;
+
+  const layer = document.createElement(&#39;div&#39;);
+  layer.className = local ? &#39;cf-layer cf-local&#39; : &#39;cf-layer&#39;;
+  layer.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  const T = duration / 1000;
+  const STEPS = 20; // 每片 21 个关键帧（offset 每 0.05 一个：0.7 和 1 都正好落在关键帧上）
+  const animations = [];
+  for (let i = 0; i &lt; count; i += 1) {
+    const piece = document.createElement(&#39;i&#39;);
+    piece.className = &#39;cf-piece&#39;;
+    piece.style.left = `${ox}px`;
+    piece.style.top = `${oy}px`;
+    piece.style.background = colors[Math.floor(random() * colors.length) % colors.length];
+    layer.append(piece);
+    const angle = ((random() * 2 - 1) * spread * Math.PI) / 360; // 偏离正上方的角度（弧度）：±spread/2
+    const speed = power * (0.6 + 0.4 * random());
+    const vx = speed * Math.sin(angle);
+    const vy = -speed * Math.cos(angle); // 向下为正，往上喷是负的
+    const g = (2 * (fall - vy * T)) / (T * T); // 飞完时正好落在起点下方 fall
+    const turn = (360 + random() * 720) * (random() &lt; 0.5 ? -1 : 1);
+    const keyframes = [];
+    for (let k = 0; k &lt;= STEPS; k += 1) {
+      const o = k / STEPS;
+      const t = o * T;
+      keyframes.push({
+        offset: o,
+        transform: `translate(${(vx * t).toFixed(2)}px, ${(vy * t + 0.5 * g * t * t).toFixed(2)}px) rotate(${(turn * o).toFixed(1)}deg)`,
+        opacity: o &lt;= 0.7 ? 1 : Math.max(0, 1 - (o - 0.7) / 0.3),
+      });
+    }
+    animations.push(piece.animate(keyframes, { duration, easing: &#39;linear&#39;, fill: &#39;forwards&#39; }));
+  }
+  container.append(layer);
+  live += count;
+
+  let done = false;
+  let resolveFinished;
+  const finished = new Promise((resolve) =&gt; { resolveFinished = resolve; });
+  // 收尾：拿掉彩纸层、把片数还回去、resolve。飞完、cancel()、页面上的动画被外部全部取消都走这里，只做一次
+  const finish = () =&gt; {
+    if (done) return;
+    done = true;
+    layer.remove();
+    live -= count;
+    resolveFinished();
+  };
+  // allSettled：动画被取消时 finished 会拒绝，这里照样当成&quot;完事了&quot;，不留未处理的拒绝
+  Promise.allSettled(animations.map((a) =&gt; a.finished)).then(finish);
+  return {
+    cancel() {
+      if (done) return;
+      animations.forEach((a) =&gt; a.cancel());
+      finish();
+    },
+    finished,
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit confetti-burst、Animation Handbook success-confetti 的做法（一把小元素各自带动画向上散开、旋转、落下淡出），自己实现，没有复制代码；轨迹的公式、每片一个动画、片数上限、减少动态时不画是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

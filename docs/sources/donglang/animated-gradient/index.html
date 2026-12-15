@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>渐变色流动背景 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>渐变色流动背景 <span class="card-en">Animated gradient</span></h1> <p>背景是几种颜色的渐变，颜色一直慢慢地往一边流</p> </section> <motion-preview data-effect="animated-gradient" data-title="渐变色流动背景"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播渐变色流动背景" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一圈多久</span><output>12000ms</output><input type="range" name="duration" min="4000" max="40000" value="12000" step="1" aria-label="一圈多久" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/animated-gradient.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/animated-gradient/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：背景颜色慢慢流动变化；渐变背景缓缓移动；首屏背景的颜色在流动；彩色渐变一直在动的背景</li>
+<li>用在：背景（个人网站、作品集、工具站）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>区块里垫一层比区块宽一倍的渐变（同一段渐变平铺两份，头尾是同一种颜色），这一层一直匀速往左平移正好一份的宽度，再从头来，首尾画面接得上；只动位移，交给显卡，不用每帧重画；这一层在内容下面、不挡点击，区块把伸出去的部分裁掉。</p>
+<p>适合：个人网站、作品集的首屏背景，工具站的登录页、空白页：比纯色多一点生气，又不抢文字。颜色选相近、柔和的几种，流得慢一点。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一圈多久</td>
+<td>12000ms</td>
+<td>4000–40000ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不动，留一张静止的渐变。</li>
+<li>手机上：和桌面一样；只动位移，手机上也不卡。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「渐变色流动背景」（Animated gradient）效果：区块里垫一层比区块宽一倍的渐变（同一段渐变平铺两份，头尾是同一种颜色），这一层一直匀速往左平移正好一份的宽度，再从头来，首尾画面接得上；只动位移，交给显卡，不用每帧重画；这一层在内容下面、不挡点击，区块把伸出去的部分裁掉。
+参数：一圈多久 12000ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/animated-gradient.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 渐变色流动背景：区块加 class=&quot;ag&quot;，最前面放渐变层，内容照常写在后面 --&gt;
+&lt;section class=&quot;ag&quot;&gt;
+  &lt;span class=&quot;ag-flow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;h1&gt;你好，我是北煜ii&lt;/h1&gt;
+  &lt;p&gt;独立设计师，做网站和小工具&lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 渐变色流动背景（Animated gradient）· 只用 CSS，不需要脚本。区块的背景是几种颜色的渐变，颜色一直慢慢地往左流。
+   参考 StyleKit 的 background-gradient-shift、Animation Handbook 的 animated-gradient-background 的做法（都是 MIT），自己实现，没有复制代码。
+   它们挪的是背景位置（每一帧都要重画）；这里改成挪一层位移：同一段渐变（头尾是同一种颜色）平铺两份，放在比区块宽一倍的一层上，
+   这一层匀速往左平移正好一份的宽度（自己宽度的 50%），再从头来，首尾画面一模一样、接得上；只动位移，交给显卡。
+   用法：区块加 class=&quot;ag&quot;，最前面放 &lt;span class=&quot;ag-flow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;，内容照常写在后面。
+   - 渐变层在内容下面（区块是一个独立的层叠上下文），不挡点击（pointer-events: none），区块把伸出去的那一半裁掉（overflow: hidden）。
+   - 区块要有定位（relative、absolute、sticky 都行）：默认的 position: relative 写在 :where() 里，网站自己写的定位优先；
+     但别在区块上写 position: static（渐变层会跑到更外层的定位祖先里，可能溢出 overflow: hidden）。
+   - 颜色：--ag-c1、--ag-c2、--ag-c3，选相近、柔和的几种；文字颜色按最深、最浅的那种选，保证对比度够。
+   - 一圈多久：--ag-duration（默认 12 秒）；流得太快会晃眼。
+   - 开启&quot;减少动态&quot;时：不动，留一张静止的渐变。 */
+/* 默认值和定位写在 :where() 里（不占优先级）：网站自己在 .ag 上改颜色、时长，或者区块自己写了定位（absolute、sticky 这些），
+   不管写在这段代码前面还是后面，都用网站自己的 */
+:where(.ag) {
+  --ag-duration: 12000ms;
+  --ag-c1: #ffd8e4;
+  --ag-c2: #ffe9c9;
+  --ag-c3: #d3e5ff;
+  position: relative;
+}
+.ag {
+  overflow: hidden;
+  isolation: isolate;
+}
+.ag-flow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ag-c1), var(--ag-c2), var(--ag-c3), var(--ag-c1)) 0 0 / 50% 100% repeat-x;
+  animation: ag-flow var(--ag-duration) linear infinite;
+}
+@keyframes ag-flow {
+  to { translate: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-flow { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit background-gradient-shift、Animation Handbook animated-gradient-background 的做法（背景是几种颜色的渐变、一直慢慢流动），自己实现，没有复制代码；它们挪的是背景位置，本站改成挪一层位移（渐变平铺两份、平移正好一份的宽度，交给显卡，不用每帧重画），三种颜色、一圈 12 秒是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

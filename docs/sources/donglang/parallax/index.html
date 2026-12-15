@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滚动视差 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>滚动视差 <span class="card-en">Parallax scrolling</span></h1> <p>往下滑时，远处的背景比前面的内容动得慢，画面有了前后层次</p> </section> <motion-preview data-effect="parallax" data-title="滚动视差"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播滚动视差" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>远处那层比滚动慢多少</span><output>30%</output><input type="range" name="speed" min="0" max="80" value="30" step="1" aria-label="远处那层比滚动慢多少" data-unit="%"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/parallax.md</code>（版本 v1，更新于 2026-10-17）。
+ <a href="https://donglang.linter.top/lab/parallax/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：往下滑时背景比前面的内容动得慢；滚动时远处的东西动得慢，有前后层次；背景跟着滚动慢慢移；滚动有纵深感的视差</li>
+<li>用在：背景、图片（个人网站、作品集、品牌官网）</li>
+<li>触发：滚动</li>
+<li>感觉：高级、戏剧化</li>
+<li>版本：1，更新于 2026-10-17</li>
+</ul>
+<h2>原理</h2>
+<p>每一层按所在区块离屏幕中间多远往回拉一点：越远的层拉得越多，看起来比滚动慢；区块在屏幕正中时各层都在原位。</p>
+<p>适合：首屏的插画或大图、分隔用的风景带；层次少一点（两三层），只放在一两个区块上。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>speed</code></td>
+<td>远处那层比滚动慢多少</td>
+<td>30%</td>
+<td>0–80%</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不做视差，各层都在原位，跟着页面一起滚。</li>
+<li>手机上：照常跟着手指滚动，惯性滚动时也跟得上；手机屏幕矮，速度可以调小一点。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「滚动视差」（Parallax scrolling）效果：每一层按所在区块离屏幕中间多远往回拉一点：越远的层拉得越多，看起来比滚动慢；区块在屏幕正中时各层都在原位。
+参数：远处那层比滚动慢多少 30%。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/parallax.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 滚动视差：区块里标了 data-depth 的层会动，1 是最远的。层里放自己的图（远景、近景），区块要有高度 --&gt;
+&lt;section class=&quot;hero px-section&quot; style=&quot;height: 70vh&quot;&gt;
+  &lt;div class=&quot;px-layer&quot; data-depth=&quot;1&quot; style=&quot;background: url(远景.jpg) center / cover&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;px-layer&quot; data-depth=&quot;0.5&quot; style=&quot;background: url(近景.png) center bottom / cover no-repeat&quot;&gt;&lt;/div&gt;
+  &lt;h1 style=&quot;position: relative&quot;&gt;山海手记&lt;/h1&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { parallax } from &#39;./parallax.js&#39;;
+  parallax(document.querySelectorAll(&#39;.px-section&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 滚动视差（Parallax scrolling）的样式，配合 parallax.js。区块裁掉伸出去的层；
+   铺满区块的背景层上下各多出 --px-reach（由 parallax.js 按屏幕高、区块高、速度和层的深度算好），往回拉的时候不露空白。
+   层里放自己的图：用 background-image，或者放一张 object-fit: cover 的图片。 */
+.px-section {
+  position: relative;
+  overflow: hidden;
+}
+.px-layer {
+  position: absolute;
+  inset: calc(-1 * var(--px-reach, 0px)) 0;
+  will-change: translate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-layer { will-change: auto; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 滚动视差（Parallax scrolling）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Parallax Scrolling（MIT License，Copyright (c) 2026 Matin Monshizadeh）：远的层动得少、近的层动得多；
+// 滚动事件里只排一次逐帧更新（同一帧里滚动再多次也只算一次）。StyleKit 的 parallax-float（MIT）按元素离屏幕的距离乘速度，本站也是这样算。
+// sections 是一个或一组区块，区块里标了 data-depth 的元素就是会动的层（配合 parallax.css）：
+//   data-depth=&quot;1&quot; 比滚动慢&quot;速度&quot;那么多（远处），0.5 慢一半，0 不动；写负数就比滚动还快（近处）。
+// 每一层按&quot;所在区块的中心离屏幕中心多远&quot;往回拉：区块正好在屏幕中间时，各层都在原位。
+// 用 translate 属性，不碰层上原来的 transform。root 是滚动的容器，默认整个页面（window）；放在自己会滚动的框里时传那个框。
+// 返回 { update(), destroy() }。滚动、改窗口大小、区块或滚动框自己变高时都会重算。
+// 开启&quot;减少动态&quot;时：各层都在原位，不跟着滚动动。脚本没执行时也在原位，内容完整。
+// 铺满区块的层要比区块大一圈，往回拉时才不露出空白。要多出多少由这里算好，写在层的 --px-reach 上（parallax.css 用它把层上下撑大）：
+// 区块的边露在屏幕里时，层最多被拉开多少：远处的层（深度为正）是 (屏幕高 - 区块高) ÷ 2 × 速度 × 深度，区块比屏幕高时不用多出；
+// 比滚动还快的层（深度为负）是 (屏幕高 + 区块高) ÷ 2 × 速度 × |深度|。
+// ignoreReducedMotion 只给演示用。
+/**
+ * @param {Element | Iterable&lt;Element&gt;} sections
+ * @param {{ speed?: number, root?: Window | HTMLElement, ignoreReducedMotion?: boolean }} [options]
+ */
+export function parallax(sections, {
+  speed = 30,
+  root = window,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = sections instanceof Element ? [sections] : [...sections];
+  const layers = list.flatMap((section) =&gt; [...section.querySelectorAll(&#39;[data-depth]&#39;)]
+    .map((el) =&gt; ({ el, section, depth: Number(el.dataset.depth) || 0, before: el.style.translate, reach: -1 })));
+  if (reduce || !layers.length) return { update() {}, destroy() {} };
+
+  // 屏幕（或滚动框里看得见的那一块）的上边和高度
+  const view = () =&gt; {
+    if (root === window) return [0, innerHeight];
+    const r = root.getBoundingClientRect();
+    return [r.top + root.clientTop, root.clientHeight];
+  };
+  const update = () =&gt; {
+    const [top, height] = view();
+    const middle = top + height / 2;
+    layers.forEach((layer) =&gt; {
+      const { el, section, depth } = layer;
+      const r = section.getBoundingClientRect();
+      const offset = -(r.top + r.height / 2 - middle) * (speed / 100) * depth;
+      el.style.translate = `0 ${offset.toFixed(2)}px`;
+      // 要多出多少只在屏幕或区块的高度变了时才变；变了才写，免得每帧都改样式
+      const span = depth &gt;= 0 ? Math.max(0, height - r.height) : height + r.height;
+      const reach = Math.ceil((span / 2) * (speed / 100) * Math.abs(depth)) + 1;
+      if (reach !== layer.reach) {
+        layer.reach = reach;
+        el.style.setProperty(&#39;--px-reach&#39;, `${reach}px`);
+      }
+    });
+  };
+  let ticking = false;
+  const onScroll = () =&gt; {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() =&gt; {
+      ticking = false;
+      update();
+    });
+  };
+  root.addEventListener(&#39;scroll&#39;, onScroll, { passive: true });
+  window.addEventListener(&#39;resize&#39;, onScroll, { passive: true });
+  // 区块、滚动框自己变高（图片加载完、内容变了、字体换了）时，没有滚动也没有改窗口大小，也要重算位移和要多出多少
+  const resized = new ResizeObserver(onScroll);
+  list.forEach((section) =&gt; resized.observe(section));
+  if (root !== window) resized.observe(root);
+  update();
+
+  return {
+    update,
+    destroy() {
+      root.removeEventListener(&#39;scroll&#39;, onScroll);
+      window.removeEventListener(&#39;resize&#39;, onScroll);
+      resized.disconnect();
+      layers.forEach(({ el, before }) =&gt; { el.style.translate = before; el.style.removeProperty(&#39;--px-reach&#39;); });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Parallax Scrolling（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/01-scroll-based/parallax-scrolling%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E8%BF%9C%E7%9A%84%E5%B1%82%E5%8A%A8%E5%BE%97%E5%B0%91%E3%80%81%E8%BF%91%E7%9A%84%E5%B1%82%E5%8A%A8%E5%BE%97%E5%A4%9A%EF%BC%9B%E6%BB%9A%E5%8A%A8%E4%BA%8B%E4%BB%B6%E9%87%8C%E6%AF%8F%E5%B8%A7%E5%8F%AA%E6%8E%92%E4%B8%80%E6%AC%A1%E6%9B%B4%E6%96%B0%EF%BC%9B%E7%94%A8%E4%BD%8D%E7%A7%BB%EF%BC%8C%E5%87%8F%E5%B0%91%E5%8A%A8%E6%80%81%E6%97%B6%E5%90%84%E5%B1%82%E5%9C%A8%E5%8E%9F%E4%BD%8D%EF%BC%89%EF%BC%9B%E6%94%B9%E6%88%90%E6%8C%89%E5%8C%BA%E5%9D%97%E4%B8%AD%E5%BF%83%E7%A6%BB%E5%B1%8F%E5%B9%95%E4%B8%AD%E5%BF%83%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%B9%98%E9%80%9F%E5%BA%A6%EF%BC%88StyleKit">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/01-scroll-based/parallax-scrolling，MIT）：改写自它的做法（远的层动得少、近的层动得多；滚动事件里每帧只排一次更新；用位移，减少动态时各层在原位）；改成按区块中心离屏幕中心的距离乘速度（StyleKit</a> 的 parallax-float 也是按距离乘速度），用 translate 属性不碰原来的 transform，可以放在自己会滚动的框里</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

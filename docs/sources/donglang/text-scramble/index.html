@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>乱码解密 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>乱码解密 <span class="card-en">Text scramble</span></h1> <p>标题先是一串乱跳的符号，再一个个定格成真字</p> </section> <motion-preview data-effect="text-scramble" data-title="乱码解密"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>载入时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播乱码解密" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>从乱码到全部变回真字</span><output>1200ms</output><input type="range" name="duration" min="400" max="3000" value="1200" step="1" aria-label="从乱码到全部变回真字" data-unit="ms"></label><label><span>乱码多久换一批</span><output>60ms</output><input type="range" name="interval" min="30" max="200" value="60" step="1" aria-label="乱码多久换一批" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/text-scramble.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/text-scramble/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>页面加载</strong></span> <span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 科技感</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：文字先是乱码再一个个变成真字；标题像解密一样逐字显现；黑客风格的文字乱码解码；字符乱跳最后定格成标题</li>
+<li>用在：首屏标题（个人网站、作品集、工具站）</li>
+<li>触发：页面加载</li>
+<li>感觉：科技感、戏剧化</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>用一个不改任何样式的动画当时钟，每一帧按时钟的进度算出这一刻该显示什么：从左到右，进度走到第几个字，前面的字就定格成真字，后面的显示一串按位置和时间算出来的乱码符号；乱码层只给眼睛看（aria-hidden），读屏读的是一直在原位的真字；每个字照原来的位置和宽度摆，布局不抖；减少动态时不播。</p>
+<p>适合：首屏的大标题、作品名、&quot;正在加载&quot;之后出现的结果：想要一点技术感、像在解密的时候。一页只用一处，句子短一点效果最好。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>从乱码到全部变回真字</td>
+<td>1200ms</td>
+<td>400–3000ms</td>
+</tr>
+<tr>
+<td><code>interval</code></td>
+<td>乱码多久换一批</td>
+<td>60ms</td>
+<td>30–200ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播放，标题一直是原来的字。</li>
+<li>手机上：和桌面一样；手机上标题短一点，时长可以缩到 800ms 左右。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给首屏标题加上「乱码解密」（Text scramble）效果：用一个不改任何样式的动画当时钟，每一帧按时钟的进度算出这一刻该显示什么：从左到右，进度走到第几个字，前面的字就定格成真字，后面的显示一串按位置和时间算出来的乱码符号；乱码层只给眼睛看（aria-hidden），读屏读的是一直在原位的真字；每个字照原来的位置和宽度摆，布局不抖；减少动态时不播。
+参数：从乱码到全部变回真字 1200ms，乱码多久换一批 60ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/text-scramble.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 乱码解密：给首屏的大标题调用一次。标题就是普通的文字，没有脚本时照样看得见 --&gt;
+&lt;h1 class=&quot;hero-title&quot; id=&quot;hero-title&quot;&gt;把动效说清楚&lt;/h1&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { scrambleText } from &#39;./text-scramble.js&#39;;
+  const title = document.getElementById(&#39;hero-title&#39;);
+  scrambleText(title, { duration: 1200, interval: 60 });
+  title.addEventListener(&#39;scramblecomplete&#39;, () =&gt; console.log(&#39;标题解密完成&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 乱码解密的样式，配合 text-scramble.js。播放期间：原来的内容在 .ts-final 里，透明、还在原位占着位置（读屏读它）；
+   乱码层 .ts-view 盖在上面（aria-hidden），每个字 .ts-ch 按原来那个字的位置和宽高绝对定位、居中、超出的裁掉，布局不会抖。 */
+.ts-final {
+  opacity: 0;
+}
+.ts-view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ts-ch {
+  position: absolute;
+  overflow: hidden;
+  text-align: center;
+  white-space: pre;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 乱码解密（Text scramble）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 text-scramble、Animation Handbook 的 scramble-text 的做法（都是 MIT），自己实现，没有复制代码。
+// 用法：scrambleText(标题元素, { duration, interval })，返回 { finished, cancel() }：finished 是播完或取消后 resolve 的 Promise；
+// 播完（状态还原好以后）在元素上发 CustomEvent(&#39;scramblecomplete&#39;)，取消时不发。
+// 选项：duration 从乱码到全部变回真字要多久（毫秒，默认 1200）；interval 乱码多久换一批字（毫秒，默认 60）；
+// chars 乱码用哪些字符（默认一串符号）；seed 乱码的种子（同样的种子每次乱得一样，默认 1）；chars、seed 不在数据的参数里。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的元素不要打开它。
+// 怎么播：元素原来的内容整个挪进 &lt;span class=&quot;ts-final&quot;&gt;（透明、但还在原位占着位置，读屏照样读它：整句真字，只有一份），
+// 上面盖一层 &lt;span class=&quot;ts-view&quot; aria-hidden=&quot;true&quot;&gt;：每个字一个 &lt;span class=&quot;ts-ch&quot;&gt;，按原来那个字的位置和宽高绝对定位、
+// 居中、超出的裁掉——乱码字符再宽也撑不动布局，元素自己的大小一直不变、换行的位置也和原来一样。
+// 时钟是一个不改任何样式的 element.animate（没有关键帧，只有时长）：每一帧按时钟的 currentTime 算进度和&quot;第几批乱码&quot;，
+// 用 scrambleFrame 算出这一刻每个字该显示什么（只改变了的字）。时钟走完（或取消）：拿掉乱码层，把原来的内容放回去，
+// 元素恢复成原来的样子（没有多出来的 span；为了定位临时加的行内 position 也还原）。
+// 元素要是块级的（标题、段落）；空白字符（空格、换行、制表）不乱码。元素没有显示出来（不在文档里、display: none）时什么都不做、返回的 finished 已经 resolve。
+// 要和 text-scramble.css 一起用：.ts-final 靠它变透明、.ts-ch 靠它绝对定位，不引进来的话原文和乱码会叠在一起。
+// 又调一次（上一次还没走完）：先取消上一次（还原好）再开始。页面上的动画被外部全部取消时（比如暂停），也当成取消：还原、不发事件。
+// 开启&quot;减少动态&quot;时什么都不做：不建时钟、不逐帧更新，内容就是原来的文字，返回的 finished 已经 resolve。
+// 没有脚本、脚本出错时：内容就是原来的文字（不要先用 CSS 把标题藏起来等脚本）。
+// scrambleFrame(text, { progress, tick, chars, seed }) 是纯函数：同样的输入永远得到同样的输出，返回每个字 { ch, done }：
+// 第 i 个字（从 0 起，共 n 个）在 progress ≥ (i + 1) / n 时定格成原字（done）；没定格的显示 chars 里的一个字，
+// 由 (seed, i, tick) 的整数哈希决定，并且永远不等于这个位置的原字。
+
+const CHARS = &#39;!&lt;&gt;-_\\/[]{}—=+*^?#%&amp;$@&#39;;
+// 每个元素现在在播的那一次（又调一次时先取消它）
+const running = new WeakMap();
+
+export function scrambleText(el, {
+  duration = 1200,
+  interval = 60,
+  chars = CHARS,
+  seed = 1,
+  ignoreReducedMotion = false,
+} = {}) {
+  running.get(el)?.cancel();
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return { finished: Promise.resolve(), cancel() {} };
+
+  // 时钟最先建：不改任何样式，只当时钟（没有关键帧）。建不出来（脚本环境坏了）就直接抛出去，这时页面还一点没动
+  const clock = el.animate(null, { duration, easing: &#39;linear&#39; });
+
+  // 量好每个字（码位）在元素里的位置和宽高：按文本节点逐个字用 Range 量
+  const box = el.getBoundingClientRect();
+  const offX = box.left + el.clientLeft;
+  const offY = box.top + el.clientTop;
+  const glyphs = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    let at = 0;
+    for (const ch of node.data) {
+      range.setStart(node, at);
+      range.setEnd(node, at + ch.length);
+      at += ch.length;
+      const r = range.getBoundingClientRect();
+      glyphs.push({ ch, left: r.left - offX, top: r.top - offY, width: r.width, height: r.height });
+    }
+  }
+  // 一个字的框都是 0（元素不在文档里、在 display: none 里面、没有字）：没有地方可以盖乱码，什么都不改、不发事件——
+  // 不然原文会被挪进透明的 .ts-final，标题白白消失一整段时间
+  if (!glyphs.some((g) =&gt; g.width &gt; 0 &amp;&amp; g.height &gt; 0)) {
+    clock.cancel();
+    return { finished: Promise.resolve(), cancel() {} };
+  }
+  const text = glyphs.map((g) =&gt; g.ch).join(&#39;&#39;);
+
+  const inline = el.getAttribute(&#39;style&#39;);
+  const final = document.createElement(&#39;span&#39;);
+  final.className = &#39;ts-final&#39;;
+  const view = document.createElement(&#39;span&#39;);
+  view.className = &#39;ts-view&#39;;
+  view.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  let cells = [];
+  let raf = 0;
+  let done = false;
+  let resolveFinished;
+  const finished = new Promise((resolve) =&gt; { resolveFinished = resolve; });
+  let shown = [];
+  const draw = () =&gt; {
+    const t = Number(clock.currentTime ?? 0);
+    const frame = scrambleFrame(text, { progress: t / duration, tick: Math.floor(t / interval), chars, seed });
+    frame.forEach((f, i) =&gt; {
+      const cell = cells[i];
+      if (!cell || shown[i] === f.ch) return;
+      cell.textContent = f.ch;
+      shown[i] = f.ch;
+    });
+  };
+  const loop = () =&gt; {
+    if (done) return;
+    draw();
+    raf = requestAnimationFrame(loop);
+  };
+  // 收尾：还原内容和行内样式、停掉逐帧更新；播完的再发事件（状态还原好以后）
+  const restore = (complete) =&gt; {
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(raf);
+    if (final.isConnected) el.replaceChildren(...final.childNodes);
+    if (inline === null) el.removeAttribute(&#39;style&#39;); else el.setAttribute(&#39;style&#39;, inline);
+    if (running.get(el) === ctl) running.delete(el);
+    resolveFinished();
+    if (complete) el.dispatchEvent(new CustomEvent(&#39;scramblecomplete&#39;));
+  };
+  const ctl = {
+    finished,
+    cancel() {
+      if (done) return;
+      restore(false);
+      clock.cancel();
+    },
+  };
+  running.set(el, ctl);
+  try {
+    // 两层：原来的内容挪进 .ts-final（透明、占着原来的位置，读屏读它），乱码层 .ts-view 盖在上面
+    if (getComputedStyle(el).position === &#39;static&#39;) el.style.position = &#39;relative&#39;;
+    final.append(...el.childNodes);
+    cells = glyphs.map((g) =&gt; {
+      if (/\s/.test(g.ch)) return null; // 空白不乱码，也不用盖
+      const cell = document.createElement(&#39;span&#39;);
+      cell.className = &#39;ts-ch&#39;;
+      cell.style.left = `${g.left}px`;
+      cell.style.top = `${g.top}px`;
+      cell.style.width = `${g.width}px`;
+      cell.style.height = `${g.height}px`;
+      cell.style.lineHeight = `${g.height}px`;
+      view.append(cell);
+      return cell;
+    });
+    shown = cells.map(() =&gt; &#39;&#39;);
+    el.append(final, view);
+    draw();
+    raf = requestAnimationFrame(loop);
+  } catch (err) {
+    // 中途出错（比如逐帧更新用不了）：先把页面还原成原来的样子，再把错误抛出去
+    restore(false);
+    clock.cancel();
+    throw err;
+  }
+  // 时钟走完：播完；被取消（cancel() 或者页面上的动画被外部全部取消）：还原、不发事件
+  clock.finished.then(() =&gt; restore(true), () =&gt; restore(false));
+  return ctl;
+}
+
+// 小的整数哈希（mulberry32 走一步）：同样的数永远得到同样的结果
+function hash(n) {
+  let t = (n + 0x6d2b79f5) &gt;&gt;&gt; 0;
+  t = Math.imul(t ^ (t &gt;&gt;&gt; 15), t | 1);
+  t ^= t + Math.imul(t ^ (t &gt;&gt;&gt; 7), t | 61);
+  return (t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0;
+}
+
+// 某一刻每个字该显示什么（纯函数）。progress 先夹到 0–1；空白永远不乱码；乱码字永远不等于这个位置的原字
+export function scrambleFrame(text, { progress = 0, tick = 0, chars = CHARS, seed = 1 } = {}) {
+  const list = [...text];
+  const n = list.length;
+  const p = Math.min(1, Math.max(0, Number(progress) || 0));
+  const pool = [...chars];
+  return list.map((ch, i) =&gt; {
+    if (/\s/.test(ch) || p &gt;= (i + 1) / n || !pool.length) return { ch, done: true };
+    const k = hash((seed ^ Math.imul(i, 374761393) ^ Math.imul(tick, 668265263)) &gt;&gt;&gt; 0) % pool.length;
+    let out = pool[k];
+    if (out === ch) out = pool.length &gt; 1 ? pool[(k + 1) % pool.length] : (ch === &#39;?&#39; ? &#39;#&#39; : &#39;?&#39;);
+    return { ch: out, done: false };
+  });
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit text-scramble、Animation Handbook scramble-text 的做法（乱码符号从左到右逐个定格成真字），自己实现，没有复制代码；用动画当时钟（文字是进度的纯函数）、乱码层 aria-hidden 而真字一直在原位、每个字照原来的位置固定、减少动态时不播是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

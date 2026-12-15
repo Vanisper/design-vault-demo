@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>卡片滚动堆叠 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>卡片滚动堆叠 <span class="card-en">Stacking cards</span></h1> <p>往下滑时卡片一张张叠起来，被盖住的慢慢缩小</p> </section> <motion-preview data-effect="stacking-cards" data-title="卡片滚动堆叠"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播卡片滚动堆叠" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>叠起来时露出的边</span><output>16px</output><input type="range" name="offset" min="0" max="40" value="16" step="1" aria-label="叠起来时露出的边" data-unit="px"></label><label><span>被盖住的卡缩到多少</span><output>0.94倍</output><input type="range" name="scale" min="0.8" max="1" value="0.94" step="0.01" aria-label="被盖住的卡缩到多少" data-unit="倍"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/stacking-cards.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/stacking-cards/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：滑动时卡片一张压着一张叠起来；作品集卡片往下滑时堆叠；卡片粘在顶上被下一张盖住；滚动时后一张卡压住前一张</li>
+<li>用在：卡片列表（作品集、个人网站）</li>
+<li>触发：滚动</li>
+<li>感觉：高级、利落</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>每张卡用 position: sticky 贴在顶上，第几张就往下错开几个&quot;露边&quot;，后一张滑上来盖住前一张；按两张卡的上边离多近算出前一张被盖住了多少，用 scale 属性把它按上边缩小一点；滚动里只排一次逐帧更新；减少动态时不缩放（叠还是照叠，那是浏览器自己的滚动）；没有脚本时卡照样一张盖一张。</p>
+<p>适合：作品集的项目列表、&quot;我能做什么&quot;的几张卡、时间线：往下滑时一张张叠起来，像翻一摞卡片，每一张都有被看完整的时刻。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>offset</code></td>
+<td>叠起来时露出的边</td>
+<td>16px</td>
+<td>0–40px</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>被盖住的卡缩到多少</td>
+<td>0.94倍</td>
+<td>0.8–1倍</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不缩放；卡片照样贴在顶上一张盖一张（那是浏览器自己的滚动，不是动画）。</li>
+<li>手机上：和桌面一样；手机上卡片别太高，一张最好不超过屏幕高的七成。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「卡片滚动堆叠」（Stacking cards）效果：每张卡用 position: sticky 贴在顶上，第几张就往下错开几个&quot;露边&quot;，后一张滑上来盖住前一张；按两张卡的上边离多近算出前一张被盖住了多少，用 scale 属性把它按上边缩小一点；滚动里只排一次逐帧更新；减少动态时不缩放（叠还是照叠，那是浏览器自己的滚动）；没有脚本时卡照样一张盖一张。
+参数：叠起来时露出的边 16px，被盖住的卡缩到多少 0.94倍。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/stacking-cards.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 卡片滚动堆叠：每张卡一样高，一张张往下排；列表的祖先不能有 overflow: hidden。没有脚本时卡照样贴在顶上一张盖一张 --&gt;
+&lt;section class=&quot;sc-list&quot; id=&quot;works&quot;&gt;
+  &lt;article class=&quot;work&quot;&gt;海边的周末&lt;/article&gt;
+  &lt;article class=&quot;work&quot;&gt;城市夜跑&lt;/article&gt;
+  &lt;article class=&quot;work&quot;&gt;一本旧书&lt;/article&gt;
+  &lt;article class=&quot;work&quot;&gt;雨天的咖啡馆&lt;/article&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { stackCards } from &#39;./stacking-cards.js&#39;;
+  stackCards(document.getElementById(&#39;works&#39;), { top: 24, offset: 16, scale: 0.94 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 卡片滚动堆叠的样式，配合 stacking-cards.js。给卡片列表加 class=&quot;sc-list&quot;，每张卡是它的直接子元素。
+   卡是 position: sticky，按上边缩放（transform-origin 在上边，缩放不改变卡的上边位置）。脚本按第几张写错开的 top；
+   没有脚本时每张卡都贴在 --sc-top（默认 24px），照样一张盖一张。列表的祖先不能有 overflow: hidden，不然 sticky 会失效。 */
+/* 默认值写在 :where() 里（不占优先级）：网站自己在 .sc-list 上改的 --sc-top，不管写在这段代码前面还是后面，都用网站自己的 */
+:where(.sc-list) {
+  --sc-top: 24px;
+}
+.sc-list &gt; * {
+  position: sticky;
+  top: var(--sc-top);
+  transform-origin: 50% 0;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 卡片滚动堆叠（Stacking cards）· 原生 JS，不依赖任何库。
+// 参考 Animation Handbook 的 stacking-cards 的做法（MIT），自己实现，没有复制代码。
+// 用法：stackCards(列表)，返回 { update(), destroy() }。列表的每个子元素是一张卡（配合 stacking-cards.css：卡是 position: sticky、按上边缩放）。
+// 假设每张卡一样高（offset 比卡高还大时，每一张只有盖住、没盖住两种样子，没有渐变）；列表的祖先不能有 overflow: hidden（会让 sticky 失效）。
+// 卡要自己有不透明的底色，不然盖在下面的卡的字会从上面那张里透出来；卡上不要写 transition: all（会让缩放慢半拍）；装上以后新加进列表的卡不归它管。
+// 第 i 张卡（从 0 起）贴在离顶 top + i × offset 处：往下滑时每张卡先贴在自己的位置，下一张从下面滑上来盖住它，相邻两张露出 offset 的边。
+// 被盖住的程度 q = clamp((这一张的上边 + 卡高 − 下一张的上边) / (卡高 − offset), 0, 1)；这一张缩到 1 − (1 − scale) × q（scale 属性，按上边缩放，
+// 不碰卡原来的 transform）；最后一张从不缩放。
+// 选项：top 第一张离顶多远（px，默认 24）；offset 露出的边（px，默认 16）；scale 被盖住的卡最后缩到多少（默认 0.94）；
+// root 滚动的容器，默认整个页面（window），放在自己会滚动的框里时传那个框（top 就是离那个框的顶）。
+// 滚动（passive）里只排一次逐帧更新；改窗口大小、列表或滚动框自己变大小时重算；update() 手动重算。
+// 开启&quot;减少动态&quot;时：不监听滚动、不排逐帧更新，不缩放（错开的 top 照写，卡片照样 sticky 地叠——那是浏览器自己的滚动行为）；
+// ignoreReducedMotion 只给演示强制播放用。没有脚本时：卡都贴在 --sc-top（默认 24px），照样一张盖一张，只是没有露边和缩放，内容完整。
+// destroy()：摘监听、取消排好的逐帧更新、还原每张卡行内的 top、scale，之后 update() 什么都不做；对同一个列表重复调用，先 destroy 旧的。
+
+// 每个列表现在装着的控制对象（对同一个列表重复调用时先拆旧的）
+const prevs = new WeakMap();
+
+export function stackCards(list, {
+  top = 24,
+  offset = 16,
+  scale = 0.94,
+  root = window,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(list)?.destroy();
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const cards = [...list.children].filter((el) =&gt; el instanceof HTMLElement).map((el) =&gt; ({ el, top: el.style.top, scale: el.style.scale }));
+  cards.forEach(({ el }, i) =&gt; { el.style.top = `${top + i * offset}px`; });
+  let dead = false;
+  let frame = 0;
+
+  const update = () =&gt; {
+    if (dead || reduce) return;
+    const tops = cards.map(({ el }) =&gt; el.getBoundingClientRect().top);
+    cards.forEach(({ el }, i) =&gt; {
+      if (i === cards.length - 1) { el.style.scale = &#39;&#39;; return; }
+      const h = el.offsetHeight;
+      const room = h - offset;
+      const q = room &gt; 0 ? Math.min(1, Math.max(0, (tops[i] + h - tops[i + 1]) / room)) : (tops[i + 1] &lt;= tops[i] + h ? 1 : 0);
+      const s = 1 - (1 - scale) * q;
+      el.style.scale = s &gt;= 1 ? &#39;&#39; : s.toFixed(4);
+    });
+  };
+  const schedule = () =&gt; {
+    if (dead || frame) return;
+    frame = requestAnimationFrame(() =&gt; { frame = 0; update(); });
+  };
+  let resized = null;
+  if (!reduce) {
+    root.addEventListener(&#39;scroll&#39;, schedule, { passive: true });
+    window.addEventListener(&#39;resize&#39;, schedule, { passive: true });
+    resized = new ResizeObserver(schedule);
+    resized.observe(list);
+    if (root !== window) resized.observe(root);
+    update();
+  }
+
+  const ctl = {
+    update,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (resized) {
+        root.removeEventListener(&#39;scroll&#39;, schedule);
+        window.removeEventListener(&#39;resize&#39;, schedule);
+        resized.disconnect();
+      }
+      cards.forEach(({ el, top: t, scale: s }) =&gt; { el.style.top = t; el.style.scale = s; });
+      if (prevs.get(list) === ctl) prevs.delete(list);
+    },
+  };
+  prevs.set(list, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 Animation Handbook stacking-cards 的做法（position: sticky 一张盖一张），自己实现，没有复制代码；露边错开、按两张卡的距离算缩放、按上边缩放、减少动态不缩放是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

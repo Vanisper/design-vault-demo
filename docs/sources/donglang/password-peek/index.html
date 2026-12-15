@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>密码眨眼显隐 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>密码眨眼显隐 <span class="card-en">Password peek toggle</span></h1> <p>点击密码框右侧眼睛图标时，斜线平滑收回，密码从左到右扫出明文，再点一次恢复圆点掩码</p> </section> <motion-preview data-effect="password-peek" data-title="密码眨眼显隐"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播密码眨眼显隐" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>眨眼显隐时长</span><output>520ms</output><input type="range" name="duration" min="120" max="900" value="520" step="1" aria-label="眨眼显隐时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.2, 0, 0, 1)">默认 · cubic-bezier(0.2, 0, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/password-peek.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/password-peek/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：密码框小眼睛动画；显示密码扫光切换；密码明文密文过渡；眨眼切换密码可见</li>
+<li>用在：正文（工具和应用、SaaS 官网）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>底层使用原生 input[type=&quot;password&quot;] 与切换按钮保证表单提交和 aria-pressed 无障碍语义；视觉层叠加掩码圆点与明文字符两层，明文层默认通过 clip-path: inset(0 100% 0 0) 裁掉右侧；点击显隐时，在 --pp-duration 与 --pp-easing 下把右裁切缩至 0% 实现从左到右扫出明文，同时眼睛 SVG 的斜线通过 stroke-dashoffset 同步收回或画出；减少动态下直接切换明文与密文。</p>
+<p>适合：App 登录、注册、修改密码页面的密码输入框右侧切换按钮。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>眨眼显隐时长</td>
+<td>520ms</td>
+<td>120–900ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.2, 0, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：明文与密文直接切换，眼睛斜线直接显示或隐藏，不做裁切和描边过渡。</li>
+<li>手机上：右侧眼睛按钮触控热区至少 44×44px，避免误触清空或提交；切为明文后保持等宽字距不跳动。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「密码眨眼显隐」（Password peek toggle）效果：底层使用原生 input[type=&quot;password&quot;] 与切换按钮保证表单提交和 aria-pressed 无障碍语义；视觉层叠加掩码圆点与明文字符两层，明文层默认通过 clip-path: inset(0 100% 0 0) 裁掉右侧；点击显隐时，在 --pp-duration 与 --pp-easing 下把右裁切缩至 0% 实现从左到右扫出明文，同时眼睛 SVG 的斜线通过 stroke-dashoffset 同步收回或画出；减少动态下直接切换明文与密文。
+参数：眨眼显隐时长 520ms，缓动 cubic-bezier(0.2, 0, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/password-peek.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;pp-field&quot; data-peek data-visible=&quot;false&quot;&gt;
+  &lt;div class=&quot;pp-text-wrap&quot;&gt;
+    &lt;input class=&quot;pp-input&quot; type=&quot;password&quot; value=&quot;donglang-2026&quot; aria-label=&quot;密码&quot;&gt;
+    &lt;span class=&quot;pp-masked&quot; aria-hidden=&quot;true&quot;&gt;•••••••••••••&lt;/span&gt;
+    &lt;span class=&quot;pp-reveal&quot; aria-hidden=&quot;true&quot;&gt;donglang-2026&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;pp-toggle&quot; type=&quot;button&quot; aria-label=&quot;显示或隐藏密码&quot; aria-pressed=&quot;false&quot;&gt;
+    &lt;svg class=&quot;pp-eye&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6Z&quot;/&gt;
+      &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;2.6&quot;/&gt;
+      &lt;line class=&quot;pp-slash&quot; x1=&quot;4&quot; y1=&quot;20&quot; x2=&quot;20&quot; y2=&quot;4&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { passwordPeek } from &#39;./password-peek.js&#39;;
+  passwordPeek(document.querySelector(&#39;[data-peek]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 密码眨眼显隐（Password peek toggle）的样式，配合 password-peek.js。
+   参数变量 --pp-duration、--pp-easing 由脚本写在 .pp-field 上，
+   默认值写在用到它的子元素 var() 第二项，不要写在 .pp-field 自身上。 */
+.pp-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border: 1.5px solid var(--pp-line, rgb(0 0 0 / 0.2));
+  border-radius: 10px;
+  background: var(--pp-bg, #fff);
+  color: var(--pp-ink, #141519);
+  box-sizing: border-box;
+}
+
+.pp-field:focus-within {
+  border-color: var(--pp-active, #141519);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pp-active, #141519) 12%, transparent);
+}
+
+.pp-text-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.pp-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  outline: none;
+}
+
+.pp-field.pp-has-mirror .pp-input {
+  color: transparent;
+  caret-color: var(--pp-active, #141519);
+}
+
+.pp-masked,
+.pp-reveal {
+  position: absolute;
+  left: 12px;
+  right: 0;
+  pointer-events: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pp-masked::before {
+  content: attr(data-dots);
+}
+
+.pp-masked {
+  opacity: 1;
+  transition: opacity var(--pp-duration, 520ms) var(--pp-easing, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pp-reveal {
+  background: var(--pp-bg, #fff);
+  clip-path: inset(0 100% 0 0);
+  transition-property: clip-path;
+  transition-duration: var(--pp-duration, 520ms);
+  transition-timing-function: var(--pp-easing, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pp-field[data-visible=&quot;true&quot;] .pp-masked {
+  opacity: 0;
+}
+
+.pp-field[data-visible=&quot;true&quot;] .pp-reveal {
+  clip-path: inset(0 0% 0 0);
+}
+
+.pp-toggle {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pp-eye {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pp-slash {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--pp-duration, 520ms) var(--pp-easing, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pp-field[data-visible=&quot;true&quot;] .pp-slash {
+  stroke-dashoffset: 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-field:not(.pp-force) .pp-masked,
+  .pp-field:not(.pp-force) .pp-reveal,
+  .pp-field:not(.pp-force) .pp-slash {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 密码眨眼显隐（Password peek toggle）：挂载到 .pp-field 上。
+export function passwordPeek(root, { duration = 520, easing = &#39;cubic-bezier(0.2, 0, 0, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+
+  root.style.setProperty(&#39;--pp-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--pp-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;pp-force&#39;);
+  else root.classList.remove(&#39;pp-force&#39;);
+  root.classList.add(&#39;pp-has-mirror&#39;);
+
+  const input = root.querySelector(&#39;.pp-input&#39;);
+  const masked = root.querySelector(&#39;.pp-masked&#39;);
+  const reveal = root.querySelector(&#39;.pp-reveal&#39;);
+  const toggleBtn = root.querySelector(&#39;.pp-toggle&#39;);
+
+  const syncText = () =&gt; {
+    const val = input?.value ?? &#39;&#39;;
+    if (masked) masked.dataset.dots = &#39;•&#39;.repeat(val.length);
+    if (reveal) reveal.textContent = val;
+  };
+
+  const setVisible = (visible) =&gt; {
+    const next = Boolean(visible);
+    root.dataset.visible = String(next);
+    if (input) input.type = next ? &#39;text&#39; : &#39;password&#39;;
+    if (toggleBtn) toggleBtn.setAttribute(&#39;aria-pressed&#39;, String(next));
+  };
+
+  const toggle = () =&gt; setVisible(root.dataset.visible !== &#39;true&#39;);
+  const onInput = () =&gt; syncText();
+  const onClick = () =&gt; toggle();
+
+  input?.addEventListener(&#39;input&#39;, onInput);
+  toggleBtn?.addEventListener(&#39;click&#39;, onClick);
+  syncText();
+  setVisible(root.dataset.visible === &#39;true&#39;);
+
+  return {
+    setVisible,
+    toggle,
+    syncText,
+    destroy() {
+      input?.removeEventListener(&#39;input&#39;, onInput);
+      toggleBtn?.removeEventListener(&#39;click&#39;, onClick);
+      root.classList.remove(&#39;pp-has-mirror&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按 App 密码显隐按钮通用交互自己编写，没有复制第三方代码；默认 520ms 时长与缓动由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

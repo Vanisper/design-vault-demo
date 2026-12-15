@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>扫光骨架屏 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>扫光骨架屏 <span class="card-en">Skeleton shimmer</span></h1> <p>内容还没出来时先摆出灰色的占位块，一道光从左往右扫过</p> </section> <motion-preview data-effect="skeleton" data-title="扫光骨架屏"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播扫光骨架屏" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>扫一次多久</span><output>1500ms</output><input type="range" name="duration" min="800" max="3000" value="1500" step="1" aria-label="扫一次多久" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/skeleton.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/skeleton/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 利落</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：内容没出来时先显示灰色的占位块；加载时灰块上有一道光扫过；页面加载中的骨架占位；卡片加载时的灰色闪光占位</li>
+<li>用在：卡片列表、图片（个人网站、博客、工具和应用）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、利落</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>先按真内容的样子摆出灰色的占位块，再在整个骨架上盖一层半透明的光，从左往右匀速平移扫过、一直重复；只动位移，交给显卡。</p>
+<p>适合：文章列表、作品卡片、头像和图片在加载时；数据一到就换成真内容。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>扫一次多久</td>
+<td>1500ms</td>
+<td>800–3000ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不扫，只留静止的灰块（照样说明正在加载）。</li>
+<li>手机上：和桌面一样；一屏的骨架往同一个方向扫。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「扫光骨架屏」（Skeleton shimmer）效果：先按真内容的样子摆出灰色的占位块，再在整个骨架上盖一层半透明的光，从左往右匀速平移扫过、一直重复；只动位移，交给显卡。
+参数：扫一次多久 1500ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/skeleton.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 扫光骨架屏：内容还没到时先放骨架（形状照真内容摆），数据一到就整个换成真内容 --&gt;
+&lt;div class=&quot;skeleton&quot; role=&quot;status&quot; aria-label=&quot;正在加载&quot;&gt;
+  &lt;div class=&quot;sk&quot; style=&quot;width: 48px; height: 48px; border-radius: 50%&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sk&quot; style=&quot;width: 60%; height: 14px; margin-top: 12px&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sk&quot; style=&quot;width: 90%; height: 10px; margin-top: 10px&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sk&quot; style=&quot;width: 80%; height: 10px; margin-top: 8px&quot;&gt;&lt;/div&gt;
+  &lt;span class=&quot;sk-shine&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  // 数据到了：把骨架换成真内容（renderCard 换成自己的）
+  // const data = await fetch(&#39;/api/posts&#39;).then((r) =&gt; r.json());
+  // document.querySelector(&#39;.skeleton&#39;).replaceWith(renderCard(data));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 扫光骨架屏（Skeleton shimmer）· 只用 CSS，不需要脚本。内容还没加载出来时，先摆出和内容一样形状的灰色占位块，一道光从左往右扫过，表示&quot;正在加载&quot;。
+   做法改写自 Motion Lexicon 的 skeleton-shimmer（MIT License，Copyright (c) 2026 Motion Lexicon contributors）：光是盖在整个骨架上的一层，
+   用位移扫过去（交给显卡，不用每帧重画），外框是 role=&quot;status&quot;、写明&quot;正在加载&quot;；
+   扫一次 1.5 秒、一页上的骨架都往同一个方向扫、光不要太亮、和&quot;一闪一闪&quot;的脉冲二选一，学 Animation Handbook 的 Shimmer Effect（MIT License，Copyright (c) 2026 Matin Monshizadeh）。
+   用法：骨架的外框加 class=&quot;skeleton&quot;（再加 role=&quot;status&quot; aria-label=&quot;正在加载&quot;），占位块加 class=&quot;sk&quot;，最后放 &lt;span class=&quot;sk-shine&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;。
+   - 占位块照真内容的样子摆（头像、标题、两三行字），大小和真内容一样，换成真内容时页面不跳。
+   - 数据一到就把整个骨架换成真内容，不用等光扫完。
+   - 光是半透明的白色：盖在白底上看不见，盖在灰块上才亮一下。
+   - 深色的网站两个颜色都要换：灰块用白色低透明（--sk-base: rgb(255 255 255 / 0.08)），光也调淡（--sk-shine: rgb(255 255 255 / 0.1)）；
+     默认的灰块是 7% 的黑，放在深色底上就看不见了。
+   - 开启&quot;减少动态&quot;时：不扫，只留静止的灰块（照样说明&quot;在加载&quot;）。 */
+.skeleton {
+  --sk-duration: 1500ms;
+  --sk-base: rgb(0 0 0 / 0.07);
+  --sk-shine: rgb(255 255 255 / 0.75);
+  overflow: hidden;
+}
+/* 骨架自己写了定位（absolute 这些）就用它的：这一条写在 :where() 里，不和网站自己的写法比谁更具体 */
+:where(.skeleton) { position: relative; }
+.sk {
+  border-radius: 6px;
+  background: var(--sk-base);
+}
+.sk-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--sk-shine), transparent);
+  translate: -100% 0;
+  pointer-events: none;
+  animation: sk-sweep var(--sk-duration) linear infinite;
+}
+@keyframes sk-sweep {
+  to { translate: 250% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-shine { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>Motion Lexicon · skeleton-shimmer（<a href="https://github.com/Ryan-yang125/motion-lexicon/blob/main/src/registry/primitives/skeleton-shimmer.tsx%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E7%9B%96%E5%9C%A8%E6%95%B4%E4%B8%AA%E9%AA%A8%E6%9E%B6%E4%B8%8A%E7%9A%84%E4%B8%80%E5%B1%82%E5%8D%8A%E9%80%8F%E6%98%8E%E7%9A%84%E5%85%89%EF%BC%8C%E7%94%A8%E4%BD%8D%E7%A7%BB%E6%89%AB%E8%BF%87%E3%80%81%E4%B8%80%E7%9B%B4%E9%87%8D%E5%A4%8D%EF%BC%8C%E5%A4%96%E6%A1%86">https://github.com/Ryan-yang125/motion-lexicon/blob/main/src/registry/primitives/skeleton-shimmer.tsx，MIT）：改写自它的做法（盖在整个骨架上的一层半透明的光，用位移扫过、一直重复，外框</a> role=&quot;status&quot; 写明正在加载，减少动态时不扫）；用原生 CSS 重写（原版是 React 加 motion），用 translate 属性，时长改成 1.5 秒，没有用它的倾斜</li>
+<li>Animation Handbook · Shimmer Effect（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/shimmer-effect%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%AD%A6%E5%AE%83%E7%9A%84%E5%87%A0%E6%9D%A1%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E6%89%AB%E4%B8%80%E6%AC%A1">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/shimmer-effect，MIT）：学它的几条做法和默认值（扫一次</a> 1.5 秒；一页上的骨架往同一个方向扫；光不要太亮；和脉冲二选一；外框 overflow: hidden）；没有复制代码，没有用它&quot;挪背景位置&quot;的写法</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

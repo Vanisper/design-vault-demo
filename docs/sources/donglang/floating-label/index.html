@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>标签浮起 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>标签浮起 <span class="card-en">Floating label</span></h1> <p>输入框里的名字，点进去或者填了东西就浮到框线上；清空后失焦再落回来</p> </section> <motion-preview data-effect="floating-label" data-title="标签浮起"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播标签浮起" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>浮起和回落的时长</span><output>220ms</output><input type="range" name="duration" min="100" max="600" value="220" step="1" aria-label="浮起和回落的时长" data-unit="ms"></label><label><span>浮起后标签缩到几倍</span><output>0.76倍</output><input type="range" name="scale" min="0.6" max="1" value="0.76" step="0.01" aria-label="浮起后标签缩到几倍" data-unit="倍"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.2, 0, 0, 1)">默认 · cubic-bezier(0.2, 0, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/floating-label.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/floating-label/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：输入框里的提示文字浮到上边线；点进去标签往上飘的输入框；浮动标签输入框；填了内容以后标签停在上面</li>
+<li>用在：正文（工具和应用、品牌官网、个人网站）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>标签就是原生 label 元素（for 指向输入框），用绝对定位盖在输入框里当占位文字；聚焦（:focus）或者有值（:placeholder-shown 的反面，脚本另把状态写到 data-filled 上，select、textarea、浏览器自动填充也认）时，top 从一半高挪到上边线、标签按 scale 参数缩小，两个属性一起过渡浮到上边线上，空值失焦落回原位；标签的底色和输入框一样，盖住那一段边框线就像嵌在框线上；没有脚本时这两条规则照样成立，读屏照常念得到字段名。</p>
+<p>适合：登录、注册、结账这种字段多的表单：标签浮在框线上，不用另起一行写说明，又随时知道这个框该填什么。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>浮起和回落的时长</td>
+<td>220ms</td>
+<td>100–600ms</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>浮起后标签缩到几倍</td>
+<td>0.76倍</td>
+<td>0.6–1倍</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.2, 0, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：标签直接换到浮起的位置、直接落回来，不做过渡；聚焦和有值的判断不变。</li>
+<li>手机上：输入框至少 44px 高好点；浮起的标签别缩得太小（缩完不小于 12px），标签别太长，窄屏上会压到输入框的右边。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「标签浮起」（Floating label）效果：标签就是原生 label 元素（for 指向输入框），用绝对定位盖在输入框里当占位文字；聚焦（:focus）或者有值（:placeholder-shown 的反面，脚本另把状态写到 data-filled 上，select、textarea、浏览器自动填充也认）时，top 从一半高挪到上边线、标签按 scale 参数缩小，两个属性一起过渡浮到上边线上，空值失焦落回原位；标签的底色和输入框一样，盖住那一段边框线就像嵌在框线上；没有脚本时这两条规则照样成立，读屏照常念得到字段名。
+参数：浮起和回落的时长 220ms，浮起后标签缩到几倍 0.76倍，缓动 cubic-bezier(0.2, 0, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/floating-label.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 标签浮起：一个字段 = 一个 .fl 里先放输入框（.fl-input，要写 placeholder，哪怕是&quot; &quot;一个空格），再放原生 &lt;label class=&quot;fl-label&quot; for=&quot;…&quot;&gt;。
+     浮起和回落都在 CSS 里（:focus、:placeholder-shown），脚本负责同步 data-filled、发事件、用代码填值。 --&gt;
+&lt;form class=&quot;fl-form&quot; id=&quot;signup&quot; onsubmit=&quot;return false&quot;&gt;
+  &lt;div class=&quot;fl&quot;&gt;
+    &lt;input class=&quot;fl-input&quot; id=&quot;email&quot; type=&quot;email&quot; placeholder=&quot; &quot; autocomplete=&quot;email&quot;&gt;
+    &lt;label class=&quot;fl-label&quot; for=&quot;email&quot;&gt;邮箱&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;fl&quot;&gt;
+    &lt;input class=&quot;fl-input&quot; id=&quot;code&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; placeholder=&quot; &quot; autocomplete=&quot;one-time-code&quot;&gt;
+    &lt;label class=&quot;fl-label&quot; for=&quot;code&quot;&gt;验证码&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { floatingLabel } from &#39;./floating-label.js&#39;;
+  const form = document.getElementById(&#39;signup&#39;);
+  const ctl = floatingLabel(form, { duration: 220, scale: 0.76, easing: &#39;cubic-bezier(0.2, 0, 0, 1)&#39; });
+  // 用代码填值：ctl.set(输入框, &#39;值&#39;) 会发 input 事件；从本地存储恢复时用 { animate: false }，标签直接到位
+  // 浮起状态变了会发事件（聚焦、失焦、填了、清空）
+  form.addEventListener(&#39;labelfloat&#39;, (e) =&gt; console.log(`浮起：${e.detail.floated}，值：${e.detail.value}`));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 标签浮起（Floating label）的样式，配合 floating-label.js。
+   一个字段：&lt;div class=&quot;fl&quot;&gt; 里先放输入框（.fl-input），再放原生 &lt;label class=&quot;fl-label&quot; for=&quot;…&quot;&gt;（顺序不能反：下面用兄弟选择器找标签）。
+   输入框里要写 placeholder（哪怕是&quot; &quot;一个空格），:placeholder-shown 才分得清空和不空；没写 placeholder 的输入框会一直当&quot;有值&quot;。
+   平时标签盖在输入框里（竖直居中，就是占位文字的位置）；聚焦或有值时浮到上边线上：top 从 50% 到 0、scale 缩到 --fl-scale，
+   两个属性一起过渡（时长、缓动来自参数）。标签自己的底色和输入框一样，盖住那一段边框线，看上去就像嵌在框线上。
+   空值失焦落回原位；标签是原生 label，点它等于点输入框。没有脚本时这两条规则照样成立（:focus 和 :placeholder-shown 都在 CSS 里）。
+   --fl-duration 浮起和回落的时长、--fl-scale 浮起后缩到几倍、--fl-easing 缓动（脚本按参数写在容器上）；
+   --fl-bg 输入框和标签的底色、--fl-ink 字色、--fl-line 边框、--fl-quiet 没浮起时的字色、--fl-active 浮起后的字色（聚焦时边框也用它）。
+   这些变量的默认值写在用到它的地方（var() 的第二项，和 effect.ts 里的参数默认值一致）；要换就在容器或它外面任意一层上写，
+   会一层层传下来。**别把默认值写在 .fl 自己身上**：元素自己写的值盖得住容器上传下来的，脚本写在容器上的参数就到不了标签
+   （默认值也不写在 :root 上：这段样式放进带作用域的样式或 Shadow DOM 里照样能用）。
+   开启&quot;减少动态&quot;时：标签直接换位置，不做过渡（脚本的 ignoreReducedMotion 选项会给字段加 fl-force，有它就不关）。 */
+.fl {
+  position: relative;
+  color: var(--fl-ink, #1a1a1a);
+  font-size: 15px;
+}
+.fl-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 54px;
+  padding: 0 14px;
+  border: 1.5px solid var(--fl-line, rgb(0 0 0 / 0.24));
+  border-radius: 12px;
+  background: var(--fl-bg, #fff);
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.fl-input:focus-visible {
+  border-color: var(--fl-active, #1a1a1a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fl-active, #1a1a1a) 14%, transparent);
+}
+/* 标签：绝对定位盖在输入框上，竖直居中（top 50% + 自己上移一半）；缩放以左边为中点，浮起来时左边还和输入框的文字对齐。
+   top、scale、字色一起过渡（分开写 transition-…：时长和缓动各写一次，默认值才不用跟着重复） */
+.fl-label {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  transform-origin: 0 50%;
+  padding: 0 4px;
+  background: var(--fl-bg, #fff);
+  color: var(--fl-quiet, rgb(0 0 0 / 0.55));
+  white-space: nowrap;
+  pointer-events: none;
+  transition-property: top, scale, color;
+  transition-duration: var(--fl-duration, 220ms);
+  transition-timing-function: var(--fl-easing, cubic-bezier(0.2, 0, 0, 1));
+}
+/* 浮起：聚焦、有值（:placeholder-shown 的反面，或者脚本写的 data-filled） */
+.fl-input:focus ~ .fl-label,
+.fl-input:not(:placeholder-shown) ~ .fl-label,
+.fl[data-filled=&quot;true&quot;] .fl-label {
+  top: 0;
+  scale: var(--fl-scale, 0.76);
+  color: var(--fl-active, #1a1a1a);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl:not(.fl-force) .fl-label { transition: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 标签浮起（Floating label）· 原生 JS，不依赖任何库。
+// 同类效果见 Material Design 的 text field（Apache-2.0，只对照它的做法）；本站按通用做法自己实现，没有复制代码。
+// 用法：一个字段写成
+//   &lt;div class=&quot;fl&quot;&gt;&lt;input class=&quot;fl-input&quot; id=&quot;name&quot; placeholder=&quot; &quot; autocomplete=&quot;name&quot;&gt;&lt;label class=&quot;fl-label&quot; for=&quot;name&quot;&gt;姓名&lt;/label&gt;&lt;/div&gt;
+// 把这样几个字段放在一个容器里（一般是 &lt;form&gt;），调 floatingLabel(容器)，配合 floating-label.css。
+// 浮起来的规则写在 CSS 里：输入框聚焦（:focus）或者有值（:not(:placeholder-shown)，脚本另加 data-filled=&quot;true&quot;）时，
+// 标签从框里的位置用 top 和 scale 的过渡浮到上边线上；空值失焦落回原位。标签是原生 &lt;label for&gt;：点它等于点输入框，读屏念得出字段名。
+// **输入框要写 placeholder（哪怕是&quot; &quot;一个空格）**，:placeholder-shown 才分得清空和不空；没写 placeholder 的输入框会一直当&quot;有值&quot;。
+// 脚本做的事（CSS 管不了的那几样）：
+// - 把参数（duration、scale、easing）写进容器的 CSS 变量，浮起和回落都按它来；
+// - 有值没值同步到外框的 data-filled 上：&lt;select&gt;、&lt;textarea&gt; 没有 :placeholder-shown，浏览器自动填充也不一定发 input 事件，
+//   有 data-filled 页面别的样式（图标、按钮）也能跟着走；input、change 事件、表单 reset 之后都会重新同步（reset 不发 change）；
+// - 浮起状态变了（聚焦、有值、失焦）在字段上发 labelfloat 事件（detail.floated、detail.value），发的时候 data-filled 已经是新的；
+// - 提供 set(输入框, 值, { animate })：用代码填值（animate 为 false 时标签直接到位，不播过渡——从本地存储恢复表单时用）。
+// 选项：duration（浮起和回落的时长，ms）、scale（浮起后标签缩到几倍）、easing（缓动）；
+// 开启&quot;减少动态&quot;时：标签直接换位置，不做过渡。ignoreReducedMotion 只给演示强制播放用（给字段加上 fl-force）。
+// 支持的布局：一个 .fl 里一个输入框（input、textarea、select 都行）加一个 .fl-label，输入框在标签前面（CSS 用兄弟选择器）；
+// 容器里找不到这样的字段时返回 null。返回 { set, sync, destroy() }：destroy 摘掉监听、清掉定时器和 data-filled，之后 set() 不做事。
+// 对同一个容器重复调用，先 destroy 旧的（不会重复监听）。
+
+const prevs = new WeakMap();
+
+export function floatingLabel(root, {
+  duration = 220,
+  scale = 0.76,
+  easing = &#39;cubic-bezier(0.2, 0, 0, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(root)?.destroy();
+  if (!(root instanceof Element)) return null;
+  const fields = [...root.querySelectorAll(&#39;.fl&#39;)].flatMap((box) =&gt; {
+    const input = box.querySelector(&#39;.fl-input&#39;);
+    const label = box.querySelector(&#39;.fl-label&#39;);
+    return input &amp;&amp; label ? [{ box, input, label }] : [];
+  });
+  if (!fields.length) return null;
+  const style = root.getAttribute(&#39;style&#39;);
+  const marks = fields.map((f) =&gt; f.box.getAttribute(&#39;data-filled&#39;));
+  root.style.setProperty(&#39;--fl-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--fl-scale&#39;, String(scale));
+  root.style.setProperty(&#39;--fl-easing&#39;, easing);
+  if (ignoreReducedMotion) fields.forEach((f) =&gt; f.box.classList.add(&#39;fl-force&#39;));
+
+  let dead = false;
+  let timer = 0;
+  const filled = (input) =&gt; Boolean(input.value &amp;&amp; String(input.value).trim() !== &#39;&#39;);
+  // 有值没值写到外框上（data-filled）
+  const sync = (input) =&gt; {
+    for (const f of fields) {
+      if (input &amp;&amp; f.input !== input) continue;
+      f.box.setAttribute(&#39;data-filled&#39;, String(filled(f.input)));
+    }
+  };
+  fields.forEach((f) =&gt; sync(f.input));
+
+  // 填值（用代码）：值写进输入框、发 input 事件（页面自己的监听也听得到）、同步 data-filled。
+  // animate 为 false：先把这个字段的标签的过渡关掉、改值、强制回流，再把过渡放回来（标签直接到位）
+  const set = (input, value, { animate = true } = {}) =&gt; {
+    const f = fields.find((x) =&gt; x.input === input);
+    if (dead || !f) return false;
+    if (!animate) f.label.style.transition = &#39;none&#39;;
+    f.input.value = value ?? &#39;&#39;;
+    f.input.dispatchEvent(new Event(&#39;input&#39;, { bubbles: true }));
+    sync(f.input);
+    if (!animate) {
+      void f.label.offsetWidth;
+      f.label.style.transition = &#39;&#39;;
+    }
+    return true;
+  };
+
+  const onInput = (e) =&gt; { sync(e.target); };
+  // 浮起状态变了（聚焦、失焦）告诉页面：状态按&quot;聚焦或有值&quot;算
+  const floated = (f) =&gt; document.activeElement === f.input || filled(f.input);
+  const was = new Map(fields.map((f) =&gt; [f, floated(f)]));
+  const announce = (f) =&gt; {
+    const now = floated(f);
+    if (was.get(f) === now) return;
+    was.set(f, now);
+    f.box.dispatchEvent(new CustomEvent(&#39;labelfloat&#39;, { detail: { floated: now, value: f.input.value }, bubbles: true }));
+  };
+  const onFocus = (e) =&gt; { const f = fields.find((x) =&gt; x.input === e.target); if (f) announce(f); };
+  // focusout 比 blur 晚一步：relatedTarget 已经是新的焦点，页面此时读到的是最终状态
+  const onBlur = (e) =&gt; { const f = fields.find((x) =&gt; x.input === e.target); if (f) announce(f); };
+  // 表单 reset：值清空了但不发 input、change，下一轮再同步一次
+  const form = root.closest(&#39;form&#39;) ?? root.querySelector(&#39;form&#39;);
+  const onReset = () =&gt; {
+    clearTimeout(timer);
+    timer = setTimeout(() =&gt; { if (!dead) sync(); }, 0);
+  };
+
+  const listeners = [
+    [root, &#39;input&#39;, onInput],
+    [root, &#39;change&#39;, onInput],
+    [root, &#39;focusin&#39;, onFocus],
+    [root, &#39;focusout&#39;, onBlur],
+  ];
+  for (const [target, type, fn] of listeners) target.addEventListener(type, fn);
+  if (form) form.addEventListener(&#39;reset&#39;, onReset);
+
+  const ctl = {
+    set,
+    sync: () =&gt; sync(),
+    destroy() {
+      if (dead) return;
+      dead = true;
+      clearTimeout(timer);
+      for (const [target, type, fn] of listeners) target.removeEventListener(type, fn);
+      form?.removeEventListener(&#39;reset&#39;, onReset);
+      fields.forEach((f, k) =&gt; {
+        f.box.classList.remove(&#39;fl-force&#39;);
+        f.label.style.transition = &#39;&#39;;
+        if (marks[k] === null) f.box.removeAttribute(&#39;data-filled&#39;);
+        else f.box.setAttribute(&#39;data-filled&#39;, marks[k]);
+      });
+      root.style.removeProperty(&#39;--fl-duration&#39;);
+      root.style.removeProperty(&#39;--fl-scale&#39;);
+      root.style.removeProperty(&#39;--fl-easing&#39;);
+      // 原来没有 style 属性就拿掉它（先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute 会补回一个空的 style=&quot;&quot;）
+      if (style === null) { void root.getAttribute(&#39;style&#39;); root.removeAttribute(&#39;style&#39;); }
+      else root.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(root) === ctl) prevs.delete(root);
+    },
+  };
+  prevs.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Material Design 的 text field（Apache-2.0），只对照它的做法，没有复制代码；用原生 label 加 :placeholder-shown 让它没脚本也能浮、空值失焦才回落、220ms 和这条缓动是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

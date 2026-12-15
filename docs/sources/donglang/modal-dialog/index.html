@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>居中弹窗缩放 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>居中弹窗缩放 <span class="card-en">Modal scale-fade dialog</span></h1> <p>弹窗打开时遮罩淡暗，主体从微缩平滑放大淡入到位；关闭时反向收回</p> </section> <motion-preview data-effect="modal-dialog" data-title="居中弹窗缩放"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播居中弹窗缩放" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>开关时长</span><output>260ms</output><input type="range" name="duration" min="120" max="700" value="260" step="1" aria-label="开关时长" data-unit="ms"></label><label><span>起始缩放</span><output>0.92</output><input type="range" name="scaleFrom" min="0.75" max="0.98" value="0.92" step="0.01" aria-label="起始缩放" data-unit></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/modal-dialog.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/modal-dialog/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：居中确认弹窗放大；对话框淡入缩放；Dialog 弹出动画；模态框缩放打开</li>
+<li>用在：卡片列表、页面切换（工具和应用、品牌官网、个人网站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>使用原生 &lt;dialog&gt;（或局部 role=&quot;dialog&quot; 容器）接管焦点与遮罩层；打开时通过 Web Animations API 将弹窗主体从设定的起始缩放比例和透明状态按指定时长与缓动平滑放大到位；关闭时先反向缩放淡出再真正关闭并把焦点还回触发按钮；减少动态时跳过缩放直接开合。</p>
+<p>适合：删除确认、详情预览、快捷设置、登录弹窗，需要把注意力聚焦到居中浮层而不生硬闪现时。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>开关时长</td>
+<td>260ms</td>
+<td>120–700ms</td>
+</tr>
+<tr>
+<td><code>scaleFrom</code></td>
+<td>起始缩放</td>
+<td>0.92</td>
+<td>0.75–0.98</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：跳过缩放和淡入淡出动画，点击开关直接显示或隐藏弹窗并保留焦点归还。</li>
+<li>手机上：弹窗宽度留出左右安全边距（不超过 92vw），点击遮罩或右上角关闭按钮均可关闭。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「居中弹窗缩放」（Modal scale-fade dialog）效果：使用原生 &lt;dialog&gt;（或局部 role=&quot;dialog&quot; 容器）接管焦点与遮罩层；打开时通过 Web Animations API 将弹窗主体从设定的起始缩放比例和透明状态按指定时长与缓动平滑放大到位；关闭时先反向缩放淡出再真正关闭并把焦点还回触发按钮；减少动态时跳过缩放直接开合。
+参数：开关时长 260ms，起始缩放 0.92，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/modal-dialog.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;open-btn&quot;&gt;打开设置&lt;/button&gt;
+
+&lt;dialog class=&quot;mdg-dialog&quot; id=&quot;confirm-dialog&quot; aria-labelledby=&quot;dlg-title&quot;&gt;
+  &lt;div class=&quot;mdg-panel&quot;&gt;
+    &lt;div class=&quot;mdg-head&quot;&gt;
+      &lt;h3 id=&quot;dlg-title&quot;&gt;导出当前设置&lt;/h3&gt;
+      &lt;button type=&quot;button&quot; class=&quot;mdg-close&quot; aria-label=&quot;关闭&quot;&gt;×&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p&gt;包含全部已调好的动效参数与 CSS 变量。&lt;/p&gt;
+    &lt;button type=&quot;button&quot; data-mdg-close&gt;确认导出&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { modalDialog } from &#39;./modal-dialog.js&#39;;
+  modalDialog(document.getElementById(&#39;confirm-dialog&#39;), {
+    trigger: document.getElementById(&#39;open-btn&#39;),
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 居中弹窗缩放（Modal scale-fade dialog）样式，配合 modal-dialog.js。 */
+.mdg-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(420px, 92vw);
+  width: 100%;
+  overflow: visible;
+}
+
+.mdg-dialog::backdrop {
+  background: rgb(20 21 25 / 0.45);
+  transition: opacity var(--mdg-duration, 260ms) var(--mdg-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.mdg-layer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.mdg-layer[hidden] {
+  display: none;
+}
+
+.mdg-panel {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--mdg-bg, #ffffff);
+  color: var(--mdg-ink, #141519);
+  box-shadow: 0 20px 48px -18px rgb(0 0 0 / 0.45);
+  transform-origin: center center;
+}
+
+.mdg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mdg-close {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.mdg-close:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 居中弹窗缩放（Modal scale-fade dialog）参考实现。
+// 用法：const ctl = modalDialog(dialogEl, { trigger: btnEl, duration: 260, scaleFrom: 0.92, easing: &#39;...&#39; });
+//       调 ctl.open() / ctl.close()，销毁调 ctl.destroy()。支持原生 &lt;dialog&gt; 或带 .mdg-panel 的局部容器。
+
+export function modalDialog(dialogEl, {
+  trigger = null,
+  duration = 260,
+  scaleFrom = 0.92,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(dialogEl instanceof Element)) return null;
+  const panel = dialogEl.querySelector(&#39;.mdg-panel&#39;) || dialogEl;
+  const isNative = typeof HTMLDialogElement !== &#39;undefined&#39; &amp;&amp; dialogEl instanceof HTMLDialogElement;
+  const dur = Number(duration) || 260;
+  const from = Number(scaleFrom) || 0.92;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  dialogEl.style.setProperty(&#39;--mdg-duration&#39;, `${dur}ms`);
+  dialogEl.style.setProperty(&#39;--mdg-easing&#39;, easeStr);
+
+  let isOpen = isNative ? dialogEl.open : !dialogEl.hasAttribute(&#39;hidden&#39;);
+  let activeAnim = null;
+  let lastFocus = null;
+  let destroyed = false;
+
+  const cancelAnim = () =&gt; {
+    if (activeAnim) {
+      activeAnim.cancel();
+      activeAnim = null;
+    }
+  };
+
+  const open = () =&gt; {
+    if (destroyed || isOpen) return;
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    cancelAnim();
+    if (isNative) dialogEl.showModal();
+    else dialogEl.removeAttribute(&#39;hidden&#39;);
+    isOpen = true;
+    dialogEl.classList.add(&#39;is-open&#39;);
+
+    if (!isReduced()) {
+      activeAnim = panel.animate(
+        [{ scale: String(from), opacity: 0 }, { scale: &#39;1&#39;, opacity: 1 }],
+        { duration: dur, easing: easeStr, fill: &#39;both&#39; },
+      );
+      activeAnim.finished.then(() =&gt; { if (!destroyed) activeAnim = null; }).catch(() =&gt; undefined);
+    } else {
+      panel.style.opacity = &#39;1&#39;;
+      panel.style.scale = &#39;1&#39;;
+    }
+
+    const focusTarget = dialogEl.querySelector(&#39;[autofocus], .mdg-close, button&#39;);
+    if (focusTarget instanceof HTMLElement &amp;&amp; focusTarget.tabIndex !== -1) focusTarget.focus();
+    if (!destroyed) dialogEl.dispatchEvent(new CustomEvent(&#39;dialogopen&#39;, { bubbles: true }));
+  };
+
+  const finishClose = () =&gt; {
+    if (destroyed) return;
+    isOpen = false;
+    dialogEl.classList.remove(&#39;is-open&#39;);
+    if (isNative) { if (dialogEl.open) dialogEl.close(); }
+    else dialogEl.setAttribute(&#39;hidden&#39;, &#39;&#39;);
+    panel.style.opacity = &#39;&#39;;
+    panel.style.scale = &#39;&#39;;
+    const back = trigger instanceof HTMLElement ? trigger : lastFocus;
+    if (back &amp;&amp; back.isConnected &amp;&amp; back.tabIndex !== -1) back.focus();
+    if (!destroyed) dialogEl.dispatchEvent(new CustomEvent(&#39;dialogclose&#39;, { bubbles: true }));
+  };
+
+  const close = () =&gt; {
+    if (destroyed || !isOpen) return;
+    cancelAnim();
+    if (isReduced()) {
+      finishClose();
+      return;
+    }
+    activeAnim = panel.animate(
+      [{ scale: &#39;1&#39;, opacity: 1 }, { scale: String(from), opacity: 0 }],
+      { duration: Math.max(100, Math.round(dur * 0.85)), easing: easeStr, fill: &#39;forwards&#39; },
+    );
+    activeAnim.finished.then(() =&gt; {
+      activeAnim = null;
+      finishClose();
+    }).catch(() =&gt; undefined);
+  };
+
+  const closeBtns = [...dialogEl.querySelectorAll(&#39;[data-mdg-close], .mdg-close&#39;)];
+  const onTriggerClick = () =&gt; open();
+  const onCloseClick = () =&gt; close();
+  const onBackdropClick = (ev) =&gt; { if (ev.target === dialogEl) close(); };
+  const onNativeCancel = (ev) =&gt; { ev.preventDefault(); close(); };
+  const onKeyDown = (ev) =&gt; { if (ev.key === &#39;Escape&#39; &amp;&amp; isOpen) { ev.preventDefault(); close(); } };
+
+  if (trigger instanceof Element) trigger.addEventListener(&#39;click&#39;, onTriggerClick);
+  closeBtns.forEach((btn) =&gt; btn.addEventListener(&#39;click&#39;, onCloseClick));
+  dialogEl.addEventListener(&#39;click&#39;, onBackdropClick);
+  if (isNative) dialogEl.addEventListener(&#39;cancel&#39;, onNativeCancel);
+  else dialogEl.addEventListener(&#39;keydown&#39;, onKeyDown);
+
+  return {
+    open,
+    close,
+    isOpen: () =&gt; isOpen,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cancelAnim();
+      if (trigger instanceof Element) trigger.removeEventListener(&#39;click&#39;, onTriggerClick);
+      closeBtns.forEach((btn) =&gt; btn.removeEventListener(&#39;click&#39;, onCloseClick));
+      dialogEl.removeEventListener(&#39;click&#39;, onBackdropClick);
+      if (isNative) dialogEl.removeEventListener(&#39;cancel&#39;, onNativeCancel);
+      else dialogEl.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      dialogEl.classList.remove(&#39;is-open&#39;);
+      dialogEl.style.removeProperty(&#39;--mdg-duration&#39;);
+      dialogEl.style.removeProperty(&#39;--mdg-easing&#39;);
+      panel.style.opacity = &#39;&#39;;
+      panel.style.scale = &#39;&#39;;
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站自研：基于原生 &lt;dialog&gt; 与 WAAPI 的开关动画控制，支持 Escape 拦截、遮罩点击关闭与焦点归还</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

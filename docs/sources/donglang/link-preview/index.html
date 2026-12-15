@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>链接悬停预览 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>链接悬停预览 <span class="card-en">Link preview</span></h1> <p>鼠标停在链接上，上方弹出那一页的预览图</p> </section> <motion-preview data-effect="link-preview" data-title="链接悬停预览"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播链接悬停预览" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>停多久才弹出</span><output>250ms</output><input type="range" name="delay" min="0" max="800" value="250" step="1" aria-label="停多久才弹出" data-unit="ms"></label><label><span>弹出时长</span><output>450ms</output><input type="range" name="duration" min="150" max="1000" value="450" step="1" aria-label="弹出时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">默认 · cubic-bezier(0.34, 1.56, 0.64, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/link-preview.md</code>（版本 v1，更新于 2026-10-19）。
+ <a href="https://donglang.linter.top/lab/link-preview/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：鼠标放在链接上，弹出那一页的预览图；链接悬停显示缩略图；正文里的链接停一下就冒出一张小图；悬停预览链接的页面</li>
+<li>用在：正文（博客、个人网站、作品集）</li>
+<li>触发：悬停</li>
+<li>感觉：俏皮、利落</li>
+<li>版本：1，更新于 2026-10-19</li>
+</ul>
+<h2>原理</h2>
+<p>鼠标在链接上停一会儿，链接上方弹出一张预览图（自己准备的封面），从小放大、冲过头一点再回来，横向跟着鼠标走；鼠标离开链接和预览图时收起。</p>
+<p>适合：文章正文里指向自己别的文章、作品的链接：不用点开就知道链到哪里，读的人更愿意点。导航和按钮不用它。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>delay</code></td>
+<td>停多久才弹出</td>
+<td>250ms</td>
+<td>0–800ms</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>弹出时长</td>
+<td>450ms</td>
+<td>150–1000ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.34, 1.56, 0.64, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：预览图照样在停一会儿后出现，但直接出现、直接消失，不做放大。</li>
+<li>手机上：手机上没有悬停：不弹预览，点链接直接打开（预览只是锦上添花，不能挡住点链接）。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「链接悬停预览」（Link preview）效果：鼠标在链接上停一会儿，链接上方弹出一张预览图（自己准备的封面），从小放大、冲过头一点再回来，横向跟着鼠标走；鼠标离开链接和预览图时收起。
+参数：停多久才弹出 250ms，弹出时长 450ms，缓动 cubic-bezier(0.34, 1.56, 0.64, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/link-preview.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 链接悬停预览：给正文里想预览的链接加上 data-preview（自己准备的封面图），一组调用一次 --&gt;
+&lt;p&gt;
+  上个月写了一篇
+  &lt;a href=&quot;/posts/breathing-opening&quot; data-preview=&quot;/covers/breathing-opening.webp&quot;&gt;怎么做一个会呼吸的开屏&lt;/a&gt;，
+  里面的圆环后来也用在了作品集上。
+&lt;/p&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { linkPreview } from &#39;./link-preview.js&#39;;
+  linkPreview(document.querySelectorAll(&#39;a[data-preview]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 链接悬停预览（Link preview）的样式，配合 link-preview.js。预览图（.lp-card）由脚本放进链接里，位置由脚本算好写在 left、top 上。
+   颜色、大小按自己的网站改：卡片宽 200px，图片 16:10。图片还没加载完时先显示底色。
+   卡片和链接之间空着 10px（脚本里的 GAP），::before 是盖住这段空隙的&quot;桥&quot;：鼠标从链接挪到卡片上的途中不算离开。 */
+.lp-card {
+  position: absolute;
+  z-index: 10;
+  display: none;
+  width: 200px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.lp-card.is-open { display: block; }
+.lp-card img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 9px; object-fit: cover; background: #eef0ee; }
+.lp-card::before { content: &quot;&quot;; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }
+.lp-card.is-below::before { top: auto; bottom: 100%; }
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 链接悬停预览（Link preview）· 原生 JS，不依赖任何库。
+// 改写自 Inspira UI 的 LinkPreview.vue（MIT License，Copyright (c) 2024-2026 rahulv.dev；它移植自 Aceternity UI 的 Link Preview）：
+// 做法来自它——鼠标停在链接上，链接上方弹出一张预览图，横向跟着鼠标走、不出屏幕，弹出时从小放大、冲过头一点再回来。
+// links 是一个或一组链接（配合 link-preview.css），每个链接用 data-preview 写预览图的地址（自己准备的封面，不用第三方截图服务）。
+// 鼠标在链接上停 delay 毫秒后弹出预览图，从 60% 放大到原大、透明到不透明（duration、easing；默认的缓动会冲过头一点再回来）；
+// 鼠标离开链接和预览图时收起。键盘选中链接时也弹出（在链接正上方），移走焦点时收起；按 Esc 随时收起（焦点在哪里都行，鼠标不用挪开）。
+// 预览图放在链接里面（aria-hidden，读屏不读）：鼠标从链接挪到预览图上不会消失，点预览图就是点这个链接。
+// 预览图按链接最近的定位祖先摆放（position: absolute），横向不出这个祖先和屏幕；上面放不下（被屏幕、或者外面 overflow 不是 visible 的框挡住）
+// 就弹在链接下面，上下都放不下时弹在空得多的那一边——框比预览图还小时总会被裁一截，把预览图改小（link-preview.css 的 width）。
+// 返回 { show(link, x), hide(link), destroy() }：x 是鼠标在屏幕上的横坐标（clientX），不传就摆在链接正上方。
+// 开启&quot;减少动态&quot;时：照样停一会儿后出现，但直接出现、直接消失，不放大。脚本没执行时链接照常能点，只是没有预览。
+// 手机上没有悬停：不弹预览，点链接直接打开。
+// listen 为 false 时不监听鼠标和键盘，只用 show / hide 自己控制（演示用）。ignoreReducedMotion 只给演示用，网站自己的链接不要打开它。
+export function linkPreview(links, {
+  delay = 250,
+  duration = 450,
+  easing = &#39;cubic-bezier(0.34, 1.56, 0.64, 1)&#39;,
+  listen = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = links instanceof Element ? [links] : [...links];
+  const GAP = 10; // 预览图和链接之间的空隙（屏幕上的像素），link-preview.css 里的桥要和它一样高
+  const state = new Map(list.map((link) =&gt; [link, { card: null, anim: null, timer: 0, open: false, closing: false }]));
+
+  // 第一次用到时才建预览图（图片这时才开始加载）
+  const cardOf = (link) =&gt; {
+    const s = state.get(link);
+    if (!s.card) {
+      s.card = document.createElement(&#39;span&#39;);
+      s.card.className = &#39;lp-card&#39;;
+      s.card.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      const img = document.createElement(&#39;img&#39;);
+      img.alt = &#39;&#39;;
+      img.decoding = &#39;async&#39;;
+      img.src = link.dataset.preview ?? &#39;&#39;;
+      s.card.append(img);
+      link.append(s.card);
+    }
+    return s.card;
+  };
+
+  // 上下能摆到哪里：屏幕，和从定位祖先往外、会裁掉内容（overflow 不是 visible）的框，取它们重叠的那一段
+  const room = (parent) =&gt; {
+    let [top, bottom] = [0, innerHeight];
+    for (let el = parent; el &amp;&amp; el !== document.body &amp;&amp; el !== document.documentElement; el = el.parentElement) {
+      const cs = getComputedStyle(el);
+      if (cs.overflowX === &#39;visible&#39; &amp;&amp; cs.overflowY === &#39;visible&#39;) continue;
+      const r = el.getBoundingClientRect();
+      [top, bottom] = [Math.max(top, r.top), Math.min(bottom, r.bottom)];
+    }
+    return [top, bottom];
+  };
+  // 摆在链接上方：横向对着鼠标（没有鼠标就对着链接的中间），不出定位祖先的框、不出屏幕；上面放不下就摆在下面，都放不下摆在空得多的一边。
+  // 链接折成几行时，对着鼠标所在的那一行。坐标先在屏幕上算，再换成定位祖先里的像素（外面有缩放时也对）
+  const place = (link, card, x) =&gt; {
+    const parent = card.offsetParent ?? document.body;
+    const pr = parent.getBoundingClientRect();
+    const k = pr.width ? parent.offsetWidth / pr.width : 1;
+    const rects = [...link.getClientRects()].filter((r) =&gt; r.width &gt; 0);
+    const line = (x !== undefined &amp;&amp; rects.find((r) =&gt; x &gt;= r.left &amp;&amp; x &lt;= r.right)) || rects[0] || link.getBoundingClientRect();
+    const [w, h] = [card.offsetWidth / k, card.offsetHeight / k];
+    const cx = x ?? (line.left + line.right) / 2;
+    const left = Math.max(Math.max(pr.left, 0) + 4, Math.min(cx - w / 2, Math.min(pr.right, innerWidth) - 4 - w));
+    const [roomTop, roomBottom] = room(parent);
+    const [up, down] = [line.top - GAP - roomTop, roomBottom - line.bottom - GAP];
+    const below = up &lt; h &amp;&amp; (down &gt;= h || down &gt; up);
+    const top = below ? line.bottom + GAP : line.top - GAP - h;
+    card.classList.toggle(&#39;is-below&#39;, below);
+    card.style.left = `${(left - pr.left) * k - parent.clientLeft + parent.scrollLeft}px`;
+    card.style.top = `${(top - pr.top) * k - parent.clientTop + parent.scrollTop}px`;
+    // 从对着鼠标的那一点（卡片靠链接的那条边上）放大出来
+    card.style.transformOrigin = `${(Math.min(Math.max(cx - left, 0), w) * k).toFixed(1)}px ${below ? &#39;0%&#39; : &#39;100%&#39;}`;
+  };
+
+  const show = (link, x) =&gt; {
+    const s = state.get(link);
+    const card = cardOf(link);
+    // 已经弹出（或正在弹、正在等）：只跟着鼠标挪；正在收起时又回来了，收起的动画取消，接着显示
+    if (s.open) {
+      if (s.closing) { s.closing = false; s.anim?.cancel(); s.anim = null; }
+      place(link, card, x);
+      return;
+    }
+    s.open = true;
+    card.classList.add(&#39;is-open&#39;);
+    place(link, card, x);
+    if (reduce) {
+      card.style.visibility = &#39;hidden&#39;;
+      s.timer = setTimeout(() =&gt; { card.style.visibility = &#39;&#39;; }, delay);
+      return;
+    }
+    s.anim = card.animate([{ opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1 }], { duration, delay, easing, fill: &#39;backwards&#39; });
+  };
+  const hide = (link) =&gt; {
+    const s = state.get(link);
+    if (!s?.open || s.closing) return;
+    clearTimeout(s.timer);
+    const card = s.card;
+    const close = () =&gt; { card.classList.remove(&#39;is-open&#39;); card.style.visibility = &#39;&#39;; s.anim = null; s.open = false; s.closing = false; };
+    // 还在等、还在弹的时候就离开了：从现在的样子淡出；还没露面（停的时间不够）就直接收起
+    const cs = getComputedStyle(card);
+    const from = { opacity: Number(cs.opacity), scale: cs.scale === &#39;none&#39; ? 1 : Number(cs.scale.split(&#39; &#39;)[0]) };
+    s.anim?.cancel();
+    if (reduce || from.opacity === 0 || card.style.visibility === &#39;hidden&#39;) { close(); return; }
+    s.closing = true;
+    s.anim = card.animate([from, { opacity: 0, scale: 0.96 }], { duration: 150, easing: &#39;ease-in&#39; });
+    // 播完收起；被别人取消（比如整页的动画被停掉）也收起，被 show 取消（又回来了）不收
+    s.anim.finished.then(close, () =&gt; { if (s.closing) close(); });
+  };
+
+  const events = [];
+  const on = (target, type, fn) =&gt; { target.addEventListener(type, fn); events.push([target, type, fn]); };
+  if (listen) {
+    list.forEach((link) =&gt; {
+      on(link, &#39;pointerenter&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) show(link, e.clientX); });
+      // 鼠标在链接的字上移动时，预览图横向跟着走；挪到预览图上时不动
+      on(link, &#39;pointermove&#39;, (e) =&gt; {
+        const { card, open } = state.get(link);
+        if (e.pointerType !== &#39;touch&#39; &amp;&amp; open &amp;&amp; !card.contains(e.target)) place(link, card, e.clientX);
+      });
+      on(link, &#39;pointerleave&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39; &amp;&amp; !link.matches(&#39;:focus-visible&#39;)) hide(link); });
+      on(link, &#39;focus&#39;, () =&gt; { if (link.matches(&#39;:focus-visible&#39;)) show(link); });
+      on(link, &#39;blur&#39;, () =&gt; hide(link));
+    });
+    // Esc 收起（WCAG 1.4.13：鼠标停着弹出来的东西，要能不挪鼠标就关掉）：焦点在哪里都行；收起以后鼠标在链接上挪不会再弹，离开再回来才弹
+    on(document, &#39;keydown&#39;, (e) =&gt; { if (e.key === &#39;Escape&#39;) state.forEach((s, link) =&gt; { if (s.open) hide(link); }); });
+  }
+
+  return {
+    show,
+    hide,
+    destroy() {
+      events.forEach(([target, type, fn]) =&gt; target.removeEventListener(type, fn));
+      state.forEach((s) =&gt; { clearTimeout(s.timer); s.anim?.cancel(); s.card?.remove(); });
+      state.clear();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Inspira UI · Link Preview（移植自 Aceternity UI 的 Link Preview）（<a href="https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/link-preview/LinkPreview.vue%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E9%BC%A0%E6%A0%87%E5%81%9C%E5%9C%A8%E9%93%BE%E6%8E%A5%E4%B8%8A%EF%BC%8C%E4%B8%8A%E6%96%B9%E5%BC%B9%E5%87%BA%E9%A2%84%E8%A7%88%E5%9B%BE%EF%BC%8C%E6%A8%AA%E5%90%91%E8%B7%9F%E7%9D%80%E9%BC%A0%E6%A0%87%E3%80%81%E4%B8%8D%E5%87%BA%E5%B1%8F%E5%B9%95%EF%BC%9B%E4%BB%8E%E5%B0%8F%E6%94%BE%E5%A4%A7%E3%80%81%E5%86%B2%E8%BF%87%E5%A4%B4%E4%B8%80%E7%82%B9%E5%86%8D%E5%9B%9E%E6%9D%A5%EF%BC%89%EF%BC%9B%E7%94%A8%E5%8E%9F%E7%94%9F">https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/link-preview/LinkPreview.vue，MIT）：改写自它的做法（鼠标停在链接上，上方弹出预览图，横向跟着鼠标、不出屏幕；从小放大、冲过头一点再回来）；用原生</a> JS 重写（原版是 Vue），预览图改用自己的封面、不用第三方截图服务，加了停一会儿才弹、预览图放在链接里（挪上去不消失、点它也能打开）、键盘选中时弹出、按 Esc 收起、上面放不下时弹在下面</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

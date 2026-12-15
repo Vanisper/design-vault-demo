@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>全息镭射卡 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>全息镭射卡 <span class="card-en">Holographic foil card</span></h1> <p>卡片随倾角转动，表面同步扫过彩虹全息折射光纹与斜向高光带</p> </section> <motion-preview data-effect="holographic-card" data-title="全息镭射卡"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播全息镭射卡" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>最大倾角</span><output>12°</output><input type="range" name="maxTilt" min="4" max="24" value="12" step="1" aria-label="最大倾角" data-unit="°"></label><label><span>倾角与扫光时长</span><output>650ms</output><input type="range" name="duration" min="120" max="1000" value="650" step="1" aria-label="倾角与扫光时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/holographic-card.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/holographic-card/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：彩虹镭射反光卡片；Apple Card 金属反光卡；全息镀膜卡片；3D 彩虹反光卡</li>
+<li>用在：卡片列表（SaaS 官网、品牌官网、个人网站）</li>
+<li>触发：悬停</li>
+<li>感觉：高级、科技感</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>卡片内部叠一层彩虹锥形渐变与斜向光栅纹路（mix-blend-mode: color-dodge / overlay），平时保持低饱和微光；交互或倾角变化时，卡片绕竖轴转动 maxTilt 角度，同时全息高光带沿横向扫过，构成金属镀膜反光质感；减少动态下仅展示静态微光卡片，不做倾斜与扫光过渡。</p>
+<p>适合：会员典藏卡、AI 算力权益卡、App 徽章成就或 SaaS 旗舰版定价卡片。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>maxTilt</code></td>
+<td>最大倾角</td>
+<td>12°</td>
+<td>4–24°</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>倾角与扫光时长</td>
+<td>650ms</td>
+<td>120–1000ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：卡片保持平放并展示静态柔和全息纹理，不做倾斜与扫光过渡。</li>
+<li>手机上：移动端无悬停时可用轻微点击或陀螺仪角度触发，并控制反光透明度避免影响卡片文字阅读。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「全息镭射卡」（Holographic foil card）效果：卡片内部叠一层彩虹锥形渐变与斜向光栅纹路（mix-blend-mode: color-dodge / overlay），平时保持低饱和微光；交互或倾角变化时，卡片绕竖轴转动 maxTilt 角度，同时全息高光带沿横向扫过，构成金属镀膜反光质感；减少动态下仅展示静态微光卡片，不做倾斜与扫光过渡。
+参数：最大倾角 12°，倾角与扫光时长 650ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/holographic-card.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;holo-stage&quot; data-holo&gt;
+  &lt;div class=&quot;holo-card&quot;&gt;
+    &lt;span class=&quot;holo-foil&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;holo-content&quot;&gt;
+      &lt;strong&gt;DONGLANG PRO&lt;/strong&gt;
+      &lt;span&gt;MEMBER PASS · 0104&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { holographicCard } from &#39;./holographic-card.js&#39;;
+  holographicCard(document.querySelector(&#39;[data-holo]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 全息镭射卡（Holographic foil card）的样式，配合 holographic-card.js。
+   参数变量 --holo-tilt、--holo-duration、--holo-easing 由脚本写在 .holo-stage 上，
+   默认值写在子元素 var() 第二项，不要写在 .holo-stage 自身上。 */
+.holo-stage {
+  perspective: 720px;
+}
+
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #1b1d24 0%, #2b2f3c 100%);
+  color: #f6f5f0;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition-property: transform;
+  transition-duration: var(--holo-duration, 650ms);
+  transition-timing-function: var(--holo-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.holo-card.is-tilted,
+.holo-stage:hover .holo-card {
+  transform: rotateY(var(--holo-tilt, 12deg));
+}
+
+.holo-foil {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0) 0%,
+      rgb(255 255 255 / 0.14) 8%,
+      rgb(120 230 255 / 0.24) 16%,
+      rgb(255 150 220 / 0.24) 24%,
+      rgb(255 230 130 / 0.2) 32%,
+      rgb(255 255 255 / 0) 42%
+    );
+  opacity: 0.42;
+  transform: translateX(-18%);
+  transition-property: transform, opacity;
+  transition-duration: var(--holo-duration, 650ms);
+  transition-timing-function: var(--holo-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.holo-card.is-tilted .holo-foil,
+.holo-stage:hover .holo-foil {
+  opacity: 0.88;
+  transform: translateX(18%);
+}
+
+.holo-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-stage:not(.holo-force) .holo-card,
+  .holo-stage:not(.holo-force) .holo-foil {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 全息镭射卡（Holographic foil card）：挂载到 .holo-stage 上。
+export function holographicCard(root, { maxTilt = 12, duration = 650, easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+  root.style.setProperty(&#39;--holo-tilt&#39;, `${maxTilt}deg`);
+  root.style.setProperty(&#39;--holo-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--holo-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;holo-force&#39;);
+  else root.classList.remove(&#39;holo-force&#39;);
+
+  const card = root.querySelector(&#39;.holo-card&#39;);
+  const setTilted = (tilted) =&gt; {
+    card?.classList.toggle(&#39;is-tilted&#39;, Boolean(tilted));
+  };
+
+  const onEnter = () =&gt; setTilted(true);
+  const onLeave = () =&gt; setTilted(false);
+
+  root.addEventListener(&#39;pointerenter&#39;, onEnter);
+  root.addEventListener(&#39;pointerleave&#39;, onLeave);
+
+  return {
+    setTilted,
+    destroy() {
+      root.removeEventListener(&#39;pointerenter&#39;, onEnter);
+      root.removeEventListener(&#39;pointerleave&#39;, onLeave);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按金属镀膜与全息反光通用原理自己编写，没有复制第三方代码；默认 12° 倾角与 650ms 时长由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

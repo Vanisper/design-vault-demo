@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>柔和弥散光幕 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>柔和弥散光幕 <span class="card-en">Diffused editorial aura</span></h1> <p>大面积高留白底面上几团低饱和日照光斑缓缓漫游呼吸，只用 CSS 不遮挡文字</p> </section> <motion-preview data-effect="diffused-aura" data-title="柔和弥散光幕"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播柔和弥散光幕" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>漫游周期</span><output>8000ms</output><input type="range" name="duration" min="3000" max="16000" value="8000" step="1" aria-label="漫游周期" data-unit="ms"></label><label><span>漂移幅度</span><output>24px</output><input type="range" name="drift" min="8" max="56" value="24" step="1" aria-label="漂移幅度" data-unit="px"></label><label><span>柔焦半径</span><output>36px</output><input type="range" name="blur" min="16" max="72" value="36" step="1" aria-label="柔焦半径" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/diffused-aura.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/diffused-aura/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：高留白柔和弥散光；浅底漫反射呼吸光幕；OpenAI 柔和光场；Diffused Aura</li>
+<li>用在：背景、首屏标题（品牌官网、工具和应用、内容和博客）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>在隔离层叠上下文的背景容器里放置 3 个大半径径向柔光层（高模糊半径 blur px 且高透明度柔和过渡），通过 CSS 关键帧以 ease-in-out 仅驱动 translate 与 scale 往返漫游 drift px，各自按比例错开延迟而不改变透明度对比；不需要 JS，减少动态时停留在静谧采光态。</p>
+<p>适合：AI 产品浅色官网首屏、专题公告头图、大留白编辑排版底层衬光。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>漫游周期</td>
+<td>8000ms</td>
+<td>3000–16000ms</td>
+</tr>
+<tr>
+<td><code>drift</code></td>
+<td>漂移幅度</td>
+<td>24px</td>
+<td>8–56px</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>柔焦半径</td>
+<td>36px</td>
+<td>16–72px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：停止光斑漫游位移，保持浅底上的柔和静止漫反射光影。</li>
+<li>手机上：缩小色块尺寸并仅动合成层属性，保持高对比度正文清晰与帧率稳定。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「柔和弥散光幕」（Diffused editorial aura）效果：在隔离层叠上下文的背景容器里放置 3 个大半径径向柔光层（高模糊半径 blur px 且高透明度柔和过渡），通过 CSS 关键帧以 ease-in-out 仅驱动 translate 与 scale 往返漫游 drift px，各自按比例错开延迟而不改变透明度对比；不需要 JS，减少动态时停留在静谧采光态。
+参数：漫游周期 8000ms，漂移幅度 24px，柔焦半径 36px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/diffused-aura.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;section class=&quot;da-host&quot;&gt;
+  &lt;div class=&quot;da-veil&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;da-content&quot;&gt;
+    &lt;h2&gt;Intelligence with clarity&lt;/h2&gt;
+    &lt;p&gt;大留白页面上的温和漫反射光幕&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">.da-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --da-duration: 8000ms;
+  --da-drift: 24px;
+  --da-blur: 36px;
+}
+
+.da-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.da-veil &gt; i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(var(--da-blur));
+  opacity: 0.72;
+  animation: da-roam var(--da-duration) ease-in-out infinite;
+}
+
+.da-veil &gt; i:nth-child(1) {
+  left: -8%;
+  top: -12%;
+  width: 62%;
+  height: 68%;
+  background: radial-gradient(circle, rgb(187 230 232 / 0.9), transparent 72%);
+  animation-delay: 0s;
+}
+
+.da-veil &gt; i:nth-child(2) {
+  right: -10%;
+  top: 8%;
+  width: 58%;
+  height: 64%;
+  background: radial-gradient(circle, rgb(253 209 192 / 0.9), transparent 72%);
+  animation-delay: calc(var(--da-duration) * 0.3);
+}
+
+.da-veil &gt; i:nth-child(3) {
+  left: 22%;
+  bottom: -18%;
+  width: 64%;
+  height: 62%;
+  background: radial-gradient(circle, rgb(222 211 244 / 0.85), transparent 72%);
+  animation-delay: calc(var(--da-duration) * 0.6);
+}
+
+.da-content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes da-roam {
+  0%, 100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  50% {
+    translate: var(--da-drift) calc(var(--da-drift) * -0.5);
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .da-veil &gt; i {
+    animation: none;
+  }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考高留白编辑式 AI 产品光场氛围，纯 CSS 零脚本）</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

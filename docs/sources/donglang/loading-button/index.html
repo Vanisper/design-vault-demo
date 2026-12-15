@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>按钮加载到完成 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>按钮加载到完成 <span class="card-en">Loading button</span></h1> <p>点了按钮，文字换成转圈；请求成功了，转圈变成一个勾</p> </section> <motion-preview data-effect="loading-button" data-title="按钮加载到完成"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播按钮加载到完成" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>换内容的时长</span><output>300ms</output><input type="range" name="duration" min="150" max="800" value="300" step="1" aria-label="换内容的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/loading-button.md</code>（版本 v1，更新于 2026-11-13）。
+ <a href="https://donglang.linter.top/lab/loading-button/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点了提交按钮以后转圈再变成勾；保存按钮里转圈等待然后打勾；按钮点下去显示加载中；提交时按钮里出现转圈</li>
+<li>用在：按钮（个人网站、工具和应用、品牌官网）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落</li>
+<li>版本：1，更新于 2026-11-13</li>
+</ul>
+<h2>原理</h2>
+<p>按钮里叠着文字、转圈和勾三层，宽度一直由文字撑着（换内容不跳）；页面开始请求时调 start()：文字淡出、转圈淡入，按钮标上 aria-busy、aria-disabled，再点不会重复提交；请求成功调 success()：转圈换成勾，失败调 fail()：回到原来的文字；状态都念给读屏听；进度只看真实的请求，不用定时器假装。</p>
+<p>适合：表单提交、保存设置、订阅邮件、加入购物车：点下去马上有反应，等的时候按钮不能再点，成功了有一个勾，失败了回到原来的样子再试。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>换内容的时长</td>
+<td>300ms</td>
+<td>150–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不淡入淡出、转圈不转，直接换成静止的圈和勾；读屏照样念出&quot;正在提交&quot;&quot;已完成&quot;。</li>
+<li>手机上：和桌面一样；按钮高度至少 44px，转圈不要比文字大。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「按钮加载到完成」（Loading button）效果：按钮里叠着文字、转圈和勾三层，宽度一直由文字撑着（换内容不跳）；页面开始请求时调 start()：文字淡出、转圈淡入，按钮标上 aria-busy、aria-disabled，再点不会重复提交；请求成功调 success()：转圈换成勾，失败调 fail()：回到原来的文字；状态都念给读屏听；进度只看真实的请求，不用定时器假装。
+参数：换内容的时长 300ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/loading-button.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 按钮加载到完成：普通的按钮加 class=&quot;lb&quot;；转圈、勾和读屏用的状态由脚本加进去。请求交给 run()，或者自己调 start()、success()、fail() --&gt;
+&lt;form id=&quot;subscribe&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;邮箱&lt;/label&gt;
+  &lt;input id=&quot;email&quot; type=&quot;email&quot; name=&quot;email&quot; required&gt;
+  &lt;button class=&quot;lb&quot; type=&quot;submit&quot;&gt;订阅&lt;/button&gt;
+&lt;/form&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { loadingButton } from &#39;./loading-button.js&#39;;
+  const form = document.getElementById(&#39;subscribe&#39;);
+  const button = loadingButton(form.querySelector(&#39;.lb&#39;), { duration: 300 });
+  form.addEventListener(&#39;submit&#39;, (event) =&gt; {
+    event.preventDefault();
+    button.run(() =&gt; fetch(&#39;/api/subscribe&#39;, { method: &#39;POST&#39;, body: new FormData(form) }).then((res) =&gt; {
+      if (!res.ok) throw new Error(`订阅失败：${res.status}`);
+    })).catch(() =&gt; { /* 在这里提示错误，按钮已经回到&quot;订阅&quot;，可以再试 */ });
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 按钮加载到完成（Loading button）的样式，配合 loading-button.js。给按钮加 class=&quot;lb&quot;。
+   脚本接手后按钮有 lb-js：文字（.lb-label）、转圈（.lb-spinner）、勾（.lb-check）叠在同一格里，按钮的宽高一直由文字撑着；
+   按钮上的 data-lb-state 是 idle（平时）、loading（转圈）、done（勾）。时长、缓动由脚本的选项写到按钮上（--lb-duration、--lb-easing）。
+   --lb-size：转圈和勾的大小（默认 1.1em，跟着字号走）；颜色都跟着按钮的文字颜色。
+   开启&quot;减少动态&quot;时：不淡入淡出、转圈不转（一个静止的圈），勾直接出现。没有脚本时就是一个普通按钮。 */
+:where(.lb) {
+  --lb-duration: 300ms;
+  --lb-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --lb-size: 1.1em;
+}
+.lb.lb-js {
+  display: inline-grid;
+  place-items: center;
+}
+.lb.lb-js &gt; .lb-label,
+.lb.lb-js &gt; .lb-spinner,
+.lb.lb-js &gt; .lb-check {
+  grid-area: 1 / 1;
+  transition: opacity var(--lb-duration) var(--lb-easing);
+}
+.lb.lb-js &gt; .lb-check {
+  transition: opacity var(--lb-duration) var(--lb-easing), clip-path var(--lb-duration) var(--lb-easing);
+}
+/* 加载时挡住再点：鼠标是脚本在捕获阶段拦下的，这里只改光标 */
+.lb.lb-js[aria-busy=&quot;true&quot;] { cursor: progress; }
+.lb-spinner,
+.lb-check {
+  width: var(--lb-size);
+  height: var(--lb-size);
+  opacity: 0;
+  pointer-events: none;
+}
+.lb-spinner {
+  box-sizing: border-box;
+  border: 0.14em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+/* 勾：外面这层从左往右露出来（像一笔画过去），里面那个 L 转 45 度就是勾 */
+.lb-check {
+  position: relative;
+  clip-path: inset(0 100% 0 0);
+}
+.lb-check::before {
+  content: &quot;&quot;;
+  position: absolute;
+  left: 30%;
+  top: 6%;
+  width: 32%;
+  height: 62%;
+  border: solid currentColor;
+  border-width: 0 0.14em 0.14em 0;
+  rotate: 45deg;
+}
+.lb.lb-js[data-lb-state=&quot;loading&quot;] &gt; .lb-label,
+.lb.lb-js[data-lb-state=&quot;done&quot;] &gt; .lb-label { opacity: 0; }
+.lb.lb-js[data-lb-state=&quot;loading&quot;] &gt; .lb-spinner { opacity: 1; animation: lb-spin 0.8s linear infinite; }
+.lb.lb-js[data-lb-state=&quot;done&quot;] &gt; .lb-check { opacity: 1; clip-path: inset(0 0 0 0); }
+@keyframes lb-spin { to { rotate: 1turn; } }
+/* 读屏用的状态：看不见，读屏念得到 */
+.lb-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb.lb-js:not(.lb-force) &gt; * { transition: none; }
+  .lb.lb-js:not(.lb-force)[data-lb-state=&quot;loading&quot;] &gt; .lb-spinner { animation: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 按钮加载到完成（Loading button）· 原生 JS，不依赖任何库。
+// 同类效果见 Animation Handbook 的 loading-spinner（MIT）；本站按通用做法自己实现，没有复制代码。
+// 用法：普通的 &lt;button class=&quot;lb&quot;&gt;文字&lt;/button&gt;，调 loadingButton(按钮)，配合 loading-button.css。
+// 脚本把按钮里原来的内容包进 .lb-label，再放进一个转圈（.lb-spinner）和一个勾（.lb-check），三层叠在同一格里，
+// 按钮的宽高一直由文字撑着，换内容时不跳。没有脚本时就是一个普通按钮。
+// 转圈和勾跟着真实的请求走：页面开始请求时调 start()，请求成功调 success()，失败调 fail()；或者把请求交给 run(promise)，
+// 它自己调这三个。不要用定时器假装进度。
+// - start()：文字淡出、转圈淡入并一直转；按钮加 aria-busy=&quot;true&quot;、aria-disabled=&quot;true&quot;，再点（鼠标、回车、空格、表单里按回车提交）都被挡住，
+//   不会重复提交；按钮不用 disabled（disabled 会把焦点弄丢）。已经在加载、已经销毁时什么都不做，返回 false。
+// - success()：转圈换成勾（勾一笔画出来），过 resetAfter 毫秒自己回到原来的文字（0 就一直停在勾上，等页面调 reset()）。不在加载时返回 false。
+// - fail()：回到原来的文字，按钮又能点。不在加载时返回 false。
+// - reset()：回到原来的文字（已经是原来的文字时返回 false）。
+// - run(promise 或返回 promise 的函数)：先 start()，成功 success()，失败 fail()；返回原来那个 promise 的结果（失败照样抛出，页面自己提示错误）。
+//   推荐 run(() =&gt; fetch(...))：加载中或销毁后返回 false，且不会调用任务函数。已创建的 Promise 无法撤销其已发出的请求。
+//   reset 后可开始新请求；旧请求晚到的结果仍交还调用方，但不会改新请求的按钮状态。
+// 每次状态变了，在按钮上发 loadingchange 事件（detail.state 是 idle、loading、done），发的时候属性和样子都已经是新的了。
+// 读屏：按钮后面放一个看不见的 role=&quot;status&quot;，念&quot;正在提交&quot;&quot;已完成&quot;&quot;没有成功，可以再试一次&quot;；句子用 messages 选项换（loading、done、failed 三个函数，返回空字符串就不念）。
+// 选项：duration（换内容的时长，ms）、easing（缓动）、resetAfter（变成勾以后多久回到原来的文字，ms）；
+// 开启&quot;减少动态&quot;时：不淡入淡出、转圈不转，直接换成静止的圈和勾。ignoreReducedMotion 只给演示用。
+// 返回 { start, success, fail, reset, run, state, destroy }：state() 是现在的状态；destroy() 摘掉监听、清掉定时器、拿掉加进去的元素和属性，
+// 把按钮原来的内容放回去，之后别的方法都返回 false、不改页面；对同一个按钮重复调用，先 destroy 旧的。
+
+const prevs = new WeakMap();
+
+export function loadingButton(button, {
+  duration = 300,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  resetAfter = 1600,
+  ignoreReducedMotion = false,
+  messages = {},
+} = {}) {
+  prevs.get(button)?.destroy();
+  const say = {
+    loading: messages.loading ?? (() =&gt; &#39;正在提交&#39;),
+    done: messages.done ?? (() =&gt; &#39;已完成&#39;),
+    failed: messages.failed ?? (() =&gt; &#39;没有成功，可以再试一次&#39;),
+  };
+  const make = (tag, cls) =&gt; { const el = document.createElement(tag); el.className = cls; return el; };
+  const label = make(&#39;span&#39;, &#39;lb-label&#39;);
+  label.append(...button.childNodes);
+  const spinner = make(&#39;span&#39;, &#39;lb-spinner&#39;);
+  spinner.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  const check = make(&#39;span&#39;, &#39;lb-check&#39;);
+  check.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  button.append(label, spinner, check);
+  const live = make(&#39;span&#39;, &#39;lb-status&#39;);
+  live.setAttribute(&#39;role&#39;, &#39;status&#39;);
+  button.after(live);
+
+  const style = button.getAttribute(&#39;style&#39;);
+  let state = &#39;idle&#39;;
+  let dead = false;
+  let generation = 0;
+  let timer = 0;
+  button.style.setProperty(&#39;--lb-duration&#39;, `${duration}ms`);
+  button.style.setProperty(&#39;--lb-easing&#39;, easing);
+  if (ignoreReducedMotion) button.classList.add(&#39;lb-force&#39;);
+  button.classList.add(&#39;lb-js&#39;);
+  button.dataset.lbState = state;
+
+  // 相同的句子连着念两次（比如失败后又点了一次）：和现在写着的一样时，在句尾加上或拿掉一个零宽空格，内容不一样读屏才会再念
+  const announce = (text) =&gt; {
+    const now = live.textContent;
+    live.textContent = now.replace(/\u200b/g, &#39;&#39;) === text &amp;&amp; !now.endsWith(&#39;\u200b&#39;) ? `${text}\u200b` : text;
+  };
+  const set = (next, text) =&gt; {
+    clearTimeout(timer);
+    timer = 0;
+    state = next;
+    button.dataset.lbState = next;
+    if (next === &#39;loading&#39;) {
+      button.setAttribute(&#39;aria-busy&#39;, &#39;true&#39;);
+      button.setAttribute(&#39;aria-disabled&#39;, &#39;true&#39;);
+    } else {
+      button.removeAttribute(&#39;aria-busy&#39;);
+      button.removeAttribute(&#39;aria-disabled&#39;);
+    }
+    if (text) announce(text);
+    button.dispatchEvent(new CustomEvent(&#39;loadingchange&#39;, { detail: { state: next } }));
+    // 页面在 loadingchange 里调了 destroy()：不再起定时器
+    if (dead) return;
+    if (next === &#39;done&#39; &amp;&amp; state === &#39;done&#39; &amp;&amp; resetAfter &gt; 0) timer = setTimeout(() =&gt; { if (!dead &amp;&amp; state === &#39;done&#39;) set(&#39;idle&#39;); }, resetAfter);
+  };
+  // 加载时挡住再点：捕获阶段先拦下，按钮自己的 click 监听和表单提交都收不到
+  const block = (event) =&gt; {
+    if (state !== &#39;loading&#39;) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  button.addEventListener(&#39;click&#39;, block, true);
+
+  const start = () =&gt; {
+    if (dead || state === &#39;loading&#39;) return false;
+    generation++;
+    set(&#39;loading&#39;, say.loading());
+    return true;
+  };
+  const success = () =&gt; {
+    if (dead || state !== &#39;loading&#39;) return false;
+    set(&#39;done&#39;, say.done());
+    return true;
+  };
+  const fail = () =&gt; {
+    if (dead || state !== &#39;loading&#39;) return false;
+    set(&#39;idle&#39;, say.failed());
+    return true;
+  };
+  const reset = () =&gt; {
+    if (dead || state === &#39;idle&#39;) return false;
+    generation++;
+    set(&#39;idle&#39;);
+    return true;
+  };
+  const run = async (task) =&gt; {
+    const mine = generation + 1;
+    if (!start() || dead || state !== &#39;loading&#39; || generation !== mine) return false;
+    try {
+      const value = await (typeof task === &#39;function&#39; ? task() : task);
+      if (!dead &amp;&amp; generation === mine) success();
+      return value;
+    } catch (error) {
+      if (!dead &amp;&amp; generation === mine) fail();
+      throw error;
+    }
+  };
+
+  const ctl = {
+    start, success, fail, reset, run,
+    state: () =&gt; state,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      generation++;
+      clearTimeout(timer);
+      button.removeEventListener(&#39;click&#39;, block, true);
+      button.replaceChildren(...label.childNodes);
+      live.remove();
+      button.classList.remove(&#39;lb-js&#39;, &#39;lb-force&#39;);
+      button.removeAttribute(&#39;aria-busy&#39;);
+      button.removeAttribute(&#39;aria-disabled&#39;);
+      delete button.dataset.lbState;
+      // 原来没有 style 属性就拿掉它。先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute，之后会补回一个空的 style=&quot;&quot;
+      if (style === null) { void button.getAttribute(&#39;style&#39;); button.removeAttribute(&#39;style&#39;); }
+      else button.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(button) === ctl) prevs.delete(button);
+    },
+  };
+  prevs.set(button, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Animation Handbook loading-spinner（MIT），本站按通用做法自己实现，没有复制代码；文字、转圈、勾叠在一起不改宽度，start、success、fail 三个方法跟着真实请求走，aria-busy 加 aria-disabled 挡住重复点击，换内容 300ms 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

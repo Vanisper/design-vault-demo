@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>圆形扩散换肤 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>圆形扩散换肤 <span class="card-en">Circle reveal theme toggle</span></h1> <p>点深色模式按钮，新的颜色从按钮那里画一个圆扩散开，铺满换肤区域</p> </section> <motion-preview data-effect="theme-circle-reveal" data-title="圆形扩散换肤"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播圆形扩散换肤" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>扩散的时长</span><output>600ms</output><input type="range" name="duration" min="200" max="1200" value="600" step="1" aria-label="扩散的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/theme-circle-reveal.md</code>（版本 v1，更新于 2026-11-13）。
+ <a href="https://donglang.linter.top/lab/theme-circle-reveal/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 戏剧化</span><span class="stat-pill">气质: 俏皮</span>  </div> <article class="prose">
+<ul>
+<li>俗称：切换深色模式时新颜色从按钮处圆形扩散开；暗黑模式切换时画一个圆铺满换肤区域；主题切换的圆形扩散过渡；点夜间模式按钮整页像水波一样换色</li>
+<li>用在：导航、按钮（个人网站、博客、作品集）</li>
+<li>触发：点击</li>
+<li>感觉：戏剧化、俏皮</li>
+<li>版本：1，更新于 2026-11-13</li>
+</ul>
+<h2>原理</h2>
+<p>点按钮时用浏览器原生的 View Transitions：先给旧页面截一张图，换好新主题，再让新页面用圆形裁剪（clip-path: circle()）从按钮的中心长大，半径长到按钮离最远的屏幕角那么远，正好盖满；换回去时反过来，旧页面的圆收回按钮；只改传入区域的 data-theme，不改变其他区域；不支持 View Transitions 的浏览器、开启&quot;减少动态&quot;时直接换主题。</p>
+<p>适合：个人网站、博客、作品集顶上的深色、浅色模式切换按钮：换主题本来是一下子全变，从按钮扩散开看得出&quot;是这个按钮换的&quot;，也更有记忆点。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>扩散的时长</td>
+<td>600ms</td>
+<td>200–1200ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：直接换主题，不扩散。</li>
+<li>手机上：和桌面一样；按钮在屏幕一角时圆要长得更大，时长可以长一点。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「圆形扩散换肤」（Circle reveal theme toggle）效果：点按钮时用浏览器原生的 View Transitions：先给旧页面截一张图，换好新主题，再让新页面用圆形裁剪（clip-path: circle()）从按钮的中心长大，半径长到按钮离最远的屏幕角那么远，正好盖满；换回去时反过来，旧页面的圆收回按钮；只改传入区域的 data-theme，不改变其他区域；不支持 View Transitions 的浏览器、开启&quot;减少动态&quot;时直接换主题。
+参数：扩散的时长 600ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/theme-circle-reveal.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- root 可以是区域，也可以是整页的 html；这里只切换文章区域，不改变站点其他地方。 --&gt;
+&lt;section class=&quot;tcr&quot; data-theme=&quot;light&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-label=&quot;深色模式&quot; aria-pressed=&quot;false&quot;&gt;◐&lt;/button&gt;
+  &lt;h2&gt;夜读&lt;/h2&gt;&lt;p&gt;留一点时间，读完今天这一页。&lt;/p&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { themeCircleReveal } from &#39;./theme-circle-reveal.js&#39;;
+  const root = document.querySelector(&#39;.tcr&#39;);
+  const theme = themeCircleReveal(root, root.querySelector(&#39;button&#39;), { duration: 600 });
+  // 按钮支持鼠标、回车和空格；路由卸载时 theme.destroy()。
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 颜色只作用于 .tcr 及其子元素，不更改站点主题。可自行覆盖四个变量。 */
+.tcr { --tcr-paper: #faf9f6; --tcr-ink: #24252b; background: var(--tcr-paper); color: var(--tcr-ink); }
+.tcr[data-theme=&quot;dark&quot;] { --tcr-paper: #24252b; --tcr-ink: #faf9f6; }
+/* 只在本次原生转场期间关掉默认交叉淡化，旧/新截图的堆叠方向决定扩散还是收回。 */
+html[data-tcr-direction]::view-transition-old(root),
+html[data-tcr-direction]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-tcr-direction=&quot;dark&quot;]::view-transition-old(root) { z-index: 1; }
+html[data-tcr-direction=&quot;dark&quot;]::view-transition-new(root) { z-index: 2; }
+html[data-tcr-direction=&quot;light&quot;]::view-transition-old(root) { z-index: 2; }
+html[data-tcr-direction=&quot;light&quot;]::view-transition-new(root) { z-index: 1; }
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 圆形扩散换肤 · 原生 View Transitions，本站原创实现，没有复制第三方代码。
+// root 是要换肤的区域（可传 document.documentElement），按钮必须是原生 button；只改 root 的 data-theme。
+// 搭配 theme-circle-reveal.css，明/暗主题分别放在 .tcr 与 .tcr[data-theme=&quot;dark&quot;] 的变量里。
+// 点击时从按钮中心画圆，半径按视口最远角计算；换回浅色时旧的深色截图收回按钮。
+// 不支持 API、减少动态：直接换色，不假装动画。一次只允许一个此类转场，忙碌时 toggle 返回 false。
+// 返回 toggle(): Promise&lt;boolean&gt;、destroy()。销毁跳过截图动画；未执行的更新不会在销毁后晚到。
+// 数据加载应在调用前完成；此函数不处理请求。View Transitions 会短暂截取页面，不用于卡片墙的自动循环。
+const instances = new WeakMap();
+let active = null;
+export function themeCircleReveal(root, button, {
+  duration = 600,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+} = {}) {
+  instances.get(root)?.destroy();
+  let dead = false, busy = false, transition = null, animation = null;
+  const pressed = button.getAttribute(&#39;aria-pressed&#39;);
+  button.setAttribute(&#39;aria-pressed&#39;, String(root.dataset.theme === &#39;dark&#39;));
+  const commit = (dark) =&gt; {
+    if (dead) return false;
+    root.dataset.theme = dark ? &#39;dark&#39; : &#39;light&#39;;
+    button.setAttribute(&#39;aria-pressed&#39;, String(dark));
+    return true;
+  };
+  const toggle = async () =&gt; {
+    if (dead || busy || active) return false;
+    const dark = root.dataset.theme !== &#39;dark&#39;;
+    if (!document.startViewTransition || matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return commit(dark);
+    busy = true; active = ctl;
+    const html = document.documentElement;
+    const oldDirection = html.getAttribute(&#39;data-tcr-direction&#39;);
+    html.setAttribute(&#39;data-tcr-direction&#39;, dark ? &#39;dark&#39; : &#39;light&#39;);
+    const r = button.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    let changed = false;
+    try {
+      transition = document.startViewTransition(() =&gt; { changed = commit(dark); });
+      // skipped/销毁时 ready 会拒绝，finished 仍须接住；更新本身由浏览器执行。
+      try {
+        await transition.ready;
+        if (!dead) {
+          const small = `circle(0px at ${x}px ${y}px)`, large = `circle(${radius}px at ${x}px ${y}px)`;
+          animation = html.animate({ clipPath: dark ? [small, large] : [large, small] }, {
+            duration, easing, pseudoElement: dark ? &#39;::view-transition-new(root)&#39; : &#39;::view-transition-old(root)&#39;,
+          });
+          await animation.finished.catch(() =&gt; undefined);
+        }
+      } catch { /* 浏览器跳过截图：更新仍会完成，不另造动画。 */ }
+      await transition.finished;
+      return changed;
+    } finally {
+      busy = false; transition = null; animation = null;
+      if (active === ctl) {
+        active = null;
+        if (oldDirection === null) html.removeAttribute(&#39;data-tcr-direction&#39;); else html.setAttribute(&#39;data-tcr-direction&#39;, oldDirection);
+      }
+    }
+  };
+  const click = () =&gt; { toggle().catch(() =&gt; undefined); };
+  const ctl = { toggle, destroy() {
+    if (dead) return; dead = true;
+    button.removeEventListener(&#39;click&#39;, click); transition?.skipTransition(); animation?.cancel();
+    if (pressed === null) button.removeAttribute(&#39;aria-pressed&#39;); else button.setAttribute(&#39;aria-pressed&#39;, pressed);
+    if (instances.get(root) === ctl) instances.delete(root);
+  } };
+  instances.set(root, ctl); button.addEventListener(&#39;click&#39;, click); return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Animation Handbook theme-toggle-morph、circle-reveal（MIT），本站按通用做法自己实现，没有复制代码；用 View Transitions 加圆形裁剪、半径算到最远的屏幕角、换回去时圆收回按钮、不支持时直接换、600ms 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>点击涟漪 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>点击涟漪 <span class="card-en">Ripple</span></h1> <p>点按钮时，从按下的地方扩散出一圈淡淡的水波</p> </section> <motion-preview data-effect="ripple" data-title="点击涟漪"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播点击涟漪" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>扩散时长</span><output>600ms</output><input type="range" name="duration" min="250" max="1200" value="600" step="1" aria-label="扩散时长" data-unit="ms"></label><label><span>起始浓度</span><output>35%</output><input type="range" name="strength" min="10" max="70" value="35" step="1" aria-label="起始浓度" data-unit="%"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="ease-out">默认 · ease-out</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/ripple.md</code>（版本 v1，更新于 2026-10-17）。
+ <a href="https://donglang.linter.top/lab/ripple/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点按钮时从按下的地方扩散出一圈水波；按钮点击水波纹；点一下出现波纹扩散开；Material 那种点击波纹</li>
+<li>用在：按钮（个人网站、作品集、工具和应用）</li>
+<li>触发：点击</li>
+<li>感觉：利落、科技感</li>
+<li>版本：1，更新于 2026-10-17</li>
+</ul>
+<h2>原理</h2>
+<p>按下时在按下的位置放一个圆，从 0 放大到正好盖满整个按钮（半径是按下的地方到最远那个角的距离）；扩到三分之一以后开始变淡，最后消失。超出按钮的部分裁掉。</p>
+<p>适合：按钮、列表项这类能点的东西，告诉人&quot;按到了，按在这里&quot;；手机上没有悬停，最需要它。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>扩散时长</td>
+<td>600ms</td>
+<td>250–1200ms</td>
+</tr>
+<tr>
+<td><code>strength</code></td>
+<td>起始浓度</td>
+<td>35%</td>
+<td>10–70%</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>ease-out</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不长圆圈，按下时整个按钮亮一下再很快淡掉（只变透明度，不动）。</li>
+<li>手机上：手指按下的地方长出涟漪，和鼠标一样；手机上没有悬停，它就是&quot;按到了&quot;的主要反馈。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「点击涟漪」（Ripple）效果：按下时在按下的位置放一个圆，从 0 放大到正好盖满整个按钮（半径是按下的地方到最远那个角的距离）；扩到三分之一以后开始变淡，最后消失。超出按钮的部分裁掉。
+参数：扩散时长 600ms，起始浓度 35%，缓动 ease-out。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/ripple.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 点击涟漪：给一组按钮调用一次 --&gt;
+&lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;给我写信&lt;/button&gt;
+&lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;看作品&lt;/button&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { ripple } from &#39;./ripple.js&#39;;
+  ripple(document.querySelectorAll(&#39;.btn&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 点击涟漪（Ripple）的样式，配合 ripple.js。圆放在按钮里一层单独的 .rp-layer 上，这一层铺满按钮、跟着按钮的圆角裁掉超出去的部分
+  （按钮自己不加 overflow，伸出去的角标不会被裁）。圆的颜色跟按钮的文字一样（currentColor）：深色按钮上是白的，浅色按钮上是深的，
+   盖在文字上也看不出来；想换颜色就给按钮设 --rp-color。
+   behind: true 时这一层垫在内容下面（按钮加了 isolation: isolate，这一层 z-index: -1）。 */
+.rp-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.rp-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--rp-color, currentColor);
+  opacity: 0;
+}
+.rp-layer.is-behind {
+  z-index: -1;
+}
+/* 减少动态时不长圆圈：整个按钮亮一下 */
+.rp-wave.is-flat {
+  inset: 0;
+  border-radius: 0;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 点击涟漪（Ripple）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Click / Tap Ripple（MIT License，Copyright (c) 2026 Matin Monshizadeh）：按下的地方长出一个圆，一边放大一边变淡；
+// 键盘按回车、空格时没有位置，从按钮中心长出来；默认 600ms、ease-out 来自它（StyleKit 的 ripple-click 也是这两个值）。
+// 本站改了两处：圆的半径是按下的地方到最远那个角的距离，正好盖满整个按钮；浓度先保持住，扩到三分之一以后才开始变淡
+// （原版一边放大一边变淡，圆的边一闪就没了，看不出是从哪里扩散的）。
+// buttons 是一个或一组按钮（配合 ripple.css）。返回 { spawn(button, x, y), destroy() }，坐标是相对按钮内边框左上角的像素；
+// spawn 返回的 Promise 播完是 true，被打断是 false，播完或被打断都会把这个圆拿掉。
+// 圆放在按钮里一层单独的 .rp-layer 上，由这一层裁掉超出去的部分：按钮自己不加 overflow，伸出按钮的角标不会被裁。
+// 这一层默认盖在按钮的内容上面（和 MUI、Angular Material 一样，不改按钮的层叠）：圆的颜色默认跟文字一样（currentColor），
+// 盖在同色的文字上看不出来；按钮里有别的颜色的图标、角标时，扩散的那一下会被盖淡一点。
+// 想让圆垫在内容下面，传 behind: true：给按钮加 isolation: isolate，这一层放到最底下（代价是按钮变成单独的层叠上下文，
+// 按钮里设了 z-index 的东西（比如弹出的菜单）出不了按钮的范围）。
+// 按钮原来没有定位时补上 relative（不改变位置），这一层才能按按钮来摆；但按钮里有按外面定位的绝对定位元素时，
+// 补上 relative 会把它们挪走，这样的按钮不加涟漪，在控制台提示一句。
+// 开启&quot;减少动态&quot;时：不长圆圈，按下时整个按钮亮一下再很快淡掉，只变透明度，不动。脚本没执行时按钮照常能点，只是没有涟漪。
+// listen 为 false 时不监听按下和键盘，只用 spawn 自己控制（演示用）。ignoreReducedMotion 只给演示用。
+
+// 浓度保持到动画进度的哪里才开始变淡
+const HOLD = 0.35;
+
+export function ripple(buttons, {
+  duration = 600,
+  strength = 35,
+  easing = &#39;ease-out&#39;,
+  behind = false,
+  listen = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = (buttons instanceof Element ? [buttons] : [...buttons]).filter((btn) =&gt; {
+    if (getComputedStyle(btn).position !== &#39;static&#39;) return true;
+    // 按钮里的绝对定位元素原来是按按钮外面的元素摆的：补上 relative 会把它们挪走，不加
+    const outside = [...btn.querySelectorAll(&#39;*&#39;)].some((el) =&gt; getComputedStyle(el).position === &#39;absolute&#39; &amp;&amp; el.offsetParent &amp;&amp; !btn.contains(el.offsetParent));
+    if (outside) console.warn(&#39;点击涟漪：这个按钮里有按外面定位的绝对定位元素，给按钮补 position: relative 会挪动它们，先不加涟漪。&#39;, btn);
+    return !outside;
+  });
+  const layers = new Map();
+  const before = new Map();
+  list.forEach((btn) =&gt; {
+    before.set(btn, [btn.style.position, btn.style.isolation]);
+    if (getComputedStyle(btn).position === &#39;static&#39;) btn.style.position = &#39;relative&#39;;
+    const layer = document.createElement(&#39;span&#39;);
+    layer.className = &#39;rp-layer&#39;;
+    layer.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    if (behind) {
+      btn.style.isolation = &#39;isolate&#39;;
+      layer.classList.add(&#39;is-behind&#39;);
+    }
+    btn.append(layer);
+    layers.set(btn, layer);
+  });
+
+  const spawn = (btn, x, y) =&gt; {
+    const layer = layers.get(btn);
+    if (!layer) return Promise.resolve(false);
+    const wave = document.createElement(&#39;span&#39;);
+    wave.className = &#39;rp-wave&#39;;
+    const from = strength / 100;
+    let frames;
+    if (reduce) {
+      wave.classList.add(&#39;is-flat&#39;);
+      frames = [{ opacity: from }, { opacity: 0 }];
+    } else {
+      // 半径是按下的地方到最远那个角的距离：从哪里按都正好盖满整个按钮
+      const w = layer.clientWidth;
+      const h = layer.clientHeight;
+      const r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+      Object.assign(wave.style, { width: `${r * 2}px`, height: `${r * 2}px`, left: `${x - r}px`, top: `${y - r}px` });
+      frames = [{ transform: &#39;scale(0)&#39;, opacity: from }, { opacity: from, offset: HOLD }, { transform: &#39;scale(1)&#39;, opacity: 0 }];
+    }
+    layer.append(wave);
+    let anim;
+    try {
+      anim = wave.animate(frames, { duration: reduce ? Math.min(duration, 200) : duration, easing });
+    } catch (err) {
+      wave.remove();
+      throw err;
+    }
+    return anim.finished.then(() =&gt; true, () =&gt; false).then((done) =&gt; { wave.remove(); return done; });
+  };
+
+  // 鼠标、手指按下的位置换成按钮里的像素：按钮被缩放过也对，再减掉边框，和圆的坐标对齐
+  const local = (btn, e) =&gt; {
+    const r = btn.getBoundingClientRect();
+    const kx = r.width ? btn.offsetWidth / r.width : 1;
+    const ky = r.height ? btn.offsetHeight / r.height : 1;
+    return [(e.clientX - r.left) * kx - btn.clientLeft, (e.clientY - r.top) * ky - btn.clientTop];
+  };
+  const events = [];
+  if (listen) {
+    list.forEach((btn) =&gt; {
+      [
+        // 只认主键（鼠标左键、手指、笔），右键不长
+        [&#39;pointerdown&#39;, (e) =&gt; { if (e.button === 0) spawn(btn, ...local(btn, e)); }],
+        // 回车、空格（还有读屏软件按下）发出的 click 没有位置，detail 是 0：从中心长出来。鼠标点击的 click 不再长，按下时已经长过了
+        [&#39;click&#39;, (e) =&gt; { if (e.detail === 0) spawn(btn, btn.clientWidth / 2, btn.clientHeight / 2); }],
+      ].forEach(([type, fn]) =&gt; {
+        btn.addEventListener(type, fn);
+        events.push([btn, type, fn]);
+      });
+    });
+  }
+
+  return {
+    spawn,
+    destroy() {
+      events.forEach(([btn, type, fn]) =&gt; btn.removeEventListener(type, fn));
+      list.forEach((btn) =&gt; {
+        layers.get(btn)?.remove();
+        [btn.style.position, btn.style.isolation] = before.get(btn);
+      });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Click / Tap Ripple（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/click-ripple%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E6%8C%89%E4%B8%8B%E7%9A%84%E5%9C%B0%E6%96%B9%E6%94%BE%E4%B8%80%E4%B8%AA%E5%9C%86%EF%BC%8C%E6%94%BE%E5%A4%A7%E5%B9%B6%E5%8F%98%E6%B7%A1%EF%BC%8C%E6%92%AD%E5%AE%8C%E6%8B%BF%E6%8E%89%EF%BC%9B%E9%94%AE%E7%9B%98%E6%8C%89%E4%B8%8B%E7%9A%84">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/click-ripple，MIT）：改写自它的做法（按下的地方放一个圆，放大并变淡，播完拿掉；键盘按下的</a> click 没有位置，从中心长出来；减少动态时只亮一下）和默认值（600ms、ease-out）；改成原生 JS 的 Web Animations，半径改成到最远那个角的距离，浓度先保持再变淡，圆放在单独一层里裁剪（按钮自己不加 overflow），浓度改成参数</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

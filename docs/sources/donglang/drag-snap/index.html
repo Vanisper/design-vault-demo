@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>拖动吸附居中 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>拖动吸附居中 <span class="card-en">Drag-to-snap gallery</span></h1> <p>左右拖动图集，松手后离中心最近的作品滑到正中。</p> </section> <motion-preview data-effect="drag-snap" data-title="拖动吸附居中"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>横向滑动，或点箭头切换</span><button type="button" data-replay aria-label="重播拖动吸附居中" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>松手吸附时长</span><output>260ms</output><input type="range" name="duration" min="100" max="700" value="260" step="1" aria-label="松手吸附时长" data-unit="ms"></label><label><span>图片间距</span><output>12px</output><input type="range" name="gap" min="4" max="32" value="12" step="1" aria-label="图片间距" data-unit="px"></label><label><span>吸附缓动</span><select name="easing" aria-label="吸附缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/drag-snap.md</code>（版本 v1，更新于 2026-12-06）。
+ <a href="https://donglang.linter.top/lab/drag-snap/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 图片</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：拖完图片自动居中；横向拖动作品集；松手吸到最近一张；图片轮播吸附对齐</li>
+<li>用在：图片、卡片列表（个人网站、品牌官网）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-06</li>
+</ul>
+<h2>原理</h2>
+<p>图片横排在可滚动的轨道上，首尾各留半个视口减半张图的空白。鼠标拖动时滚动距离跟随指针，松手时比较每张图片中心与视口中心的距离，将最近的一张对齐，再按设定的时长和缓动走完剩余位移。触屏使用浏览器的居中滚动吸附。</p>
+<p>适合：作品集、摄影画册和商品细节图。两侧露出相邻图片的一角，提示还有作品可以浏览。。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>松手吸附时长</td>
+<td>260ms</td>
+<td>100–700ms</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>图片间距</td>
+<td>12px</td>
+<td>4–32px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>吸附缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：鼠标松手或按方向键时图片直接居中，跳过吸附动画。。</li>
+<li>手机上：用手指横滑图集，浏览器原生滚动并居中吸附。上下滑仍可滚动页面。。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「拖动吸附居中」（Drag-to-snap gallery）效果：图片横排在可滚动的轨道上，首尾各留半个视口减半张图的空白。鼠标拖动时滚动距离跟随指针，松手时比较每张图片中心与视口中心的距离，将最近的一张对齐，再按设定的时长和缓动走完剩余位移。触屏使用浏览器的居中滚动吸附。
+参数：松手吸附时长 260ms，图片间距 12px，吸附缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/drag-snap.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;section class=&quot;ds&quot; aria-label=&quot;作品图集&quot;&gt;
+  &lt;div class=&quot;ds-heading&quot;&gt;
+    &lt;strong&gt;风景习作&lt;/strong&gt;
+    &lt;div class=&quot;ds-nav&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ds-prev&quot; aria-label=&quot;上一幅&quot;&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ds-next&quot; aria-label=&quot;下一幅&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-track&quot; role=&quot;region&quot; aria-label=&quot;横向图集，左右方向键浏览&quot; tabindex=&quot;0&quot;&gt;
+    &lt;div class=&quot;ds-rail&quot;&gt;
+      &lt;div class=&quot;ds-card ds-dunes&quot; role=&quot;img&quot; aria-label=&quot;落日沙丘&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;ds-card ds-sail&quot; role=&quot;img&quot; aria-label=&quot;晴湾白帆&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;ds-card ds-peaks&quot; role=&quot;img&quot; aria-label=&quot;雪岭松影&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;ds-card ds-arches&quot; role=&quot;img&quot; aria-label=&quot;午后拱廊&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;output class=&quot;ds-caption&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { dragSnap } from &#39;./drag-snap.js&#39;;
+  document.querySelectorAll(&#39;.ds&#39;).forEach((gallery) =&gt; {
+    dragSnap(gallery, { duration: 260, gap: 12, easing: &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39; });
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 轨道就是滚动窗口。两头的空白各补足半个窗口，让首尾图片也能居中。 */
+.ds { --ds-gap: 12px; min-width: 0; color: #24342f; }
+.ds-heading, .ds-caption { padding-inline: 5%; }
+.ds-heading { display: flex; align-items: center; justify-content: space-between; min-height: 2.75em; }
+.ds-track {
+  container-type: inline-size;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  user-select: none;
+}
+.ds-track:focus-visible, .ds-nav button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.ds-ready .ds-track { cursor: grab; }
+.ds-track.ds-free { scroll-snap-type: none; }
+.ds-dragging .ds-track { cursor: grabbing; }
+.ds-rail {
+  --ds-card-width: 64cqw;
+  display: flex;
+  width: max-content;
+  box-sizing: content-box;
+  gap: var(--ds-gap);
+  padding-inline: calc((100cqw - var(--ds-card-width)) / 2);
+}
+.ds-card {
+  position: relative;
+  flex: none;
+  width: var(--ds-card-width);
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  scroll-snap-align: center;
+}
+.ds-card::before, .ds-card::after { content: &#39;&#39;; position: absolute; inset: 0; }
+
+/* 四幅原创套色风景，每幅都是独立的 CSS 图像。 */
+.ds-dunes { background: radial-gradient(circle at 71% 31%, #ffe7a6 0 9%, transparent 9.5%), linear-gradient(150deg, #eba57c, #f8d39c); }
+.ds-dunes::before { background: #c87556; clip-path: polygon(0 75%, 25% 65%, 51% 43%, 64% 49%, 100% 71%, 100% 100%, 0 100%); }
+.ds-dunes::after { background: repeating-linear-gradient(170deg, #854539 0 7%, #96513f 7.4% 8%); clip-path: polygon(0 62%, 24% 70%, 46% 81%, 69% 72%, 100% 52%, 100% 100%, 0 100%); }
+.ds-sail { background: linear-gradient(#a7d5d3 0 59%, #579a9f 59% 72%, #34747e 72% 84%, #24606e 84%); }
+.ds-sail::before { background: linear-gradient(95deg, #f7e4be 46%, #fff4d7 46%); clip-path: polygon(48% 15%, 47% 64%, 27% 61%, 48% 15%, 50% 26%, 63% 61%, 50% 64%); }
+.ds-sail::after { background: #233e49; clip-path: polygon(25% 64%, 67% 65%, 59% 71%, 32% 70%); }
+.ds-peaks { background: linear-gradient(#95b2c2, #e5ddc5 80%); }
+.ds-peaks::before { background: linear-gradient(132deg, #f3f0db 0 38%, #688896 38% 50%, #456b77 50% 76%, #e2e4d3 76%); clip-path: polygon(0 85%, 20% 47%, 29% 56%, 54% 16%, 72% 54%, 82% 41%, 100% 72%, 100% 100%, 0 100%); }
+.ds-peaks::after { background: #2c5053; clip-path: polygon(0 70%, 18% 78%, 24% 57%, 28% 79%, 32% 65%, 35% 82%, 53% 90%, 76% 82%, 82% 64%, 86% 79%, 92% 51%, 97% 73%, 100% 68%, 100% 100%, 0 100%); }
+.ds-arches { background: linear-gradient(148deg, #f7d493 0 47%, #d0a166 47% 65%, #af7952 65%); }
+.ds-arches::before { inset: 23% -4% 0; background: radial-gradient(ellipse 32% 90% at 50% 110%, transparent 98%, #a05340 100%) 0 0 / 33.333% 100%; }
+.ds-arches::after { inset: 16% -4% 7%; background: radial-gradient(ellipse 32% 90% at 50% 110%, transparent 98%, #de9262 100%) 0 0 / 33.333% 100%; }
+
+.ds-nav { display: none; }
+.ds-ready .ds-nav { display: flex; }
+.ds-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.ds-nav button::before { content: &#39;&#39;; width: 0.55em; height: 0.55em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.ds-nav .ds-prev::before { transform: rotate(135deg); }
+.ds-nav button[aria-disabled=&#39;true&#39;] { opacity: 0.35; cursor: default; }
+.ds-caption { display: block; margin-top: 0.5em; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+.ds-caption:empty { margin: 0; }
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 原生横滚负责触摸、触控板和无脚本浏览。鼠标拖动时临时关闭 CSS 吸附。
+const instances = new WeakMap();
+
+export function dragSnap(root, {
+  duration = 260,
+  gap = 12,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+} = {}) {
+  const track = root.querySelector(&#39;.ds-track&#39;);
+  const rail = track?.querySelector(&#39;.ds-rail&#39;);
+  const cards = [...(rail?.querySelectorAll(&#39;.ds-card&#39;) ?? [])];
+  if (!cards.length) return null;
+  instances.get(root)?.destroy();
+
+  const prev = root.querySelector(&#39;.ds-prev&#39;);
+  const next = root.querySelector(&#39;.ds-next&#39;);
+  const caption = root.querySelector(&#39;.ds-caption&#39;);
+  const oldGap = root.style.getPropertyValue(&#39;--ds-gap&#39;);
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  const reduce = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  root.style.setProperty(&#39;--ds-gap&#39;, `${gap}px`);
+  root.classList.add(&#39;ds-ready&#39;);
+
+  let index = -1;
+  let drag = null;
+  let snap = null;
+  let pointerId = null;
+  const center = (el) =&gt; { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+  const scale = () =&gt; track.getBoundingClientRect().width / track.offsetWidth || 1;
+  const nearest = () =&gt; {
+    const middle = center(track);
+    const distances = cards.map((card) =&gt; Math.abs(center(card) - middle));
+    return distances.indexOf(Math.min(...distances));
+  };
+  function select(i) {
+    if (i === index) return;
+    cards[index]?.removeAttribute(&#39;aria-current&#39;);
+    const initial = index &lt; 0;
+    index = i;
+    cards[i].setAttribute(&#39;aria-current&#39;, &#39;true&#39;);
+    prev?.setAttribute(&#39;aria-disabled&#39;, String(i === 0));
+    next?.setAttribute(&#39;aria-disabled&#39;, String(i === cards.length - 1));
+    const label = cards[i].getAttribute(&#39;aria-label&#39;) ?? &#39;&#39;;
+    if (caption) caption.textContent = `${i + 1} / ${cards.length}　${label}`;
+    if (!initial) root.dispatchEvent(new CustomEvent(&#39;dragsnapchange&#39;, { detail: { value: i, label } }));
+  }
+
+  // 把吸附途中画面上还剩的位移折回真实滚动位置，再接下一次输入。
+  function takeOver() {
+    track.classList.add(&#39;ds-free&#39;);
+    if (snap) {
+      const offset = parseFloat(getComputedStyle(rail).translate) || 0;
+      snap.cancel();
+      snap = null;
+      track.scrollLeft -= offset;
+    }
+    drag = null;
+    root.classList.remove(&#39;ds-dragging&#39;);
+    if (pointerId !== null &amp;&amp; track.hasPointerCapture(pointerId)) track.releasePointerCapture(pointerId);
+    pointerId = null;
+  }
+  function set(i, { animate = true, force = false } = {}) {
+    if (signal.aborted || !track.clientWidth || !Number.isFinite(i)) return null;
+    takeOver();
+    const target = Math.max(0, Math.min(cards.length - 1, Math.round(i)));
+    const before = track.scrollLeft;
+    track.scrollLeft += (center(cards[target]) - center(track)) / scale();
+    const remaining = track.scrollLeft - before;
+    select(target);
+    if (!animate || !remaining || (reduce.matches &amp;&amp; !force) || !rail.animate) {
+      track.classList.remove(&#39;ds-free&#39;);
+      return null;
+    }
+    // 滚动位置已对齐。轨道从松手时的视觉位置滑完这段余程，终点没有位移。
+    const animation = rail.animate([{ translate: `${remaining}px` }, { translate: &#39;0px&#39; }], { duration, easing });
+    snap = animation;
+    const settled = () =&gt; {
+      if (snap !== animation) return;
+      snap = null;
+      track.classList.remove(&#39;ds-free&#39;);
+    };
+    animation.finished.then(settled, settled);
+    return animation;
+  }
+  function grab(x) {
+    if (signal.aborted || !track.clientWidth) return false;
+    takeOver();
+    drag = { x, left: track.scrollLeft, scale: scale() };
+    root.classList.add(&#39;ds-dragging&#39;);
+    return true;
+  }
+  function move(x) {
+    if (drag) track.scrollLeft = drag.left + (drag.x - x) / drag.scale;
+  }
+  function drop(options) { return drag ? set(nearest(), options) : null; }
+  function cancel() { if (drag || snap) set(nearest(), { animate: false }); }
+
+  track.addEventListener(&#39;pointerdown&#39;, (event) =&gt; {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (event.pointerType !== &#39;mouse&#39;) { cancel(); return; }
+    if (!grab(event.clientX)) return;
+    pointerId = event.pointerId;
+    track.setPointerCapture(pointerId);
+    track.focus({ preventScroll: true });
+    event.preventDefault();
+  }, { signal });
+  track.addEventListener(&#39;pointermove&#39;, (event) =&gt; { if (pointerId === event.pointerId) move(event.clientX); }, { signal });
+  track.addEventListener(&#39;pointerup&#39;, (event) =&gt; {
+    if (pointerId !== event.pointerId) return;
+    move(event.clientX);
+    drop();
+  }, { signal });
+  const endPointer = (event) =&gt; { if (pointerId === event.pointerId) cancel(); };
+  track.addEventListener(&#39;pointercancel&#39;, endPointer, { signal });
+  track.addEventListener(&#39;lostpointercapture&#39;, endPointer, { signal });
+  track.addEventListener(&#39;wheel&#39;, cancel, { signal, passive: true });
+  track.addEventListener(&#39;scroll&#39;, () =&gt; { if (!drag &amp;&amp; !snap) select(nearest()); }, { signal, passive: true });
+  track.addEventListener(&#39;keydown&#39;, (event) =&gt; {
+    if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: cards.length - 1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    set(target);
+  }, { signal });
+  prev?.addEventListener(&#39;click&#39;, () =&gt; set(index - 1), { signal });
+  next?.addEventListener(&#39;click&#39;, () =&gt; set(index + 1), { signal });
+  select(nearest());
+
+  const ctl = { grab, move, drop, cancel, set, value: () =&gt; index, destroy() {
+    if (signal.aborted) return;
+    listeners.abort();
+    takeOver();
+    track.classList.remove(&#39;ds-free&#39;);
+    root.classList.remove(&#39;ds-ready&#39;);
+    root.style.setProperty(&#39;--ds-gap&#39;, oldGap);
+    cards[index]?.removeAttribute(&#39;aria-current&#39;);
+    prev?.removeAttribute(&#39;aria-disabled&#39;);
+    next?.removeAttribute(&#39;aria-disabled&#39;);
+    if (caption) caption.textContent = &#39;&#39;;
+    instances.delete(root);
+  } };
+  instances.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>四幅风景插画和图集交互均为本站原创，图片随样式提供。</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>液态玻璃折射 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>液态玻璃折射 <span class="card-en">Liquid glass refraction</span></h1> <p>高光磨砂玻璃面板叠加随鼠标游走的棱镜折射光斑，呈现苹果风透光材质</p> </section> <motion-preview data-effect="liquid-glass" data-title="液态玻璃折射"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播液态玻璃折射" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>折射光径</span><output>200px</output><input type="range" name="size" min="120" max="360" value="200" step="1" aria-label="折射光径" data-unit="px"></label><label><span>高光强度</span><output>68%</output><input type="range" name="intensity" min="25" max="100" value="68" step="1" aria-label="高光强度" data-unit="%"></label><label><span>磨砂模糊</span><output>14px</output><input type="range" name="blur" min="4" max="28" value="14" step="1" aria-label="磨砂模糊" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/liquid-glass.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/liquid-glass/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：苹果液态玻璃；毛玻璃跟随反光；高光玻璃折射卡片；Liquid Glass</li>
+<li>用在：卡片列表、按钮（品牌官网、工具和应用、个人网站）</li>
+<li>触发：悬停</li>
+<li>感觉：高级、科技感</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>面板本身使用 backdrop-filter: blur(blur px) saturate(1.6) 配合半透明描边形成磨砂玻璃基底层，内部放置指针穿透、带 mix-blend-mode: screen 的高光层；监听指针移动（或触屏按住）把局部坐标写入 CSS 变量 --lg-x / --lg-y，渲染直径为 size px、中心亮度为 intensity% 的径向渐变高光跟随指尖折射，关闭动画或脚本未加载时仍保留清晰磨砂玻璃面板与文字。</p>
+<p>适合：产品特性卡片、浮层工具栏、音乐控制面板与高端官网交互展台。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>size</code></td>
+<td>折射光径</td>
+<td>200px</td>
+<td>120–360px</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>高光强度</td>
+<td>68%</td>
+<td>25–100%</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>磨砂模糊</td>
+<td>14px</td>
+<td>4–28px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭高光淡入淡出过渡，保留清晰磨砂玻璃层与静置态光斑响应。</li>
+<li>手机上：移动端触按时在指尖位置即时点亮折射光斑，松手后平稳收起，不阻挡滚动。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「液态玻璃折射」（Liquid glass refraction）效果：面板本身使用 backdrop-filter: blur(blur px) saturate(1.6) 配合半透明描边形成磨砂玻璃基底层，内部放置指针穿透、带 mix-blend-mode: screen 的高光层；监听指针移动（或触屏按住）把局部坐标写入 CSS 变量 --lg-x / --lg-y，渲染直径为 size px、中心亮度为 intensity% 的径向渐变高光跟随指尖折射，关闭动画或脚本未加载时仍保留清晰磨砂玻璃面板与文字。
+参数：折射光径 200px，高光强度 68%，磨砂模糊 14px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/liquid-glass.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;lg-card&quot; data-glass&gt;
+  &lt;span class=&quot;lg-sheen&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;div class=&quot;lg-body&quot;&gt;
+    &lt;small&gt;OPTICAL SURFACE&lt;/small&gt;
+    &lt;b&gt;液态玻璃层&lt;/b&gt;
+    &lt;p&gt;指针经过时高光沿边缘漫射流转&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 注册成可插值的长度：演示里用 Web Animations 沿路径扫光，没注册的话浏览器只会在两个关键帧之间&quot;跳&quot;一下，看起来像抽帧 */
+@property --lg-x { syntax: &#39;&lt;length-percentage&gt;&#39;; inherits: true; initial-value: 50%; }
+@property --lg-y { syntax: &#39;&lt;length-percentage&gt;&#39;; inherits: true; initial-value: 50%; }
+.lg-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42), 0 18px 40px -20px rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(var(--lg-blur, 14px)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--lg-blur, 14px)) saturate(1.6);
+}
+
+.lg-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background-image: radial-gradient(
+    calc(var(--lg-size, 200px) / 2) calc(var(--lg-size, 200px) / 2) at var(--lg-x, 50%) var(--lg-y, 50%),
+    rgb(255 255 255 / 0.9),
+    rgb(187 230 232 / 0.42) 38%,
+    transparent 74%
+  );
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-card.is-lit .lg-sheen {
+  opacity: var(--lg-alpha, 0.68);
+}
+
+.lg-body {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-sheen {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 液态玻璃折射（Liquid glass refraction）· 原生 JS，不依赖任何库。
+// 用法：const ctl = liquidGlass(root, { size: 200, intensity: 68, blur: 14 });
+// 支持 pointer 跟随与触屏按压点亮，返回值包含 show(x, y)、move(x, y)、hide()、destroy()。
+export function liquidGlass(root, {
+  size = 200,
+  intensity = 68,
+  blur = 14,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!root) return null;
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const alpha = Math.max(0, Math.min(1, intensity / 100));
+
+  let sheen = root.querySelector(&#39;.lg-sheen&#39;);
+  const createdSheen = !sheen;
+  if (!sheen) {
+    sheen = document.createElement(&#39;span&#39;);
+    sheen.className = &#39;lg-sheen&#39;;
+    sheen.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    root.prepend(sheen);
+  }
+
+  const prevSize = root.style.getPropertyValue(&#39;--lg-size&#39;);
+  const prevAlpha = root.style.getPropertyValue(&#39;--lg-alpha&#39;);
+  const prevBlur = root.style.getPropertyValue(&#39;--lg-blur&#39;);
+  const prevTransition = sheen.style.transition;
+
+  root.classList.add(&#39;lg-card&#39;);
+  root.style.setProperty(&#39;--lg-size&#39;, `${size}px`);
+  root.style.setProperty(&#39;--lg-alpha&#39;, String(alpha));
+  root.style.setProperty(&#39;--lg-blur&#39;, `${blur}px`);
+  if (reduce) sheen.style.transition = &#39;none&#39;;
+
+  const move = (x, y) =&gt; {
+    root.style.setProperty(&#39;--lg-x&#39;, `${x}px`);
+    root.style.setProperty(&#39;--lg-y&#39;, `${y}px`);
+  };
+  const show = (x, y) =&gt; {
+    move(x, y);
+    root.classList.add(&#39;is-lit&#39;);
+  };
+  const hide = () =&gt; {
+    root.classList.remove(&#39;is-lit&#39;);
+  };
+
+  const local = (e) =&gt; {
+    const r = root.getBoundingClientRect();
+    const kx = r.width ? root.offsetWidth / r.width : 1;
+    const ky = r.height ? root.offsetHeight / r.height : 1;
+    return [(e.clientX - r.left) * kx - root.clientLeft, (e.clientY - r.top) * ky - root.clientTop];
+  };
+
+  const listeners = [
+    [&#39;pointerenter&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) show(...local(e)); }],
+    [&#39;pointermove&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39; || root.classList.contains(&#39;is-lit&#39;)) move(...local(e)); }],
+    [&#39;pointerleave&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) hide(); }],
+    [&#39;pointerdown&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) show(...local(e)); }],
+    [&#39;pointerup&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) hide(); }],
+    [&#39;pointercancel&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) hide(); }],
+  ];
+  listeners.forEach(([type, fn]) =&gt; root.addEventListener(type, fn));
+
+  return {
+    show,
+    move,
+    hide,
+    destroy() {
+      listeners.forEach(([type, fn]) =&gt; root.removeEventListener(type, fn));
+      root.classList.remove(&#39;is-lit&#39;);
+      root.style.removeProperty(&#39;--lg-x&#39;);
+      root.style.removeProperty(&#39;--lg-y&#39;);
+      if (prevSize) root.style.setProperty(&#39;--lg-size&#39;, prevSize);
+      else root.style.removeProperty(&#39;--lg-size&#39;);
+      if (prevAlpha) root.style.setProperty(&#39;--lg-alpha&#39;, prevAlpha);
+      else root.style.removeProperty(&#39;--lg-alpha&#39;);
+      if (prevBlur) root.style.setProperty(&#39;--lg-blur&#39;, prevBlur);
+      else root.style.removeProperty(&#39;--lg-blur&#39;);
+      sheen.style.transition = prevTransition;
+      if (createdSheen) sheen.remove();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考苹果光学玻璃层次与指针高光设计语言）</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

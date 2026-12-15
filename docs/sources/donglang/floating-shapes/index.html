@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>漂浮小图形 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>漂浮小图形 <span class="card-en">Floating shapes</span></h1> <p>内容四周几个装饰小图形，各自缓慢地上下浮动</p> </section> <motion-preview data-effect="floating-shapes" data-title="漂浮小图形"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播漂浮小图形" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一圈多久</span><output>6000ms</output><input type="range" name="duration" min="3000" max="15000" value="6000" step="1" aria-label="一圈多久" data-unit="ms"></label><label><span>浮多高</span><output>12px</output><input type="range" name="distance" min="4" max="40" value="12" step="1" aria-label="浮多高" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/floating-shapes.md</code>（版本 v1，更新于 2026-11-09）。
+ <a href="https://donglang.linter.top/lab/floating-shapes/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 俏皮</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：几个小图形在空白处上下浮动；四周漂着的小圆圈和方块；装饰用的几何小图形浮起落下；背景里轻轻上下晃的小点点</li>
+<li>用在：背景、首屏标题（个人网站、作品集、工具站）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、俏皮</li>
+<li>版本：1，更新于 2026-11-09</li>
+</ul>
+<h2>原理</h2>
+<p>区块里垫一层不挡点击、读屏不念的装饰层，五个小图形绝对定位在四周，各自用 translate 属性在原处和往上一小段之间来回浮动（每一段都是 ease-in-out），第 2 到第 5 个比前一个晚五分之一圈开始，看起来此起彼伏；只动位移，交给显卡。</p>
+<p>适合：个人网站、作品集的首屏，空状态、404 页的留白处：几个小圆圈、方块在四周轻轻浮动，画面不死板，又不抢文字。图形小一点、颜色淡一点，浮得慢一点。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一圈多久</td>
+<td>6000ms</td>
+<td>3000–15000ms</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>浮多高</td>
+<td>12px</td>
+<td>4–40px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不动，小图形静止在原处。</li>
+<li>手机上：和桌面一样；只动位移，手机上也不卡；屏幕窄时小图形可能压到文字，可以少放几个。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「漂浮小图形」（Floating shapes）效果：区块里垫一层不挡点击、读屏不念的装饰层，五个小图形绝对定位在四周，各自用 translate 属性在原处和往上一小段之间来回浮动（每一段都是 ease-in-out），第 2 到第 5 个比前一个晚五分之一圈开始，看起来此起彼伏；只动位移，交给显卡。
+参数：一圈多久 6000ms，浮多高 12px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/floating-shapes.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 漂浮小图形：区块加 class=&quot;fs&quot;，最前面放装饰层（五个小图形），内容照常写在后面 --&gt;
+&lt;section class=&quot;fs&quot;&gt;
+  &lt;span class=&quot;fs-shapes&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;h1&gt;你好，我是北煜ii&lt;/h1&gt;
+  &lt;p&gt;独立设计师，做网站和小工具&lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 漂浮小图形（Floating shapes）· 只用 CSS，不需要脚本。内容四周几个装饰小图形，各自缓慢地上下浮动。
+   同类效果见 Animation Handbook 的 floating-elements、Motion Lexicon 的 idle-animation（都是 MIT）；本站按通用做法自己实现，没有复制代码。
+   用法：区块加 class=&quot;fs&quot;，最前面放 &lt;span class=&quot;fs-shapes&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;，内容照常写在后面。
+   - 装饰层铺满区块、在内容下面（区块是一个独立的层叠上下文），不挡点击，读屏不念（aria-hidden），伸出区块的部分裁掉。
+   - 每个小图形一圈里 50% 时浮到最高（--fs-distance）、100% 落回原处，每一段都是 ease-in-out；
+     第 2 到第 5 个比前一个晚五分之一圈开始，看起来此起彼伏。只动 translate 属性，交给显卡。
+   - 区块要有定位：默认的 position: relative 写在 :where() 里，网站自己写的定位优先；别写 position: static。
+   - 颜色：--fs-c1、--fs-c2；一圈多久：--fs-duration（默认 6 秒）；浮多高：--fs-distance（默认 12px）。
+   - 五个图形的位置、大小、形状写在下面的 :where() 里，网站可以按自己的版面改（比如屏幕窄时把压到文字的那个藏起来）。
+   - 开启&quot;减少动态&quot;时：不动，小图形静止在原处。 */
+/* 默认值写在 :where() 里（不占优先级）：网站自己在 .fs 上改的变量、图形的位置，都用网站自己的 */
+:where(.fs) {
+  --fs-duration: 6000ms;
+  --fs-distance: 12px;
+  --fs-c1: #ffb6ca;
+  --fs-c2: #a8c0ff;
+  position: relative;
+}
+.fs {
+  isolation: isolate;
+}
+.fs-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fs-shapes &gt; i {
+  position: absolute;
+  animation: fs-float var(--fs-duration) ease-in-out infinite;
+}
+.fs-shapes &gt; i:nth-child(2) { animation-delay: calc(var(--fs-duration) * 0.2); }
+.fs-shapes &gt; i:nth-child(3) { animation-delay: calc(var(--fs-duration) * 0.4); }
+.fs-shapes &gt; i:nth-child(4) { animation-delay: calc(var(--fs-duration) * 0.6); }
+.fs-shapes &gt; i:nth-child(5) { animation-delay: calc(var(--fs-duration) * 0.8); }
+/* 五个图形：实心圆、空心圆、圆角方块、实心圆、小圆点，散在四周 */
+:where(.fs-shapes &gt; i:nth-child(1)) { left: 8%; top: 20%; width: 14px; height: 14px; border-radius: 50%; background: var(--fs-c1); }
+:where(.fs-shapes &gt; i:nth-child(2)) { left: 84%; top: 16%; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--fs-c2); box-sizing: border-box; }
+:where(.fs-shapes &gt; i:nth-child(3)) { left: 16%; top: 74%; width: 14px; height: 14px; border-radius: 3px; rotate: 18deg; background: var(--fs-c2); }
+:where(.fs-shapes &gt; i:nth-child(4)) { left: 76%; top: 70%; width: 16px; height: 16px; border-radius: 50%; background: var(--fs-c1); }
+:where(.fs-shapes &gt; i:nth-child(5)) { left: 52%; top: 12%; width: 8px; height: 8px; border-radius: 50%; background: var(--fs-c2); }
+@keyframes fs-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(var(--fs-distance) * -1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-shapes &gt; i { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Animation Handbook floating-elements、Motion Lexicon idle-animation（都是 MIT），本站按通用做法自己实现，没有复制代码；五个图形的位置、形状、错开五分之一圈、浮 12px、一圈 6 秒是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

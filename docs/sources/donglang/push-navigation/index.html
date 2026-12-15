@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>侧滑压栈转场 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>侧滑压栈转场 <span class="card-en">Push navigation transition</span></h1> <p>点进下一级页面时，新页从右侧整屏滑入覆盖，旧页同步向左退移一点并微暗；返回时原路滑回</p> </section> <motion-preview data-effect="push-navigation" data-title="侧滑压栈转场"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播侧滑压栈转场" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>420ms</output><input type="range" name="duration" min="200" max="700" value="420" step="1" aria-label="时长" data-unit="ms"></label><label><span>旧页退移</span><output>28%</output><input type="range" name="parallax" min="10" max="50" value="28" step="1" aria-label="旧页退移" data-unit="%"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/push-navigation.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/push-navigation/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：push 页面跳转；push 和 present 的区别；iOS 导航压栈；详情页从右边滑进来；移动端右入左出导航；侧滑压栈</li>
+<li>用在：页面切换（工具和应用、移动端网页、个人网站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>两页叠在同一裁剪容器内，通过 Web Animations API 同时动画化单个 translate 属性：新页从 100% 滑到 0%，旧页同步向左视差退移 parallax% 并叠一层轻暗遮罩；非当前页加 inert 和 aria-hidden，支持 Esc 返回，减少动态时直接切换视图。</p>
+<p>适合：移动端列表进详情、设置项进子页面等同一任务路径的层级下钻；若只是临时打断流程办一件独立小事（如新建、登录），改用「底部卡片弹出（Present）」。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>420ms</td>
+<td>200–700ms</td>
+</tr>
+<tr>
+<td><code>parallax</code></td>
+<td>旧页退移</td>
+<td>28%</td>
+<td>10–50%</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.32, 0.72, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：跳过滑动与视差退移，点击直接切换当前视图并保留焦点与 inert 管理。</li>
+<li>手机上：与桌面一致，贴合 iOS 导航压栈手感；支持返回按钮与 Esc 返回上一层。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给页面切换加上「侧滑压栈转场」（Push navigation transition）效果：两页叠在同一裁剪容器内，通过 Web Animations API 同时动画化单个 translate 属性：新页从 100% 滑到 0%，旧页同步向左视差退移 parallax% 并叠一层轻暗遮罩；非当前页加 inert 和 aria-hidden，支持 Esc 返回，减少动态时直接切换视图。
+参数：时长 420ms，旧页退移 28%，缓动 cubic-bezier(0.32, 0.72, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/push-navigation.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;push-viewport&quot; data-push-viewport&gt;
+  &lt;section class=&quot;push-page&quot; data-push-root aria-label=&quot;列表页&quot;&gt;
+    &lt;header&gt;
+      &lt;strong&gt;收件箱&lt;/strong&gt;
+    &lt;/header&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;button type=&quot;button&quot; data-push-go&gt;设计评审纪要 →&lt;/button&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;button type=&quot;button&quot; data-push-go&gt;动效参数规范 →&lt;/button&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;push-scrim&quot; data-push-scrim aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+  &lt;section class=&quot;push-page&quot; data-push-detail inert aria-hidden=&quot;true&quot; aria-label=&quot;详情页&quot;&gt;
+    &lt;header&gt;
+      &lt;button type=&quot;button&quot; data-push-pop&gt;← 返回&lt;/button&gt;
+      &lt;strong&gt;设计评审纪要&lt;/strong&gt;
+    &lt;/header&gt;
+    &lt;p&gt;同一路径往下钻时，详情页从右侧整屏滑入，列表页向左轻退提示层级深度。&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 侧滑压栈转场（Push navigation transition）· 参考 CSS */
+.push-viewport {
+  --push-duration: 420ms;
+  --push-parallax: 28%;
+  --push-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.push-page {
+  position: absolute;
+  inset: 0;
+  background: var(--push-bg, #ffffff);
+  will-change: translate;
+}
+
+.push-page[data-push-detail] {
+  translate: 100% 0;
+  box-shadow: -12px 0 28px rgb(20 21 25 / 0.14);
+}
+
+.push-viewport[data-pushed=&quot;true&quot;] .push-page[data-push-root] {
+  translate: calc(-1 * var(--push-parallax, 28%)) 0;
+}
+
+.push-viewport[data-pushed=&quot;true&quot;] .push-page[data-push-detail] {
+  translate: 0 0;
+}
+
+.push-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 21 25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.push-viewport[data-pushed=&quot;true&quot;] .push-scrim {
+  opacity: 0.18;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 侧滑压栈转场（Push navigation transition）· 原生 JS，不依赖任何库。
+// 用法：const ctl = pushNavigation(viewportEl, { duration: 420, parallax: 28, easing: &#39;...&#39; });
+//       调 ctl.push() 进入下一级、ctl.pop() 返回上一级，销毁调 ctl.destroy()。
+
+export function pushNavigation(root, {
+  duration = 420,
+  parallax = 28,
+  easing = &#39;cubic-bezier(0.32, 0.72, 0, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(root instanceof Element)) return null;
+  const rootPage = root.querySelector(&#39;[data-push-root]&#39;);
+  const detailPage = root.querySelector(&#39;[data-push-detail]&#39;);
+  const scrim = root.querySelector(&#39;[data-push-scrim]&#39;);
+  if (!rootPage || !detailPage) return null;
+
+  const dur = Number(duration) || 420;
+  const shift = Number(parallax) || 28;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  root.style.setProperty(&#39;--push-duration&#39;, `${dur}ms`);
+  root.style.setProperty(&#39;--push-parallax&#39;, `${shift}%`);
+  root.style.setProperty(&#39;--push-easing&#39;, easeStr);
+
+  let pushed = root.getAttribute(&#39;data-pushed&#39;) === &#39;true&#39;;
+  let anims = [];
+  let returnTo = null;
+  let destroyed = false;
+
+  const cancelAnims = () =&gt; {
+    anims.forEach((a) =&gt; a.cancel());
+    anims = [];
+  };
+
+  const syncA11y = (isPushed) =&gt; {
+    root.setAttribute(&#39;data-pushed&#39;, isPushed ? &#39;true&#39; : &#39;false&#39;);
+    if (isPushed) {
+      rootPage.setAttribute(&#39;inert&#39;, &#39;&#39;);
+      rootPage.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      detailPage.removeAttribute(&#39;inert&#39;);
+      detailPage.removeAttribute(&#39;aria-hidden&#39;);
+    } else {
+      detailPage.setAttribute(&#39;inert&#39;, &#39;&#39;);
+      detailPage.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      rootPage.removeAttribute(&#39;inert&#39;);
+      rootPage.removeAttribute(&#39;aria-hidden&#39;);
+    }
+  };
+
+  syncA11y(pushed);
+
+  const push = () =&gt; {
+    if (destroyed || pushed) return;
+    returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    pushed = true;
+    cancelAnims();
+    syncA11y(true);
+
+    if (!isReduced()) {
+      const timing = { duration: dur, easing: easeStr, fill: &#39;both&#39; };
+      anims = [
+        rootPage.animate([{ translate: &#39;0% 0px&#39; }, { translate: `${-shift}% 0px` }], timing),
+        detailPage.animate([{ translate: &#39;100% 0px&#39; }, { translate: &#39;0% 0px&#39; }], timing),
+        ...(scrim ? [scrim.animate([{ opacity: 0 }, { opacity: 0.18 }], timing)] : []),
+      ];
+      Promise.all(anims.map((a) =&gt; a.finished)).then(() =&gt; {
+        if (!destroyed) anims = [];
+      }).catch(() =&gt; undefined);
+    }
+
+    const backBtn = detailPage.querySelector(&#39;[data-push-pop], button, a[href]&#39;);
+    if (backBtn instanceof HTMLElement &amp;&amp; backBtn.tabIndex !== -1) backBtn.focus({ preventScroll: true });
+    root.dispatchEvent(new CustomEvent(&#39;pushchange&#39;, { detail: { pushed: true }, bubbles: true }));
+  };
+
+  const pop = () =&gt; {
+    if (destroyed || !pushed) return;
+    pushed = false;
+    cancelAnims();
+
+    const finishPop = () =&gt; {
+      if (destroyed) return;
+      syncA11y(false);
+      if (returnTo &amp;&amp; returnTo.isConnected &amp;&amp; returnTo.tabIndex !== -1) {
+        returnTo.focus({ preventScroll: true });
+      }
+      returnTo = null;
+      root.dispatchEvent(new CustomEvent(&#39;pushchange&#39;, { detail: { pushed: false }, bubbles: true }));
+    };
+
+    if (isReduced()) {
+      finishPop();
+      return;
+    }
+
+    rootPage.removeAttribute(&#39;inert&#39;);
+    rootPage.removeAttribute(&#39;aria-hidden&#39;);
+    const timing = { duration: dur, easing: easeStr, fill: &#39;both&#39; };
+    anims = [
+      rootPage.animate([{ translate: `${-shift}% 0px` }, { translate: &#39;0% 0px&#39; }], timing),
+      detailPage.animate([{ translate: &#39;0% 0px&#39; }, { translate: &#39;100% 0px&#39; }], timing),
+      ...(scrim ? [scrim.animate([{ opacity: 0.18 }, { opacity: 0 }], timing)] : []),
+    ];
+    Promise.all(anims.map((a) =&gt; a.finished)).then(() =&gt; {
+      anims = [];
+      finishPop();
+    }).catch(() =&gt; undefined);
+  };
+
+  const pushBtns = [...root.querySelectorAll(&#39;[data-push-go]&#39;)];
+  const popBtns = [...root.querySelectorAll(&#39;[data-push-pop]&#39;)];
+  const onPushClick = () =&gt; push();
+  const onPopClick = () =&gt; pop();
+  const onKeyDown = (ev) =&gt; {
+    if (ev.key === &#39;Escape&#39; &amp;&amp; pushed) {
+      ev.preventDefault();
+      pop();
+    }
+  };
+
+  pushBtns.forEach((btn) =&gt; btn.addEventListener(&#39;click&#39;, onPushClick));
+  popBtns.forEach((btn) =&gt; btn.addEventListener(&#39;click&#39;, onPopClick));
+  root.addEventListener(&#39;keydown&#39;, onKeyDown);
+
+  return {
+    push,
+    pop,
+    isPushed: () =&gt; pushed,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cancelAnims();
+      pushBtns.forEach((btn) =&gt; btn.removeEventListener(&#39;click&#39;, onPushClick));
+      popBtns.forEach((btn) =&gt; btn.removeEventListener(&#39;click&#39;, onPopClick));
+      root.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      root.style.removeProperty(&#39;--push-duration&#39;);
+      root.style.removeProperty(&#39;--push-parallax&#39;);
+      root.style.removeProperty(&#39;--push-easing&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：参考 iOS 导航压栈（Push）的空间视差规律自研原生 JS + CSS 实现，未使用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

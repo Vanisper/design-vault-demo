@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>目录逐章点亮 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>目录逐章点亮 <span class="card-en">Scrollspy contents</span></h1> <p>文章往下滚，旁边目录里对应的那一条跟着亮；点目录就滚到那一章</p> </section> <motion-preview data-effect="section-spy" data-title="目录逐章点亮"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播目录逐章点亮" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>点亮线离顶部多远</span><output>30%</output><input type="range" name="offset" min="10" max="60" value="30" step="1" aria-label="点亮线离顶部多远" data-unit="%"></label><label><span>指示条滑过去的时长</span><output>300ms</output><input type="range" name="duration" min="100" max="800" value="300" step="1" aria-label="指示条滑过去的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/section-spy.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/section-spy/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：文章滚到哪一章，旁边目录里那一条就亮；侧边目录跟着滚动高亮当前章节；点目录跳到对应段落，滚动时目录自动点亮；Scrollspy 目录高亮</li>
+<li>用在：导航、正文（博客、工具和应用、品牌官网）</li>
+<li>触发：滚动</li>
+<li>感觉：利落</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>目录里的链接指向各章的 id，脚本监听滚动容器（整页滚动就是 window）的 scroll 事件，按&quot;最后一个上边已经过了点亮线的章节&quot;定当前章——点亮线在容器顶部往下 offset% 的地方，滚到最底下时是最后一章；当前章的链接加 aria-current=&quot;true&quot;、别的去掉，目录里一条指示条用 translate、height 的 CSS 过渡滑到它那里；点目录时平滑滚到那一章并先点亮它，途中经过的章不抢着点亮（滚到了或用户插手再恢复跟着滚动走），方向键在条目之间挪焦点并滚过去；没有脚本时带 aria-current 的那一条自己画底色。</p>
+<p>适合：文档站、教程、长文章的侧边目录，设置页的分区导航：文章很长时让人知道读到哪一章、想去哪一章点一下就到。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>offset</code></td>
+<td>点亮线离顶部多远</td>
+<td>30%</td>
+<td>10–60%</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>指示条滑过去的时长</td>
+<td>300ms</td>
+<td>100–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：指示条直接到位、不滑；点目录直接跳到那一章，不平滑滚。</li>
+<li>手机上：和桌面一样；目录窄时条目的字不换行，指示条跟着条目的实际大小走。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「目录逐章点亮」（Scrollspy contents）效果：目录里的链接指向各章的 id，脚本监听滚动容器（整页滚动就是 window）的 scroll 事件，按&quot;最后一个上边已经过了点亮线的章节&quot;定当前章——点亮线在容器顶部往下 offset% 的地方，滚到最底下时是最后一章；当前章的链接加 aria-current=&quot;true&quot;、别的去掉，目录里一条指示条用 translate、height 的 CSS 过渡滑到它那里；点目录时平滑滚到那一章并先点亮它，途中经过的章不抢着点亮（滚到了或用户插手再恢复跟着滚动走），方向键在条目之间挪焦点并滚过去；没有脚本时带 aria-current 的那一条自己画底色。
+参数：点亮线离顶部多远 30%，指示条滑过去的时长 300ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/section-spy.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 目录逐章点亮：目录 &lt;nav class=&quot;ss-toc&quot;&gt;，条目是 &lt;a href=&quot;#章节的 id&quot;&gt;（先点亮的那条写 aria-current=&quot;true&quot;）；章节是页面里带 id 的区块。
+     整个页面滚动时 root 不传；目录一般 sticky 在侧边（网站自己的样式：position: sticky; top: 24px） --&gt;
+&lt;div class=&quot;doc&quot;&gt;
+  &lt;nav class=&quot;ss-toc&quot; aria-label=&quot;使用指南目录&quot;&gt;
+    &lt;a href=&quot;#intro&quot; aria-current=&quot;true&quot;&gt;开头&lt;/a&gt;
+    &lt;a href=&quot;#install&quot;&gt;安装&lt;/a&gt;
+    &lt;a href=&quot;#usage&quot;&gt;用法&lt;/a&gt;
+    &lt;a href=&quot;#api&quot;&gt;接口&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;article&gt;
+    &lt;section id=&quot;intro&quot;&gt;&lt;h2&gt;开头&lt;/h2&gt;&lt;p&gt;先说这个库解决什么问题。&lt;/p&gt;&lt;/section&gt;
+    &lt;section id=&quot;install&quot;&gt;&lt;h2&gt;安装&lt;/h2&gt;&lt;p&gt;一行命令装好。&lt;/p&gt;&lt;/section&gt;
+    &lt;section id=&quot;usage&quot;&gt;&lt;h2&gt;用法&lt;/h2&gt;&lt;p&gt;引入以后调用一次。&lt;/p&gt;&lt;/section&gt;
+    &lt;section id=&quot;api&quot;&gt;&lt;h2&gt;接口&lt;/h2&gt;&lt;p&gt;几个选项和返回值。&lt;/p&gt;&lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { sectionSpy } from &#39;./section-spy.js&#39;;
+  const toc = document.querySelector(&#39;.ss-toc&#39;);
+  const spy = sectionSpy(toc, { offset: 30, duration: 300, easing: &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39; });
+  // 滚动的是页面里的一个框（不是整个页面）时传 root：sectionSpy(toc, { root: document.querySelector(&#39;.scroller&#39;) })
+  toc.addEventListener(&#39;spychange&#39;, (e) =&gt; console.log(`当前是第 ${e.detail.index + 1} 章（#${e.detail.id}）`));
+  // 路由卸载时 spy.destroy()
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 目录逐章点亮的样式，配合 section-spy.js。目录 &lt;nav class=&quot;ss-toc&quot;&gt;，条目是 &lt;a href=&quot;#章节的 id&quot;&gt;。
+   没有脚本时带 aria-current=&quot;true&quot; 的那一条自己画底色；脚本接手后目录有 ss-js，改用那条会滑的指示条（.ss-pill，由脚本加进来）。
+   --ss-pill：底色（默认跟着文字颜色，淡一点）。时长、缓动由脚本的选项写在目录上（--ss-duration、--ss-easing）；
+   指示条的位置、高度由脚本写（translate、height）。目录要 position: relative（写在 :where 里，不占优先级：目录自己写了别的定位就用它的）。
+   开启&quot;减少动态&quot;时：指示条直接到位、不滑，条目的透明度也不过渡。脚本的 ignoreReducedMotion 选项（演示强制播放）会给目录加 ss-force。 */
+:where(.ss-toc) {
+  --ss-duration: 300ms;
+  --ss-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --ss-pill: color-mix(in srgb, currentColor 12%, transparent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.ss-toc &gt; a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity var(--ss-duration) var(--ss-easing);
+}
+.ss-toc &gt; a[aria-current=&quot;true&quot;] {
+  opacity: 1;
+  font-weight: 600;
+}
+.ss-toc:not(.ss-js) &gt; a[aria-current=&quot;true&quot;] {
+  background: var(--ss-pill);
+}
+.ss-pill {
+  display: none;
+  position: absolute;
+  grid-column: 1 / 2; /* 指示条与链接共用内容列，贴齐两侧内边距以内的边缘 */
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  border-radius: 8px;
+  background: var(--ss-pill);
+  pointer-events: none;
+}
+.ss-toc.ss-js &gt; .ss-pill {
+  display: block;
+  transition: translate var(--ss-duration) var(--ss-easing), height var(--ss-duration) var(--ss-easing);
+}
+.ss-toc.ss-instant &gt; .ss-pill,
+.ss-toc.ss-instant &gt; a {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-toc:not(.ss-force) &gt; a,
+  .ss-toc.ss-js:not(.ss-force) &gt; .ss-pill { transition: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 目录逐章点亮（Scrollspy）· 原生 JS，不依赖任何库。
+// 参考 Bootstrap 的 ScrollSpy（MIT）、Animation Handbook 的 scroll-spy（MIT）的做法，自己实现，没有复制代码。
+// 用法：目录写成 &lt;nav class=&quot;ss-toc&quot; aria-label=&quot;页面目录&quot;&gt;，里面每个条目是 &lt;a href=&quot;#章节的 id&quot;&gt;（配合 section-spy.css）；
+// 章节是页面里带 id 的区块。调 sectionSpy(目录, { root })：root 是滚动容器（整个页面滚动时不传，按 window 算）。
+// - 当前章：滚到哪一章，目录里对应的那一条就点亮（aria-current=&quot;true&quot;），别的熄灭。点亮线在滚动容器看得见的那一块顶部往下 offset% 的地方，
+//   最后一个&quot;上边已经过了点亮线&quot;的章节是当前章；滚到最底下时是最后一章（它常常够不到点亮线）。只看章节的框和点亮线，和章节多高、间隔多大无关。
+// - 指示条：脚本在目录里加一条 .ss-pill（aria-hidden），滑到当前条目的位置、变成它的高度（translate、height 的 CSS 过渡：duration、easing）。
+//   没有脚本时带 aria-current=&quot;true&quot; 的那一条自己画底色（section-spy.css）。
+// - 点目录：平滑滚到那一章（章节上边对齐点亮线），同时立刻点亮它；滚动途中经过的章不抢着点亮，滚到了（scrollend 或位置到了，最多等 1.5 秒）
+//   或者用户自己插手（滚轮、触摸、目录以外的按键）就恢复跟着滚动走。
+// - 键盘：条目是真链接，Tab 能到、回车能跳；上下方向键（左右也行）在条目之间挪焦点并滚过去，Home、End 到第一个、最后一个。
+// - 读屏：当前条目带 aria-current=&quot;true&quot;（读屏念&quot;当前&quot;）；目录是 nav 地标，无障碍名用 label 选项换（目录自己写了 aria-label 的不动）。
+// - 容器、章节、目录变宽变高（窗口变了、字体加载完）时重新量：指示条直接到位、不播过渡。
+// - 当前章换了以后在目录上发 spychange 事件（detail.index、detail.id），发的时候属性和指示条都已经是新的样子。
+// - 开启&quot;减少动态&quot;时：指示条直接到位、点目录直接跳。ignoreReducedMotion 只给演示强制播放用。
+// 支持的布局：目录里的链接都指向页面上存在的 id（指向不了的链接不参与）；有效的少于 2 个时返回 null、什么都不改。
+// 返回 { update(), select(i, { focus }), active(), destroy() }：update 按现在的位置重新判一次；select 和点目录一样；
+// destroy 摘掉监听、拿掉指示条、恢复每条的 aria-current 和目录原来的属性，之后不再改页面；对同一个目录重复调用，先 destroy 旧的。
+
+const prevs = new WeakMap();
+
+export function sectionSpy(nav, {
+  offset = 30,
+  duration = 300,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  root = null,
+  label = &#39;页面目录&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const pairs = [...nav.querySelectorAll(&#39;a[href^=&quot;#&quot;]&#39;)].map((link) =&gt; {
+    const id = (link.getAttribute(&#39;href&#39;) || &#39;&#39;).slice(1);
+    let section = null;
+    try { section = document.getElementById(decodeURIComponent(id)); } catch { section = document.getElementById(id); }
+    return { link, section };
+  }).filter(({ section }) =&gt; section);
+  if (pairs.length &lt; 2) return null;
+  prevs.get(nav)?.destroy();
+  const scroller = root &amp;&amp; root.nodeType === 1 ? root : null;
+  const view = scroller ?? window;
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const style = nav.getAttribute(&#39;style&#39;);
+  const hadLabel = nav.getAttribute(&#39;aria-label&#39;);
+  const saved = pairs.map(({ link }) =&gt; link.getAttribute(&#39;aria-current&#39;));
+  let dead = false;
+  let current = -1;
+  let lock = null; // 点了目录以后滚动途中不抢着点亮：{ top, timer }
+
+  const pill = document.createElement(&#39;span&#39;);
+  pill.className = &#39;ss-pill&#39;;
+  pill.setAttribute(&#39;aria-hidden&#39;, &#39;&#39;);
+  nav.append(pill);
+  nav.style.setProperty(&#39;--ss-duration&#39;, `${duration}ms`);
+  nav.style.setProperty(&#39;--ss-easing&#39;, easing);
+  if (label &amp;&amp; hadLabel === null) nav.setAttribute(&#39;aria-label&#39;, label);
+  if (ignoreReducedMotion) nav.classList.add(&#39;ss-force&#39;);
+  nav.classList.add(&#39;ss-js&#39;);
+
+  // 几何：点亮线离容器顶部多远、章节上边离容器顶部多远、现在滚到哪、最多滚到哪（整页滚动按 window 算）
+  const viewH = () =&gt; (scroller ? scroller.clientHeight : window.innerHeight);
+  const lineAt = () =&gt; (Math.min(100, Math.max(0, Number(offset) || 0)) / 100) * viewH();
+  const topOf = (el) =&gt; el.getBoundingClientRect().top - (scroller ? scroller.getBoundingClientRect().top : 0);
+  const scrollY = () =&gt; (scroller ? scroller.scrollTop : window.scrollY);
+  const maxScroll = () =&gt; (scroller ? scroller.scrollHeight - scroller.clientHeight : document.documentElement.scrollHeight - window.innerHeight);
+  const compute = () =&gt; {
+    const line = lineAt();
+    let index = 0;
+    pairs.forEach(({ section }, i) =&gt; { if (topOf(section) &lt;= line) index = i; });
+    // 滚到最底下：最后一章（它常常够不到点亮线）
+    if (maxScroll() - scrollY() &lt; 1) index = pairs.length - 1;
+    return index;
+  };
+
+  // 把指示条放到当前条目的位置（目录要 position: relative，section-spy.css 里写了）。instant：先关过渡、放好、强制回流、再恢复过渡
+  const place = (instant) =&gt; {
+    const { link } = pairs[current];
+    if (instant) nav.classList.add(&#39;ss-instant&#39;);
+    pill.style.translate = `0 ${link.offsetTop}px`;
+    pill.style.height = `${link.offsetHeight}px`;
+    if (instant) {
+      void nav.offsetWidth;
+      nav.classList.remove(&#39;ss-instant&#39;);
+    }
+  };
+  const mark = () =&gt; pairs.forEach(({ link }, i) =&gt; {
+    if (i === current) { if (link.getAttribute(&#39;aria-current&#39;) !== &#39;true&#39;) link.setAttribute(&#39;aria-current&#39;, &#39;true&#39;); }
+    else if (link.hasAttribute(&#39;aria-current&#39;)) link.removeAttribute(&#39;aria-current&#39;);
+  });
+  const set = (i, { instant = false, event = true } = {}) =&gt; {
+    const changed = i !== current;
+    current = i;
+    mark();
+    place(instant);
+    if (changed &amp;&amp; event &amp;&amp; !dead) nav.dispatchEvent(new CustomEvent(&#39;spychange&#39;, { detail: { index: i, id: pairs[i].section.id } }));
+  };
+  const update = ({ instant = false } = {}) =&gt; { if (dead) return; set(compute(), { instant }); };
+
+  const unlock = () =&gt; {
+    if (!lock) return;
+    clearTimeout(lock.timer);
+    lock = null;
+  };
+  const onScroll = () =&gt; {
+    if (dead) return;
+    if (lock) {
+      if (Math.abs(scrollY() - lock.top) &lt; 2) unlock();
+      else return;
+    }
+    update();
+  };
+  // 用户自己插手（滚轮、触摸、目录以外的按键）：恢复跟着滚动走，下一次 scroll 事件就更新
+  const takeOver = () =&gt; unlock();
+  const onAnyKey = (e) =&gt; { if (!nav.contains(e.target)) unlock(); };
+  const onResize = () =&gt; { if (!dead) update({ instant: true }); };
+
+  // 和点目录一样：先点亮，再滚过去（章节上边对齐点亮线）；焦点跟过去（focus）
+  const select = (i, { focus = false } = {}) =&gt; {
+    if (dead || !Number.isInteger(i) || i &lt; 0 || i &gt;= pairs.length) return false;
+    const { link, section } = pairs[i];
+    const target = Math.max(0, Math.min(maxScroll(), scrollY() + topOf(section) - lineAt()));
+    set(i);
+    if (focus) link.focus({ preventScroll: true });
+    unlock();
+    if (Math.abs(target - scrollY()) &gt;= 1) {
+      try { view.scrollTo({ top: target, behavior: reduce ? &#39;auto&#39; : &#39;smooth&#39; }); }
+      catch { view.scrollTo(0, target); }
+      // 平滑滚动的途中经过别的章：锁住不抢着点亮，滚到了、结束了或用户插手再解开
+      if (!reduce) lock = { top: target, timer: setTimeout(unlock, 1500) };
+    }
+    return true;
+  };
+  const onClick = (e) =&gt; {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const i = pairs.findIndex(({ link }) =&gt; link.contains(e.target));
+    if (i &lt; 0) return;
+    e.preventDefault();
+    select(i);
+  };
+  const onKey = (e) =&gt; {
+    const i = pairs.findIndex(({ link }) =&gt; link.contains(e.target));
+    if (i &lt; 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+    const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: pairs.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    const to = Math.max(0, Math.min(pairs.length - 1, n));
+    if (to !== i) select(to, { focus: true });
+  };
+
+  const listeners = [
+    [view, &#39;scroll&#39;, onScroll, { passive: true }],
+    [view, &#39;scrollend&#39;, unlock],
+    [view, &#39;wheel&#39;, takeOver, { passive: true }],
+    [view, &#39;touchstart&#39;, takeOver, { passive: true }],
+    [view, &#39;keydown&#39;, onAnyKey],
+    [nav, &#39;click&#39;, onClick],
+    [nav, &#39;keydown&#39;, onKey],
+  ];
+  if (!scroller) listeners.push([window, &#39;resize&#39;, onResize]);
+  for (const [target, type, fn, opts] of listeners) target.addEventListener(type, fn, opts);
+
+  // 尺寸真的变了才重新量：刚开始观察时浏览器也会回调一次，那一次不能动指示条（正在滑的过渡会被直接跳到终点）
+  const measure = () =&gt; `${nav.clientWidth},${viewH()},${pairs.map(({ section }) =&gt; `${Math.round(topOf(section))},${section.offsetHeight}`).join(&#39; &#39;)}`;
+  let sizes = &#39;&#39;;
+  const resize = typeof ResizeObserver === &#39;function&#39; ? new ResizeObserver(() =&gt; {
+    if (dead) return;
+    const now = measure();
+    if (now === sizes) return;
+    sizes = now;
+    update({ instant: true });
+  }) : null;
+
+  set(compute(), { instant: true, event: false });
+  sizes = measure();
+  resize?.observe(nav);
+  if (scroller) resize?.observe(scroller);
+  pairs.forEach(({ section }) =&gt; resize?.observe(section));
+
+  const ctl = {
+    update,
+    select: (i, options) =&gt; select(i, options),
+    active: () =&gt; current,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      unlock();
+      for (const [target, type, fn, opts] of listeners) target.removeEventListener(type, fn, opts);
+      resize?.disconnect();
+      pill.remove();
+      nav.classList.remove(&#39;ss-js&#39;, &#39;ss-force&#39;, &#39;ss-instant&#39;);
+      if (hadLabel === null) nav.removeAttribute(&#39;aria-label&#39;);
+      // 原来没有 style 属性就拿掉它。先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute，之后会补回一个空的 style=&quot;&quot;
+      if (style === null) { void nav.getAttribute(&#39;style&#39;); nav.removeAttribute(&#39;style&#39;); }
+      else nav.setAttribute(&#39;style&#39;, style);
+      const put = (el, name, value) =&gt; { if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); };
+      pairs.forEach(({ link }, i) =&gt; put(link, &#39;aria-current&#39;, saved[i]));
+      if (prevs.get(nav) === ctl) prevs.delete(nav);
+    },
+  };
+  prevs.set(nav, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 Bootstrap ScrollSpy、Animation Handbook scroll-spy 的做法（按章节位置定当前章、点目录滚过去），自己实现，没有复制代码；点亮线按视口百分比、滚到底判最后一章、点目录先点亮并锁到滚动结束、没有脚本时自己画底色是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>字形融合切换 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>字形融合切换 <span class="card-en">Morphing word</span></h1> <p>一个词模糊成一团，融成下一个词的形状再变清楚，一直轮换</p> </section> <motion-preview data-effect="morphing-word" data-title="字形融合切换"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播字形融合切换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一次切换的时长</span><output>700ms</output><input type="range" name="duration" min="250" max="1500" value="700" step="1" aria-label="一次切换的时长" data-unit="ms"></label><label><span>两次切换之间停多久</span><output>1800ms</output><input type="range" name="interval" min="600" max="5000" value="1800" step="1" aria-label="两次切换之间停多久" data-unit="ms"></label><label><span>最大模糊</span><output>14px</output><input type="range" name="blur" min="4" max="40" value="14" step="1" aria-label="最大模糊" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/morphing-word.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/morphing-word/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 首屏标题</span><span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：两个词模糊着融在一起再变清楚；标题里的词换成另一个词，中间糊成一团；轮播文字带模糊过渡；Blur morph text</li>
+<li>用在：首屏标题、正文（个人网站、品牌官网、工具和应用）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>两层的词叠在同一个格子里：旧词透明度 1→0、模糊 0→blur，新词透明度 0→1、模糊 blur→0，同一个时长和缓动；切换期间外框套一层 SVG 阈值滤镜（feColorMatrix 把透明度在 0.4 附近重新切硬），两个词糊在一起的字形先融成一团、再分开变清楚，换完只剩一个词的纯文字（没有脚本时也是它）。外框按最宽的词留好位置，换词时旁边的字不被挤动；进来的一层 aria-hidden，读屏不会把两个词都念一遍。</p>
+<p>适合：首屏标题里轮换的那几个词（设计 / 开发 / 上线）、一句话介绍里换着的关键词：比直接换字多了一层&quot;两个词融在一起&quot;的过渡，比淡入淡出更有字形上的联系。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一次切换的时长</td>
+<td>700ms</td>
+<td>250–1500ms</td>
+</tr>
+<tr>
+<td><code>interval</code></td>
+<td>两次切换之间停多久</td>
+<td>1800ms</td>
+<td>600–5000ms</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>最大模糊</td>
+<td>14px</td>
+<td>4–40px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播模糊过渡，到点直接换成下一个词。</li>
+<li>手机上：只动透明度和模糊（filter），不引起重新排版；词的宽度提前量好，换词时标题不抖。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给首屏标题加上「字形融合切换」（Morphing word）效果：两层的词叠在同一个格子里：旧词透明度 1→0、模糊 0→blur，新词透明度 0→1、模糊 blur→0，同一个时长和缓动；切换期间外框套一层 SVG 阈值滤镜（feColorMatrix 把透明度在 0.4 附近重新切硬），两个词糊在一起的字形先融成一团、再分开变清楚，换完只剩一个词的纯文字（没有脚本时也是它）。外框按最宽的词留好位置，换词时旁边的字不被挤动；进来的一层 aria-hidden，读屏不会把两个词都念一遍。
+参数：一次切换的时长 700ms，两次切换之间停多久 1800ms，最大模糊 14px，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/morphing-word.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 字形融合切换：元素里写一开始显示的词（没有脚本时就是它），data-mw 写要轮换的词；每过 interval 换一次。
+     词一样长（中文两个字）时最稳；长短不一的词外框会按最宽的那个留位置，换词时旁边的字不会被挤动 --&gt;
+&lt;h1&gt;一个人也能&lt;span class=&quot;mw&quot; data-mw=&quot;设计,开发,打磨&quot;&gt;设计&lt;/span&gt;整个产品&lt;/h1&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { morphingWord } from &#39;./morphing-word.js&#39;;
+  morphingWord(document.querySelector(&#39;.mw&#39;), { interval: 1800 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 字形融合切换的样式，配合 morphing-word.js。
+   .mw 是一个行内的格子：换词时两层（.mw-layer）各占同一个格子、叠在一起、居中；不换词时里面就是一段纯文字（没有脚本时也是它）。
+   切换期间外框加 is-morphing：套一层 SVG 阈值滤镜——模糊后的透明度被重新切成&quot;要么有、要么没有&quot;（0.39 以下算没有，0.44 以上算全有），
+   两个词糊在一起的字形就融成一团再分开；平时不套，字保持字体原来的抗锯齿边。滤镜区域比外框大一圈，模糊出去的部分不会被裁掉。
+   变量：--mw-blur 是最大的模糊（脚本按参数写进来），--mw-threshold 是阈值滤镜，--mw-duration、--mw-easing 是数据里的默认值（给样式表看）。
+   想让字融得更厉害：改 feColorMatrix 最后一行（斜率 18、截距 -7 → 阈值约 0.4），或者把 --mw-blur 调大。 */
+.mw {
+  --mw-duration: 700ms;
+  --mw-blur: 14px;
+  --mw-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --mw-threshold: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39;%3E%3Cfilter id=&#39;mw-cut&#39; x=&#39;-30%25&#39; y=&#39;-80%25&#39; width=&#39;160%25&#39; height=&#39;260%25&#39; color-interpolation-filters=&#39;sRGB&#39;%3E%3CfeColorMatrix type=&#39;matrix&#39; values=&#39;1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7&#39;/%3E%3C/filter%3E%3C/svg%3E#mw-cut&quot;);
+  display: inline-grid;
+  justify-items: center;
+  vertical-align: baseline;
+}
+.mw.is-morphing {
+  filter: var(--mw-threshold);
+}
+.mw-layer {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+}
+/* 量词宽用的那一层：看不见，量完就拿掉 */
+.mw-probe {
+  visibility: hidden;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 字形融合切换（Morphing word）· 原生 JS，不依赖任何库。本站原创实现，没有复制第三方代码。
+// 用法：&lt;span class=&quot;mw&quot; data-mw=&quot;设计,开发,打磨&quot;&gt;设计&lt;/span&gt;：元素里的字是一开始显示的词（没有脚本、脚本出错时就是它，纯文字，没有多出来的层），
+// data-mw 是要轮换的词（逗号隔开；一开始的词不在里面时排在最前）。调 morphingWord(元素)，配合 morphing-word.css。
+// 每过 interval 换一次（interval 为 0 时不自己换，自己调 next() / set(i)）：旧词透明度 1→0、模糊 0→blur，新词叠在同一个格子里
+// 透明度 0→1、模糊 blur→0；切换期间外框加 is-morphing，套一层 SVG 阈值滤镜（feColorMatrix 把模糊后的透明度重新切硬），
+// 两个词糊在一起的字形先融成一团、再分开变清楚。换完只剩新词的纯文字。
+// 装上时把每个词都量了一遍，外框按最宽的词留位置：换词时旁边的字不会被挤动（窗口变宽、字号变了以后重新调用一次重量）。
+// - 读屏：进来的一层 aria-hidden，切换中间很短，读到的要么是旧词要么是新词，不会两个都念。
+// - 页面上的动画被外部全部取消时（比如暂停、滑出屏幕）：这一次切换停在旧词（index 也退回去）；定时器照走，下一次到点接着换。
+// 返回 { next(), set(i), index(), destroy() }：next 换到下一个词，set 换到第 i 个（都返回这一次的两个动画，没有动画时是空数组）；
+// 正在换的时候再调，先停掉上一次（停在它要换到的那个词）再换。destroy 停掉定时器和动画、字回到一开始那个词、拿掉加上的样式，
+// 之后 next、set 什么都不做。对同一个元素重复调用，先 destroy 旧的。
+// 开启&quot;减少动态&quot;时不播模糊过渡，直接换词。ignoreReducedMotion 只给演示用。
+
+const prevs = new WeakMap();
+
+export function morphingWord(el, {
+  duration = 700,
+  interval = 1800,
+  blur = 14,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(el)?.destroy();
+  const none = { next: () =&gt; [], set: () =&gt; [], index: () =&gt; 0, destroy() {} };
+  if (!el) return none;
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const original = el.textContent ?? &#39;&#39;;
+  const first = original.replace(/\s+/g, &#39; &#39;).trim();
+  const listed = (el.dataset.mw ?? &#39;&#39;).split(/[,，、]/).map((s) =&gt; s.trim()).filter(Boolean);
+  // 一开始的词排在最前（它本来就在第一个时不重复）
+  const words = [...new Set(first &amp;&amp; first !== listed[0] ? [first, ...listed] : listed)];
+  if (words.length &lt; 2) return none;
+
+  const style = el.getAttribute(&#39;style&#39;);
+  el.classList.add(&#39;mw-js&#39;);
+  el.style.setProperty(&#39;--mw-blur&#39;, `${blur}px`);
+  // 量每个词有多宽，外框按最宽的留位置（量完就拿掉，不留看不见的字）
+  const probe = document.createElement(&#39;span&#39;);
+  probe.className = &#39;mw-layer mw-probe&#39;;
+  probe.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  el.append(probe);
+  let widest = 0;
+  for (const word of words) {
+    probe.textContent = word;
+    widest = Math.max(widest, probe.getBoundingClientRect().width);
+  }
+  probe.remove();
+  if (widest &gt; 0) el.style.minWidth = `${Math.ceil(widest)}px`;
+
+  let index = 0;
+  let runs = 0;
+  let anims = [];
+  let timer = 0;
+  let dead = false;
+
+  // 停下正在播的：动画取消、翻片拿掉，元素里只剩 index 那个词的纯文字
+  const instant = () =&gt; {
+    anims.forEach((a) =&gt; a.cancel());
+    anims = [];
+    el.classList.remove(&#39;is-morphing&#39;);
+    el.textContent = words[index];
+  };
+  const swap = (to, animate = true) =&gt; {
+    if (dead) return [];
+    instant();
+    const from = index;
+    index = ((Math.trunc(Number(to)) || 0) % words.length + words.length) % words.length;
+    if (!animate || reduce || index === from) {
+      el.textContent = words[index];
+      return [];
+    }
+    const run = ++runs;
+    const out = document.createElement(&#39;span&#39;);
+    out.className = &#39;mw-layer&#39;;
+    out.textContent = words[from];
+    const inl = document.createElement(&#39;span&#39;);
+    inl.className = &#39;mw-layer&#39;;
+    inl.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    inl.textContent = words[index];
+    el.replaceChildren(out, inl);
+    el.classList.add(&#39;is-morphing&#39;);
+    const timing = { duration, easing, fill: &#39;forwards&#39; };
+    try {
+      anims = [
+        out.animate([{ opacity: 1, filter: &#39;blur(0px)&#39; }, { opacity: 0, filter: `blur(${blur}px)` }], timing),
+        inl.animate([{ opacity: 0, filter: `blur(${blur}px)` }, { opacity: 1, filter: &#39;blur(0px)&#39; }], timing),
+      ];
+    } catch (err) {
+      // 动画起不来（比如脚本出错）：字直接换成新词
+      instant();
+      throw err;
+    }
+    const mine = anims;
+    Promise.all(mine.map((a) =&gt; a.finished.catch(() =&gt; undefined))).then(() =&gt; {
+      // 又开了新的一次：那一次已经收拾过了，这里不动
+      if (dead || run !== runs) return;
+      // 被取消（暂停、滑出屏幕）时停在旧词，播完时停在新词
+      if (!mine.every((a) =&gt; a.playState === &#39;finished&#39;)) index = from;
+      instant();
+    });
+    return mine;
+  };
+  const tick = () =&gt; {
+    timer = setTimeout(() =&gt; {
+      swap(index + 1);
+      if (!dead) tick();
+    }, interval);
+  };
+  if (interval &gt; 0) tick();
+
+  const ctl = {
+    next: () =&gt; swap(index + 1),
+    set: (i) =&gt; swap(i),
+    index: () =&gt; index,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      clearTimeout(timer);
+      anims.forEach((a) =&gt; a.cancel());
+      el.classList.remove(&#39;mw-js&#39;, &#39;is-morphing&#39;);
+      el.textContent = original;
+      // 原来没有 style 属性就拿掉它。先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute，之后会补回一个空的 style=&quot;&quot;
+      if (style === null) { void el.getAttribute(&#39;style&#39;); el.removeAttribute(&#39;style&#39;); }
+      else el.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(el) === ctl) prevs.delete(el);
+    },
+  };
+  prevs.set(el, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：两层叠放 + 模糊交叉 + SVG 阈值滤镜融字形、按最宽的词留位、换完只留纯文字，都是本站自己定的，没有用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

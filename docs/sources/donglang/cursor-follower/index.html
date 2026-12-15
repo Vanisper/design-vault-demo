@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>光标跟随光圈 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>光标跟随光圈 <span class="card-en">Cursor follower</span></h1> <p>鼠标后面拖着一个圆圈，经过链接、按钮时放大</p> </section> <motion-preview data-effect="cursor-follower" data-title="光标跟随光圈"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播光标跟随光圈" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>光圈直径</span><output>36px</output><input type="range" name="size" min="16" max="80" value="36" step="1" aria-label="光圈直径" data-unit="px"></label><label><span>跟上鼠标要多久</span><output>180ms</output><input type="range" name="lag" min="60" max="500" value="180" step="1" aria-label="跟上鼠标要多久" data-unit="ms"></label><label><span>经过链接时放大几倍</span><output>1.6倍</output><input type="range" name="grow" min="1" max="3" value="1.6" step="0.01" aria-label="经过链接时放大几倍" data-unit="倍"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/cursor-follower.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/cursor-follower/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 背景</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：一个圆圈跟着鼠标走；鼠标后面拖着一个光圈；自定义光标跟随；鼠标经过链接时光圈放大</li>
+<li>用在：背景（个人网站、作品集）</li>
+<li>触发：悬停</li>
+<li>感觉：高级、科技感</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>在区域里放一个圆圈（aria-hidden、不挡点击），鼠标移动时把圈的位置交给一个 CSS 过渡，它自己从现在的位置慢半拍追过去；鼠标移到链接、按钮上时用 scale 放大；第一次进来时直接出现在鼠标那里，不从别处飞过来；保留系统光标；只在有鼠标的设备上工作；减少动态时没有追赶的延迟。</p>
+<p>适合：创意类的个人主页、作品集首屏：鼠标后面拖着一个圈，慢半拍追上来，移到可以点的东西上圈就放大，页面显得更&quot;活&quot;。手机上没有鼠标，不显示。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>size</code></td>
+<td>光圈直径</td>
+<td>36px</td>
+<td>16–80px</td>
+</tr>
+<tr>
+<td><code>lag</code></td>
+<td>跟上鼠标要多久</td>
+<td>180ms</td>
+<td>60–500ms</td>
+</tr>
+<tr>
+<td><code>grow</code></td>
+<td>经过链接时放大几倍</td>
+<td>1.6倍</td>
+<td>1–3倍</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：光圈没有追赶的延迟，直接待在鼠标的位置；放大照常（只是一个状态）。</li>
+<li>手机上：手机、平板没有鼠标，不显示光圈、不加监听。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「光标跟随光圈」（Cursor follower）效果：在区域里放一个圆圈（aria-hidden、不挡点击），鼠标移动时把圈的位置交给一个 CSS 过渡，它自己从现在的位置慢半拍追过去；鼠标移到链接、按钮上时用 scale 放大；第一次进来时直接出现在鼠标那里，不从别处飞过来；保留系统光标；只在有鼠标的设备上工作；减少动态时没有追赶的延迟。
+参数：光圈直径 36px，跟上鼠标要多久 180ms，经过链接时放大几倍 1.6倍。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/cursor-follower.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 光标跟随光圈：给要显示光圈的区域（通常是首屏）调用一次；区域要有定位。链接、按钮上光圈会放大；别的元素想放大就加 data-cursor-grow --&gt;
+&lt;section class=&quot;hero&quot; id=&quot;hero&quot; style=&quot;position: relative&quot;&gt;
+  &lt;h1&gt;你好，我是北煜ii&lt;/h1&gt;
+  &lt;a href=&quot;/works/&quot;&gt;看作品&lt;/a&gt;
+  &lt;span data-cursor-grow&gt;这里也会放大&lt;/span&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { cursorFollower } from &#39;./cursor-follower.js&#39;;
+  cursorFollower(document.getElementById(&#39;hero&#39;), { size: 36, lag: 180, grow: 1.6 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 光标跟随光圈的样式，配合 cursor-follower.js。光圈的直径、追上鼠标的时长由脚本写在区域的 --cf-size、--cf-lag 上；
+   颜色跟着文字颜色（区域里写 color 就能换）。开启&quot;减少动态&quot;时没有追赶的延迟、放大不过渡（演示强制播放时区域有 data-cf-motion，就不关）。 */
+.cf-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cf-size, 36px);
+  height: var(--cf-size, 36px);
+  margin: calc(var(--cf-size, 36px) / -2) 0 0 calc(var(--cf-size, 36px) / -2);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: 0;
+  transition: translate var(--cf-lag, 180ms) ease-out, scale 150ms ease-out, opacity 150ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :not([data-cf-motion]) &gt; .cf-ring { transition: opacity 150ms; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 光标跟随光圈（Cursor follower）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 cursor-aura、Animation Handbook 的 cursor-follower 的做法（都是 MIT），自己实现，没有复制代码。
+// 用法：cursorFollower(区域元素)，返回 { move(x, y), hover(on), hide(), destroy() }（x、y 是相对区域左上角的位置；鼠标的事件内部也走这几个）。
+// 区域要有定位（position 不是 static）：光圈是区域里的 position: absolute。区域是 static 时脚本给它加行内 position: relative，destroy() 时还原；
+// 区域自己写了别的定位（relative、absolute、sticky）就用它的。除此以外脚本只在区域的行内写两个 CSS 变量（--cf-size、--cf-lag），destroy() 时还成装之前的样子。
+// 区域自己有缩放（transform: scale）时光圈会追偏（坐标按缩放以后的框算、位移是局部像素）：别把它放在被缩放的元素里。
+// 只在装上时读一次&quot;有没有鼠标&quot;的媒体查询（接上、拔掉鼠标不会重新判断）。
+// 选项：size 光圈直径（px，默认 36）；lag 跟上鼠标要多久（毫秒，默认 180）；grow 鼠标在链接、按钮上时放大几倍（默认 1.6）。
+// 光圈 &lt;div class=&quot;cf-ring&quot; aria-hidden=&quot;true&quot;&gt;：不挡点击（pointer-events: none）、读屏读不到。位置用 translate 属性，交给 CSS 过渡去追：
+// 每次移动只改 style.translate，过渡自己从现在的位置重新出发（不每次都新建动画）。光圈是藏着的（刚进来、hide() 之后）时，
+// 这一次直接到位、不过渡（先关过渡、写位置、强制回流、再恢复），然后淡入——不会从上一次离开的地方飞过来。
+// 鼠标移到 a、button、[role=&quot;button&quot;]、input、textarea、select、summary、[data-cursor-grow] 上时放大（scale 属性），离开时缩回；
+// 鼠标离开区域时淡出。只认鼠标（pointerType 是 mouse），触摸和笔不管。
+// 只在有鼠标的设备上工作：(hover: hover) and (pointer: fine) 不满足（手机、平板）时返回一个什么都不做的控制对象，不建光圈、不加监听。
+// 保留系统光标（不写 cursor: none：看不清光标的人更难用），光圈是在它旁边加的一圈。
+// 开启&quot;减少动态&quot;时：没有追赶的延迟，光圈就在鼠标的位置，放大也不过渡（放大本身保留）；ignoreReducedMotion 只给演示强制播放用（给区域加 data-cf-motion）。
+// destroy()：摘掉所有监听、移除光圈、清掉区域上的行内变量，之后 move、hover、hide 什么都不做；对同一个区域重复调用，先 destroy 旧的。
+
+// 每个区域现在装着的控制对象（对同一个区域重复调用时先拆旧的）
+const prevs = new WeakMap();
+const GROW = &#39;a, button, [role=&quot;button&quot;], input, textarea, select, summary, [data-cursor-grow]&#39;;
+
+export function cursorFollower(area, {
+  size = 36,
+  lag = 180,
+  grow = 1.6,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(area)?.destroy();
+  const nothing = { move() {}, hover() {}, hide() {}, destroy() {} };
+  if (!matchMedia(&#39;(hover: hover) and (pointer: fine)&#39;).matches) return nothing;
+
+  // 区域没有定位（static）时给它加行内 position: relative：光圈是区域里的 position: absolute，不然会相对更外层的定位祖先摆、追偏。
+  // 脚本动的三样（position、--cf-size、--cf-lag）装之前是什么，destroy() 就还成什么（页面事先写过同名的行内变量也不会被清掉）
+  const keep = [&#39;position&#39;, &#39;--cf-size&#39;, &#39;--cf-lag&#39;].map((name) =&gt; [name, area.style.getPropertyValue(name), area.style.getPropertyPriority(name)]);
+  const hadStyle = area.hasAttribute(&#39;style&#39;);
+  if (getComputedStyle(area).position === &#39;static&#39;) area.style.position = &#39;relative&#39;;
+  area.style.setProperty(&#39;--cf-size&#39;, `${size}px`);
+  area.style.setProperty(&#39;--cf-lag&#39;, `${lag}ms`);
+  if (ignoreReducedMotion) area.setAttribute(&#39;data-cf-motion&#39;, &#39;&#39;);
+  const ring = document.createElement(&#39;div&#39;);
+  ring.className = &#39;cf-ring&#39;;
+  ring.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  area.append(ring);
+  let shown = false;
+  let dead = false;
+
+  const ctl = {
+    move(x, y) {
+      if (dead) return;
+      if (!shown) {
+        // 藏着的时候：直接到位、不过渡，再淡入
+        ring.style.transition = &#39;none&#39;;
+        ring.style.translate = `${x}px ${y}px`;
+        void ring.offsetWidth;
+        ring.style.transition = &#39;&#39;;
+        ring.style.opacity = &#39;1&#39;;
+        shown = true;
+        return;
+      }
+      ring.style.translate = `${x}px ${y}px`;
+    },
+    hover(on) {
+      if (dead) return;
+      ring.style.scale = on ? String(grow) : &#39;&#39;;
+    },
+    hide() {
+      if (dead) return;
+      ring.style.opacity = &#39;0&#39;;
+      shown = false;
+    },
+    destroy() {
+      if (dead) return;
+      dead = true;
+      for (const [type, fn] of listeners) area.removeEventListener(type, fn);
+      ring.remove();
+      for (const [name, value, priority] of keep) {
+        if (value) area.style.setProperty(name, value, priority); else area.style.removeProperty(name);
+      }
+      // 装之前没有 style 属性的，摘完是空的就把属性去掉（Chrome 里写过样式的元素，读一次才会把空属性写回来，所以拿掉两次）
+      if (!hadStyle &amp;&amp; !area.getAttribute(&#39;style&#39;)) { area.removeAttribute(&#39;style&#39;); if (area.getAttribute(&#39;style&#39;) !== null) area.removeAttribute(&#39;style&#39;); }
+      area.removeAttribute(&#39;data-cf-motion&#39;);
+      if (prevs.get(area) === ctl) prevs.delete(area);
+    },
+  };
+
+  // 鼠标位置换成区域里的坐标（区域的内边距框左上角起）
+  const local = (e) =&gt; {
+    const box = area.getBoundingClientRect();
+    return [e.clientX - box.left - area.clientLeft, e.clientY - box.top - area.clientTop];
+  };
+  // 这个元素在不在区域里的某个&quot;可以点的东西&quot;里面
+  const grows = (el) =&gt; {
+    const hit = el instanceof Element ? el.closest(GROW) : null;
+    return Boolean(hit &amp;&amp; area.contains(hit));
+  };
+  const onMove = (e) =&gt; { if (e.pointerType === &#39;mouse&#39;) ctl.move(...local(e)); };
+  const onOver = (e) =&gt; { if (e.pointerType === &#39;mouse&#39;) ctl.hover(grows(e.target)); };
+  const onOut = (e) =&gt; { if (e.pointerType === &#39;mouse&#39;) ctl.hover(grows(e.relatedTarget)); };
+  const onLeave = (e) =&gt; { if (e.pointerType === &#39;mouse&#39;) ctl.hide(); };
+  const listeners = [[&#39;pointermove&#39;, onMove], [&#39;pointerover&#39;, onOver], [&#39;pointerout&#39;, onOut], [&#39;pointerleave&#39;, onLeave]];
+  for (const [type, fn] of listeners) area.addEventListener(type, fn);
+  prevs.set(area, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit cursor-aura、Animation Handbook cursor-follower 的做法（圆圈慢半拍追鼠标、经过链接放大），自己实现，没有复制代码；用 CSS 过渡追位置、第一次进来直接到位、保留系统光标、只在有鼠标的设备上工作、减少动态去掉延迟是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

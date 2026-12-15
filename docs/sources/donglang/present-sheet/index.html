@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>底部卡片弹出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>底部卡片弹出 <span class="card-en">Present modal sheet</span></h1> <p>触发临时任务时，圆角卡片从底部整张滑出，背后的主页面向后微微缩小并压暗；关闭时向下收回、底层弹回</p> </section> <motion-preview data-effect="present-sheet" data-title="底部卡片弹出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播底部卡片弹出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>420ms</output><input type="range" name="duration" min="200" max="700" value="420" step="1" aria-label="时长" data-unit="ms"></label><label><span>底层缩放</span><output>0.94</output><input type="range" name="backdropScale" min="0.85" max="0.98" value="0.94" step="0.01" aria-label="底层缩放" data-unit></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/present-sheet.md</code>（版本 v1，更新于 2026-12-02）。
+ <a href="https://donglang.linter.top/lab/present-sheet/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 页面切换</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：present 弹窗；present 和 push 的区别；iOS 底部模态卡片；底部上滑弹层底层缩小；Bottom Sheet 弹出；上拉卡片弹层</li>
+<li>用在：页面切换、卡片列表（工具和应用、移动端网页、品牌官网）</li>
+<li>触发：点击</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-12-02</li>
+</ul>
+<h2>原理</h2>
+<p>弹层使用 role=&quot;dialog&quot; 和 aria-modal=&quot;true&quot; 接管焦点；打开时通过 Web Animations API 同时让圆角弹层用 translate 从 100% 向上滑至 0%，背后主视图用单个 scale 属性微缩至 backdropScale 并叠暗遮罩；关闭时反向收回并归还焦点，支持 Esc 与点遮罩关闭，减少动态时直接开合。</p>
+<p>适合：新建内容、快捷设置、登录、分享等临时打断当前流程的独立任务；如果是同一路径往深处看详情，改用「侧滑压栈转场（Push）」。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>420ms</td>
+<td>200–700ms</td>
+</tr>
+<tr>
+<td><code>backdropScale</code></td>
+<td>底层缩放</td>
+<td>0.94</td>
+<td>0.85–0.98</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.32, 0.72, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：跳过上滑与底层缩放动画，直接显示或收起弹层并保留焦点归还与 Esc 关闭。</li>
+<li>手机上：顶部保留少量背景露出以提示空间层级，支持顶部关闭按钮、点遮罩与 Esc 收起。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给页面切换加上「底部卡片弹出」（Present modal sheet）效果：弹层使用 role=&quot;dialog&quot; 和 aria-modal=&quot;true&quot; 接管焦点；打开时通过 Web Animations API 同时让圆角弹层用 translate 从 100% 向上滑至 0%，背后主视图用单个 scale 属性微缩至 backdropScale 并叠暗遮罩；关闭时反向收回并归还焦点，支持 Esc 与点遮罩关闭，减少动态时直接开合。
+参数：时长 420ms，底层缩放 0.94，缓动 cubic-bezier(0.32, 0.72, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/present-sheet.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;present-viewport&quot; data-present-viewport&gt;
+  &lt;section class=&quot;present-bg&quot; data-present-bg aria-label=&quot;主界面&quot;&gt;
+    &lt;header&gt;
+      &lt;strong&gt;备忘录&lt;/strong&gt;
+      &lt;button type=&quot;button&quot; data-present-open&gt;+ 新建&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;p&gt;主界面保持在底层，点击新建后将从底部弹出独立卡片。&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;present-scrim&quot; data-present-scrim aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+  &lt;section class=&quot;present-sheet&quot; data-present-sheet role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;新建卡片&quot; inert aria-hidden=&quot;true&quot;&gt;
+    &lt;header&gt;
+      &lt;strong&gt;新建笔记&lt;/strong&gt;
+      &lt;button type=&quot;button&quot; data-present-close&gt;完成&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;p&gt;用于临时独立任务，办完向下收回，底层弹回原位。&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 底部卡片弹出（Present modal sheet）· 参考 CSS */
+.present-viewport {
+  --present-duration: 420ms;
+  --present-backdrop-scale: 0.94;
+  --present-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: rgb(20 21 25);
+}
+
+.present-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--present-bg, #ffffff);
+  transform-origin: 50% 18%;
+  will-change: scale;
+}
+
+.present-viewport[data-open=&quot;true&quot;] .present-bg {
+  scale: var(--present-backdrop-scale, 0.94);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.present-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 21 25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.present-viewport[data-open=&quot;true&quot;] .present-scrim {
+  opacity: 0.28;
+  pointer-events: auto;
+}
+
+.present-sheet {
+  position: absolute;
+  inset: 10% 0 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--present-sheet-bg, #ffffff);
+  box-shadow: 0 -10px 30px rgb(20 21 25 / 0.22);
+  translate: 0 100%;
+  will-change: translate;
+}
+
+.present-viewport[data-open=&quot;true&quot;] .present-sheet {
+  translate: 0 0;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 底部卡片弹出（Present modal sheet）· 原生 JS，不依赖任何库。
+// 用法：const ctl = presentSheet(viewportEl, { duration: 420, backdropScale: 0.94, easing: &#39;...&#39; });
+//       调 ctl.open() 弹出、ctl.close() 收回，销毁调 ctl.destroy()。
+
+export function presentSheet(root, {
+  duration = 420,
+  backdropScale = 0.94,
+  easing = &#39;cubic-bezier(0.32, 0.72, 0, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(root instanceof Element)) return null;
+  const bg = root.querySelector(&#39;[data-present-bg]&#39;);
+  const sheet = root.querySelector(&#39;[data-present-sheet]&#39;);
+  const scrim = root.querySelector(&#39;[data-present-scrim]&#39;);
+  if (!bg || !sheet) return null;
+
+  const dur = Number(duration) || 420;
+  const scaleTarget = Number(backdropScale) || 0.94;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  root.style.setProperty(&#39;--present-duration&#39;, `${dur}ms`);
+  root.style.setProperty(&#39;--present-backdrop-scale&#39;, String(scaleTarget));
+  root.style.setProperty(&#39;--present-easing&#39;, easeStr);
+
+  let isOpen = root.getAttribute(&#39;data-open&#39;) === &#39;true&#39;;
+  let anims = [];
+  let returnTo = null;
+  let destroyed = false;
+
+  const cancelAnims = () =&gt; {
+    anims.forEach((a) =&gt; a.cancel());
+    anims = [];
+  };
+
+  const syncState = (opened) =&gt; {
+    root.setAttribute(&#39;data-open&#39;, opened ? &#39;true&#39; : &#39;false&#39;);
+    if (opened) {
+      bg.setAttribute(&#39;inert&#39;, &#39;&#39;);
+      bg.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      sheet.removeAttribute(&#39;inert&#39;);
+      sheet.removeAttribute(&#39;aria-hidden&#39;);
+    } else {
+      sheet.setAttribute(&#39;inert&#39;, &#39;&#39;);
+      sheet.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      bg.removeAttribute(&#39;inert&#39;);
+      bg.removeAttribute(&#39;aria-hidden&#39;);
+    }
+  };
+
+  syncState(isOpen);
+
+  const open = () =&gt; {
+    if (destroyed || isOpen) return;
+    returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    isOpen = true;
+    cancelAnims();
+    syncState(true);
+
+    if (!isReduced()) {
+      const timing = { duration: dur, easing: easeStr, fill: &#39;both&#39; };
+      anims = [
+        bg.animate([{ scale: &#39;1&#39; }, { scale: String(scaleTarget) }], timing),
+        sheet.animate([{ translate: &#39;0px 100%&#39; }, { translate: &#39;0px 0%&#39; }], timing),
+        ...(scrim ? [scrim.animate([{ opacity: 0 }, { opacity: 0.28 }], timing)] : []),
+      ];
+      Promise.all(anims.map((a) =&gt; a.finished)).then(() =&gt; {
+        if (!destroyed) anims = [];
+      }).catch(() =&gt; undefined);
+    }
+
+    const focusTarget = sheet.querySelector(&#39;[autofocus], [data-present-close], button&#39;);
+    if (focusTarget instanceof HTMLElement &amp;&amp; focusTarget.tabIndex !== -1) focusTarget.focus({ preventScroll: true });
+    root.dispatchEvent(new CustomEvent(&#39;sheetchange&#39;, { detail: { open: true }, bubbles: true }));
+  };
+
+  const close = () =&gt; {
+    if (destroyed || !isOpen) return;
+    isOpen = false;
+    cancelAnims();
+
+    const finishClose = () =&gt; {
+      if (destroyed) return;
+      syncState(false);
+      if (returnTo &amp;&amp; returnTo.isConnected &amp;&amp; returnTo.tabIndex !== -1) {
+        returnTo.focus({ preventScroll: true });
+      }
+      returnTo = null;
+      root.dispatchEvent(new CustomEvent(&#39;sheetchange&#39;, { detail: { open: false }, bubbles: true }));
+    };
+
+    if (isReduced()) {
+      finishClose();
+      return;
+    }
+
+    bg.removeAttribute(&#39;inert&#39;);
+    bg.removeAttribute(&#39;aria-hidden&#39;);
+    const timing = { duration: dur, easing: easeStr, fill: &#39;both&#39; };
+    anims = [
+      bg.animate([{ scale: String(scaleTarget) }, { scale: &#39;1&#39; }], timing),
+      sheet.animate([{ translate: &#39;0px 0%&#39; }, { translate: &#39;0px 100%&#39; }], timing),
+      ...(scrim ? [scrim.animate([{ opacity: 0.28 }, { opacity: 0 }], timing)] : []),
+    ];
+    Promise.all(anims.map((a) =&gt; a.finished)).then(() =&gt; {
+      anims = [];
+      finishClose();
+    }).catch(() =&gt; undefined);
+  };
+
+  const openBtns = [...root.querySelectorAll(&#39;[data-present-open]&#39;)];
+  const closeBtns = [...root.querySelectorAll(&#39;[data-present-close]&#39;)];
+  const onOpenClick = () =&gt; open();
+  const onCloseClick = () =&gt; close();
+  const onScrimClick = () =&gt; close();
+  const onKeyDown = (ev) =&gt; {
+    if (ev.key === &#39;Escape&#39; &amp;&amp; isOpen) {
+      ev.preventDefault();
+      close();
+    }
+  };
+
+  openBtns.forEach((btn) =&gt; btn.addEventListener(&#39;click&#39;, onOpenClick));
+  closeBtns.forEach((btn) =&gt; btn.addEventListener(&#39;click&#39;, onCloseClick));
+  scrim?.addEventListener(&#39;click&#39;, onScrimClick);
+  root.addEventListener(&#39;keydown&#39;, onKeyDown);
+
+  return {
+    open,
+    close,
+    isOpen: () =&gt; isOpen,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cancelAnims();
+      openBtns.forEach((btn) =&gt; btn.removeEventListener(&#39;click&#39;, onOpenClick));
+      closeBtns.forEach((btn) =&gt; btn.removeEventListener(&#39;click&#39;, onCloseClick));
+      scrim?.removeEventListener(&#39;click&#39;, onScrimClick);
+      root.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      root.style.removeProperty(&#39;--present-duration&#39;);
+      root.style.removeProperty(&#39;--present-backdrop-scale&#39;);
+      root.style.removeProperty(&#39;--present-easing&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：参考 iOS 卡片式模态呈递（Present / Page Sheet）的景深缩放规律自研原生 JS + CSS 实现，未使用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

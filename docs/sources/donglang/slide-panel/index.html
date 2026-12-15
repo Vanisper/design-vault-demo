@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>侧边滑入滑出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>入场与退场</span> </div> <section class="hero"> <h1>侧边滑入滑出 <span class="card-en">Slide in / out</span></h1> <p>点一下菜单，侧栏从屏幕边上滑进来，再点一下滑回去</p> </section> <motion-preview data-effect="slide-panel" data-title="侧边滑入滑出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播侧边滑入滑出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滑动时长</span><output>320ms</output><input type="range" name="duration" min="150" max="800" value="320" step="1" aria-label="滑动时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/slide-panel.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/slide-panel/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>入场与退场</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：侧边栏从边上滑出来；抽屉菜单滑入滑出；菜单从左边滑进来；面板从屏幕边缘滑出来</li>
+<li>用在：导航、页面切换（个人网站、博客、工具站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>侧栏平时用 translate 推到屏幕外、加 inert（Tab 不到、读屏读不到）；打开时去掉 inert、translate 过渡回 0，焦点移进侧栏，关上时还给原来的按钮；Esc 也能关；只过渡 translate 一个属性；减少动态时直接到位；没有脚本时侧栏就是页面里一块普通内容。</p>
+<p>适合：手机上的导航菜单、博客的目录、工具站的设置面板：平时收在屏幕外，点一下汉堡图标滑进来，用完滑回去，不挡页面别的地方。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>滑动时长</td>
+<td>320ms</td>
+<td>150–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.32, 0.72, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播滑动，侧栏直接出现、直接收起；焦点和 Esc 照常。</li>
+<li>手机上：和桌面一样；侧栏宽度是 min(320px, 85vw)，手机上留一条边看得见页面。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「侧边滑入滑出」（Slide in / out）效果：侧栏平时用 translate 推到屏幕外、加 inert（Tab 不到、读屏读不到）；打开时去掉 inert、translate 过渡回 0，焦点移进侧栏，关上时还给原来的按钮；Esc 也能关；只过渡 translate 一个属性；减少动态时直接到位；没有脚本时侧栏就是页面里一块普通内容。
+参数：滑动时长 320ms，缓动 cubic-bezier(0.32, 0.72, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/slide-panel.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 侧边滑入滑出：一个打开按钮，一个侧栏（aside）。没有脚本时侧栏就是页面里一块普通内容 --&gt;
+&lt;!-- 按钮的 aria-expanded、aria-controls 由页面自己管（在 panelchange 事件里改），脚本只管侧栏 --&gt;
+&lt;button type=&quot;button&quot; id=&quot;menu-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;drawer&quot;&gt;菜单&lt;/button&gt;
+&lt;aside class=&quot;sp-panel&quot; id=&quot;drawer&quot; aria-label=&quot;菜单&quot;&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;/&quot;&gt;首页&lt;/a&gt;
+    &lt;a href=&quot;/posts/&quot;&gt;文章&lt;/a&gt;
+    &lt;a href=&quot;/about/&quot;&gt;关于&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;button type=&quot;button&quot; id=&quot;drawer-close&quot;&gt;关闭&lt;/button&gt;
+&lt;/aside&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { slidePanel } from &#39;./slide-panel.js&#39;;
+  const drawer = document.getElementById(&#39;drawer&#39;);
+  const button = document.getElementById(&#39;menu-button&#39;);
+  const panel = slidePanel(drawer, { side: &#39;left&#39;, duration: 320, easing: &#39;cubic-bezier(0.32, 0.72, 0, 1)&#39; });
+  button.addEventListener(&#39;click&#39;, () =&gt; panel.toggle());
+  document.getElementById(&#39;drawer-close&#39;).addEventListener(&#39;click&#39;, () =&gt; panel.close());
+  drawer.addEventListener(&#39;panelchange&#39;, (e) =&gt; button.setAttribute(&#39;aria-expanded&#39;, String(e.detail.open)));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 侧边滑入滑出的样式，配合 slide-panel.js。只有脚本装好以后（[data-sp-ready]）才把侧栏变成固定在屏幕边上的抽屉；
+   没有脚本时侧栏就是页面里一块普通内容。只过渡 translate 一个属性（时长、缓动来自脚本写的 --sp-duration、--sp-easing）。
+   开启&quot;减少动态&quot;时不过渡（直接到位）；脚本的 ignoreReducedMotion（演示强制播放）给侧栏加 data-sp-motion，有它就不关。 */
+.sp-panel[data-sp-ready] {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: min(320px, 85vw);
+  overflow: auto;
+  transition: translate var(--sp-duration, 320ms) var(--sp-easing, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.sp-panel[data-sp-ready][data-side=&quot;right&quot;] {
+  left: auto;
+  right: 0;
+}
+/* 关着：推到屏幕外（左边的往左推一个自身宽度，右边的往右推） */
+.sp-panel[data-sp-ready][data-open=&quot;false&quot;] {
+  translate: -100% 0;
+}
+.sp-panel[data-sp-ready][data-side=&quot;right&quot;][data-open=&quot;false&quot;] {
+  translate: 100% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-panel[data-sp-ready]:not([data-sp-motion]) { transition: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 侧边滑入滑出（Slide in / out）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 slide-in-left / slide-in-right / slide-out-right、Animation Handbook 的 slide-in、Motion Lexicon 的 slide-in 的做法（都是 MIT），自己实现，没有复制代码。
+// panel 是一个侧栏，比如 &lt;aside class=&quot;sp-panel&quot; id=&quot;drawer&quot; aria-label=&quot;菜单&quot;&gt;…&lt;/aside&gt;（配合 slide-panel.css）。
+// 返回 { open(), close(), toggle(), isOpen, destroy() }：打开按钮上写 button.addEventListener(&#39;click&#39;, () =&gt; ctl.toggle())，
+// 按钮自己的 aria-expanded 由页面在 panelchange 事件里改（这个文件不管按钮）。
+// 非模态：没有遮罩、不锁焦点，页面其余地方照常能操作。Esc 挂在 document 上（只在打开时有）、不 preventDefault，页面上别的 Esc 处理照常触发。
+// 样式只管位置和滑动：背景色、字色、阴影由页面自己写在侧栏上（不写的话侧栏是透明的，叠在正文上看不清）。
+// 没有脚本时侧栏就是页面里一块普通内容（slide-panel.css 只有在 [data-sp-ready] 之下才把它变成固定在屏幕边上的抽屉）。
+// 装上以后一开始是关着的（侧栏带 data-open=&quot;true&quot; 的话是开着的）：关着 = 推到屏幕外（translate: -100% 0，右边是 100% 0）并且 inert
+// （Tab 不到、读屏读不到）；开着 = translate: 0 0、没有 inert。位移用一个 CSS 过渡，只过渡 translate 一个属性；
+// 时长、缓动写在侧栏行内的 --sp-duration、--sp-easing 上（destroy() 时清掉）；过渡中途又开又关，CSS 过渡自己从当时的位置掉头。
+// open()：记下现在有焦点的元素，去掉 inert，把焦点移进侧栏（第一个能聚焦的元素；没有就聚焦侧栏自己，这时给它加 tabindex=&quot;-1&quot;）。
+// close()：加 inert，焦点还在侧栏里（或者落在 body 上）时还给打开前的那个元素（它还在页面上的话）；焦点已经被用户挪到页面别处时不抢回来。
+// Esc 在侧栏打开时关上它（监听挂在 document 上，只在打开时有）。状态都改好以后，在侧栏上发 CustomEvent(&#39;panelchange&#39;, { detail: { open } })。
+// side：&#39;left&#39;（默认）或 &#39;right&#39;，侧栏从哪一边出来。duration 是毫秒、easing 是 CSS 缓动，和数据里一样。
+// moveFocus：默认 true；页面自己管焦点（或者只是展示用、不该抢走页面焦点）时传 false，打开时不移动焦点。
+// 开启&quot;减少动态&quot;时位移直接到位，不过渡（slide-panel.css 里关掉；ignoreReducedMotion 只给演示强制播放用，它给侧栏加 data-sp-motion）。
+// destroy()：摘监听、清行内变量，去掉加上的 data-sp-ready、data-side、data-open、data-sp-motion、inert、tabindex（恢复成加之前的样子），
+// 之后 open/close/toggle 什么都不做；对同一个侧栏重复调用 slidePanel，先 destroy 旧的。
+
+// 每个侧栏现在装着的控制对象（对同一个侧栏重复调用时先拆旧的）
+const prevs = new WeakMap();
+const FOCUSABLE = &#39;a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=&quot;-1&quot;])&#39;;
+
+export function slidePanel(panel, {
+  side = &#39;left&#39;,
+  duration = 320,
+  easing = &#39;cubic-bezier(0.32, 0.72, 0, 1)&#39;,
+  moveFocus = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(panel)?.destroy();
+  // 装之前的样子：destroy() 照这个恢复（页面自己写的属性不动）
+  const before = {};
+  for (const name of [&#39;data-sp-ready&#39;, &#39;data-side&#39;, &#39;data-open&#39;, &#39;data-sp-motion&#39;, &#39;inert&#39;, &#39;tabindex&#39;]) before[name] = panel.getAttribute(name);
+  let open = panel.getAttribute(&#39;data-open&#39;) === &#39;true&#39;;
+  let destroyed = false;
+  let returnTo = null;
+  panel.style.setProperty(&#39;--sp-duration&#39;, `${duration}ms`);
+  panel.style.setProperty(&#39;--sp-easing&#39;, easing);
+  panel.setAttribute(&#39;data-side&#39;, side === &#39;right&#39; ? &#39;right&#39; : &#39;left&#39;);
+  if (ignoreReducedMotion) panel.setAttribute(&#39;data-sp-motion&#39;, &#39;&#39;);
+  panel.setAttribute(&#39;data-open&#39;, open ? &#39;true&#39; : &#39;false&#39;);
+  if (open) panel.removeAttribute(&#39;inert&#39;); else panel.setAttribute(&#39;inert&#39;, &#39;&#39;);
+  // 最后才加 data-sp-ready：这一刻 CSS 才把它变成抽屉。加的那一下临时关掉过渡（强制回流再还原），
+  // 不然 translate 从&quot;没有&quot;变成&quot;推到屏幕外&quot;也会播一次过渡：页面一打开侧栏先露一下再滑走
+  const inlineTransition = panel.style.transition;
+  panel.style.transition = &#39;none&#39;;
+  panel.setAttribute(&#39;data-sp-ready&#39;, &#39;&#39;);
+  void panel.offsetWidth;
+  panel.style.transition = inlineTransition;
+
+  const onKeyDown = (e) =&gt; { if (e.key === &#39;Escape&#39; &amp;&amp; open) ctl.close(); };
+  const announce = () =&gt; panel.dispatchEvent(new CustomEvent(&#39;panelchange&#39;, { detail: { open } }));
+  if (open) document.addEventListener(&#39;keydown&#39;, onKeyDown);
+
+  const ctl = {
+    get isOpen() { return open; },
+    open() {
+      if (destroyed || open) return;
+      open = true;
+      returnTo = document.activeElement instanceof HTMLElement &amp;&amp; !panel.contains(document.activeElement) ? document.activeElement : null;
+      panel.removeAttribute(&#39;inert&#39;);
+      panel.setAttribute(&#39;data-open&#39;, &#39;true&#39;);
+      document.addEventListener(&#39;keydown&#39;, onKeyDown);
+      if (moveFocus) {
+        const first = panel.querySelector(FOCUSABLE);
+        if (first) first.focus({ preventScroll: true });
+        else {
+          if (!panel.hasAttribute(&#39;tabindex&#39;)) panel.setAttribute(&#39;tabindex&#39;, &#39;-1&#39;);
+          panel.focus({ preventScroll: true });
+        }
+      }
+      if (destroyed) return; // 挪焦点会同步触发页面的 focus/blur 回调，里面可能 destroy()：销毁了就不再发事件
+      announce();
+    },
+    close() {
+      if (destroyed || !open) return;
+      open = false;
+      document.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      // 焦点在侧栏里（或者已经掉到 body 上）才还回去：加 inert 以后侧栏里的焦点会掉到 body，先记下来
+      const active = document.activeElement;
+      const inside = active === document.body || panel.contains(active);
+      panel.setAttribute(&#39;data-open&#39;, &#39;false&#39;);
+      panel.setAttribute(&#39;inert&#39;, &#39;&#39;);
+      if (destroyed) return; // 加 inert 会让里面的焦点掉出去，同步触发页面的 blur 回调，里面可能 destroy()
+      if (inside &amp;&amp; returnTo &amp;&amp; returnTo.isConnected) returnTo.focus({ preventScroll: true });
+      returnTo = null;
+      if (destroyed) return; // 还焦点同样会触发页面的回调
+      announce();
+    },
+    toggle() { if (open) ctl.close(); else ctl.open(); },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      document.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      panel.style.removeProperty(&#39;--sp-duration&#39;);
+      panel.style.removeProperty(&#39;--sp-easing&#39;);
+      for (const [name, value] of Object.entries(before)) {
+        if (value === null) panel.removeAttribute(name); else panel.setAttribute(name, value);
+      }
+      if (prevs.get(panel) === ctl) prevs.delete(panel);
+    },
+  };
+  prevs.set(panel, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit slide-in-left / slide-in-right / slide-out-right、Animation Handbook slide-in、Motion Lexicon slide-in 的做法（侧栏从屏幕边上滑进滑出），自己实现，没有复制代码；非模态、inert、焦点的去和回、Esc、只过渡 translate、没有脚本时是普通内容是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

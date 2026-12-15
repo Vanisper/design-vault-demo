@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>下拉蓄力刷新 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>下拉蓄力刷新 <span class="card-en">Pull to refresh</span></h1> <p>在顶端往下拉，拉过阈值松手才刷新；刷新停在原地等真正的回调，回调完了才收回去</p> </section> <motion-preview data-effect="pull-refresh" data-title="下拉蓄力刷新"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在列表顶部下拉松手，或点刷新</span><button type="button" data-replay aria-label="重播下拉蓄力刷新" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>蓄满的阈值</span><output>64px</output><input type="range" name="threshold" min="40" max="120" value="64" step="1" aria-label="蓄满的阈值" data-unit="px"></label><label><span>下拉阻力</span><output>50%</output><input type="range" name="resistance" min="20" max="100" value="50" step="1" aria-label="下拉阻力" data-unit="%"></label><label><span>收回和弹回的时长</span><output>320ms</output><input type="range" name="duration" min="150" max="800" value="320" step="1" aria-label="收回和弹回的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.2, 0, 0, 1)">默认 · cubic-bezier(0.2, 0, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/pull-refresh.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/pull-refresh/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：下拉刷新；顶部往下拽一截松手刷新列表；手指往下拉页面更新内容；列表顶端下拉出现刷新圆圈</li>
+<li>用在：卡片列表（工具和应用、移动端网页、社区与内容站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>指示器放在滚动区最上面、用负外边距藏在顶上，脚本只改一个 translate 让它和内容一起跟手下来：拉出来的距离 = 手指位移 × 阻力，最多到阈值，到阈值箭头翻过来表示&quot;蓄满&quot;；松手时蓄满了就停在阈值、转圈等页面传入的回调（或 done()），回调完了再按 duration 过渡收回去，没蓄满就弹回去；拉的时候不过渡、不抢横向滑动，只在滚动区顶端才接管；刷新按钮直接走同一条刷新路径，是手势的键盘替代（WCAG 2.2 的 2.5.7）；刷新、完成、取消都念给读屏。</p>
+<p>适合：消息流、收件箱、订单列表、商品瀑布流这类&quot;内容会更新&quot;的列表：人往下拽一下就知道在拿新数据，不用去找刷新按钮。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>threshold</code></td>
+<td>蓄满的阈值</td>
+<td>64px</td>
+<td>40–120px</td>
+</tr>
+<tr>
+<td><code>resistance</code></td>
+<td>下拉阻力</td>
+<td>50%</td>
+<td>20–100%</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>收回和弹回的时长</td>
+<td>320ms</td>
+<td>150–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.2, 0, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：拉的时候照样跟手（那是直接操作），收回和弹回不过渡，直接到位；刷新照样等真正的回调。</li>
+<li>手机上：手指往下拉时 touch-action: pan-y，竖着滚列表照常，在顶端下拉才由脚本接管（接管后 touchmove 上 preventDefault，浏览器的刷新和过滚动被 overscroll-behavior 挡住）；指示器至少 30px 大，看得清。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「下拉蓄力刷新」（Pull to refresh）效果：指示器放在滚动区最上面、用负外边距藏在顶上，脚本只改一个 translate 让它和内容一起跟手下来：拉出来的距离 = 手指位移 × 阻力，最多到阈值，到阈值箭头翻过来表示&quot;蓄满&quot;；松手时蓄满了就停在阈值、转圈等页面传入的回调（或 done()），回调完了再按 duration 过渡收回去，没蓄满就弹回去；拉的时候不过渡、不抢横向滑动，只在滚动区顶端才接管；刷新按钮直接走同一条刷新路径，是手势的键盘替代（WCAG 2.2 的 2.5.7）；刷新、完成、取消都念给读屏。
+参数：蓄满的阈值 64px，下拉阻力 50%，收回和弹回的时长 320ms，缓动 cubic-bezier(0.2, 0, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/pull-refresh.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 下拉蓄力刷新：滚动区加上 class=&quot;pr-scroll&quot;（配合 pull-refresh.js），里面先放指示器（.pr-pull，aria-hidden），再放内容（.pr-content） --&gt;
+&lt;!-- 刷新按钮是手势的键盘替代：随便一个 button，点一下调 ctl.refresh()，和下拉走同一条路 --&gt;
+&lt;div class=&quot;pr-scroll&quot; id=&quot;inbox&quot; style=&quot;height: 320px&quot;&gt;
+  &lt;div class=&quot;pr-pull&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;pr-ring&quot;&gt;&lt;i class=&quot;pr-arrow&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;pr-content&quot;&gt;
+    &lt;ul&gt;
+      &lt;li&gt;9:02 收到一条新留言&lt;/li&gt;
+      &lt;li&gt;10:15 订阅的周刊到了&lt;/li&gt;
+      &lt;li&gt;11:40 服务器备份完成&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;refresh-btn&quot; data-refresh&gt;刷新&lt;/button&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { pullRefresh } from &#39;./pull-refresh.js&#39;;
+  const ctl = pullRefresh(document.getElementById(&#39;inbox&#39;), {
+    threshold: 64, resistance: 50, duration: 320, easing: &#39;cubic-bezier(0.2, 0, 0, 1)&#39;,
+    // 从当前页面重新读取服务端给出的列表。拉满松手和点按钮都会等待这次请求。
+    onRefresh: async (signal) =&gt; {
+      const response = await fetch(location.href, { cache: &#39;no-cache&#39;, signal });
+      if (!response.ok) throw new Error(`刷新失败（HTTP ${response.status}）`);
+      const doc = new DOMParser().parseFromString(await response.text(), &#39;text/html&#39;);
+      const list = doc.querySelector(&#39;#inbox ul&#39;);
+      if (!list) throw new Error(&#39;刷新响应缺少收件箱列表&#39;);
+      document.querySelector(&#39;#inbox ul&#39;).replaceChildren(...Array.from(list.children, (item) =&gt; {
+        const li = document.createElement(&#39;li&#39;);
+        li.textContent = item.textContent;
+        return li;
+      }));
+    },
+  });
+  // 刷新按钮（键盘走得到）：和下拉走同一条路
+  document.querySelector(&#39;[data-refresh]&#39;).addEventListener(&#39;click&#39;, () =&gt; ctl.refresh());
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 下拉蓄力刷新（Pull to refresh）的样式，配合 pull-refresh.js。滚动区加上 class=&quot;pr-scroll&quot;（脚本把阈值、时长、缓动写进 --pr-threshold、--pr-duration、--pr-easing）。
+   root 上 data-pr-state 是 idle（平时）、pulling（拉着）、armed（蓄满了）、refreshing（正在刷新）；跟手时脚本写行内 translate，不过渡；
+   收回和弹回由脚本写行内过渡。开启&quot;减少动态&quot;时收回和弹回直接到位。没有脚本时指示器一直藏在顶上，内容照常。 */
+:where(.pr-scroll) {
+  --pr-threshold: 64px;
+  --pr-duration: 320ms;
+  --pr-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+.pr-scroll {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior-y: contain; /* 浏览器自己的下拉刷新和过滚动不要插手 */
+  touch-action: pan-y; /* 竖着滚照常；顶端下拉接管后脚本在 touchmove 上 preventDefault */
+  -webkit-overflow-scrolling: touch;
+}
+/* 指示器：高度就是阈值，用负外边距藏在滚动区的顶上，跟手时和内容一起下来 */
+.pr-pull {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: var(--pr-threshold);
+  margin-top: calc(var(--pr-threshold) * -1);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* 圆环和箭头都跟着文字颜色走（currentColor） */
+.pr-ring {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--pr-size, 30px);
+  height: var(--pr-size, 30px);
+  border: 2.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+.pr-arrow {
+  display: block;
+  width: calc(var(--pr-size, 30px) * 0.3);
+  height: calc(var(--pr-size, 30px) * 0.3);
+  margin-top: calc(var(--pr-size, 30px) * -0.15);
+  border: solid currentColor;
+  border-width: 0 2.2px 2.2px 0;
+  rotate: 45deg; /* 朝下的箭头 */
+}
+/* 蓄满了：箭头翻过来朝上（直接翻，不过渡：拉的时候是跟手的） */
+.pr-scroll[data-pr-state=&quot;armed&quot;] .pr-arrow {
+  margin-top: calc(var(--pr-size, 30px) * 0.15);
+  rotate: 225deg;
+}
+/* 正在刷新：圆环缺一块转起来，箭头收起 */
+.pr-scroll[data-pr-state=&quot;refreshing&quot;] .pr-arrow {
+  display: none;
+}
+.pr-scroll[data-pr-state=&quot;refreshing&quot;] .pr-ring {
+  border-right-color: transparent;
+  animation: pr-spin 0.8s linear infinite;
+}
+@keyframes pr-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.pr-content {
+  position: relative;
+  will-change: translate;
+}
+/* 读屏提示：看不见，读屏念得到 */
+.pr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-scroll[data-pr-state=&quot;refreshing&quot;] .pr-ring {
+    animation: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 下拉蓄力刷新（Pull to refresh）· 原生 JS，不依赖任何库。
+// 参考 Android SwipeRefreshLayout、iOS UIRefreshControl（都是各平台的系统控件）的做法，自己实现，没有复制代码。
+// 用法：root 是滚动区（配合 pull-refresh.css，加上 class=&quot;pr-scroll&quot;），里面放两块：指示器（.pr-pull）和内容（.pr-content）。
+// 指示器用负外边距藏在顶上，高度就是阈值；没有脚本时它一直藏着，内容照常显示和滚动。
+// const ctl = pullRefresh(document.querySelector(&#39;.pr-scroll&#39;), { threshold: 64, resistance: 50, duration: 320 });
+// ctl.refresh() 返回一个 promise：刷新开始 → 停在阈值转圈 → 等页面的回调 → 收回去以后才 resolve。
+// 回调怎么交给它：传 onRefresh（返回 promise），或者在 root 上监听 refresh 事件、完事调 ctl.done()。没传 onRefresh 也没调 done()
+// 就一直停在转圈（页面忘了收，是页面的事）。不要用定时器假装请求。
+// 刷新按钮（手势的键盘替代，WCAG 2.2 的 2.5.7）：页面上随便一个 &lt;button&gt;，点一下调 ctl.refresh()，和下拉走同一条路。
+// 手势：鼠标和触控笔用 Pointer Events，触摸在可取消的 touchmove 中识别。只在滚动区顶端开始的向下手势才接管；
+// 上滑和横滑保留浏览器默认行为。
+// 拉出来的距离 = 手指往下多少 × resistance%，最多到阈值（夹住）；到阈值时 root 上 data-pr-state=&quot;armed&quot;（箭头翻过来）。
+// 松手：蓄满了 → 刷新；没蓄满 → 弹回去（duration、easing 过渡）。pointercancel、失去捕获：弹回去、不刷新、念&quot;已取消&quot;。
+// 选项：threshold（蓄满的阈值，px）、resistance（阻力，百分数：50 就是拉 2px 出 1px）、duration（收回和弹回的时长，ms）、easing（缓动）、
+// onRefresh(signal)（返回请求的 promise，取消或销毁时 signal 中止）、messages（读屏提示：armed、refreshing、done、failed、cancelled，默认中文）、
+// ignoreReducedMotion（只给演示强制播放用）。
+// 开启&quot;减少动态&quot;时：跟手照常，收回和弹回不过渡，直接到位；刷新照样等回调。
+// 快速连拉：正在收回时又拉，先停掉收回、从现在的位置接着拉；正在刷新时再拉、再点刷新都忽略（同一时间只有一次刷新）。
+// 返回 { pull(raw), release(), cancel(), refresh(), done(), state(), busy(), destroy() }。
+// pull(raw) 是程序下拉：raw 是手指往下多少 px；release() 松手，返回 promise（蓄满了等刷新收回，没蓄满等弹回）；
+// cancel() 回到没拉的样子（不过渡、不刷新）；destroy() 摘监听、清定时器、清样式、拿掉读屏提示，之后别的方法都不改页面。
+// 不支持横向列表，也不管 root 里的内容怎么更新（那是页面的事）。
+
+const prevs = new WeakMap();
+
+export function pullRefresh(root, { threshold = 64, resistance = 50, duration = 320, easing = &#39;cubic-bezier(0.2, 0, 0, 1)&#39;, ignoreReducedMotion = false, messages = {}, onRefresh = null } = {}) {
+  prevs.get(root)?.destroy();
+  const indicator = root?.querySelector(&#39;.pr-pull&#39;);
+  const content = root?.querySelector(&#39;.pr-content&#39;);
+  if (!root || !indicator || !content) return null;
+  const style = root.getAttribute(&#39;style&#39;);
+  root.style.setProperty(&#39;--pr-threshold&#39;, `${threshold}px`);
+  root.style.setProperty(&#39;--pr-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--pr-easing&#39;, easing);
+  const reduce = () =&gt; !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const sayings = {
+    armed: messages.armed ?? (() =&gt; &#39;松开刷新&#39;),
+    refreshing: messages.refreshing ?? (() =&gt; &#39;正在刷新&#39;),
+    done: messages.done ?? (() =&gt; &#39;已刷新&#39;),
+    failed: messages.failed ?? (() =&gt; &#39;刷新失败&#39;),
+    cancelled: messages.cancelled ?? (() =&gt; &#39;已取消&#39;),
+  };
+
+  // 读屏提示（destroy 时移除）。同一句连着念两次：句尾交替加零宽空格
+  const live = document.createElement(&#39;div&#39;);
+  live.className = &#39;pr-live&#39;;
+  live.setAttribute(&#39;role&#39;, &#39;status&#39;);
+  live.setAttribute(&#39;aria-atomic&#39;, &#39;true&#39;);
+  root.after(live);
+  const say = (text) =&gt; { live.textContent = live.textContent === text ? `${text}\u200b` : text; };
+
+  // 现在的状态：idle（没拉）、pulling（拉着，没蓄满）、armed（蓄满了）、refreshing（正在刷新）
+  let phase = &#39;idle&#39;;
+  let pull = 0;
+  let destroyed = false;
+  let generation = 0;
+  // 正在走的收回/弹回：{ els, onEnd, timer, resolve }
+  let ending = null;
+  // 正在等页面回调的那一次：{ resolve }（done() 用）
+  let waiting = null;
+  // 正在识别的手势：{ kind, id, startX, startY, claimed }
+  let active = null;
+
+  const setPhase = (next) =&gt; { phase = next; root.dataset.prState = next; };
+  // 拉出来多少：夹在 0 到阈值之间
+  const apply = (raw) =&gt; {
+    pull = Math.max(0, Math.min(threshold, raw));
+    const t = `0 ${pull.toFixed(1)}px`;
+    indicator.style.translate = t;
+    content.style.translate = t;
+    if (phase === &#39;pulling&#39; || phase === &#39;armed&#39;) setPhase(pull &gt;= threshold ? &#39;armed&#39; : &#39;pulling&#39;);
+  };
+  // 跟手：不过渡
+  const instant = () =&gt; { indicator.style.transition = &#39;none&#39;; content.style.transition = &#39;none&#39;; };
+  // 一下子清干净（不过渡）：先关过渡、清样式、强制回流，再把行内的 transition 清掉
+  const strip = () =&gt; {
+    for (const el of [indicator, content]) {
+      el.style.transition = &#39;none&#39;;
+      el.style.translate = &#39;&#39;;
+      void el.offsetHeight;
+      el.style.transition = &#39;&#39;;
+    }
+    pull = 0;
+  };
+  const unhook = () =&gt; {
+    if (!ending) return;
+    clearTimeout(ending.timer);
+    for (const [el, fn] of ending.els) el.removeEventListener(&#39;transitionend&#39;, fn);
+  };
+  // 中止正在走的收回/弹回（不过渡，样式清掉），页面回调晚到了也不再动页面
+  const abort = () =&gt; {
+    unhook();
+    const pending = ending;
+    ending = null;
+    if (pending) pending.resolve(false);
+  };
+  // 收回到 0（duration、easing 过渡 translate）；减少动态时直接到位。返回 promise，走完 resolve(true)
+  const settle = () =&gt; new Promise((resolve) =&gt; {
+    unhook();
+    if (reduce()) { strip(); resolve(true); return; }
+    const t = `translate var(--pr-duration) var(--pr-easing)`;
+    let left = 2;
+    const finish = () =&gt; {
+      unhook();
+      ending = null;
+      indicator.style.transition = &#39;&#39;;
+      content.style.transition = &#39;&#39;;
+      indicator.style.translate = &#39;&#39;;
+      content.style.translate = &#39;&#39;;
+      pull = 0;
+      resolve(true);
+    };
+    ending = { els: [], timer: 0, resolve };
+    for (const el of [indicator, content]) {
+      const onEnd = (e) =&gt; {
+        if (e.target !== el || e.propertyName !== &#39;translate&#39;) return;
+        left -= 1;
+        if (left === 0) finish();
+      };
+      ending.els.push([el, onEnd]);
+      el.addEventListener(&#39;transitionend&#39;, onEnd);
+      el.style.transition = t;
+      void el.offsetHeight;
+      el.style.translate = &#39;0 0px&#39;;
+    }
+    ending.timer = setTimeout(finish, Number(duration) + 80);
+  });
+
+  // 程序下拉（手势内部也走这里）：raw 是手指往下多少 px。正在刷新时忽略（同一时间只有一件事）
+  const programPull = (raw) =&gt; {
+    if (destroyed || phase === &#39;refreshing&#39;) return null;
+    if (ending) abort();
+    if (phase === &#39;idle&#39;) { instant(); setPhase(&#39;pulling&#39;); } // 从没拉的样子开始拉：跟手，不过渡
+    apply(Number(raw) * (resistance / 100));
+    return pull;
+  };
+  // 指针拉的时候：刚蓄满那一刻念一句&quot;松开刷新&quot;（同一次下拉里只念一次）
+  let said = false;
+  const pointerPull = (raw) =&gt; {
+    const before = phase;
+    programPull(raw);
+    if (phase === &#39;armed&#39; &amp;&amp; before !== &#39;armed&#39; &amp;&amp; !said) { said = true; say(sayings.armed()); }
+    if (phase !== &#39;armed&#39;) said = false;
+  };
+
+  // 刷新：停在阈值转圈，等页面的回调，完了收回去。返回 promise，收回去以后 resolve(true)；没刷新成（正在刷新、已销毁）resolve(false)
+  const refresh = async () =&gt; {
+    if (destroyed || phase === &#39;refreshing&#39;) return false;
+    abort();
+    const mine = ++generation;
+    instant();
+    apply(threshold);
+    setPhase(&#39;refreshing&#39;);
+    say(sayings.refreshing());
+    let resolveDone = () =&gt; {};
+    const done = new Promise((r) =&gt; { resolveDone = r; });
+    const request = new AbortController();
+    waiting = { resolve: resolveDone, request };
+    let ok = true;
+    try {
+      root.dispatchEvent(new CustomEvent(&#39;refresh&#39;));
+      if (request.signal.aborted) return false;
+      if (typeof onRefresh === &#39;function&#39;) await onRefresh(request.signal);
+      else await done;
+    } catch { ok = false; }
+    if (destroyed || generation !== mine || phase !== &#39;refreshing&#39;) return false;
+    waiting = null;
+    say(ok ? sayings.done() : sayings.failed());
+    setPhase(&#39;idle&#39;);
+    await settle();
+    return ok;
+  };
+  // 页面调它：回调完了（没传 onRefresh 时用）。不在刷新中返回 false
+  const doneCall = () =&gt; {
+    if (destroyed || phase !== &#39;refreshing&#39; || !waiting) return false;
+    waiting.resolve();
+    return true;
+  };
+  // 松手：蓄满了刷新，没蓄满弹回去。返回 promise，resolve { refreshed }；没拉着时 null
+  const release = async () =&gt; {
+    if (destroyed || (phase !== &#39;pulling&#39; &amp;&amp; phase !== &#39;armed&#39;)) return null;
+    if (phase === &#39;armed&#39;) { const ok = await refresh(); return { refreshed: ok }; }
+    setPhase(&#39;idle&#39;);
+    await settle();
+    return { refreshed: false };
+  };
+  // 取消（pointercancel、失去捕获、演示停下）：回到没拉的样子，不过渡、不刷新、正在刷新的那次也不再动页面
+  const cancel = () =&gt; {
+    if (destroyed) return;
+    abort();
+    generation += 1;
+    waiting?.request.abort();
+    waiting?.resolve();
+    waiting = null;
+    const prior = active;
+    active = null;
+    if (prior?.kind === &#39;pointer&#39; &amp;&amp; root.hasPointerCapture(prior.id)) root.releasePointerCapture(prior.id);
+    said = false;
+    setPhase(&#39;idle&#39;);
+    strip();
+  };
+
+  const INTERACTIVE = &#39;a, button, input, textarea, select, [data-no-pull]&#39;;
+  const begin = (kind, id, x, y, target) =&gt; {
+    if (active || phase === &#39;refreshing&#39; || root.scrollTop &gt; 0) return;
+    if (!(target instanceof Element) || target.closest(INTERACTIVE)) return;
+    active = { kind, id, startX: x, startY: y, claimed: false };
+  };
+  const move = (x, y, canClaim) =&gt; {
+    if (!active.claimed) {
+      const dx = x - active.startX;
+      const dy = y - active.startY;
+      if (!canClaim || dy &lt; -6 || (Math.abs(dx) &gt; 6 &amp;&amp; Math.abs(dx) &gt;= Math.abs(dy)) || phase === &#39;refreshing&#39;) {
+        active = null;
+        return false;
+      }
+      if (dy &lt;= 6 || Math.abs(dx) &gt;= dy) return false;
+      if (ending) {
+        const offset = parseFloat(getComputedStyle(content).translate.split(&#39; &#39;)[1]) || 0;
+        active.startY -= offset * 100 / resistance;
+        abort();
+      }
+      instant();
+      active.claimed = true;
+      setPhase(&#39;pulling&#39;);
+    }
+    pointerPull(y - active.startY);
+    return true;
+  };
+  const endGesture = (cancelled) =&gt; {
+    const claimed = active.claimed;
+    active = null;
+    said = false;
+    if (!claimed) return;
+    if (cancelled) {
+      cancel();
+      say(sayings.cancelled());
+    } else {
+      void release();
+    }
+  };
+
+  const onPointerDown = (e) =&gt; {
+    if (e.isPrimary &amp;&amp; e.button === 0 &amp;&amp; e.pointerType !== &#39;touch&#39;) begin(&#39;pointer&#39;, e.pointerId, e.clientX, e.clientY, e.target);
+  };
+  const onPointerMove = (e) =&gt; {
+    if (active?.kind !== &#39;pointer&#39; || e.pointerId !== active.id) return;
+    const claimed = active.claimed;
+    if (move(e.clientX, e.clientY, true) &amp;&amp; !claimed) {
+      window.getSelection()?.removeAllRanges();
+      root.setPointerCapture(e.pointerId);
+    }
+  };
+  const endPointer = (e) =&gt; {
+    if (active?.kind === &#39;pointer&#39; &amp;&amp; e.pointerId === active.id) endGesture(e.type !== &#39;pointerup&#39;);
+  };
+  const leavePointer = (e) =&gt; {
+    if (active?.kind === &#39;pointer&#39; &amp;&amp; e.pointerId === active.id &amp;&amp; !active.claimed) endGesture(true);
+  };
+  const onTouchStart = (e) =&gt; {
+    if (e.touches.length !== 1) {
+      if (active?.kind === &#39;touch&#39;) endGesture(true);
+      return;
+    }
+    const touch = e.changedTouches[0];
+    begin(&#39;touch&#39;, touch.identifier, touch.clientX, touch.clientY, e.target);
+  };
+  const activeTouch = (e) =&gt; active?.kind === &#39;touch&#39;
+    ? Array.from(e.changedTouches).find((touch) =&gt; touch.identifier === active.id) : undefined;
+  const onTouchMove = (e) =&gt; {
+    const touch = activeTouch(e);
+    if (touch &amp;&amp; move(touch.clientX, touch.clientY, e.cancelable) &amp;&amp; e.cancelable) e.preventDefault();
+  };
+  const endTouch = (e) =&gt; {
+    if (activeTouch(e)) endGesture(e.type !== &#39;touchend&#39;);
+  };
+
+  const listeners = [
+    [root, &#39;pointerdown&#39;, onPointerDown],
+    [root, &#39;pointermove&#39;, onPointerMove],
+    [root, &#39;pointerleave&#39;, leavePointer],
+    [root, &#39;pointerup&#39;, endPointer],
+    [root, &#39;pointercancel&#39;, endPointer],
+    [root, &#39;lostpointercapture&#39;, endPointer],
+    [root, &#39;touchstart&#39;, onTouchStart],
+    [root, &#39;touchmove&#39;, onTouchMove],
+    [root, &#39;touchend&#39;, endTouch],
+    [root, &#39;touchcancel&#39;, endTouch],
+  ];
+  for (const [target, type, fn] of listeners) target.addEventListener(type, fn, type === &#39;touchmove&#39; ? { passive: false } : undefined);
+
+  setPhase(&#39;idle&#39;);
+  const ctl = {
+    pull: programPull,
+    release,
+    cancel,
+    refresh,
+    done: doneCall,
+    state: () =&gt; phase,
+    busy: () =&gt; active !== null || phase === &#39;refreshing&#39;,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      generation += 1;
+      abort();
+      if (waiting) { waiting.request.abort(); waiting.resolve(); waiting = null; }
+      active = null;
+      strip();
+      delete root.dataset.prState;
+      for (const [target, type, fn] of listeners) target.removeEventListener(type, fn);
+      live.remove();
+      // 原来没有 style 属性就拿掉它（Chromium 里刚改过 style 的元素直接 removeAttribute 会补回一个空的 style=&quot;&quot;）
+      if (style === null) { void root.getAttribute(&#39;style&#39;); root.removeAttribute(&#39;style&#39;); }
+      else root.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(root) === ctl) prevs.delete(root);
+    },
+  };
+  prevs.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考 Android SwipeRefreshLayout、iOS UIRefreshControl 的&quot;拉过阈值才刷新&quot;的交互，自己实现，没有复制代码）；阈值 64px、阻力 50%、320ms 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

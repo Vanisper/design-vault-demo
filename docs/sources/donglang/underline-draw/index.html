@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>下划线展开 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>下划线展开 <span class="card-en">Underline draw</span></h1> <p>鼠标放上去，下划线从左边画过去</p> </section> <motion-preview data-effect="underline-draw" data-title="下划线展开"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播下划线展开" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>画线时长</span><output>300ms</output><input type="range" name="duration" min="100" max="800" value="300" step="1" aria-label="画线时长" data-unit="ms"></label><label><span>线的粗细</span><output>2px</output><input type="range" name="thickness" min="1" max="6" value="2" step="1" aria-label="线的粗细" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/underline-draw.md</code>（版本 v1，更新于 2026-10-15）。
+ <a href="https://donglang.linter.top/lab/underline-draw/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 导航</span> <span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：鼠标放上去，下划线从左边画过去；链接下划线从左往右画出来；导航链接悬停出下划线；悬停时文字下面画一条线</li>
+<li>用在：导航（个人网站、博客、品牌官网）</li>
+<li>触发：悬停</li>
+<li>感觉：利落</li>
+<li>版本：1，更新于 2026-10-15</li>
+</ul>
+<h2>原理</h2>
+<p>下划线平时横向缩成 0，悬停时从左往右放大到整行宽；离开时往右收回。</p>
+<p>适合：导航链接、正文和卡片里的链接，提示&quot;这里能点&quot;，又不像改颜色那么生硬。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>画线时长</td>
+<td>300ms</td>
+<td>100–800ms</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>线的粗细</td>
+<td>2px</td>
+<td>1–6px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：下划线直接出现、直接消失，不做画线动画。</li>
+<li>手机上：手机上没有悬停：手指按下链接时出现下划线；当前所在的页面可以一直显示下划线。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「下划线展开」（Underline draw）效果：下划线平时横向缩成 0，悬停时从左往右放大到整行宽；离开时往右收回。
+参数：画线时长 300ms，线的粗细 2px，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/underline-draw.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 下划线展开：给一组链接调用一次 --&gt;
+&lt;nav class=&quot;site-nav&quot;&gt;
+  &lt;a href=&quot;/work&quot;&gt;作品&lt;/a&gt;
+  &lt;a href=&quot;/posts&quot;&gt;文章&lt;/a&gt;
+  &lt;a href=&quot;/about&quot;&gt;关于&lt;/a&gt;
+&lt;/nav&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { underlineDraw } from &#39;./underline-draw.js&#39;;
+  underlineDraw(document.querySelectorAll(&#39;.site-nav a&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 下划线展开（Underline draw）的样式，配合 underline-draw.js。线的颜色跟文字一样（currentColor），粗细由脚本按参数设置。
+   链接要有定位（线按它来摆）：原来没有定位的，脚本会补上 position: relative；原来是 absolute 这类的不动。 */
+.ud-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.ud.is-on .ud-line { transform: scaleX(1); }
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 下划线展开（Underline draw）· 原生 JS，不依赖任何库。
+// 改写自 StyleKit 的 underline-draw（MIT License，Copyright (c) 2026 AnxForever）：动作和默认值来自它。
+// links 是一个或一组链接（配合 underline-draw.css）。鼠标停上去或键盘选中时，下划线从左往右画出来；离开时往右收回。
+// 返回 { draw(link), erase(link), destroy() }；draw、erase 返回的 Promise 播完是 true，被打断是 false。中途离开时，从当前画到的位置收回，不跳。
+// 开启&quot;减少动态&quot;时：下划线直接出现、直接消失。脚本没执行时链接照常显示，只是没有这条线。
+// listen 为 false 时不监听鼠标和键盘，只用 draw / erase 自己控制（演示用）。ignoreReducedMotion 只给演示用。
+export function underlineDraw(links, {
+  duration = 300,
+  thickness = 2,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  listen = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = links instanceof Element ? [links] : [...links];
+  const lines = new Map();
+  const positions = new Map();
+  list.forEach((link) =&gt; {
+    const line = document.createElement(&#39;span&#39;);
+    line.className = &#39;ud-line&#39;;
+    line.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    line.style.height = `${thickness}px`;
+    // 线按链接来摆：链接没有定位时补上 relative（不改变位置）；原来是 absolute 这类的不动
+    positions.set(link, link.style.position);
+    if (getComputedStyle(link).position === &#39;static&#39;) link.style.position = &#39;relative&#39;;
+    link.classList.add(&#39;ud&#39;);
+    link.append(line);
+    lines.set(link, line);
+  });
+
+  // 画出来从左边开始，收回去往右边走；从当前的横向缩放开始，中途改主意也不跳
+  const run = (link, on) =&gt; {
+    const line = lines.get(link);
+    if (!line || link.classList.contains(&#39;is-on&#39;) === on) return Promise.resolve(true);
+    const from = new DOMMatrixReadOnly(getComputedStyle(line).transform).a;
+    line.getAnimations().forEach((a) =&gt; a.cancel());
+    link.classList.toggle(&#39;is-on&#39;, on);
+    if (reduce) return Promise.resolve(true);
+    const origin = on ? &#39;left&#39; : &#39;right&#39;;
+    return line.animate(
+      [{ transform: `scaleX(${from})`, transformOrigin: origin }, { transform: `scaleX(${on ? 1 : 0})`, transformOrigin: origin }],
+      { duration, easing },
+    ).finished.then(() =&gt; true, () =&gt; false);
+  };
+  const draw = (link) =&gt; run(link, true);
+  const erase = (link) =&gt; run(link, false);
+
+  // 鼠标停着、或者用键盘选中（:focus-visible）时画，两样都没有了才收回：键盘选中后鼠标划过再移开，线不会被收掉。
+  // 鼠标点击带来的焦点不算，免得点完移开线还留着。手机上手指按下时出现、抬起时收回（触屏也会发 pointerenter、pointerleave）
+  const events = [];
+  if (listen) {
+    list.forEach((link) =&gt; {
+      let hover = false;
+      let focus = false;
+      const update = () =&gt; (hover || focus ? draw(link) : erase(link));
+      [
+        [&#39;pointerenter&#39;, () =&gt; { hover = true; update(); }],
+        [&#39;pointerleave&#39;, () =&gt; { hover = false; update(); }],
+        [&#39;focus&#39;, () =&gt; { focus = link.matches(&#39;:focus-visible&#39;); update(); }],
+        [&#39;blur&#39;, () =&gt; { focus = false; update(); }],
+      ].forEach(([type, fn]) =&gt; {
+        link.addEventListener(type, fn);
+        events.push([link, type, fn]);
+      });
+    });
+  }
+
+  return {
+    draw,
+    erase,
+    destroy() {
+      events.forEach(([link, type, fn]) =&gt; link.removeEventListener(type, fn));
+      lines.forEach((line, link) =&gt; { line.remove(); link.style.position = positions.get(link); link.classList.remove(&#39;ud&#39;, &#39;is-on&#39;); });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Underline Draw（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/underline-draw.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%8A%A8%E4%BD%9C%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E4%BB%8E%E5%B7%A6%E5%BE%80%E5%8F%B3%E7%94%BB%E5%87%BA%E3%80%81%E5%BE%80%E5%8F%B3%E6%94%B6%E5%9B%9E%EF%BC%8C300ms%EF%BC%8Ccubic-bezier">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/underline-draw.ts，MIT）：改写自它的动作和默认值（从左往右画出、往右收回，300ms，cubic-bezier</a>(0.4, 0, 0.2, 1)，2px）；改成原生 JS，键盘选中时也画，中途离开会从当前的位置收回，线的粗细改成参数</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

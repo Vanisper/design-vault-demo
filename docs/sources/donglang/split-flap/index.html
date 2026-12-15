@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数字翻牌 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>数字翻牌 <span class="card-en">Split-flap digits</span></h1> <p>每位数字像车站的翻牌一样，上半片翻下来、下半片接住，换成新数字</p> </section> <motion-preview data-effect="split-flap" data-title="数字翻牌"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按数字，时间向前走一分钟</span><button type="button" data-replay aria-label="重播数字翻牌" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>翻一张牌的时长</span><output>520ms</output><input type="range" name="duration" min="200" max="1200" value="520" step="1" aria-label="翻一张牌的时长" data-unit="ms"></label><label><span>相邻两张牌错开</span><output>70ms</output><input type="range" name="stagger" min="0" max="400" value="70" step="1" aria-label="相邻两张牌错开" data-unit="ms"></label><label><span>缓动（上半片）</span><select name="easing" aria-label="缓动（上半片）"><option value="cubic-bezier(0.45, 0, 0.55, 1)">默认 · cubic-bezier(0.45, 0, 0.55, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/split-flap.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/split-flap/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：机场翻牌那种数字一下一下翻；车站时刻牌上半片翻下来换数字；翻页一样换数字；Split flap counter</li>
+<li>用在：正文、首屏标题（工具和应用、品牌官网、活动页）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、科技感</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>每位数字是一张牌，上下两半各露半个字（两半都写完整的数字，用 overflow 裁掉另一半，中间留一条缝）。换数字时上半片（旧数字的上半）绕中间的折痕往下翻到看不见（rotateX 0 → -90°），下半片（新数字的下半）从折痕往下落到位（90° → 0°），两段各占时长的一半，下半片用缓动的反向（起步快、落位稳），多位一起翻时相邻两张错开 stagger；翻完把两片拿掉，牌里又是写好的新数字（没有脚本、开启&quot;减少动态&quot;时就是它）。下半在 HTML 里就是 aria-hidden，读屏每位数字只念一遍；翻片也 aria-hidden。</p>
+<p>适合：倒计时、发车或开场时间、价格、比分、库存这类会变的数字：比直接改字多一层机械感，看得出&quot;从几变成了几&quot;。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>翻一张牌的时长</td>
+<td>520ms</td>
+<td>200–1200ms</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td>相邻两张牌错开</td>
+<td>70ms</td>
+<td>0–400ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动（上半片）</td>
+<td>cubic-bezier(0.45, 0, 0.55, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不翻，直接换成新数字。</li>
+<li>手机上：翻片只动 transform（rotateX）在合成层上，牌带透视；牌的大小跟着字号走（em），窄屏自动变小。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「数字翻牌」（Split-flap digits）效果：每位数字是一张牌，上下两半各露半个字（两半都写完整的数字，用 overflow 裁掉另一半，中间留一条缝）。换数字时上半片（旧数字的上半）绕中间的折痕往下翻到看不见（rotateX 0 → -90°），下半片（新数字的下半）从折痕往下落到位（90° → 0°），两段各占时长的一半，下半片用缓动的反向（起步快、落位稳），多位一起翻时相邻两张错开 stagger；翻完把两片拿掉，牌里又是写好的新数字（没有脚本、开启&quot;减少动态&quot;时就是它）。下半在 HTML 里就是 aria-hidden，读屏每位数字只念一遍；翻片也 aria-hidden。
+参数：翻一张牌的时长 520ms，相邻两张牌错开 70ms，缓动（上半片） cubic-bezier(0.45, 0, 0.55, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/split-flap.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 数字翻牌：一块牌 .sf-board 里每位数字一张牌 .sf，牌里上下两半各写同一个数字（下半 aria-hidden，读屏每位只念一遍）；
+     不换的字（冒号）照常写在牌外面。没有脚本时牌上就是写好的数字。set(&#39;08:43&#39;) 时只翻变了的牌 --&gt;
+&lt;div class=&quot;sf-board clock&quot;&gt;
+  &lt;span class=&quot;sf&quot;&gt;&lt;span class=&quot;sf-top&quot;&gt;&lt;i&gt;0&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;sf-bottom&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;0&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;sf&quot;&gt;&lt;span class=&quot;sf-top&quot;&gt;&lt;i&gt;8&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;sf-bottom&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;8&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;sf-colon&quot;&gt;:&lt;/span&gt;
+  &lt;span class=&quot;sf&quot;&gt;&lt;span class=&quot;sf-top&quot;&gt;&lt;i&gt;4&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;sf-bottom&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;4&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;sf&quot;&gt;&lt;span class=&quot;sf-top&quot;&gt;&lt;i&gt;2&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;sf-bottom&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;2&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { splitFlap } from &#39;./split-flap.js&#39;;
+  const board = splitFlap(document.querySelector(&#39;.clock&#39;));
+  // 数字变了就 set 一次（整串都能传，只认 0–9）。这里用点一下代表&quot;时间更新了&quot;
+  document.querySelector(&#39;.clock&#39;).addEventListener(&#39;click&#39;, () =&gt; board.set(&#39;08:43&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 数字翻牌的样式，配合 split-flap.js。
+   .sf-board 是一块牌（行内弹性盒子，数字等宽），里面每张牌 .sf 是一位数字：宽 --sf-w、高 --sf-h（em，跟着牌的字号走）。
+   每张牌里上下两半各一个盒子（.sf-top、.sf-bottom），各占一半高，用 clip-path 裁掉另一半（不用 overflow: hidden：它会让盒子的基线跑到底边，
+   字比旁边的冒号高出一截）；里面的 &lt;i&gt; 是一整个数字那么高（牌的高度）：上半的 &lt;i&gt; 贴着盒子顶边（露出数字的上半），
+   下半的 &lt;i&gt; 贴着盒子底边（露出数字的下半）。中间留一条细缝（--sf-gap）像两片牌。
+   翻的时候脚本加两片 .sf-flap：.sf-flap-top 盖在上半上面、绕下边的折痕往下翻（rotateX 到 -90°）；
+   .sf-flap-bottom 盖在下半上面、从折痕往下落（rotateX 90° → 0°）。牌自己带透视（perspective）。
+   颜色：--sf-bg 牌面、--sf-ink 数字；翻片的明暗用渐变（不动）。 */
+.sf-board {
+  --sf-w: 0.66em;
+  --sf-h: 1.25em;
+  --sf-gap: 2px;
+  --sf-bg: #1c1c21;
+  --sf-ink: #fff;
+  --sf-radius: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.sf {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--sf-w);
+  height: var(--sf-h);
+  perspective: 600px;
+}
+.sf-top,
+.sf-bottom,
+.sf-flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(50% - var(--sf-gap) / 2);
+  clip-path: inset(0);
+  background: var(--sf-bg);
+  color: var(--sf-ink);
+}
+.sf-top,
+.sf-flap-top {
+  top: 0;
+  border-radius: var(--sf-radius) var(--sf-radius) 0 0;
+}
+.sf-bottom,
+.sf-flap-bottom {
+  bottom: 0;
+  border-radius: 0 0 var(--sf-radius) var(--sf-radius);
+}
+.sf-top,
+.sf-bottom {
+  z-index: 0;
+}
+.sf-flap {
+  z-index: 1;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+/* 上半片往下翻：越靠折痕越暗；下半片落下来：靠折痕那头亮 */
+.sf-flap-top {
+  transform-origin: 50% 100%;
+  background: linear-gradient(to bottom, var(--sf-bg), color-mix(in srgb, var(--sf-bg) 72%, #000));
+}
+.sf-flap-bottom {
+  transform-origin: 50% 0;
+  background: linear-gradient(to top, var(--sf-bg), color-mix(in srgb, var(--sf-bg) 72%, #000));
+}
+.sf-top &gt; i,
+.sf-bottom &gt; i,
+.sf-flap &gt; i {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: var(--sf-h);
+  margin: 0;
+  font-style: normal;
+  line-height: var(--sf-h);
+  text-align: center;
+}
+.sf-top &gt; i,
+.sf-flap-top &gt; i {
+  top: 0;
+}
+.sf-bottom &gt; i,
+.sf-flap-bottom &gt; i {
+  bottom: 0;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 数字翻牌（Split-flap digits）· 原生 JS，不依赖任何库。本站原创实现，没有复制第三方代码。
+// 用法：一块牌 &lt;div class=&quot;sf-board&quot;&gt; 里放几张牌 &lt;span class=&quot;sf&quot;&gt;（每位数字一张，按顺序），每张牌里上下两半各写同一个数字
+// （上半 .sf-top，下半 .sf-bottom 加 aria-hidden，读屏每位只念一遍）；不换的字（冒号、横线）照常写在牌外面。调 splitFlap(牌)，配合 split-flap.css。
+// 没有脚本时牌上就是写好的数字。
+// set(value)：value 是一串字符（&quot;08:43&quot;），按顺序对到牌上：只认 0–9，别的字符跳过；和现在一样的牌不动，不一样的翻。
+// 翻一张牌：上半片（旧数字的上半）绕中间的折痕往下翻到看不见（rotateX 0 → -90°，用 easing），下半片（新数字的下半）从折痕往下落到位
+// （90° → 0°，用 easing 的反向），两段各占 duration 的一半；多位一起翻时第 k 张晚 k × stagger。翻完把两片拿掉，牌里又是写好的新数字。
+// 页面上的动画被外部全部取消时（比如暂停、滑出屏幕）正在翻的牌一下子停到它要翻到的数字（数字是状态，不退回去）。
+// 返回 { set(value), value(), destroy() }：set 返回这一次的动画（没有要翻的就是空数组），value 是现在牌上的字（只有数字）；
+// destroy 停掉动画、拿掉翻片、牌回到调用前的样子，之后 set 什么都不做。对同一块牌重复调用，先 destroy 旧的。
+// 开启&quot;减少动态&quot;时不翻，直接换数字。ignoreReducedMotion 只给演示用。
+
+const prevs = new WeakMap();
+
+// 缓动的反向：起步快变成落位稳。只认 cubic-bezier(...)（四个数各自用 1 减、前后对调）和 ease-in / ease-out；别的原样返回
+const reverseEasing = (easing) =&gt; {
+  const text = String(easing).trim();
+  const m = /^cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)$/.exec(text);
+  if (m) {
+    const [a, b, c, d] = m.slice(1).map(Number);
+    return `cubic-bezier(${1 - d}, ${1 - c}, ${1 - b}, ${1 - a})`;
+  }
+  return { &#39;ease-in&#39;: &#39;ease-out&#39;, &#39;ease-out&#39;: &#39;ease-in&#39; }[text] ?? text;
+};
+
+export function splitFlap(board, {
+  duration = 520,
+  stagger = 70,
+  easing = &#39;cubic-bezier(0.45, 0, 0.55, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(board)?.destroy();
+  const none = { set: () =&gt; [], value: () =&gt; &#39;&#39;, destroy() {} };
+  if (!board) return none;
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const cards = [...board.querySelectorAll(&#39;.sf&#39;)];
+  if (!cards.length) return none;
+
+  const halves = (card) =&gt; [card.querySelector(&#39;.sf-top &gt; i&#39;), card.querySelector(&#39;.sf-bottom &gt; i&#39;)];
+  // 牌上现在的字（上半、下半各一份）；调用前原来写的字记下来，destroy 时放回去
+  const shown = cards.map((card) =&gt; halves(card).map((i) =&gt; i?.textContent ?? &#39;&#39;));
+  const original = shown.map((pair) =&gt; [...pair]);
+  const running = new Map();
+  let dead = false;
+
+  const write = (i, top, bottom) =&gt; {
+    const [t, b] = halves(cards[i]);
+    if (t) t.textContent = top;
+    if (b) b.textContent = bottom;
+  };
+  // 正在翻的牌一下子停到它要翻到的数字
+  const settle = (i) =&gt; {
+    const anims = running.get(i);
+    if (anims) anims.forEach((a) =&gt; a.cancel());
+    running.delete(i);
+    cards[i].querySelectorAll(&#39;.sf-flap&#39;).forEach((f) =&gt; f.remove());
+    write(i, shown[i][0], shown[i][1]);
+  };
+
+  const ctl = {
+    value: () =&gt; shown.map((pair) =&gt; pair[0]).join(&#39;&#39;),
+    set(value) {
+      if (dead) return [];
+      // 只认 0–9，按顺序对到牌上；不够的牌不动
+      const want = [];
+      for (const ch of String(value ?? &#39;&#39;)) {
+        if (!(ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) || want.length &gt;= cards.length) continue;
+        want.push(ch);
+      }
+      const anims = [];
+      let k = 0;
+      want.forEach((ch, i) =&gt; {
+        if (ch === shown[i][0]) return;
+        settle(i);
+        const old = shown[i][0];
+        shown[i] = [ch, ch];
+        if (reduce) { write(i, ch, ch); return; }
+        // 翻片盖上去之前：上半露出新数字、下半还是旧数字（两片都盖着，看不到跳变）
+        write(i, ch, old);
+        const card = cards[i];
+        const top = document.createElement(&#39;span&#39;);
+        top.className = &#39;sf-flap sf-flap-top&#39;;
+        top.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+        const bottom = document.createElement(&#39;span&#39;);
+        bottom.className = &#39;sf-flap sf-flap-bottom&#39;;
+        bottom.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+        for (const [flap, ch2] of [[top, old], [bottom, ch]]) {
+          const glyph = document.createElement(&#39;i&#39;);
+          glyph.textContent = ch2;
+          flap.append(glyph);
+        }
+        card.append(top, bottom);
+        const half = duration / 2;
+        const delay = k * stagger;
+        k += 1;
+        try {
+          const mine = [
+            top.animate([{ transform: &#39;rotateX(0deg)&#39; }, { transform: &#39;rotateX(-90deg)&#39; }], { duration: half, delay, easing, fill: &#39;forwards&#39; }),
+            bottom.animate([{ transform: &#39;rotateX(90deg)&#39; }, { transform: &#39;rotateX(0deg)&#39; }], { duration: half, delay: delay + half, easing: reverseEasing(easing), fill: &#39;both&#39; }),
+          ];
+          running.set(i, mine);
+          anims.push(...mine);
+          Promise.all(mine.map((a) =&gt; a.finished.catch(() =&gt; undefined))).then(() =&gt; {
+            // 已经被下一次 set 收拾过了，这里不动
+            if (running.get(i) !== mine) return;
+            settle(i);
+          });
+        } catch (err) {
+          // 动画起不来（比如脚本出错）：牌直接是新数字
+          settle(i);
+          throw err;
+        }
+      });
+      return anims;
+    },
+    destroy() {
+      if (dead) return;
+      dead = true;
+      cards.forEach((_card, i) =&gt; settle(i));
+      shown.forEach((pair, i) =&gt; { pair.splice(0, 2, ...original[i]); write(i, original[i][0], original[i][1]); });
+      if (prevs.get(board) === ctl) prevs.delete(board);
+    },
+  };
+  prevs.set(board, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：上下两片各写完整数字再用 overflow 裁、上半片翻下去下半片接住、下半片用缓动的反向、相邻牌错开，都是本站自己定的，没有用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三点弹跳加载 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>三点弹跳加载 <span class="card-en">Loading dots</span></h1> <p>三个小圆点一个接一个地往上跳，表示正在加载</p> </section> <motion-preview data-effect="loading-dots" data-title="三点弹跳加载"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播三点弹跳加载" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一圈多久</span><output>1000ms</output><input type="range" name="duration" min="600" max="2000" value="1000" step="1" aria-label="一圈多久" data-unit="ms"></label><label><span>跳多高</span><output>10px</output><input type="range" name="lift" min="4" max="20" value="10" step="1" aria-label="跳多高" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/loading-dots.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/loading-dots/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 按钮</span><span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 利落</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：三个小点依次跳动表示加载中；加载时三个点上下跳；等待时的跳动小圆点；按钮里转圈的替代：三个跳动的点</li>
+<li>用在：按钮、页面切换（个人网站、工具和应用）</li>
+<li>触发：一直循环</li>
+<li>感觉：俏皮、利落</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>三个小圆点并排，每个点一圈里在 40% 的时候往上跳到最高、80% 落回原处、剩下的时间停着；第 2、3 个点比前一个晚 16% 圈开始，看起来一个接一个地跳；只动位移，不挤动旁边的字；点的颜色跟着文字颜色走；外框 role=&quot;status&quot;，里面放一段只给读屏的&quot;加载中&quot;（看不见、读屏念得到）。</p>
+<p>适合：按钮点下去以后&quot;正在发送&quot;&quot;正在保存&quot;，聊天里&quot;对方正在输入&quot;，页面切换时的等待：比转圈的菊花更轻、更俏皮；等得久（超过几秒）要加进度或者文字说明。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一圈多久</td>
+<td>1000ms</td>
+<td>600–2000ms</td>
+</tr>
+<tr>
+<td><code>lift</code></td>
+<td>跳多高</td>
+<td>10px</td>
+<td>4–20px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不跳，三个点静止、半透明（照样说明在加载）。</li>
+<li>手机上：和桌面一样；按钮里用的话，跳的高度别超过按钮上下的留白。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「三点弹跳加载」（Loading dots）效果：三个小圆点并排，每个点一圈里在 40% 的时候往上跳到最高、80% 落回原处、剩下的时间停着；第 2、3 个点比前一个晚 16% 圈开始，看起来一个接一个地跳；只动位移，不挤动旁边的字；点的颜色跟着文字颜色走；外框 role=&quot;status&quot;，里面放一段只给读屏的&quot;加载中&quot;（看不见、读屏念得到）。
+参数：一圈多久 1000ms，跳多高 10px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/loading-dots.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 三点弹跳加载：放在按钮里、文字后面都行；.ld-label 是只给读屏的文字；加载完把整个 .ld 拿掉 --&gt;
+&lt;button type=&quot;submit&quot; aria-busy=&quot;true&quot;&gt;
+  正在发送
+  &lt;span class=&quot;ld&quot; role=&quot;status&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ld-label&quot;&gt;加载中&lt;/span&gt;&lt;/span&gt;
+&lt;/button&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 三点弹跳加载（Loading dots）· 只用 CSS，不需要脚本。三个小圆点一个接一个地往上跳，表示正在加载。
+   参考 StyleKit 的 spinner-dots、Animation Handbook 的 loading-spinner 的做法（都是 MIT），自己实现，没有复制代码。
+   用法：&lt;span class=&quot;ld&quot; role=&quot;status&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ld-label&quot;&gt;加载中&lt;/span&gt;&lt;/span&gt;，放在按钮里、文字后面都行。
+   - 三个点是装饰；外框是 role=&quot;status&quot;，里面那段 .ld-label 是只给读屏的文字（看不见、读屏念得到，换语言就换这句）；
+     加载完把整个 .ld 拿掉。只写 aria-label 不够：role=&quot;status&quot; 念的是里面的文字。
+   - 放在按钮里时，读屏通常只把这句话算进按钮的名字（&quot;正在发送 加载中&quot;），不会另外播报；要单独播报，把 .ld 放在按钮外面的状态区里。
+   - 每个点一圈里 40% 时跳到最高（--ld-lift）、80% 落回原处、剩下的时间停着，每一段都是 ease-in-out；
+     第 2、3 个点比前一个晚 16% 圈，看起来一个接一个地跳。只动位移，不挤动旁边的字。
+   - 点的大小跟着字号（0.5em），颜色跟着文字颜色（currentColor）。
+   - --ld-duration：一圈多久；--ld-lift：跳多高（按钮里用的话，别超过按钮上下的留白）。
+   - 开启&quot;减少动态&quot;时：不跳，三个点静止、半透明（照样说明在加载）。 */
+/* 默认值写在 :where() 里（不占优先级）：网站自己在 .ld 上改的变量，不管写在这段代码前面还是后面，都用网站自己的 */
+:where(.ld) {
+  --ld-duration: 1000ms;
+  --ld-lift: 10px;
+}
+.ld {
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: center;
+}
+.ld &gt; i {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ld-bounce var(--ld-duration) ease-in-out infinite;
+}
+.ld &gt; i:nth-child(2) {
+  animation-delay: calc(var(--ld-duration) * 0.16);
+}
+.ld &gt; i:nth-child(3) {
+  animation-delay: calc(var(--ld-duration) * 0.32);
+}
+/* 只给读屏的文字：看不见、不占位置，读屏照样念 */
+.ld-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes ld-bounce {
+  0%, 80%, 100% { translate: 0 0; }
+  40% { translate: 0 calc(var(--ld-lift) * -1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld &gt; i {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit spinner-dots、Animation Handbook loading-spinner 的做法（三个小圆点依次跳动表示加载中），自己实现，没有复制代码；40% 跳到最高、80% 落回、依次晚 16% 圈、点跟着文字颜色、默认 1000ms 和 10px 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

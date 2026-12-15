@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>长按填充确认 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>长按填充确认 <span class="card-en">Hold to confirm</span></h1> <p>按住按钮时底色从左到右填满，松手退回，填满才触发确认</p> </section> <motion-preview data-effect="hold-to-confirm" data-title="长按填充确认"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>长按至填满，只模拟确认</span><button type="button" data-replay aria-label="重播长按填充确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>长按时长</span><output>900ms</output><input type="range" name="duration" min="400" max="2500" value="900" step="1" aria-label="长按时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="linear">默认 · linear</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/hold-to-confirm.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/hold-to-confirm/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：长按按钮填充确认；按住进度条走满才触发；防误触长按删除；长按确认操作</li>
+<li>用在：按钮（工具和应用、个人网站）</li>
+<li>触发：点击</li>
+<li>感觉：利落、戏剧化</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>在按钮底层放一层左对齐的填充层（transform-origin: left），按下鼠标、触屏或键盘空格/回车时启动 Web Animations API 将 scaleX 从 0 拉到 1；若在设定的长按时长内松手或移开，则取消填充并平滑退回 0 且不触发事件；只有动画完整走满才派发 confirm 自定义事件；同时用输入锁避免多指或鼠标键盘互相抢占。</p>
+<p>适合：删除数据、注销账号、清空记录等不可逆操作，防止用户不小心点一下就立刻执行。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>长按时长</td>
+<td>900ms</td>
+<td>400–2500ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>linear</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：保留长按计时防误触，关闭按压微缩与平滑回退过渡，进度直接切换并触发确认。</li>
+<li>手机上：禁用长按弹出系统文本选择菜单（user-select: none / touch-action: manipulation），按钮高度不少于 44px。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「长按填充确认」（Hold to confirm）效果：在按钮底层放一层左对齐的填充层（transform-origin: left），按下鼠标、触屏或键盘空格/回车时启动 Web Animations API 将 scaleX 从 0 拉到 1；若在设定的长按时长内松手或移开，则取消填充并平滑退回 0 且不触发事件；只有动画完整走满才派发 confirm 自定义事件；同时用输入锁避免多指或鼠标键盘互相抢占。
+参数：长按时长 900ms，缓动 linear。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/hold-to-confirm.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;htc-btn&quot; id=&quot;delete-btn&quot;&gt;
+  &lt;span class=&quot;htc-fill&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;htc-label&quot;&gt;长按删除&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { holdToConfirm } from &#39;./hold-to-confirm.js&#39;;
+  const btn = document.getElementById(&#39;delete-btn&#39;);
+  holdToConfirm(btn, {
+    duration: 900,
+    onConfirm: () =&gt; { btn.querySelector(&#39;.htc-label&#39;).textContent = &#39;已确认删除&#39;; },
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 长按填充确认（Hold to confirm）样式，配合 hold-to-confirm.js。 */
+.htc-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--htc-border, currentColor);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.14s ease;
+}
+
+.htc-btn.is-holding {
+  transform: scale(0.97);
+}
+
+.htc-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--htc-fill, currentColor);
+  opacity: 0.18;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.htc-btn.is-confirmed .htc-fill {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.htc-btn.is-confirmed .htc-label {
+  color: var(--htc-done-ink, #ffffff);
+}
+
+.htc-label {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htc-btn:not(.htc-force) {
+    transition: none;
+  }
+  .htc-btn:not(.htc-force).is-holding {
+    transform: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 长按填充确认（Hold to confirm）参考实现。
+// 用法：&lt;button class=&quot;htc-btn&quot;&gt;&lt;span class=&quot;htc-fill&quot;&gt;&lt;/span&gt;&lt;span class=&quot;htc-label&quot;&gt;长按确认&lt;/span&gt;&lt;/button&gt;
+// 调 const ctl = holdToConfirm(btn, { duration: 900, easing: &#39;linear&#39;, onConfirm: () =&gt; {} }); 销毁调 ctl.destroy()。
+
+export function holdToConfirm(btn, {
+  duration = 900,
+  easing = &#39;linear&#39;,
+  onConfirm = null,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(btn instanceof Element)) return null;
+  const fill = btn.querySelector(&#39;.htc-fill&#39;);
+  if (!fill) return null;
+
+  const dur = Number(duration) || 900;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  btn.classList.add(&#39;htc-btn&#39;);
+  if (ignoreReducedMotion) btn.classList.add(&#39;htc-force&#39;);
+
+  let activeMode = null; // &#39;pointer&#39; | &#39;key&#39; | &#39;program&#39; | null
+  let activePointerId = null;
+  let confirmed = false;
+  let destroyed = false;
+  let fillAnim = null;
+  let holdTimer = 0;
+
+  const clearTimers = () =&gt; {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+    if (fillAnim) { fillAnim.cancel(); fillAnim = null; }
+  };
+
+  const commitConfirm = () =&gt; {
+    if (destroyed || confirmed) return;
+    clearTimers();
+    activeMode = null;
+    activePointerId = null;
+    confirmed = true;
+    btn.classList.remove(&#39;is-holding&#39;);
+    btn.classList.add(&#39;is-confirmed&#39;);
+    fill.style.transform = &#39;scaleX(1)&#39;;
+    if (typeof onConfirm === &#39;function&#39;) onConfirm();
+    if (destroyed) return;
+    btn.dispatchEvent(new CustomEvent(&#39;confirm&#39;, { bubbles: true }));
+  };
+
+  const startHold = (mode, pointerId = null) =&gt; {
+    if (destroyed || confirmed || activeMode !== null) return;
+    activeMode = mode;
+    activePointerId = pointerId;
+    btn.classList.add(&#39;is-holding&#39;);
+    clearTimers();
+    if (isReduced()) {
+      fill.style.transform = &#39;scaleX(0.35)&#39;;
+      holdTimer = setTimeout(commitConfirm, dur);
+    } else {
+      fillAnim = fill.animate(
+        [{ transform: &#39;scaleX(0)&#39; }, { transform: &#39;scaleX(1)&#39; }],
+        { duration: dur, easing: easeStr, fill: &#39;forwards&#39; },
+      );
+      fillAnim.finished.then(() =&gt; {
+        if (!destroyed &amp;&amp; activeMode === mode) commitConfirm();
+      }).catch(() =&gt; undefined);
+    }
+  };
+
+  const cancelHold = (mode) =&gt; {
+    if (destroyed || confirmed || (mode &amp;&amp; activeMode !== mode)) return;
+    activeMode = null;
+    activePointerId = null;
+    btn.classList.remove(&#39;is-holding&#39;);
+    clearTimers();
+    if (!isReduced()) {
+      const current = getComputedStyle(fill).transform;
+      const retract = fill.animate(
+        [{ transform: current &amp;&amp; current !== &#39;none&#39; ? current : &#39;scaleX(0)&#39; }, { transform: &#39;scaleX(0)&#39; }],
+        { duration: 180, easing: &#39;ease-out&#39;, fill: &#39;none&#39; },
+      );
+      retract.finished.then(() =&gt; { if (!destroyed &amp;&amp; !confirmed) fill.style.transform = &#39;scaleX(0)&#39;; }).catch(() =&gt; undefined);
+    } else {
+      fill.style.transform = &#39;scaleX(0)&#39;;
+    }
+  };
+
+  const onPointerDown = (ev) =&gt; {
+    if (ev.pointerType === &#39;mouse&#39; &amp;&amp; ev.button !== 0) return;
+    startHold(&#39;pointer&#39;, ev.pointerId);
+  };
+  const onPointerUp = (ev) =&gt; {
+    if (activeMode === &#39;pointer&#39; &amp;&amp; ev.pointerId === activePointerId) cancelHold(&#39;pointer&#39;);
+  };
+  const onPointerLeave = () =&gt; { if (activeMode === &#39;pointer&#39;) cancelHold(&#39;pointer&#39;); };
+  const onKeyDown = (ev) =&gt; {
+    if (ev.repeat) return;
+    if (ev.key === &#39; &#39; || ev.key === &#39;Enter&#39;) { ev.preventDefault(); startHold(&#39;key&#39;); }
+  };
+  const onKeyUp = (ev) =&gt; {
+    if (ev.key === &#39; &#39; || ev.key === &#39;Enter&#39;) cancelHold(&#39;key&#39;);
+  };
+  const onBlur = () =&gt; { cancelHold(null); };
+
+  btn.addEventListener(&#39;pointerdown&#39;, onPointerDown);
+  btn.addEventListener(&#39;pointerup&#39;, onPointerUp);
+  btn.addEventListener(&#39;pointercancel&#39;, onPointerUp);
+  btn.addEventListener(&#39;pointerleave&#39;, onPointerLeave);
+  btn.addEventListener(&#39;keydown&#39;, onKeyDown);
+  btn.addEventListener(&#39;keyup&#39;, onKeyUp);
+  btn.addEventListener(&#39;blur&#39;, onBlur);
+
+  return {
+    start() { startHold(&#39;program&#39;); },
+    cancel() { cancelHold(null); },
+    reset() {
+      if (destroyed) return;
+      clearTimers();
+      activeMode = null;
+      activePointerId = null;
+      confirmed = false;
+      btn.classList.remove(&#39;is-holding&#39;, &#39;is-confirmed&#39;);
+      fill.style.transform = &#39;scaleX(0)&#39;;
+    },
+    isConfirmed: () =&gt; confirmed,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      clearTimers();
+      btn.removeEventListener(&#39;pointerdown&#39;, onPointerDown);
+      btn.removeEventListener(&#39;pointerup&#39;, onPointerUp);
+      btn.removeEventListener(&#39;pointercancel&#39;, onPointerUp);
+      btn.removeEventListener(&#39;pointerleave&#39;, onPointerLeave);
+      btn.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      btn.removeEventListener(&#39;keyup&#39;, onKeyUp);
+      btn.removeEventListener(&#39;blur&#39;, onBlur);
+      btn.classList.remove(&#39;htc-force&#39;, &#39;is-holding&#39;, &#39;is-confirmed&#39;);
+      fill.style.transform = &#39;&#39;;
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>第四批备选（竞品常见长按确认交互），本站按通用做法自研实现，没有复制代码；支持指针与键盘空格/回车长按及中途取消回退</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

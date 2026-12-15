@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>前后对比滑块 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>前后对比滑块 <span class="card-en">Before / after slider</span></h1> <p>两张图叠在一起，拖中间那条线，左边看改之前，右边看改之后</p> </section> <motion-preview data-effect="before-after" data-title="前后对比滑块"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>左右拖动分界线</span><button type="button" data-replay aria-label="重播前后对比滑块" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一开始分隔线在哪</span><output>50%</output><input type="range" name="start" min="0" max="100" value="50" step="1" aria-label="一开始分隔线在哪" data-unit="%"></label><label><span>点一下时挪过去的时长</span><output>300ms</output><input type="range" name="duration" min="100" max="800" value="300" step="1" aria-label="点一下时挪过去的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/before-after.md</code>（版本 v1，更新于 2026-11-13）。
+ <a href="https://donglang.linter.top/lab/before-after/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：拖中间的线对比改版前后两张图；左右拖动看修图前后的区别；两张图叠在一起拉一条分隔线对比；图片对比滑块</li>
+<li>用在：图片（作品集、个人网站、品牌官网）</li>
+<li>触发：点击</li>
+<li>感觉：利落</li>
+<li>版本：1，更新于 2026-11-13</li>
+</ul>
+<h2>原理</h2>
+<p>两张一样大的图叠在一起，后一张用 clip-path 从分隔线的位置往右露出来，分隔线的位置写在一个 CSS 变量上；拖动时分隔线跟着手指走，点一下图上别处或按方向键时平滑地挪过去；分隔线是一个滑块（role=&quot;slider&quot;），读屏念得出左右各占多少，左右键、Home、End 都能挪；横着拖不挡住页面上下滑。</p>
+<p>适合：作品集里的改版前后、修图前后、装修前后、案例页的&quot;用了我们的服务以后&quot;：一张图里直接对比，比并排放两张更看得出区别。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>start</code></td>
+<td>一开始分隔线在哪</td>
+<td>50%</td>
+<td>0–100%</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>点一下时挪过去的时长</td>
+<td>300ms</td>
+<td>100–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：点一下、按方向键时分隔线直接到位，不滑；拖动照样跟着手指走。</li>
+<li>手机上：手指横着拖分隔线，竖着滑照样滚页面（touch-action: pan-y）；分隔线的手柄至少 44px 宽，好按。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「前后对比滑块」（Before / after slider）效果：两张一样大的图叠在一起，后一张用 clip-path 从分隔线的位置往右露出来，分隔线的位置写在一个 CSS 变量上；拖动时分隔线跟着手指走，点一下图上别处或按方向键时平滑地挪过去；分隔线是一个滑块（role=&quot;slider&quot;），读屏念得出左右各占多少，左右键、Home、End 都能挪；横着拖不挡住页面上下滑。
+参数：一开始分隔线在哪 50%，点一下时挪过去的时长 300ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/before-after.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 前后对比滑块：外框 class=&quot;ba&quot;，先放改之前的图，再放改之后的图（两张一样大）；分隔线由脚本加进来 --&gt;
+&lt;div class=&quot;ba&quot; id=&quot;redesign&quot;&gt;
+  &lt;img class=&quot;ba-before&quot; src=&quot;改版前.jpg&quot; alt=&quot;改版前的首页&quot;&gt;
+  &lt;img class=&quot;ba-after&quot; src=&quot;改版后.jpg&quot; alt=&quot;改版后的首页&quot;&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { beforeAfter } from &#39;./before-after.js&#39;;
+  beforeAfter(document.getElementById(&#39;redesign&#39;), { start: 50, duration: 300 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 前后对比滑块（Before / after slider）的样式，配合 before-after.js。外框 class=&quot;ba&quot;，里面先放改之前的 .ba-before、再放改之后的 .ba-after（两张一样大）。
+   后一张铺满外框、盖在上面，用 clip-path 从分隔线（--ba-pos，默认 50%）往右露出来；分隔线 .ba-handle 由脚本加进来，跟着 --ba-pos 走。
+   点一下、按键时分隔线和露出的部分用过渡挪过去（--ba-duration、--ba-easing，由脚本的选项写到外框上）；拖动时外框有 ba-dragging，不过渡、跟手。
+   --ba-line：分隔线的颜色（默认白色）。没有脚本时两张图各露一半，内容照样看得见。
+   开启&quot;减少动态&quot;时：点一下、按键时直接到位，不滑。 */
+:where(.ba) {
+  --ba-pos: 50%;
+  --ba-duration: 300ms;
+  --ba-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --ba-line: #fff;
+}
+.ba {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.ba &gt; .ba-before,
+.ba &gt; .ba-after {
+  display: block;
+  width: 100%;
+}
+.ba &gt; .ba-after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 0 0 var(--ba-pos));
+}
+.ba.ba-js { cursor: ew-resize; }
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos);
+  width: 44px;
+  margin-left: -22px;
+  outline: none;
+}
+/* 中间一条细线，正中一个圆把手 */
+.ba-handle::before {
+  content: &quot;&quot;;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ba-line);
+  box-shadow: 0 0 4px rgb(0 0 0 / 0.35);
+}
+.ba-handle::after {
+  content: &quot;&quot;;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 2px solid var(--ba-line);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: rgb(0 0 0 / 0.25);
+  box-shadow: 0 0 4px rgb(0 0 0 / 0.35);
+}
+.ba-handle:focus-visible::after { outline: 3px solid var(--ba-line); outline-offset: 2px; }
+.ba.ba-js &gt; .ba-after { transition: clip-path var(--ba-duration) var(--ba-easing); }
+.ba.ba-js &gt; .ba-handle { transition: left var(--ba-duration) var(--ba-easing); }
+.ba.ba-dragging &gt; .ba-after,
+.ba.ba-dragging &gt; .ba-handle { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ba.ba-js:not(.ba-force) &gt; .ba-after,
+  .ba.ba-js:not(.ba-force) &gt; .ba-handle { transition: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 前后对比滑块（Before / after slider）· 原生 JS，不依赖任何库。
+// 同类效果见 Motion Lexicon 的 before-after-slider（MIT）；本站按通用做法自己实现，没有复制代码。
+// 用法：外框 &lt;div class=&quot;ba&quot;&gt;，里面两张一样大的图：先放改之前的（.ba-before），再放改之后的（.ba-after），调 beforeAfter(外框)，配合 before-after.css。
+// 后一张用 clip-path 从分隔线的位置往右露出来（左边看到改之前，右边看到改之后）；分隔线的位置写在外框的 --ba-pos 上（百分比）。
+// 脚本在外框里加一条分隔线（.ba-handle，role=&quot;slider&quot;，Tab 能选中），没有脚本时就是两张图各露一半，内容照样看得见。
+// - 拖动：在图上任何地方按住左右拖，分隔线跟着指针走（不过渡）；只按一下不拖，分隔线平滑地挪到按下的地方（duration、easing 的过渡）。
+//   外框写了 touch-action: pan-y：手指横着拖是拖分隔线，竖着滑照样滚页面。同一时间只认一根手指（第二根不抢）。
+// - 键盘（分隔线选中时）：左右方向键每次挪 5%（按住 Shift 挪 10%），Home、End 到最左、最右，挪的时候同样平滑。
+// - 读屏：分隔线是滑块，aria-valuenow 是分隔线在哪（0–100），aria-valuetext 念&quot;改之前占 40%，改之后占 60%&quot;；
+//   句子用 messages 选项换（value 函数，参数是分隔线在哪），无障碍名用 label 选项换（默认&quot;拖动对比改之前和改之后&quot;）。
+// - 位置变了（拖动中每次变、点一下或按键后各一次）在外框上发 beforeafterchange 事件（detail.value），发的时候样式和属性已经是新的了。
+// 选项：start（一开始分隔线在哪，%）、duration（点一下、按键时挪过去的时长，ms）、easing（缓动）；
+// 开启&quot;减少动态&quot;时：点一下、按键时直接到位，不滑；拖动照样跟着手指走。ignoreReducedMotion 只给演示用。
+// 支持的布局：外框里两张图叠在同一个地方（before-after.css 让外框 position: relative、后一张 absolute 铺满）；外框宽度是 0 时不改位置、不发事件。
+// 返回 { set(value, { animate }), value(), destroy() }：set 用代码挪（animate 默认 true，false 直接到位）；
+// destroy 摘掉监听、拿掉分隔线和加上的样式，回到没有脚本时的样子，之后 set 什么都不做；对同一个外框重复调用，先 destroy 旧的。
+
+const prevs = new WeakMap();
+
+export function beforeAfter(root, {
+  start = 50,
+  duration = 300,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+  label = &#39;拖动对比改之前和改之后&#39;,
+  messages = {},
+} = {}) {
+  prevs.get(root)?.destroy();
+  const text = messages.value ?? ((v) =&gt; `改之前占 ${v}%，改之后占 ${100 - v}%`);
+  const clamp = (v) =&gt; Math.min(100, Math.max(0, Number(v) || 0));
+  const style = root.getAttribute(&#39;style&#39;);
+  const handle = document.createElement(&#39;div&#39;);
+  handle.className = &#39;ba-handle&#39;;
+  handle.setAttribute(&#39;role&#39;, &#39;slider&#39;);
+  handle.setAttribute(&#39;aria-label&#39;, label);
+  handle.setAttribute(&#39;aria-valuemin&#39;, &#39;0&#39;);
+  handle.setAttribute(&#39;aria-valuemax&#39;, &#39;100&#39;);
+  handle.setAttribute(&#39;aria-orientation&#39;, &#39;horizontal&#39;);
+  handle.tabIndex = 0;
+  root.append(handle);
+  root.style.setProperty(&#39;--ba-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--ba-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;ba-force&#39;);
+  root.classList.add(&#39;ba-js&#39;);
+
+  let value = clamp(start);
+  let dead = false;
+  // 拖动中：外框加 ba-dragging（CSS 关掉过渡，分隔线跟手）
+  let active = null;
+  // animate 为 false：先关过渡（ba-dragging）、写位置、强制回流，拖动中保留 ba-dragging（下一次移动接着跟手），不在拖时马上拿掉
+  const write = (v, animate) =&gt; {
+    if (!animate) root.classList.add(&#39;ba-dragging&#39;);
+    else if (!active) root.classList.remove(&#39;ba-dragging&#39;);
+    value = Math.round(clamp(v) * 100) / 100;
+    root.style.setProperty(&#39;--ba-pos&#39;, `${value}%`);
+    const shown = Math.round(value);
+    handle.setAttribute(&#39;aria-valuenow&#39;, String(shown));
+    handle.setAttribute(&#39;aria-valuetext&#39;, text(shown));
+    if (!animate &amp;&amp; !active?.moved) {
+      void root.offsetWidth;
+      root.classList.remove(&#39;ba-dragging&#39;);
+    }
+  };
+  const set = (v, { animate = true } = {}) =&gt; {
+    if (dead || !(root.clientWidth &gt; 0)) return false;
+    const before = value;
+    write(v, animate);
+    if (value !== before) root.dispatchEvent(new CustomEvent(&#39;beforeafterchange&#39;, { detail: { value } }));
+    return true;
+  };
+  const at = (clientX) =&gt; {
+    const r = root.getBoundingClientRect();
+    return r.width &gt; 0 ? ((clientX - r.left) / r.width) * 100 : value;
+  };
+
+  const onDown = (e) =&gt; {
+    if (active || (e.pointerType === &#39;mouse&#39; &amp;&amp; e.button !== 0)) return;
+    // 按在分隔线上就直接跟手；按在图上别处先平滑地挪过去，拖起来再跟手
+    const onHandle = handle.contains(e.target);
+    active = { id: e.pointerId, x: e.clientX, moved: onHandle };
+    root.setPointerCapture?.(e.pointerId);
+    if (onHandle) root.classList.add(&#39;ba-dragging&#39;);
+    else set(at(e.clientX));
+    handle.focus({ preventScroll: true });
+    e.preventDefault();
+  };
+  const onMove = (e) =&gt; {
+    if (!active || e.pointerId !== active.id) return;
+    if (!active.moved &amp;&amp; Math.abs(e.clientX - active.x) &lt; 3) return;
+    active.moved = true;
+    set(at(e.clientX), { animate: false });
+  };
+  const onUp = (e) =&gt; {
+    if (!active || e.pointerId !== active.id) return;
+    active = null;
+    root.classList.remove(&#39;ba-dragging&#39;);
+  };
+  const onKey = (e) =&gt; {
+    const step = e.shiftKey ? 10 : 5;
+    const next = { ArrowLeft: value - step, ArrowDown: value - step, ArrowRight: value + step, ArrowUp: value + step, Home: 0, End: 100 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    set(next);
+  };
+  const listeners = [
+    [root, &#39;pointerdown&#39;, onDown],
+    [root, &#39;pointermove&#39;, onMove],
+    [root, &#39;pointerup&#39;, onUp],
+    [root, &#39;pointercancel&#39;, onUp],
+    [root, &#39;lostpointercapture&#39;, onUp],
+    [handle, &#39;keydown&#39;, onKey],
+  ];
+  for (const [target, type, fn] of listeners) target.addEventListener(type, fn);
+  // 直接放到起点（不播过渡）：装上以后马上 set() 也从起点滑过去
+  write(value, false);
+
+  const ctl = {
+    set,
+    value: () =&gt; value,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      for (const [target, type, fn] of listeners) target.removeEventListener(type, fn);
+      handle.remove();
+      root.classList.remove(&#39;ba-js&#39;, &#39;ba-force&#39;, &#39;ba-dragging&#39;);
+      // 原来没有 style 属性就拿掉它。先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute，之后会补回一个空的 style=&quot;&quot;
+      if (style === null) { void root.getAttribute(&#39;style&#39;); root.removeAttribute(&#39;style&#39;); }
+      else root.setAttribute(&#39;style&#39;, style);
+      active = null;
+      if (prevs.get(root) === ctl) prevs.delete(root);
+    },
+  };
+  prevs.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Motion Lexicon before-after-slider（MIT），本站按通用做法自己实现，没有复制代码；clip-path 露出后一张、位置写在 CSS 变量上、点一下平滑挪过去、拖动时跟手、滑块的键盘和读屏写法、默认 50% 和 300ms 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

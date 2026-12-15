@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>共享元素过渡 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>共享元素过渡 <span class="card-en">Shared element transition</span></h1> <p>点开卡片，卡片上的图平滑变成详情页的大图</p> </section> <motion-preview data-effect="shared-element" data-title="共享元素过渡"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点一张封面展开，再点返回</span><button type="button" data-replay aria-label="重播共享元素过渡" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>500ms</output><input type="range" name="duration" min="200" max="1200" value="500" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.2, 0.7, 0.3, 1)">默认 · cubic-bezier(0.2, 0.7, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/shared-element.md</code>（版本 v1，更新于 2026-10-15）。
+ <a href="https://donglang.linter.top/lab/shared-element/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 页面切换</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点开卡片，卡片上的图变成详情页的大图；列表里的小图放大飞到详情页；缩略图平滑变成大图；点进去图片跟着过去</li>
+<li>用在：页面切换、图片（作品集、博物馆和展览、电商）</li>
+<li>触发：点击</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-10-15</li>
+</ul>
+<h2>原理</h2>
+<p>切换前记下这张图的位置和大小；切换后，新画面里的同一张图从旧的位置出发，平滑移动、缩放到自己的位置（FLIP：记起点、量终点、反推回起点、播放）。</p>
+<p>适合：列表进详情、相册、作品集：同一张图在前后两个画面里都有，让人看清&quot;我点开的就是它&quot;。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>500ms</td>
+<td>200–1200ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.2, 0.7, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不做移动和缩放，直接切换到新的画面。</li>
+<li>手机上：和桌面一样；手机上图片走的距离短，时长可以短一点。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给页面切换加上「共享元素过渡」（Shared element transition）效果：切换前记下这张图的位置和大小；切换后，新画面里的同一张图从旧的位置出发，平滑移动、缩放到自己的位置（FLIP：记起点、量终点、反推回起点、播放）。
+参数：时长 500ms，缓动 cubic-bezier(0.2, 0.7, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/shared-element.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 共享元素过渡：点开列表里的一张图，详情里的大图从这张图的位置飞过来；返回时这张图从大图的位置飞回列表 --&gt;
+&lt;ul class=&quot;covers&quot;&gt;
+  &lt;li&gt;&lt;button class=&quot;cover&quot; type=&quot;button&quot;&gt;&lt;img src=&quot;cover-1.jpg&quot; alt=&quot;第一张专辑&quot;&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button class=&quot;cover&quot; type=&quot;button&quot;&gt;&lt;img src=&quot;cover-2.jpg&quot; alt=&quot;第二张专辑&quot;&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;section class=&quot;detail&quot; hidden&gt;
+  &lt;img class=&quot;hero&quot; src=&quot;cover-1.jpg&quot; alt=&quot;第一张专辑&quot;&gt;
+  &lt;button class=&quot;back&quot; type=&quot;button&quot;&gt;返回&lt;/button&gt;
+&lt;/section&gt;
+&lt;style&gt;
+  /* 大图先有确定的大小，图片还没加载完也量得到终点 */
+  .hero { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+&lt;/style&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { sharedElement } from &#39;./shared-element.js&#39;;
+  const covers = document.querySelector(&#39;.covers&#39;);
+  const detail = document.querySelector(&#39;.detail&#39;);
+  const hero = detail.querySelector(&#39;.hero&#39;);
+  let opened = null;
+  covers.addEventListener(&#39;click&#39;, (e) =&gt; {
+    const cover = e.target.closest(&#39;.cover&#39;);
+    if (!cover) return;
+    const first = cover.getBoundingClientRect(); // 切换前：这张图在哪
+    const img = cover.querySelector(&#39;img&#39;);
+    hero.src = img.src;
+    hero.alt = img.alt;
+    covers.hidden = true;                        // 切换
+    detail.hidden = false;
+    opened = cover;
+    sharedElement(first, hero);                  // 大图从这张图的位置飞过来
+    detail.querySelector(&#39;.back&#39;).focus();
+  });
+  detail.querySelector(&#39;.back&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    const first = hero.getBoundingClientRect();
+    detail.hidden = true;
+    covers.hidden = false;
+    sharedElement(first, opened);                // 这张图从大图的位置飞回列表
+    opened.focus();
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 共享元素过渡（Shared element transition）：用 FLIP 做（shared-element.js）只需要脚本，不需要额外的样式。
+   要注意的只有一点：新元素要先有确定的大小（比如 aspect-ratio: 1），图片还没加载完时也量得到终点。
+
+   另一种做法：单页应用切路由、或者多页网站点链接跳转时，可以交给浏览器原生的 View Transitions：
+   1. 切换前被点的那张图、切换后的大图，设同一个 view-transition-name（同一时刻页面上只能有一个元素用这个名字）；
+   2. 单页应用：把切换画面的代码放进 document.startViewTransition(() =&gt; { … })，React Router 7 的 &lt;Link viewTransition&gt; 就是这样做的；
+      多页网站：两个页面都加上 @view-transition { navigation: auto; }；
+   3. 时长和缓动写在 ::view-transition-group(这个名字) 上；开启&quot;减少动态&quot;时把这些动画去掉。
+   不支持的浏览器直接切换，没有过渡。这种做法本站的动效检查没有覆盖。 */
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 共享元素过渡（Shared element transition）· 原生 JS，不依赖任何库。
+// 做法改写自 Animation Handbook 的 shared-element-transition（MIT License，Copyright (c) 2026 Matin Monshizadeh）：FLIP、默认的时长和缓动、缩小时反算圆角来自它。
+// 用法：切换画面之前记下旧元素的框，切换之后调用 sharedElement(旧的框, 新元素)：新元素从旧的框出发，平滑移动、缩放到自己的位置。
+//   const first = thumb.getBoundingClientRect(); // 切换前：列表里的缩略图在哪
+//   showDetail();                                  // 切换：详情里的大图已经在自己的位置上了
+//   sharedElement(first, hero);                    // 大图从缩略图的位置飞过来
+// 旧元素还在页面上时，from 也可以直接传元素（这时圆角也按它来）。返回的 Promise 播完是 true，被打断是 false。
+// 只动 transform（移动加缩放），不引起重新排版；新元素自己不要再有 transform。缩小时圆角按比例反算，看起来还是原来的圆角。
+// 前后长宽比不一样时，图在途中会被拉伸，最好前后同样的比例；新元素要先有确定的大小（比如 aspect-ratio），图片没加载完也量得到终点。
+// 飞行途中新元素压在旁边的内容上面（临时加 z-index，播完还原）。
+// 同一个元素还没飞完又被调用（比如连点）：先停掉上一次、还原样式，再从新的起点飞。旧的框大小为 0（元素已经删掉或藏起来了）时不做过渡。
+// 开启&quot;减少动态&quot;时：不做过渡，新画面直接出现。脚本出错或没执行时：新画面照常显示，只是没有过渡。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的过渡不要打开它。
+// 单页应用切路由、多页网站跳转时，也可以交给浏览器原生的 View Transitions，见 shared-element.css 里的说明。
+const flights = new WeakMap(); // 元素 → 正在飞的那一次
+
+export function sharedElement(from, to, {
+  duration = 500,
+  easing = &#39;cubic-bezier(0.2, 0.7, 0.3, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  // 先停掉上一次：不然量到的终点是飞行途中的框，样式也会还原错
+  flights.get(to)?.stop();
+  const a = from instanceof Element ? from.getBoundingClientRect() : from;
+  const b = to.getBoundingClientRect();
+  if (reduce || !a.width || !a.height || !b.width || !b.height) return Promise.resolve(true);
+
+  const sx = a.width / b.width;
+  const sy = a.height / b.height;
+  const radius = (el) =&gt; parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  const start = from instanceof Element ? radius(from) : radius(to);
+  const end = radius(to);
+  const anim = to.animate([
+    { transformOrigin: &#39;0 0&#39;, transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${sx}, ${sy})`, borderRadius: `${start / sx}px / ${start / sy}px` },
+    { transformOrigin: &#39;0 0&#39;, transform: &#39;none&#39;, borderRadius: `${end}px` },
+  ], { duration, easing });
+
+  // 飞行途中压在旁边的内容上面：没有定位的元素临时加 position: relative（不改变位置），播完还原
+  const saved = [to.style.position, to.style.zIndex];
+  if (getComputedStyle(to).position === &#39;static&#39;) to.style.position = &#39;relative&#39;;
+  to.style.zIndex = &#39;1&#39;;
+  let landed = false;
+  const restore = () =&gt; {
+    if (landed) return;
+    landed = true;
+    [to.style.position, to.style.zIndex] = saved;
+    if (flights.get(to) === flight) flights.delete(to);
+  };
+  const flight = { stop: () =&gt; { anim.cancel(); restore(); } };
+  flights.set(to, flight);
+  return anim.finished.then(() =&gt; { restore(); return true; }, () =&gt; { restore(); return false; });
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Shared Element Transition（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/03-page-transitions/shared-element-transition%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88FLIP%EF%BC%9B500ms%E3%80%81cubic-bezier">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/03-page-transitions/shared-element-transition，MIT）：改写自它的做法和默认值（FLIP；500ms、cubic-bezier</a>(0.2, 0.7, 0.3, 1)；缩小时反算圆角）；改成原生 JS 的 Web Animations，直接动切换后的元素，不复制；飞行途中压在旁边的内容上面</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

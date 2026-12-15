@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>弹簧过冲回弹 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>弹簧过冲回弹 <span class="card-en">Spring</span></h1> <p>东西到位时先冲过头一点，再弹回来停住</p> </section> <motion-preview data-effect="spring" data-title="弹簧过冲回弹"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播弹簧过冲回弹" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>稳下来的时间</span><output>700ms</output><input type="range" name="duration" min="300" max="1500" value="700" step="1" aria-label="稳下来的时间" data-unit="ms"></label><label><span>冲过头多少</span><output>15%</output><input type="range" name="overshoot" min="0" max="40" value="15" step="1" aria-label="冲过头多少" data-unit="%"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/spring.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/spring/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 按钮</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：冲过头再弹回来；弹性回弹；像弹簧一样弹一下；带回弹的出现动画</li>
+<li>用在：按钮、卡片列表（个人网站、作品集、工具站）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：俏皮、柔和</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>用真实的阻尼弹簧曲线：按&quot;冲过头多少&quot;算出阻尼，把曲线采样成几十个点，写进 CSS 的 linear() 当缓动；浏览器不支持 linear() 时退回一条过冲的三次贝塞尔；开启减少动态时不播，直接到最后的样子。</p>
+<p>适合：提示条、弹出的小面板、按钮按下后弹起：想让一个东西&quot;落&quot;到位置上而不是&quot;滑&quot;过去，到位时冲过头一点再弹回来，有分量也俏皮。想只冲一次不抖，把冲过头的比例调小。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>稳下来的时间</td>
+<td>700ms</td>
+<td>300–1500ms</td>
+</tr>
+<tr>
+<td><code>overshoot</code></td>
+<td>冲过头多少</td>
+<td>15%</td>
+<td>0–40%</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播放动画，东西直接停在最后的位置。</li>
+<li>手机上：和桌面一样；手机上位移别太大，冲过头的比例调小一点更稳。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「弹簧过冲回弹」（Spring）效果：用真实的阻尼弹簧曲线：按&quot;冲过头多少&quot;算出阻尼，把曲线采样成几十个点，写进 CSS 的 linear() 当缓动；浏览器不支持 linear() 时退回一条过冲的三次贝塞尔；开启减少动态时不播，直接到最后的样子。
+参数：稳下来的时间 700ms，冲过头多少 15%。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/spring.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 弹簧过冲回弹：要弹的东西就是一个普通元素（这里是提示条），位置的起点和终点由你的关键帧决定，缓动由 springTo 给 --&gt;
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;已保存 ✓&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { springTo } from &#39;./spring.js&#39;;
+  const toast = document.getElementById(&#39;toast&#39;);
+  // 从上面 80px、小一点，落到原位，冲过头 15% 再弹回来，700ms 稳住
+  springTo(
+    toast,
+    [{ translate: &#39;0 -80px&#39;, scale: 0.92 }, { translate: &#39;0 0&#39;, scale: 1 }],
+    { duration: 700, overshoot: 15 },
+  );
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 弹簧过冲回弹不需要额外的样式：动画和缓动都由 spring.js 里的 springTo / springEasing 写进 element.animate。
+   只想用 CSS 的话，把 springEasing() 返回的 linear(...) 抄进自己的 transition-timing-function 或 animation-timing-function 就行。 */
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 弹簧过冲回弹（Spring）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 elastic-snap、Motion Lexicon 的 spring 的做法（都是 MIT），自己实现，没有复制代码：东西冲过目标位置一点点，再弹回来停住。
+// 曲线是标准的二阶阻尼弹簧的阶跃响应：按&quot;冲过头多少（overshoot）&quot;反算阻尼比，在进度 1 的时候已经稳在 1% 以内，
+// 再把曲线采样成几十个点，写进 CSS 的 linear() 当缓动——元素的位移、缩放、透明度都能用同一条曲线。
+// 用法：springTo(元素, [起点关键帧, 终点关键帧], { duration, overshoot })，和 element.animate 一样，返回那个 Animation。
+// 只想要缓动：springEasing({ overshoot }) 返回一个 CSS 缓动字符串，可以写进自己的 animate / transition。
+// 浏览器支持：linear() 要 Chrome 113+、Firefox 112+、Safari 17.2+。不支持时 springEasing 退回 cubic-bezier(0.34, 1.56, 0.64, 1)
+// （大约冲过头 10% 的三次贝塞尔，是一条够用的近似，不会随 overshoot 变）。
+// overshoot 在 options 里写百分数（15 就是冲过目标 15%），和数据里 % 同一个数，范围 0–40（写得再大也按 40 算，免得把内容弹出屏幕）；0 是不冲过头、但仍然是&quot;快到慢&quot;的弹簧式收尾。
+// 同一个元素又调一次 springTo：上一次返回的动画还留着（fill: &#39;both&#39;），要换成新的，调用方先对上一次返回的动画调 cancel()，不然取消新的以后上一次的样子会露出来。
+// duration 只决定&quot;稳下来&quot;要多久（毫秒）；曲线本身用归一化的进度 0–1，换 duration 不改形状。
+// 开启&quot;减少动态&quot;时 springTo 不播：用 0 时长的动画直接到最后一个关键帧并 finish()，返回值的类型不变（还是 Animation）；
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的元素不要打开它。
+// 没有监听器、没有定时器，所以没有 destroy()。
+
+// 让元素按弹簧曲线动起来：keyframes 同 element.animate（至少起点和终点），返回 Animation；动画结束后停在最后一个关键帧（fill: &#39;both&#39;）
+export function springTo(element, keyframes, { duration = 700, overshoot = 15, ignoreReducedMotion = false } = {}) {
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) {
+    const jump = element.animate(keyframes, { duration: 0, fill: &#39;both&#39; });
+    jump.finish();
+    return jump;
+  }
+  return element.animate(keyframes, { duration, easing: springEasing({ overshoot }), fill: &#39;both&#39; });
+}
+
+// 弹簧缓动的 CSS 写法：支持 linear() 时是采样出来的曲线，不支持时是一条过冲的三次贝塞尔
+export function springEasing({ overshoot = 15, points = 60 } = {}) {
+  const supported = typeof CSS !== &#39;undefined&#39; &amp;&amp; CSS.supports &amp;&amp; CSS.supports(&#39;animation-timing-function&#39;, &#39;linear(0, 1)&#39;);
+  if (!supported) return &#39;cubic-bezier(0.34, 1.56, 0.64, 1)&#39;;
+  const n = Math.max(2, Math.round(points));
+  const stops = [];
+  for (let i = 0; i &lt; n; i += 1) {
+    const p = i / (n - 1);
+    const value = i === 0 ? 0 : i === n - 1 ? 1 : Math.round(springValue(p, { overshoot }) * 1e4) / 1e4;
+    stops.push(`${value} ${Math.round(p * 1e4) / 100}%`);
+  }
+  return `linear(${stops.join(&#39;, &#39;)})`;
+}
+
+// 弹簧在归一化进度 p（0–1）时的值：0 开始，可能冲过 1，p = 1 时稳在 1
+export function springValue(p, { overshoot = 15 } = {}) {
+  if (p &lt;= 0) return 0;
+  if (p &gt;= 1) return 1;
+  const O = Math.min(Math.max(overshoot, 0), 40) / 100; // 最多冲过 40%（数据里的范围）：再大会把内容弹出屏幕
+  if (O === 0) {
+    // 临界阻尼：不冲过头，w = 10 时进度 1 的误差 &lt; 0.1%
+    const w = 10;
+    return 1 - (1 + w * p) * Math.exp(-w * p);
+  }
+  // 欠阻尼：阻尼比 ζ 由&quot;第一次冲过头的比例&quot;反算（峰值 = 1 + exp(-πζ/√(1-ζ²)) = 1 + O）；
+  // 角频率取到进度 1 时包络线衰减到 1%，所以 p = 1 时已经稳在 1% 以内
+  const ln = Math.log(O);
+  const zeta = -ln / Math.sqrt(Math.PI ** 2 + ln ** 2);
+  const wn = -Math.log(0.01 * Math.sqrt(1 - zeta ** 2)) / zeta;
+  const wd = wn * Math.sqrt(1 - zeta ** 2);
+  return 1 - Math.exp(-zeta * wn * p) * (Math.cos(wd * p) + ((zeta * wn) / wd) * Math.sin(wd * p));
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit elastic-snap、Motion Lexicon spring 的做法（冲过头再弹回来、用采样的曲线做缓动），自己实现，没有复制代码；曲线是标准二阶阻尼系统的阶跃响应</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

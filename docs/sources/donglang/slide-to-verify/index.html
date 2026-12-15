@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滑块解锁确认 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>滑块解锁确认 <span class="card-en">Slide to verify</span></h1> <p>沿着轨道把滑块推到终点，进度填充条同步跟进并在抵达时切换为已确认状态</p> </section> <motion-preview data-effect="slide-to-verify" data-title="滑块解锁确认"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>向右拖动滑块，或点按手柄</span><button type="button" data-replay aria-label="重播滑块解锁确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滑行时长</span><output>680ms</output><input type="range" name="duration" min="180" max="1200" value="680" step="1" aria-label="滑行时长" data-unit="ms"></label><label><span>滑行距离</span><output>148px</output><input type="range" name="distance" min="80" max="220" value="148" step="1" aria-label="滑行距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/slide-to-verify.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/slide-to-verify/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 按钮</span><span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：右滑安全验证条；滑动解锁确认框；防误触滑动确认；App 登录滑块验证</li>
+<li>用在：按钮、正文（工具和应用、SaaS 官网）</li>
+<li>触发：点击</li>
+<li>感觉：利落、高级</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>轨道内叠一层绝对定位填充条与一个可拖拽/键盘触发的手柄 .stv-handle；验证完成或触发确认时，手柄按 distance 参数向右平移至终点，进度填充同步铺满轨道，按钮 aria-pressed 与提示文案切换为已确认；支持点击或回车无障碍直达终点，减少动态下直接落位。</p>
+<p>适合：App 登录人机验证、大额转账/注销账号二次防误触确认、硬件配对启动。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>滑行时长</td>
+<td>680ms</td>
+<td>180–1200ms</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>滑行距离</td>
+<td>148px</td>
+<td>80–220px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：手柄与填充条直接跳到终点确认态，不做横向滑行过渡。</li>
+<li>手机上：轨道高度至少 46px、手柄热区宽 46px 以上，同时提供点击或键盘触发的降级通道方便单手与无障碍操作。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「滑块解锁确认」（Slide to verify）效果：轨道内叠一层绝对定位填充条与一个可拖拽/键盘触发的手柄 .stv-handle；验证完成或触发确认时，手柄按 distance 参数向右平移至终点，进度填充同步铺满轨道，按钮 aria-pressed 与提示文案切换为已确认；支持点击或回车无障碍直达终点，减少动态下直接落位。
+参数：滑行时长 680ms，滑行距离 148px，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/slide-to-verify.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;stv-track&quot; data-stv&gt;
+  &lt;span class=&quot;stv-fill&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;button class=&quot;stv-handle&quot; type=&quot;button&quot; aria-label=&quot;滑动或点击确认&quot; aria-pressed=&quot;false&quot;&gt;→&lt;/button&gt;
+  &lt;span class=&quot;stv-label&quot; data-idle=&quot;向右滑动确认&quot; data-done=&quot;已确认&quot;&gt;向右滑动确认&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { slideToVerify } from &#39;./slide-to-verify.js&#39;;
+  slideToVerify(document.querySelector(&#39;[data-stv]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 滑块解锁确认（Slide to verify）的样式，配合 slide-to-verify.js。
+   参数变量 --stv-duration、--stv-distance、--stv-easing 由脚本写在 .stv-track 上，
+   默认值写在子元素 var() 第二项，不要写在 .stv-track 自身上。 */
+.stv-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 204px;
+  height: 46px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1.5px solid var(--stv-line, rgb(0 0 0 / 0.16));
+  background: var(--stv-bg, rgb(0 0 0 / 0.05));
+  color: var(--stv-ink, #141519);
+  overflow: hidden;
+}
+
+.stv-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--stv-fill, color-mix(in srgb, #141519 12%, transparent));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--stv-duration, 680ms) var(--stv-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.stv-track.is-verified .stv-fill {
+  transform: scaleX(1);
+}
+
+.stv-label {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.stv-handle {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  margin-right: -38px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--stv-accent, #141519);
+  color: var(--stv-accent-ink, #fff);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transform: translateX(0);
+  transition-property: transform;
+  transition-duration: var(--stv-duration, 680ms);
+  transition-timing-function: var(--stv-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.stv-track.is-verified .stv-handle {
+  transform: translateX(var(--stv-distance, 148px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stv-track:not(.stv-force) .stv-fill,
+  .stv-track:not(.stv-force) .stv-handle {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 滑块解锁确认（Slide to verify）：挂载到 .stv-track 上。
+export function slideToVerify(root, { duration = 680, distance = 148, easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+  root.style.setProperty(&#39;--stv-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--stv-distance&#39;, `${distance}px`);
+  root.style.setProperty(&#39;--stv-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;stv-force&#39;);
+  else root.classList.remove(&#39;stv-force&#39;);
+
+  const handle = root.querySelector(&#39;.stv-handle&#39;);
+  const label = root.querySelector(&#39;.stv-label&#39;);
+
+  const setVerified = (verified) =&gt; {
+    const next = Boolean(verified);
+    root.classList.toggle(&#39;is-verified&#39;, next);
+    handle?.setAttribute(&#39;aria-pressed&#39;, String(next));
+    if (handle) handle.textContent = next ? &#39;✓&#39; : &#39;→&#39;;
+    if (label) label.textContent = next ? (label.dataset.done || &#39;验证通过&#39;) : (label.dataset.idle || &#39;滑动确认&#39;);
+  };
+
+  const toggle = () =&gt; setVerified(!root.classList.contains(&#39;is-verified&#39;));
+  const onClick = () =&gt; toggle();
+  handle?.addEventListener(&#39;click&#39;, onClick);
+
+  return {
+    setVerified,
+    toggle,
+    destroy() {
+      handle?.removeEventListener(&#39;click&#39;, onClick);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按 App 滑块验证通用交互自己编写，没有复制第三方代码；默认 680ms 时长与 148px 滑距由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

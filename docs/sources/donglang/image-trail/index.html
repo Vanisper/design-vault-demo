@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>光标图片拖尾 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>光标图片拖尾 <span class="card-en">Image trail</span></h1> <p>光标在区域内移动时，按移动距离依次在轨迹上弹出卡片或图片并渐隐</p> </section> <motion-preview data-effect="image-trail" data-title="光标图片拖尾"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面中连续移动指针</span><button type="button" data-replay aria-label="重播光标图片拖尾" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>触发距离</span><output>48px</output><input type="range" name="threshold" min="20" max="140" value="48" step="1" aria-label="触发距离" data-unit="px"></label><label><span>淡出时长</span><output>650ms</output><input type="range" name="duration" min="250" max="1400" value="650" step="1" aria-label="淡出时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/image-trail.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/image-trail/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 图片</span><span class="stat-pill">位置: 背景</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：鼠标移动留下图片轨迹；光标图片拖尾淡出；画廊鼠标拖影；移动指针依次出图</li>
+<li>用在：图片、背景（品牌官网、个人网站）</li>
+<li>触发：悬停</li>
+<li>感觉：俏皮、戏剧化</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>监听 pointermove 计算与上次触发点的欧氏距离，只有超过距离阈值 threshold 才轮流取出池中下一张图片定位到当前光标处，防止高刷屏幕下爆出过多节点；再用 Web Animations API 播放放大出现并渐隐的动画，同时限制最大同屏节点数并复用 DOM；手机端与减少动态下自动降级为静态有序排布。</p>
+<p>适合：作品集首屏、创意工作室、摄影展示页，用轻巧的视觉拖尾增强探索氛围。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>threshold</code></td>
+<td>触发距离</td>
+<td>48px</td>
+<td>20–140px</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>淡出时长</td>
+<td>650ms</td>
+<td>250–1400ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭随指针生成的拖尾动画，保持卡片静态有序展示在舞台内。</li>
+<li>手机上：触屏设备不触发悬停拖尾，直接展示精简后的静态叠放卡片。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「光标图片拖尾」（Image trail）效果：监听 pointermove 计算与上次触发点的欧氏距离，只有超过距离阈值 threshold 才轮流取出池中下一张图片定位到当前光标处，防止高刷屏幕下爆出过多节点；再用 Web Animations API 播放放大出现并渐隐的动画，同时限制最大同屏节点数并复用 DOM；手机端与减少动态下自动降级为静态有序排布。
+参数：触发距离 48px，淡出时长 650ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/image-trail.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;imt-stage&quot; id=&quot;trail&quot; style=&quot;height: 240px;&quot;&gt;
+  &lt;div class=&quot;imt-item&quot; style=&quot;width:96px;height:68px;background:#e0301e;border-radius:8px;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;imt-item&quot; style=&quot;width:96px;height:68px;background:#141519;border-radius:8px;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;imt-item&quot; style=&quot;width:96px;height:68px;background:#3f63c4;border-radius:8px;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;imt-item&quot; style=&quot;width:96px;height:68px;background:#23855a;border-radius:8px;&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { imageTrail } from &#39;./image-trail.js&#39;;
+  imageTrail(document.getElementById(&#39;trail&#39;), { threshold: 48, duration: 650 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 光标图片拖尾（Image trail）样式，配合 image-trail.js。 */
+.imt-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+}
+
+.imt-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity, scale;
+}
+
+.imt-stage.imt-static .imt-item {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imt-stage:not(.imt-force) .imt-item {
+    opacity: 1;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 光标图片拖尾（Image trail）参考实现。
+// 用法：容器 .imt-stage 内放若干 .imt-item 元素。
+// 调 const ctl = imageTrail(stage, { threshold: 48, duration: 650, easing: &#39;...&#39; }); 销毁调 ctl.destroy()。
+
+export function imageTrail(stage, {
+  threshold = 48,
+  duration = 650,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  maxVisible = 6,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(stage instanceof Element)) return null;
+  const items = [...stage.querySelectorAll(&#39;.imt-item&#39;)];
+  if (!items.length) return null;
+
+  const distMin = Number(threshold) || 48;
+  const dur = Number(duration) || 650;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  stage.classList.add(&#39;imt-stage&#39;);
+  stage.classList.remove(&#39;imt-static&#39;);
+  if (ignoreReducedMotion) stage.classList.add(&#39;imt-force&#39;);
+
+  let index = 0;
+  let lastX = null;
+  let lastY = null;
+  let zTop = 1;
+  let destroyed = false;
+  const active = new Set();
+
+  const spawn = (localX, localY) =&gt; {
+    if (destroyed || isReduced()) return null;
+    const item = items[index % items.length];
+    index += 1;
+    // 若同一节点还在播，先取消旧动画复用它
+    item.getAnimations().forEach((a) =&gt; a.cancel());
+    if (active.size &gt;= maxVisible) {
+      const oldest = active.values().next().value;
+      if (oldest &amp;&amp; oldest !== item) {
+        oldest.getAnimations().forEach((a) =&gt; a.cancel());
+        oldest.style.opacity = &#39;0&#39;;
+        active.delete(oldest);
+      }
+    }
+
+    const w = item.offsetWidth || 64;
+    const h = item.offsetHeight || 48;
+    const tilt = ((index % 2 === 0 ? 1 : -1) * ((index % 3) + 2));
+    item.style.left = `${Math.round(localX - w / 2)}px`;
+    item.style.top = `${Math.round(localY - h / 2)}px`;
+    item.style.rotate = `${tilt}deg`;
+    item.style.zIndex = String(++zTop);
+    active.add(item);
+
+    const anim = item.animate(
+      [
+        { opacity: 1, scale: &#39;0.75&#39; },
+        { opacity: 0, scale: &#39;1&#39; },
+      ],
+      { duration: dur, easing: easeStr, fill: &#39;none&#39; },
+    );
+    anim.finished.then(() =&gt; {
+      if (!destroyed) active.delete(item);
+    }).catch(() =&gt; undefined);
+    return item;
+  };
+
+  const onMove = (ev) =&gt; {
+    if (destroyed || ev.pointerType === &#39;touch&#39; || isReduced()) return;
+    const rect = stage.getBoundingClientRect();
+    const x = ev.clientX - rect.left;
+    const y = ev.clientY - rect.top;
+    if (lastX === null || lastY === null) {
+      lastX = x;
+      lastY = y;
+      spawn(x, y);
+      return;
+    }
+    if (Math.hypot(x - lastX, y - lastY) &gt;= distMin) {
+      lastX = x;
+      lastY = y;
+      spawn(x, y);
+    }
+  };
+
+  const onLeave = () =&gt; {
+    lastX = null;
+    lastY = null;
+  };
+
+  stage.addEventListener(&#39;pointermove&#39;, onMove);
+  stage.addEventListener(&#39;pointerleave&#39;, onLeave);
+
+  return {
+    spawn,
+    activeCount: () =&gt; active.size,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      stage.removeEventListener(&#39;pointermove&#39;, onMove);
+      stage.removeEventListener(&#39;pointerleave&#39;, onLeave);
+      stage.classList.remove(&#39;imt-force&#39;);
+      items.forEach((el) =&gt; {
+        el.getAnimations().forEach((a) =&gt; a.cancel());
+        el.style.left = &#39;&#39;;
+        el.style.top = &#39;&#39;;
+        el.style.rotate = &#39;&#39;;
+        el.style.zIndex = &#39;&#39;;
+        el.style.opacity = &#39;&#39;;
+      });
+      active.clear();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>第四批备选（竞品 2 家收录），本站按指针阈值采样与节点池复用方案自研实现，没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

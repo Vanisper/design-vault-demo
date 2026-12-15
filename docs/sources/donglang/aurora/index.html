@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>极光背景 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>极光背景 <span class="card-en">Aurora background</span></h1> <p>首屏背景里几条模糊的彩色光带慢慢飘动、伸缩</p> </section> <motion-preview data-effect="aurora" data-title="极光背景"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播极光背景" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>飘一个来回多久</span><output>20000ms</output><input type="range" name="duration" min="10000" max="60000" value="20000" step="1" aria-label="飘一个来回多久" data-unit="ms"></label><label><span>模糊</span><output>35px</output><input type="range" name="blur" min="10" max="80" value="35" step="1" aria-label="模糊" data-unit="px"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/aurora.md</code>（版本 v1，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/aurora/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 柔和</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：首屏背景里有几条彩色的光慢慢飘；背景像极光一样流动；模糊的彩色光带在背景里晃；首屏背景缓缓变化的渐变光</li>
+<li>用在：背景、首屏标题（个人网站、作品集、品牌官网）</li>
+<li>触发：一直循环</li>
+<li>感觉：高级、柔和</li>
+<li>版本：1，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>几条上下渐隐、模糊过的彩色光带铺在区块后面，各自按不同的周期左右平移、轻轻倾斜和伸缩；周期不一样，就不会一起动。只动 transform，交给显卡。</p>
+<p>适合：个人网站、作品集的首屏背景，配深色的底；一页只放一处，后面的区块用纯色。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>飘一个来回多久</td>
+<td>20000ms</td>
+<td>10000–60000ms</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>模糊</td>
+<td>35px</td>
+<td>10–80px</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不动，光带停在原处（背景照样是彩色的）。</li>
+<li>手机上：模糊最费电，手机上把模糊减半、光带只留两三条；滑出屏幕时停下。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「极光背景」（Aurora background）效果：几条上下渐隐、模糊过的彩色光带铺在区块后面，各自按不同的周期左右平移、轻轻倾斜和伸缩；周期不一样，就不会一起动。只动 transform，交给显卡。
+参数：飘一个来回多久 20000ms，模糊 35px。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/aurora.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 极光背景：首屏加 class=&quot;aurora-host&quot;，最前面放一层 .aurora（读屏读不到它），内容照常写在后面 --&gt;
+&lt;section class=&quot;aurora-host&quot; style=&quot;min-height: 70vh; background: #050b14; color: #fff&quot;&gt;
+  &lt;div class=&quot;aurora&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;h1&gt;你好，我是北煜ii&lt;/h1&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  // （可选）滑出屏幕时停下，省电
+  const aurora = document.querySelector(&#39;.aurora&#39;);
+  new IntersectionObserver(([entry]) =&gt; aurora.classList.toggle(&#39;is-paused&#39;, !entry.isIntersecting)).observe(aurora);
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 极光背景（Aurora background）· 只用 CSS，不需要脚本。首屏背景里几条模糊的彩色光带慢慢飘动、伸缩。
+   改写自 Animation Handbook 的 Aurora（MIT License，Copyright (c) 2026 Matin Monshizadeh）：每条光带比区块宽、上下渐隐、加模糊，
+   只用 transform 平移、倾斜、伸缩（交给显卡）；三条光带的周期不一样（1 倍、1.15 倍、0.85 倍），飘着飘着就错开了，不会一起动；
+   光带的位置、三组关键帧、模糊 35px 来自它。本站把光带改成横向有明有暗（一段段亮、一段段暗，上下渐隐用遮罩做）：
+   原版的光带只是上下渐隐、左右是匀的，左右挪的时候几乎看不出在动。默认一个周期 20 秒（它是 30 秒，20 秒是本站按演示调的；再快就晃眼了）。
+   用法：区块（首屏）加 class=&quot;aurora-host&quot;，最前面放 &lt;div class=&quot;aurora&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;，内容照常写在后面。
+   - 光带比区块宽 60%（左右各伸出 30%），.aurora 自己裁掉伸出去的部分；光带垫在内容下面（区块是一个独立的层叠上下文）。
+   - 模糊最费显卡：手机上把 --aurora-blur 减半（比如在 @media (max-width: 600px) 里写 18px）；光带别超过三五条。
+   - 颜色：--aurora-1、--aurora-2、--aurora-3，深色的底上最好看。
+   - 开启&quot;减少动态&quot;时：不动，光带停在原处。
+   - 滑出屏幕时浏览器照样在算：在意耗电的话，看不见时给 .aurora 加 is-paused（structure.html 里有一段可选的脚本）。 */
+/* 区块自己写了定位（absolute、sticky 这些）就用它的：position 写在 :where() 里，不和网站自己的写法比谁更具体 */
+:where(.aurora-host) { position: relative; }
+.aurora-host { isolation: isolate; }
+.aurora {
+  --aurora-duration: 20000ms;
+  --aurora-blur: 35px;
+  --aurora-1: #00dc64;
+  --aurora-2: #3296ff;
+  --aurora-3: #9632dc;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora &gt; i {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  opacity: 0.75;
+  filter: blur(var(--aurora-blur));
+  -webkit-mask: linear-gradient(transparent, #000 35%, #000 60%, transparent);
+  mask: linear-gradient(transparent, #000 35%, #000 60%, transparent);
+}
+.aurora &gt; i:nth-child(1) {
+  top: 5%;
+  height: 45%;
+  background: linear-gradient(90deg, transparent 4%, var(--aurora-1) 20%, transparent 38%, var(--aurora-1) 58%, transparent 76%, var(--aurora-1) 92%);
+  transform: translateX(-8%) skewY(-1deg) scaleX(1);
+  animation: aurora-a var(--aurora-duration) ease-in-out infinite;
+}
+.aurora &gt; i:nth-child(2) {
+  top: 10%;
+  height: 55%;
+  background: linear-gradient(90deg, var(--aurora-2) 6%, transparent 26%, var(--aurora-2) 44%, transparent 66%, var(--aurora-2) 84%, transparent);
+  transform: translateX(6%) skewY(0.5deg) scaleX(1.05);
+  animation: aurora-b calc(var(--aurora-duration) * 1.15) ease-in-out infinite;
+}
+.aurora &gt; i:nth-child(3) {
+  top: 0;
+  height: 50%;
+  background: linear-gradient(90deg, transparent 12%, var(--aurora-3) 30%, transparent 50%, var(--aurora-3) 70%, transparent 88%);
+  transform: translateX(-5%) skewY(1deg) scaleX(1);
+  animation: aurora-c calc(var(--aurora-duration) * 0.85) ease-in-out infinite;
+}
+@keyframes aurora-a {
+  0%, 100% { transform: translateX(-8%) skewY(-1deg) scaleX(1); }
+  33% { transform: translateX(5%) skewY(1.5deg) scaleX(1.1); }
+  66% { transform: translateX(-3%) skewY(-0.5deg) scaleX(0.95); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translateX(6%) skewY(0.5deg) scaleX(1.05); }
+  40% { transform: translateX(-7%) skewY(-1deg) scaleX(0.92); }
+  80% { transform: translateX(4%) skewY(1deg) scaleX(1.08); }
+}
+@keyframes aurora-c {
+  0%, 100% { transform: translateX(-5%) skewY(1deg) scaleX(1); }
+  50% { transform: translateX(8%) skewY(-1.5deg) scaleX(1); }
+}
+.aurora.is-paused &gt; i { animation-play-state: paused; }
+/* 减少动态：要和上面每条光带的写法一样具体（:nth-child），不然盖不过它们 */
+@media (prefers-reduced-motion: reduce) {
+  .aurora &gt; i:nth-child(n) { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Aurora（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/07-ambient-background/aurora%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E6%95%B0%E5%80%BC%EF%BC%88%E5%85%89%E5%B8%A6%E7%9A%84%E4%BD%8D%E7%BD%AE%E5%92%8C%E9%AB%98%E5%BA%A6%EF%BC%9B%E4%B8%89%E7%BB%84">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/07-ambient-background/aurora，MIT）：改写自它的做法和数值（光带的位置和高度；三组</a> translateX、skewY、scaleX 关键帧；周期 1、1.15、0.85 倍；模糊 35px；比区块宽 60%、区块裁掉；减少动态时不动）；光带改成横向有明有暗（原版左右是匀的，挪的时候看不出在动），上下渐隐改用遮罩，周期改成 20 秒，颜色改成三个变量，光带垫在内容下面，加了滑出屏幕时可以暂停的 is-paused</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

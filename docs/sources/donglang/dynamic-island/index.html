@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>胶囊灵动展开 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>胶囊灵动展开 <span class="card-en">Dynamic island pill</span></h1> <p>顶部紧凑胶囊在触发或点击时丝滑撑开成详情面板，收起时缩回小胶囊</p> </section> <motion-preview data-effect="dynamic-island" data-title="胶囊灵动展开"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播胶囊灵动展开" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>伸缩时长</span><output>420ms</output><input type="range" name="duration" min="180" max="900" value="420" step="1" aria-label="伸缩时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/dynamic-island.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/dynamic-island/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：灵动岛胶囊展开；顶部状态胶囊伸缩；通知胶囊丝滑变宽变高；灵动岛交互</li>
+<li>用在：导航、按钮（工具和应用、个人网站、品牌官网）</li>
+<li>触发：点击</li>
+<li>感觉：俏皮、科技感</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>切换状态前先记下当前胶囊的宽高，切换显示内容并量出目标宽高后，用 Web Animations API 对容器的 width 和 height 从旧尺寸平滑过渡到新尺寸，同时让内部详情淡入并保持紧凑区不换行，避免切换瞬间生硬跳变；减少动态时跳过宽高动画直接切换。</p>
+<p>适合：音乐播放条、后台导出状态、即时通话/计时提示，平时只占一个小胶囊，需要操作时顺滑展开。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>伸缩时长</td>
+<td>420ms</td>
+<td>180–900ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：跳过宽高伸缩动画，点击或状态变化时直接切换到紧凑或展开内容。</li>
+<li>手机上：展开宽度不超过屏幕安全边距（max-width: calc(100vw - 24px)），点击按钮区域不小于 44px。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「胶囊灵动展开」（Dynamic island pill）效果：切换状态前先记下当前胶囊的宽高，切换显示内容并量出目标宽高后，用 Web Animations API 对容器的 width 和 height 从旧尺寸平滑过渡到新尺寸，同时让内部详情淡入并保持紧凑区不换行，避免切换瞬间生硬跳变；减少动态时跳过宽高动画直接切换。
+参数：伸缩时长 420ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/dynamic-island.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;dis-pill&quot; id=&quot;island&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dis-trigger&quot;&gt;播放中 · 2:14&lt;/button&gt;
+  &lt;div class=&quot;dis-expanded&quot;&gt;
+    &lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;gap:12px;&quot;&gt;
+      &lt;strong&gt;Night Walk&lt;/strong&gt;
+      &lt;button type=&quot;button&quot; data-dis-collapse&gt;收起&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;small&gt;Lo-Fi · 2:14 / 3:40&lt;/small&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { dynamicIsland } from &#39;./dynamic-island.js&#39;;
+  dynamicIsland(document.getElementById(&#39;island&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 胶囊灵动展开（Dynamic island pill）样式，配合 dynamic-island.js。 */
+.dis-pill {
+  position: relative;
+  display: inline-grid;
+  justify-items: stretch;
+  border-radius: 22px;
+  background: var(--dis-bg, #141519);
+  color: var(--dis-ink, #ffffff);
+  overflow: hidden;
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.45);
+  max-width: calc(100vw - 24px);
+}
+
+.dis-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dis-expanded {
+  padding: 0 16px 12px;
+  display: grid;
+  gap: 6px;
+  min-width: 210px;
+}
+
+.dis-pill:not([data-expanded=&quot;true&quot;]) .dis-expanded {
+  display: none;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 胶囊灵动展开（Dynamic island pill）参考实现。
+// 用法：容器 .dis-pill 内含 .dis-trigger（紧凑态）与 .dis-expanded（展开态）。
+// 调 const ctl = dynamicIsland(root, { duration: 420, easing: &#39;...&#39; }); 销毁调 ctl.destroy()。
+
+export function dynamicIsland(root, {
+  expanded = false,
+  duration = 420,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(root instanceof Element)) return null;
+  const compact = root.querySelector(&#39;.dis-trigger&#39;);
+  const panel = root.querySelector(&#39;.dis-expanded&#39;);
+  if (!compact || !panel) return null;
+
+  const dur = Number(duration) || 420;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  root.classList.add(&#39;dis-pill&#39;);
+  let isExpanded = Boolean(expanded);
+  let activeAnim = null;
+  let destroyed = false;
+
+  const syncAttr = () =&gt; {
+    root.dataset.expanded = String(isExpanded);
+    compact.setAttribute(&#39;aria-expanded&#39;, String(isExpanded));
+  };
+
+  syncAttr();
+
+  const setExpanded = (next, { animate = true } = {}) =&gt; {
+    if (destroyed) return;
+    const target = Boolean(next);
+    if (target === isExpanded) return;
+
+    if (activeAnim) { activeAnim.cancel(); activeAnim = null; }
+    const fromRect = root.getBoundingClientRect();
+    isExpanded = target;
+    syncAttr();
+    const toRect = root.getBoundingClientRect();
+
+    if (animate &amp;&amp; !isReduced() &amp;&amp; fromRect.width &gt; 0 &amp;&amp; toRect.width &gt; 0) {
+      activeAnim = root.animate(
+        [
+          { width: `${fromRect.width}px`, height: `${fromRect.height}px`, borderRadius: target ? &#39;22px&#39; : &#39;18px&#39; },
+          { width: `${toRect.width}px`, height: `${toRect.height}px`, borderRadius: target ? &#39;18px&#39; : &#39;22px&#39; },
+        ],
+        { duration: dur, easing: easeStr, fill: &#39;none&#39; },
+      );
+      activeAnim.finished.then(() =&gt; { if (!destroyed) activeAnim = null; }).catch(() =&gt; undefined);
+    }
+
+    if (destroyed) return;
+    root.dispatchEvent(new CustomEvent(&#39;islandchange&#39;, { bubbles: true, detail: { expanded: isExpanded } }));
+  };
+
+  const onCompactClick = () =&gt; setExpanded(true);
+  const onPanelClick = (ev) =&gt; {
+    if (ev.target instanceof Element &amp;&amp; ev.target.closest(&#39;[data-dis-collapse]&#39;)) setExpanded(false);
+  };
+  const onKeyDown = (ev) =&gt; {
+    if (ev.key === &#39;Escape&#39; &amp;&amp; isExpanded) {
+      ev.preventDefault();
+      setExpanded(false);
+      if (compact instanceof HTMLElement &amp;&amp; compact.tabIndex !== -1) compact.focus();
+    }
+  };
+
+  compact.addEventListener(&#39;click&#39;, onCompactClick);
+  panel.addEventListener(&#39;click&#39;, onPanelClick);
+  root.addEventListener(&#39;keydown&#39;, onKeyDown);
+
+  return {
+    setExpanded,
+    toggle() { setExpanded(!isExpanded); },
+    isExpanded: () =&gt; isExpanded,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      if (activeAnim) { activeAnim.cancel(); activeAnim = null; }
+      compact.removeEventListener(&#39;click&#39;, onCompactClick);
+      panel.removeEventListener(&#39;click&#39;, onPanelClick);
+      root.removeEventListener(&#39;keydown&#39;, onKeyDown);
+      delete root.dataset.expanded;
+      compact.removeAttribute(&#39;aria-expanded&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>第四批备选（灵动岛交互），本站自研 FLIP 尺寸测量与 WAAPI 宽高过渡实现，没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

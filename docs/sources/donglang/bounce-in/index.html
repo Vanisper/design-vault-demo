@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>过冲弹入 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>入场与退场</span> </div> <section class="hero"> <h1>过冲弹入 <span class="card-en">Bounce in</span></h1> <p>东西从小放大着出现，冲过头一点再弹回原样</p> </section> <motion-preview data-effect="bounce-in" data-title="过冲弹入"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播过冲弹入" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>700ms</output><input type="range" name="duration" min="300" max="1500" value="700" step="1" aria-label="时长" data-unit="ms"></label><label><span>起始大小</span><output>0.6倍</output><input type="range" name="from" min="0.2" max="0.95" value="0.6" step="0.01" aria-label="起始大小" data-unit="倍"></label><label><span>冲过头多少</span><output>15%</output><input type="range" name="overshoot" min="0" max="40" value="15" step="1" aria-label="冲过头多少" data-unit="%"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/bounce-in.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/bounce-in/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>入场与退场</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 按钮</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：冲过头再弹回来的出现动画；弹跳着出现；按钮弹出来；提示框弹入</li>
+<li>用在：按钮、卡片列表（个人网站、作品集、工具站）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：俏皮、戏剧化</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>元素快进入屏幕时，从缩小、透明的样子开始放大，用阻尼弹簧的曲线当缓动（采样成 CSS 的 linear()），放大时冲过原来的大小一点再弹回来停住；不支持 linear() 的浏览器退回一条过冲的三次贝塞尔；用 scale 属性做，不碰元素原来的 transform。</p>
+<p>适合：关注按钮、新消息提示、领取成功的徽章：想让一个小东西&quot;蹦&quot;出来引起注意的地方。比缩放淡入更俏皮，用多了会吵，一页里留给最重要的一两个。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>700ms</td>
+<td>300–1500ms</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>起始大小</td>
+<td>0.6倍</td>
+<td>0.2–0.95倍</td>
+</tr>
+<tr>
+<td><code>overshoot</code></td>
+<td>冲过头多少</td>
+<td>15%</td>
+<td>0–40%</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播放动画，元素一直是原来的大小、直接看得见。</li>
+<li>手机上：和桌面一样；手机上起始大小靠近 1 一点、冲过头少一点，不显得晃。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「过冲弹入」（Bounce in）效果：元素快进入屏幕时，从缩小、透明的样子开始放大，用阻尼弹簧的曲线当缓动（采样成 CSS 的 linear()），放大时冲过原来的大小一点再弹回来停住；不支持 linear() 的浏览器退回一条过冲的三次贝塞尔；用 scale 属性做，不碰元素原来的 transform。
+参数：时长 700ms，起始大小 0.6倍，冲过头多少 15%。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/bounce-in.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 过冲弹入：给要&quot;蹦&quot;出来的元素调用一次，比如关注按钮、新消息的提示 --&gt;
+&lt;button type=&quot;button&quot; class=&quot;follow&quot; id=&quot;follow&quot;&gt;＋ 关注&lt;/button&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { bounceInOnEnter } from &#39;./bounce-in.js&#39;;
+  bounceInOnEnter(document.getElementById(&#39;follow&#39;), { duration: 700, from: 0.6, overshoot: 15 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 过冲弹入不需要额外的样式：元素默认就是最终的样子，动画开始前那一瞬才由脚本缩小、藏起来 */
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 过冲弹入（Bounce in）· 原生 JS，不依赖任何库。
+// 参考 StyleKit 的 bounce-in、Animation Handbook 的 bounce-in 的做法（都是 MIT），自己实现，没有复制代码。
+// el 从缩小（from 倍）、透明的样子开始放大，冲过原来的大小一点（overshoot），再弹回来停住、变清楚。返回一个清理函数：调用它会停掉动画，元素回到最终状态。
+// 曲线：阻尼弹簧的阶跃响应（按&quot;冲过头多少&quot;反算阻尼，进度 1 时已经稳在 1% 以内），采样成几十个点写进 CSS 的 linear() 当缓动；
+// 最大的缩放 ≈ 1 + (1 − from) × overshoot / 100。linear() 要 Chrome 113+、Firefox 112+、Safari 17.2+，不支持时退回
+// cubic-bezier(0.34, 1.56, 0.64, 1)（大约冲过头 10% 的近似，不随 overshoot 变）。
+// 用 scale 属性做，不碰元素原来的 transform；不写任何行内样式。透明度和缩放用同一条曲线，冲过头时透明度停在 1。
+// 开启&quot;减少动态&quot;时不播放，直接显示；动画用 fill: &#39;backwards&#39;，脚本出错或没执行时内容照样可见。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的元素不要打开它。
+// from 是倍数（0.6 就是从 60% 大小开始），overshoot 写百分数（15 就是冲过头 15%），和数据里同一个数；overshoot 最多按 40 算（再大会把内容弹出屏幕）。
+export function bounceIn(el, {
+  duration = 700,
+  from = 0.6,
+  overshoot = 15,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return () =&gt; {};
+  const animation = el.animate(
+    [{ opacity: 0, scale: String(from) }, { opacity: 1, scale: &#39;1&#39; }],
+    { duration, easing: springEasing({ overshoot }), fill: &#39;backwards&#39; },
+  );
+  return () =&gt; animation.cancel();
+}
+
+// 元素进入屏幕时播放一次。离屏幕底边还有 40px 时就开始（碰到一点就算）：动画的第一帧是藏起来的，等露出一截再开始，
+// 会先完整露一下、再消失、再进场；按露出的比例算，比屏幕还高的元素可能永远够不到比例、一直不播。
+// root: document 让提前量按元素所在页面自己的视口算，放在 iframe 里也管用。返回一个函数：调用它停止观察（还没进屏幕的就不播了），已经开始播的动画也一起停掉（元素回到最终状态）
+export function bounceInOnEnter(el, options) {
+  let cancel = null;
+  const io = new IntersectionObserver(([entry]) =&gt; {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    cancel = bounceIn(el, options);
+  }, { root: document, threshold: 0, rootMargin: &#39;0px 0px 40px 0px&#39; });
+  io.observe(el);
+  // 返回的停止函数：还没进屏幕就不再等了；已经开始播的动画也一起停掉（元素回到最终状态）
+  return () =&gt; { io.disconnect(); cancel?.(); };
+}
+
+// ---- 弹簧曲线：同&quot;弹簧过冲回弹&quot;（spring）效果里的曲线，复制过来是为了这个文件单独就能用 ----
+
+// 弹簧缓动的 CSS 写法：支持 linear() 时是采样出来的曲线，不支持时是一条过冲的三次贝塞尔
+function springEasing({ overshoot = 15, points = 60 } = {}) {
+  const supported = typeof CSS !== &#39;undefined&#39; &amp;&amp; CSS.supports &amp;&amp; CSS.supports(&#39;animation-timing-function&#39;, &#39;linear(0, 1)&#39;);
+  if (!supported) return &#39;cubic-bezier(0.34, 1.56, 0.64, 1)&#39;;
+  const n = Math.max(2, Math.round(points));
+  const stops = [];
+  for (let i = 0; i &lt; n; i += 1) {
+    const p = i / (n - 1);
+    const value = i === 0 ? 0 : i === n - 1 ? 1 : Math.round(springValue(p, { overshoot }) * 1e4) / 1e4;
+    stops.push(`${value} ${Math.round(p * 1e4) / 100}%`);
+  }
+  return `linear(${stops.join(&#39;, &#39;)})`;
+}
+
+// 弹簧在归一化进度 p（0–1）时的值：0 开始，可能冲过 1，p = 1 时稳在 1
+function springValue(p, { overshoot = 15 } = {}) {
+  if (p &lt;= 0) return 0;
+  if (p &gt;= 1) return 1;
+  const O = Math.min(Math.max(overshoot, 0), 40) / 100; // 最多冲过 40%（数据里的范围）：再大会把内容弹出屏幕
+  if (O === 0) {
+    // 临界阻尼：不冲过头，w = 10 时进度 1 的误差 &lt; 0.1%
+    const w = 10;
+    return 1 - (1 + w * p) * Math.exp(-w * p);
+  }
+  // 欠阻尼：阻尼比 ζ 由&quot;第一次冲过头的比例&quot;反算（峰值 = 1 + exp(-πζ/√(1-ζ²)) = 1 + O）；
+  // 角频率取到进度 1 时包络线衰减到 1%，所以 p = 1 时已经稳在 1% 以内
+  const ln = Math.log(O);
+  const zeta = -ln / Math.sqrt(Math.PI ** 2 + ln ** 2);
+  const wn = -Math.log(0.01 * Math.sqrt(1 - zeta ** 2)) / zeta;
+  const wd = wn * Math.sqrt(1 - zeta ** 2);
+  return 1 - Math.exp(-zeta * wn * p) * (Math.cos(wd * p) + ((zeta * wn) / wd) * Math.sin(wd * p));
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit bounce-in、Animation Handbook bounce-in 的做法（从小放大、冲过头再弹回），自己实现，没有复制代码；曲线用本站&quot;弹簧过冲回弹&quot;的阻尼弹簧曲线（linear() 采样，不支持时退回过冲的三次贝塞尔）</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

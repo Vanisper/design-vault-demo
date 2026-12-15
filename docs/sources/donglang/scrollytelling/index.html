@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>粘性分屏叙事 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>粘性分屏叙事 <span class="card-en">Sticky scrollytelling</span></h1> <p>左边的图留在原处，右边说明滚过一段，配图就换一张</p> </section> <motion-preview data-effect="scrollytelling" data-title="粘性分屏叙事"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播粘性分屏叙事" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>配图换过去的时长</span><output>400ms</output><input type="range" name="duration" min="150" max="1000" value="400" step="1" aria-label="配图换过去的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/scrollytelling.md</code>（版本 v1，更新于 2026-11-13）。
+ <a href="https://donglang.linter.top/lab/scrollytelling/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 图片</span><span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：左边图片固定右边说明一段段滚过；滚动产品介绍时左侧配图跟着换；一边固定图片一边滚动文字；粘性分屏叙事产品介绍</li>
+<li>用在：图片、正文（品牌官网、工具和应用）</li>
+<li>触发：滚动</li>
+<li>感觉：高级、柔和</li>
+<li>版本：1，更新于 2026-11-13</li>
+</ul>
+<h2>原理</h2>
+<p>图文分成两列，左侧用 sticky 保持在滚动框顶部，右侧每段占一屏；按滚动距离除以窗口高选中最近一段，对应配图按时长和缓动淡入，其余淡出并退出读屏；滚轮、触摸、方向键都能读完，减少动态时全部图文静态排列。</p>
+<p>适合：产品功能介绍、使用步骤和案例讲解：读到哪一段，就看到那一段的配图。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>配图换过去的时长</td>
+<td>400ms</td>
+<td>150–1000ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不固定配图、不淡入淡出，图和说明全部静态排列。</li>
+<li>手机上：两列保留，文字不要太长；手指原生上下滚动，减少动态时直接阅读全部图文。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「粘性分屏叙事」（Sticky scrollytelling）效果：图文分成两列，左侧用 sticky 保持在滚动框顶部，右侧每段占一屏；按滚动距离除以窗口高选中最近一段，对应配图按时长和缓动淡入，其余淡出并退出读屏；滚轮、触摸、方向键都能读完，减少动态时全部图文静态排列。
+参数：配图换过去的时长 400ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/scrollytelling.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;section class=&quot;st&quot; tabindex=&quot;0&quot; aria-label=&quot;产品故事：滚动或按方向键浏览&quot;&gt;
+  &lt;div class=&quot;st-layout&quot;&gt;
+    &lt;div class=&quot;st-visual&quot;&gt;
+      &lt;figure class=&quot;st-picture&quot;&gt;&lt;img src=&quot;capture.jpg&quot; alt=&quot;把想法收进收件箱&quot;&gt;&lt;/figure&gt;
+      &lt;figure class=&quot;st-picture&quot;&gt;&lt;img src=&quot;organize.jpg&quot; alt=&quot;整理成有主题的笔记&quot;&gt;&lt;/figure&gt;
+      &lt;figure class=&quot;st-picture&quot;&gt;&lt;img src=&quot;publish.jpg&quot; alt=&quot;从笔记发布文章&quot;&gt;&lt;/figure&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;st-steps&quot;&gt;
+      &lt;section class=&quot;st-step&quot;&gt;&lt;h2&gt;随手记&lt;/h2&gt;&lt;p&gt;捕捉今天的灵感。&lt;/p&gt;&lt;/section&gt;
+      &lt;section class=&quot;st-step&quot;&gt;&lt;h2&gt;慢慢理&lt;/h2&gt;&lt;p&gt;把相关的笔记放在一起。&lt;/p&gt;&lt;/section&gt;
+      &lt;section class=&quot;st-step&quot;&gt;&lt;h2&gt;写出来&lt;/h2&gt;&lt;p&gt;让想法成为可以分享的作品。&lt;/p&gt;&lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { scrollytelling } from &#39;./scrollytelling.js&#39;;
+  const story = scrollytelling(document.querySelector(&#39;.st&#39;), { duration: 400 });
+  // 路由卸载时 story.destroy()。
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 先静态展示全部图文；脚本增强后左图粘住、右文滚动。 */
+.st { --st-height: 70vh; --st-duration: 400ms; --st-easing: cubic-bezier(0.4, 0, 0.2, 1); }
+.st-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.st-picture { margin: 0; }
+.st-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st-step { box-sizing: border-box; padding: 24px 8px; }
+.st.st-js { height: var(--st-height); overflow: auto; position: relative; }
+.st-js .st-visual { position: sticky; top: 0; align-self: start; height: var(--st-vh); }
+.st-js .st-picture { position: absolute; inset: 0; opacity: 0; transition: opacity var(--st-duration) var(--st-easing); }
+.st-js .st-step { min-height: var(--st-vh); display: flex; flex-direction: column; justify-content: center; }
+.st:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .st.st-js:not(.st-force) { height: auto; overflow: visible; }
+  .st-js:not(.st-force) .st-visual { position: static; height: auto; }
+  .st-js:not(.st-force) .st-picture { position: static; opacity: 1 !important; transition: none; }
+  .st-js:not(.st-force) .st-step { min-height: 0; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 粘性分屏叙事 · 原生 JS，本站独立实现，没有复制第三方代码。
+// .st &gt; .st-layout 内是 .st-visual（若干 .st-picture）和 .st-steps（同数量 .st-step）。
+// root 是有高度的纵向滚动框；左边 sticky，右边每段高一屏；跨过半屏就选中下一张，按 duration/easing 淡入淡出。
+// 高度由 --st-height 控制；root 上的 tabindex/aria-label 让滚轮、触摸和键盘都能操作。
+// 没有 JS、减少动态时图文全部静态排列；ResizeObserver 和媒体查询变化会重排。
+// 必须图文数量相等且非空；不满足时不改页面，返回 null。返回 update(), destroy()；destroy 后不再更新。
+const instances = new WeakMap();
+export function scrollytelling(root, {
+  duration = 400,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  instances.get(root)?.destroy();
+  const pictures = [...root.querySelectorAll(&#39;.st-picture&#39;)];
+  const steps = [...root.querySelectorAll(&#39;.st-step&#39;)];
+  if (!pictures.length || pictures.length !== steps.length) return null;
+  const saved = [root, ...pictures].map(el =&gt; [el, el.getAttribute(&#39;style&#39;), el.getAttribute(&#39;aria-hidden&#39;), el.hasAttribute(&#39;inert&#39;)]);
+  const restore = () =&gt; saved.forEach(([el, style, aria, inert]) =&gt; {
+    if (style === null) { void el.getAttribute(&#39;style&#39;); el.removeAttribute(&#39;style&#39;); } else el.setAttribute(&#39;style&#39;, style);
+    if (aria === null) el.removeAttribute(&#39;aria-hidden&#39;); else el.setAttribute(&#39;aria-hidden&#39;, aria);
+    el.toggleAttribute(&#39;inert&#39;, inert);
+  });
+  const media = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  let dead = false, frame = 0, current = -1;
+  const update = () =&gt; {
+    if (dead) return;
+    const reduce = media.matches &amp;&amp; !ignoreReducedMotion;
+    root.classList.toggle(&#39;st-js&#39;, !reduce); root.classList.toggle(&#39;st-force&#39;, ignoreReducedMotion);
+    if (reduce) { restore(); current = -1; return; }
+    if (!(root.clientWidth &gt; 0 &amp;&amp; root.clientHeight &gt; 0)) return;
+    const h = `${root.clientHeight}px`;
+    if (root.style.getPropertyValue(&#39;--st-vh&#39;) !== h) root.style.setProperty(&#39;--st-vh&#39;, h);
+    root.style.setProperty(&#39;--st-duration&#39;, `${duration}ms`); root.style.setProperty(&#39;--st-easing&#39;, easing);
+    const next = Math.max(0, Math.min(steps.length - 1, Math.floor(root.scrollTop / root.clientHeight + 0.5)));
+    if (next === current) return;
+    current = next;
+    pictures.forEach((el, i) =&gt; { el.style.opacity = i === next ? &#39;1&#39; : &#39;0&#39;; el.setAttribute(&#39;aria-hidden&#39;, String(i !== next)); el.toggleAttribute(&#39;inert&#39;, i !== next); });
+    root.dispatchEvent(new CustomEvent(&#39;storychange&#39;, { detail: { index: next } }));
+  };
+  const schedule = () =&gt; { if (!dead &amp;&amp; !frame) frame = requestAnimationFrame(() =&gt; { frame = 0; update(); }); };
+  const key = (e) =&gt; {
+    if (e.target !== root || e.altKey || e.metaKey || e.ctrlKey) return;
+    const step = root.clientHeight;
+    const next = { ArrowDown: root.scrollTop + step, ArrowRight: root.scrollTop + step, PageDown: root.scrollTop + step,
+      ArrowUp: root.scrollTop - step, ArrowLeft: root.scrollTop - step, PageUp: root.scrollTop - step,
+      Home: 0, End: root.scrollHeight - root.clientHeight }[e.key];
+    if (next === undefined) return;
+    e.preventDefault(); root.scrollTop = next; update();
+  };
+  root.addEventListener(&#39;scroll&#39;, schedule, { passive: true }); root.addEventListener(&#39;keydown&#39;, key); media.addEventListener(&#39;change&#39;, schedule);
+  const observer = new ResizeObserver(schedule); observer.observe(root);
+  const ctl = { update, destroy() {
+    if (dead) return; dead = true; cancelAnimationFrame(frame); observer.disconnect();
+    root.removeEventListener(&#39;scroll&#39;, schedule); root.removeEventListener(&#39;keydown&#39;, key); media.removeEventListener(&#39;change&#39;, schedule);
+    // 先停过渡再还原，避免拆掉时又播放一段。
+    pictures.forEach(el =&gt; el.style.transition = &#39;none&#39;); void root.offsetHeight;
+    root.classList.remove(&#39;st-js&#39;, &#39;st-force&#39;); restore();
+    if (instances.get(root) === ctl) instances.delete(root);
+  } };
+  instances.set(root, ctl); update(); return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见第四批清单中的 Animation Handbook scrollytelling 收录名；本站独立实现，没有复制代码、文字或图片；sticky、按半屏切换和键盘处理均为本站编写</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

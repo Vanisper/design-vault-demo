@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>消息贴底跟随 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>消息贴底跟随 <span class="card-en">Chat stick to bottom</span></h1> <p>聊天记录一直贴着最新一条：你往上翻的时候来新消息，位置不被抢走，回到底部又接着跟</p> </section> <motion-preview data-effect="chat-stick-bottom" data-title="消息贴底跟随"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>滚到上方再发送示例消息，观察未读提示</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播消息贴底跟随" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚回底部和按钮出没的时长</span><output>320ms</output><input type="range" name="duration" min="150" max="900" value="320" step="1" aria-label="滚回底部和按钮出没的时长" data-unit="ms"></label><label><span>离底部多近算贴着底</span><output>32px</output><input type="range" name="threshold" min="8" max="120" value="32" step="1" aria-label="离底部多近算贴着底" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/chat-stick-bottom.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/chat-stick-bottom/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：聊天记录一直停在最新一条；往上翻的时候来新消息不抢位置；消息列表自动滚到底部；点一下回到底部继续跟着新消息</li>
+<li>用在：正文（工具和应用、品牌官网、个人网站）</li>
+<li>触发：滚动</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>滚动框自己记住&quot;是不是贴着底&quot;（离底部 threshold 像素以内算贴着）：贴着底时来了新消息就把 scrollTop 钉在最底下，跟着走；没贴着时新消息只加在下面、位置一动不动，粘在底部的&quot;回到底部&quot;按钮上显示没读的条数；点它或者自己滚回底部，用 duration、easing 的一段平滑滚动回去（人一插手就停），到底就恢复跟随；滚动框变高变矮时重新看一眼；新消息在活区里念一句，不抢焦点；没有脚本时它就是一个普通的滚动框。</p>
+<p>适合：客服对话、直播评论、团队聊天、日志和终端输出：消息一条条往下加，人又常常往上翻着看前面的。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>滚回底部和按钮出没的时长</td>
+<td>320ms</td>
+<td>150–900ms</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>离底部多近算贴着底</td>
+<td>32px</td>
+<td>8–120px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：来新消息、回到底部都直接跳到位，不播平滑滚动；按钮和新消息也不做过渡；贴不贴底的判断照常。</li>
+<li>手机上：&quot;回到底部&quot;按钮至少 44px 高好按，粘在滚动框底部不挡最后一条；滚动框滚到底不带着整页一起滚（overscroll-behavior）。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「消息贴底跟随」（Chat stick to bottom）效果：滚动框自己记住&quot;是不是贴着底&quot;（离底部 threshold 像素以内算贴着）：贴着底时来了新消息就把 scrollTop 钉在最底下，跟着走；没贴着时新消息只加在下面、位置一动不动，粘在底部的&quot;回到底部&quot;按钮上显示没读的条数；点它或者自己滚回底部，用 duration、easing 的一段平滑滚动回去（人一插手就停），到底就恢复跟随；滚动框变高变矮时重新看一眼；新消息在活区里念一句，不抢焦点；没有脚本时它就是一个普通的滚动框。
+参数：滚回底部和按钮出没的时长 320ms，离底部多近算贴着底 32px，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/chat-stick-bottom.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 消息贴底跟随：消息都放在一个滚动框里（class=&quot;cs&quot;），每条消息是它的直接子元素；&quot;回到底部&quot;按钮、活区都由脚本加。
+     下面外面那层（窗口、标题、输入区）是页面自己的，随便写。 --&gt;
+&lt;div class=&quot;chat-window&quot;&gt;
+  &lt;header class=&quot;chat-head&quot;&gt;设计组 · 5 人&lt;/header&gt;
+  &lt;div class=&quot;cs&quot; id=&quot;chat&quot; tabindex=&quot;0&quot; aria-label=&quot;聊天记录&quot;&gt;
+    &lt;div class=&quot;msg&quot;&gt;&lt;b&gt;林晚&lt;/b&gt;首屏那个动效我想再收一点&lt;/div&gt;
+    &lt;div class=&quot;msg&quot;&gt;&lt;b&gt;我&lt;/b&gt;收到，我今晚改一版&lt;/div&gt;
+    &lt;div class=&quot;msg&quot;&gt;&lt;b&gt;林晚&lt;/b&gt;好，字号也一起看看&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;form class=&quot;chat-composer&quot; onsubmit=&quot;return false&quot;&gt;&lt;input aria-label=&quot;发消息&quot; placeholder=&quot;发消息…&quot;&gt;&lt;button type=&quot;button&quot;&gt;发送&lt;/button&gt;&lt;/form&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { chatStickBottom } from &#39;./chat-stick-bottom.js&#39;;
+  const view = document.getElementById(&#39;chat&#39;);
+  const ctl = chatStickBottom(view, { duration: 320, threshold: 32, easing: &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39; });
+  // 来新消息：像平常一样把节点加进滚动框就行（贴着底会跟着走，没贴着就不动位置、按钮上计数）
+  document.querySelector(&#39;.chat-composer button&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    const line = document.createElement(&#39;div&#39;);
+    line.className = &#39;msg&#39;;
+    line.textContent = &#39;好，那我先把演示调顺手&#39;;
+    view.append(line);
+  });
+  // 贴不贴底变了会发事件（页面可以拿它做别的事，比如藏起&quot;新消息&quot;提示）
+  view.addEventListener(&#39;stickchange&#39;, (e) =&gt; console.log(e.detail.stuck ? &#39;贴着底，跟着走&#39; : `没贴底，${e.detail.unread} 条没读`));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 消息贴底跟随（Chat stick to bottom）的样式，配合 chat-stick-bottom.js。
+   滚动框 class=&quot;cs&quot;：消息是它的直接子元素（消息长什么样由页面自己写）。脚本给它加 cs-js。
+   平滑滚动由脚本管（时长、缓动来自参数），所以这里不写 scroll-behavior: smooth——它不受&quot;取消动画&quot;控制。
+   &quot;回到底部&quot;按钮 .cs-pill 由脚本加进来，粘在滚动框底部（position: sticky + bottom）、水平居中；
+   不显示的时候透明、往下挪一点、点不到（pointer-events: none），脚本同时把它的 tabindex 摘掉。
+   新来的消息 .cs-fresh 浮出来那一下（时长、缓动同参数）。
+   .cs-driver 是脚本用来管&quot;滚回去的进度&quot;的看不见的元素，.cs-live 是念新消息的活区（视觉上隐藏，读屏听得到）。
+   --cs-duration 回到底部的平滑滚动、按钮出没、新消息浮出来的时长，--cs-easing 缓动（脚本按参数写在滚动框上）；
+   --cs-pill-gap 按钮离滚动框底边多远、--cs-pill-bg / --cs-pill-ink 按钮的底色和字色。
+   这些变量的默认值写在用到它的地方（var() 的第二项，和 effect.ts 里的参数默认值一致）；要换就写在滚动框上或它外面任意一层上，
+   会一层层传下来（默认值不写在 :root 上：这段样式放进带作用域的样式或 Shadow DOM 里照样能用）。
+   开启&quot;减少动态&quot;时：按钮和新消息不做过渡（脚本的 ignoreReducedMotion 选项会给滚动框加 cs-force，有它就不关）。 */
+.cs {
+  position: relative; /* 给 .cs-driver 一个定位的参照 */
+  overflow-y: auto;
+  overscroll-behavior-y: contain; /* 滚到底不带着整页一起滚 */
+}
+.cs-driver {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-pill {
+  position: sticky;
+  bottom: var(--cs-pill-gap, 8px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  margin: var(--cs-pill-gap, 8px) auto 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cs-pill-bg, #1a1a1a);
+  color: var(--cs-pill-ink, #fff);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  /* 分开写 transition-…：时长和缓动各写一次，默认值才不用跟着重复 */
+  transition-property: opacity, translate;
+  transition-duration: var(--cs-duration, 320ms);
+  transition-timing-function: var(--cs-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.cs-pill.cs-show {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.cs-pill:focus-visible { outline: 3px solid var(--cs-pill-bg, #1a1a1a); outline-offset: 3px; }
+/* 没读的条数：没有就没 */
+.cs-badge {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.24);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+.cs-badge[hidden] { display: none; }
+/* 新来的消息浮出来 */
+.cs-fresh {
+  animation: cs-arrive var(--cs-duration, 320ms) var(--cs-easing, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+@keyframes cs-arrive {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+/* 活区：视觉上隐藏，读屏听得到 */
+.cs-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs:not(.cs-force) .cs-pill { transition: none; }
+  .cs:not(.cs-force) .cs-fresh { animation: none; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 消息贴底跟随（Chat stick to bottom）· 原生 JS，不依赖任何库。
+// 常见于客服对话、直播评论、团队聊天；本站按通用做法自己实现，没有复制代码。
+// 用法：消息都放在一个滚动框里（&lt;div class=&quot;cs&quot;&gt;，每条消息是它的直接子元素），调 chatStickBottom(滚动框)，配合 chat-stick-bottom.css。
+// 脚本记住&quot;现在是不是贴着底&quot;（离底部 threshold 像素以内算贴着）：
+// - 贴着底的时候来了新消息（滚动框里加了节点）：把 scrollTop 钉到最底下，跟着走；
+// - 没贴着底（人往上翻着看）的时候来新消息：位置一动不动，只在下面加着，&quot;回到底部&quot;按钮上显示没读的条数；
+// - 人自己滚回底部，或者点那个按钮：按钮收起来，接下来又跟着走。按钮点下去用 duration、easing 的一段平滑滚动回去
+//   （自己滚一下、按一下键、碰一下屏幕都会中止这段滚动，把控制权还给人）。
+// - 滚动框变高变矮（手机键盘弹出来、窗口变了）时重新看一眼：贴着底就还钉在最底下。
+// &quot;回到底部&quot;按钮（.cs-pill）是脚本加的，粘在滚动框底部（position: sticky），第一次要显示时才放进页面——
+// 不显示的时候它透明、点不到、也不占 Tab 停点（tabindex=&quot;-1&quot;、aria-hidden=&quot;true&quot;）。
+// 新来的消息会加上 class=&quot;cs-fresh&quot;（CSS 里浮出来那一下，时长、缓动同参数），并在滚动框后面一个视觉上隐藏的活区里念一句
+// &quot;新消息：…&quot;（句子用 messages.arrived 选项换，参数是条数和第一条的文字；不想要活区就传 messages: { arrived: null }）。
+// 相同的句子连着来两次也要能念：活区每次在句尾交替加/不加一个零宽空格（写成 \u200b 转义）。
+// 选项：duration（回到底部的平滑滚动、按钮出没、新消息浮出来的时长，ms）、threshold（离底部多少像素以内算贴着底）、
+// easing（缓动）、startAtBottom（装上时要不要先滚到最底下，默认 true）、ignoreReducedMotion（只给演示强制播放用）。
+// 开启&quot;减少动态&quot;时：回到底部直接跳过去，按钮和新消息也不做过渡（CSS 里关掉，脚本的 ignoreReducedMotion 会给滚动框加 cs-force）。
+// 支持的布局：一个能竖向滚动的框，消息是它的直接子元素；滚动框高度为 0 时什么都不改，返回 null。
+// 不处理的情况：滚动框里内容变高但没有加节点（比如一条消息里的图片加载完撑开了）——那之后页面自己调一次 ctl.update()；
+// 滚动框是 body 或者 document.scrollingElement 时不适用（脚本量的是它自己的 scrollHeight / clientHeight）。
+// 返回 { back({ animate }), update(), markRead(), isStuck(), unread(), destroy() }：back 用代码滚回底部（animate 默认 true），
+// markRead 把没读的条数清零（页面把消息标记成已读、或者拿掉那些消息之后调）；
+// destroy 摘掉监听和观察、停掉还在滚的那一段、拿掉按钮和活区，之后 back() 什么都不做。
+// 对同一个滚动框重复调用，先 destroy 旧的（不会重复监听）。
+
+const prevs = new WeakMap();
+
+export function chatStickBottom(root, {
+  duration = 320,
+  threshold = 32,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  startAtBottom = true,
+  ignoreReducedMotion = false,
+  messages = {},
+} = {}) {
+  prevs.get(root)?.destroy();
+  if (!(root instanceof Element)) return null;
+  const style = root.getAttribute(&#39;style&#39;);
+  root.classList.add(&#39;cs&#39;, &#39;cs-js&#39;);
+  root.style.setProperty(&#39;--cs-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--cs-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;cs-force&#39;);
+  // 滚动框本身默认拿不到键盘焦点：给它一个，方向键、PageDown 才能滚它（不想要就自己写 tabindex=&quot;-1&quot;）
+  if (root.getAttribute(&#39;tabindex&#39;) === null) root.tabIndex = 0;
+
+  const reduce = () =&gt; !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const limit = Math.max(1, Number(threshold) || 0);
+  let dead = false;
+  let stuck = true;
+  let unread = 0;
+  let tween = null;
+  const distance = () =&gt; Math.max(0, root.scrollHeight - root.scrollTop - root.clientHeight);
+  const pin = () =&gt; { root.scrollTop = root.scrollHeight; };
+
+  // ---- 活区：新消息念一句（视觉上隐藏，CSS 里的 .cs-live）----
+  const live = document.createElement(&#39;div&#39;);
+  live.className = &#39;cs-live&#39;;
+  live.setAttribute(&#39;aria-live&#39;, &#39;polite&#39;);
+  live.setAttribute(&#39;aria-atomic&#39;, &#39;true&#39;);
+  root.after(live);
+  let zwsp = false;
+  const arrived = messages.arrived === undefined ? (n, text) =&gt; (n &gt; 1 ? `${n} 条新消息` : `新消息：${text}`) : messages.arrived;
+  const say = (text) =&gt; {
+    if (!arrived || typeof arrived !== &#39;function&#39;) return;
+    const words = arrived(unread, text);
+    if (!words) return;
+    live.textContent = words + (zwsp ? &#39;\u200b&#39; : &#39;&#39;);
+    zwsp = !zwsp;
+  };
+
+  // ---- 驱动：一个看不见的元素，用它上面的动画管&quot;滚回底部&quot;的进度（动画被取消，滚动也跟着停）----
+  const driver = document.createElement(&#39;span&#39;);
+  driver.className = &#39;cs-driver&#39;;
+  driver.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  root.append(driver);
+
+  // ---- &quot;回到底部&quot;按钮：第一次要显示时才放进页面 ----
+  const pill = document.createElement(&#39;button&#39;);
+  pill.type = &#39;button&#39;;
+  pill.className = &#39;cs-pill&#39;;
+  pill.tabIndex = -1;
+  pill.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  const badge = document.createElement(&#39;b&#39;);
+  badge.className = &#39;cs-badge&#39;;
+  badge.hidden = true;
+  pill.append(&#39;回到底部&#39;, badge);
+  const onPill = () =&gt; { back(); };
+  const ensurePill = () =&gt; {
+    if (pill.isConnected || dead) return;
+    root.append(pill);
+    pill.addEventListener(&#39;click&#39;, onPill);
+    void pill.offsetWidth; // 让&quot;藏着&quot;的样式先落定，接下来加 cs-show 才会播过渡
+  };
+  const showPill = (show) =&gt; {
+    if (show) ensurePill();
+    if (!pill.isConnected) return;
+    pill.classList.toggle(&#39;cs-show&#39;, show);
+    // 滚动框自己不在 Tab 顺序里（首页卡片会先写 tabindex=&quot;-1&quot;）时，按钮也不进去。
+    // 不然卡片墙用键盘走的时候，这里会多出一个停点。
+    pill.tabIndex = show &amp;&amp; root.tabIndex &gt;= 0 ? 0 : -1;
+    pill.setAttribute(&#39;aria-hidden&#39;, String(!show));
+  };
+  const setBadge = () =&gt; {
+    badge.textContent = unread &gt; 0 ? String(unread) : &#39;&#39;;
+    badge.hidden = unread === 0;
+    pill.setAttribute(&#39;aria-label&#39;, unread &gt; 0 ? `回到底部，${unread} 条新消息` : &#39;回到底部&#39;);
+  };
+  // 把没读的条数清零（页面把消息标记成已读、或者把那些消息拿掉之后调）
+  const markRead = () =&gt; {
+    unread = 0;
+    if (pill.isConnected) setBadge();
+  };
+
+  // ---- 贴不贴底：状态变了才动页面、才发事件 ----
+  const update = () =&gt; {
+    if (dead) return;
+    const now = distance() &lt;= limit;
+    if (now === stuck) return;
+    stuck = now;
+    if (stuck) unread = 0;
+    root.dataset.stuck = String(stuck);
+    showPill(!stuck);
+    setBadge();
+    root.dispatchEvent(new CustomEvent(&#39;stickchange&#39;, { detail: { stuck, unread }, bubbles: true }));
+  };
+
+  // ---- 滚回底部 ----
+  const stopTween = () =&gt; {
+    if (!tween) return;
+    tween.cancel();
+    tween = null;
+  };
+  const back = ({ animate = true } = {}) =&gt; {
+    if (dead || !(root.clientHeight &gt; 0)) return false;
+    stopTween();
+    const to = Math.max(0, root.scrollHeight - root.clientHeight);
+    const from = root.scrollTop;
+    unread = 0;
+    if (!animate || reduce() || to - from &lt; 1) {
+      root.scrollTop = to;
+      setBadge();
+      update();
+      return true;
+    }
+    const anim = driver.animate([{ translate: &#39;0px 0px&#39; }, { translate: `${to - from}px 0px` }], { duration, easing, fill: &#39;forwards&#39; });
+    // 动画管进度，每一帧把进度抄到 scrollTop 上；动画被取消（人插手、页面拆掉它）就不再抄
+    const sync = () =&gt; {
+      if (anim.playState === &#39;idle&#39;) return;
+      root.scrollTop = from + (parseFloat(getComputedStyle(driver).translate) || 0);
+      if (anim.playState !== &#39;finished&#39;) requestAnimationFrame(sync);
+    };
+    requestAnimationFrame(sync);
+    anim.finished.then(() =&gt; { if (!dead &amp;&amp; anim.playState !== &#39;idle&#39;) root.scrollTop = to; }).catch(() =&gt; undefined);
+    tween = anim;
+    return true;
+  };
+
+  // ---- 来新消息了（滚动框里加了节点）----
+  const keepPillLast = () =&gt; {
+    if (pill.isConnected &amp;&amp; root.lastElementChild !== pill) root.append(pill);
+  };
+  const onAdded = (records) =&gt; {
+    if (dead) return;
+    const added = [];
+    for (const r of records) {
+      for (const node of r.addedNodes) {
+        if (node instanceof Element &amp;&amp; node !== pill &amp;&amp; node !== driver) added.push(node);
+      }
+    }
+    if (!added.length) return;
+    keepPillLast();
+    if (stuck) { pin(); unread = 0; }
+    else unread += added.length;
+    if (!reduce()) added.forEach((el) =&gt; el.classList.add(&#39;cs-fresh&#39;));
+    const first = (added[0].textContent ?? &#39;&#39;).trim().replace(/\s+/g, &#39; &#39;).slice(0, 40);
+    say(first);
+    setBadge();
+    update();
+  };
+  const observer = new MutationObserver(onAdded);
+  observer.observe(root, { childList: true });
+
+  // 滚动框自己变高变矮（手机键盘、窗口变了）：贴着底就还钉在最底下，再重新看一眼贴不贴底
+  const resize = new ResizeObserver(() =&gt; {
+    if (dead) return;
+    if (stuck) pin();
+    update();
+  });
+  resize.observe(root);
+
+  // 人插手（滚轮、触摸、按键、点一下）：正在滚回去的那一段停下，控制权还给人
+  const onInterrupt = () =&gt; { if (tween) { stopTween(); update(); } };
+  const onScroll = () =&gt; update();
+  const listeners = [
+    [root, &#39;scroll&#39;, onScroll],
+    [root, &#39;wheel&#39;, onInterrupt],
+    [root, &#39;pointerdown&#39;, onInterrupt],
+    [root, &#39;touchmove&#39;, onInterrupt],
+    [root, &#39;keydown&#39;, onInterrupt],
+  ];
+  for (const [target, type, fn] of listeners) target.addEventListener(type, fn, { passive: true });
+
+  if (startAtBottom) pin();
+  stuck = distance() &lt;= limit;
+  root.dataset.stuck = String(stuck);
+  unread = 0;
+  if (!stuck) { showPill(true); setBadge(); }
+
+  const ctl = {
+    back,
+    update,
+    markRead,
+    isStuck: () =&gt; stuck,
+    unread: () =&gt; unread,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      stopTween();
+      observer.disconnect();
+      resize.disconnect();
+      pill.removeEventListener(&#39;click&#39;, onPill);
+      for (const [target, type, fn] of listeners) target.removeEventListener(type, fn);
+      root.querySelectorAll(&#39;.cs-fresh&#39;).forEach((el) =&gt; el.classList.remove(&#39;cs-fresh&#39;));
+      pill.remove();
+      driver.remove();
+      live.remove();
+      root.classList.remove(&#39;cs&#39;, &#39;cs-js&#39;, &#39;cs-force&#39;);
+      delete root.dataset.stuck;
+      root.style.removeProperty(&#39;--cs-duration&#39;);
+      root.style.removeProperty(&#39;--cs-easing&#39;);
+      // 原来没有 style 属性就拿掉它（先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute 会补回一个空的 style=&quot;&quot;）
+      if (style === null) { void root.getAttribute(&#39;style&#39;); root.removeAttribute(&#39;style&#39;); }
+      else root.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(root) === ctl) prevs.delete(root);
+    },
+  };
+  prevs.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（聊天记录贴底是通用做法），没有复制代码；&quot;贴不贴底&quot;由离底部的距离判定、按钮用 position: sticky 粘在滚动框里、滚回去的进度交给一个看不见的元素上的动画（取消动画就停）、32px 和这条缓动是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滚动翻页 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>滚动翻页 <span class="card-en">Scroll page turn</span></h1> <p>往下滚，最上面那页绕左边的书脊翻过去露出下一页；往回滚，它又翻回来</p> </section> <motion-preview data-effect="scroll-page-turn" data-title="滚动翻页"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播滚动翻页" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>翻过去的最大角度</span><output>150°</output><input type="range" name="turn" min="90" max="180" value="150" step="1" aria-label="翻过去的最大角度" data-unit="°"></label><label><span>透视深度</span><output>1400px</output><input type="range" name="perspective" min="600" max="2400" value="1400" step="1" aria-label="透视深度" data-unit="px"></label><label><span>翻页时压暗</span><output>45%</output><input type="range" name="shade" min="0" max="90" value="45" step="1" aria-label="翻页时压暗" data-unit="%"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/scroll-page-turn.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/scroll-page-turn/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 戏剧化</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：滚动翻页；往下滚时书页沿着书脊翻过去；像翻书一样一页一页翻着看的滚动页面；滚轮一滚一张纸翻过去露出下一页</li>
+<li>用在：页面切换（作品集、品牌官网、数字杂志）</li>
+<li>触发：滚动</li>
+<li>感觉：戏剧化、高级</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>每页都在滚动区里 sticky 贴顶、高度等于滚动区的高，后面的页摞在当前页下面（z-index 按页序递减），轨道的高按页数撑开；翻过的角度直接从 scrollTop 算：第 i 页的进度 = (scrollTop − i × 页高) ÷ 页高，夹在 0–1，绕左边的书脊（transform-origin: left）转 −turn°（transform: perspective() rotateY()），正面和纸背面各一层、背面朝人时不画，所以翻过 90° 就看见下一页，正面还随进度压暗 shade%；不存动画状态，滚回去就翻回来；键盘：滚动区能聚焦，上下方向键、PageUp/PageDown、Home/End 一次翻一页，「上一页/下一页」按钮走同一条路（减少动态时直接跳过去）；只有当前页和正在露出来的那页能读、能聚焦，其余的 inert 加 aria-hidden；减少动态时不转，翻过一半直接换成下一页。</p>
+<p>适合：数字杂志、作品集的分章、产品故事页、电子书：内容一页一页翻着看，比一直往下滚更有&quot;翻书&quot;的感觉，滚回去也不会丢。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>turn</code></td>
+<td>翻过去的最大角度</td>
+<td>150°</td>
+<td>90–180°</td>
+</tr>
+<tr>
+<td><code>perspective</code></td>
+<td>透视深度</td>
+<td>1400px</td>
+<td>600–2400px</td>
+</tr>
+<tr>
+<td><code>shade</code></td>
+<td>翻页时压暗</td>
+<td>45%</td>
+<td>0–90%</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不转：翻过一半（滚动进度 50%）那一页直接换成下一页，滚回去照样换回来；键盘和按钮照样一页一页翻。</li>
+<li>手机上：手指竖着滚就是翻页（touch-action: pan-y），页面宽度跟着屏幕走；书脊在左边缘，翻过去的部分被滚动区裁掉，不会横向溢出。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给页面切换加上「滚动翻页」（Scroll page turn）效果：每页都在滚动区里 sticky 贴顶、高度等于滚动区的高，后面的页摞在当前页下面（z-index 按页序递减），轨道的高按页数撑开；翻过的角度直接从 scrollTop 算：第 i 页的进度 = (scrollTop − i × 页高) ÷ 页高，夹在 0–1，绕左边的书脊（transform-origin: left）转 −turn°（transform: perspective() rotateY()），正面和纸背面各一层、背面朝人时不画，所以翻过 90° 就看见下一页，正面还随进度压暗 shade%；不存动画状态，滚回去就翻回来；键盘：滚动区能聚焦，上下方向键、PageUp/PageDown、Home/End 一次翻一页，「上一页/下一页」按钮走同一条路（减少动态时直接跳过去）；只有当前页和正在露出来的那页能读、能聚焦，其余的 inert 加 aria-hidden；减少动态时不转，翻过一半直接换成下一页。
+参数：翻过去的最大角度 150°，透视深度 1400px，翻页时压暗 45%。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/scroll-page-turn.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 滚动翻页：滚动区加上 class=&quot;pt-book&quot;（配合 scroll-page-turn.js），写 tabindex=&quot;0&quot; 让键盘能停上来；里面一条轨道（.pt-track），轨道的每个直接子元素是一页（.pt-page） --&gt;
+&lt;!-- 滚动区要写死高度；书脊在左边缘（页里左侧的内边距自己留），翻过去的部分被滚动区裁掉。没有脚本时就是顺着往下滚的普通内容 --&gt;
+&lt;div class=&quot;pt-book&quot; id=&quot;book&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;山间笔记，按上下方向键或往下滚翻页&quot; style=&quot;height: 420px&quot;&gt;
+  &lt;div class=&quot;pt-track&quot;&gt;
+    &lt;section class=&quot;pt-page&quot;&gt;&lt;h2&gt;第一章 · 起雾的早上&lt;/h2&gt;&lt;p&gt;推开门，山谷里还没醒。&lt;/p&gt;&lt;/section&gt;
+    &lt;section class=&quot;pt-page&quot;&gt;&lt;h2&gt;第二章 · 沿着溪走&lt;/h2&gt;&lt;p&gt;水声比路标可靠。&lt;/p&gt;&lt;/section&gt;
+    &lt;section class=&quot;pt-page&quot;&gt;&lt;h2&gt;第三章 · 傍晚回程&lt;/h2&gt;&lt;p&gt;回头看，山比来时高。&lt;/p&gt;&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;nav aria-label=&quot;翻页&quot;&gt;
+  &lt;button type=&quot;button&quot; data-pt-prev&gt;上一页&lt;/button&gt;
+  &lt;span data-pt-count&gt;第 1 页 / 共 3 页&lt;/span&gt;
+  &lt;button type=&quot;button&quot; data-pt-next&gt;下一页&lt;/button&gt;
+&lt;/nav&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { pageTurn } from &#39;./scroll-page-turn.js&#39;;
+  const book = document.getElementById(&#39;book&#39;);
+  const ctl = pageTurn(book, { turn: 150, perspective: 1400, shade: 45 });
+  // 「上一页/下一页」是手势和滚动的键盘替代：走同一条路
+  document.querySelector(&#39;[data-pt-next]&#39;).addEventListener(&#39;click&#39;, () =&gt; ctl.next());
+  document.querySelector(&#39;[data-pt-prev]&#39;).addEventListener(&#39;click&#39;, () =&gt; ctl.prev());
+  // 当前页变了更新计数：滚动、键盘、按钮都从这里来
+  book.addEventListener(&#39;pagechange&#39;, (e) =&gt; {
+    document.querySelector(&#39;[data-pt-count]&#39;).textContent = `第 ${e.detail.index + 1} 页 / 共 ${e.detail.pages} 页`;
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 滚动翻页（Scroll page turn）的样式，配合 scroll-page-turn.js。滚动区加上 class=&quot;pt-book&quot;（要写死高度，tabindex=&quot;0&quot; 让键盘能停上来），
+   里面一条轨道（.pt-track），轨道的每个直接子元素是一页（.pt-page）。
+   没有脚本：每页至少一屏高，顺着往下滚都看得到。脚本接手后 book 加 class=&quot;pt-js&quot;：每页 sticky 贴顶、高度等于滚动区的高，
+   轨道的高按页数撑开（--pt-pages 由脚本写）；翻过的角度由脚本写进行内 transform（perspective() rotateY()），压暗写进 --pt-dim。
+   书脊在滚动区的左边缘：翻过去的那一半转到滚动区外面，被裁掉。纸的正反面颜色用 --pt-paper、--pt-paper-back 改。 */
+:where(.pt-book) {
+  --pt-pages: 1;
+  --pt-paper: #fff;
+  --pt-paper-back: #f3f1ec;
+}
+.pt-book {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  container-type: size; /* 页高用 100cqh 取滚动区的高 */
+}
+.pt-book:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.pt-track {
+  position: relative;
+}
+.pt-page {
+  position: relative;
+  min-height: 100cqh;
+  background: var(--pt-paper);
+  transform-origin: left center; /* 书脊 */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* 页里的内容也是正面朝人才画：翻过 90° 以后看到的是纸的背面 */
+.pt-page &gt; * {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pt-book.pt-js .pt-track {
+  height: calc(var(--pt-pages) * 100%);
+}
+.pt-book.pt-js .pt-page {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  min-height: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+/* 纸的背面：和正面转了 180°，正面朝后时它朝前 */
+.pt-page::before {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  background: var(--pt-paper-back);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* 翻的时候正面随进度压暗（--pt-dim 由脚本写，0–1） */
+.pt-page::after {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0);
+  opacity: var(--pt-dim, 0);
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* 开启&quot;减少动态&quot;时：翻过一半的那一页直接不画（脚本加 is-turned） */
+.pt-page.is-turned {
+  visibility: hidden;
+}
+/* 读屏提示：看不见，读屏念得到 */
+.pt-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 滚动翻页（Scroll page turn）· 原生 JS，不依赖任何库。
+// 参考 StPageFlip、turn.js 这类翻书库（都是 MIT）的&quot;绕书脊转&quot;的思路，自己实现，没有复制代码。
+// 用法：book 是滚动区（配合 scroll-page-turn.css，加上 class=&quot;pt-book&quot;，写 tabindex=&quot;0&quot; 和 aria-label），里面一条轨道（.pt-track），
+// 轨道的每个直接子元素是一页（.pt-page）。没有脚本时就是普通的竖排内容，顺着往下滚都看得到。
+// 脚本接手后（book 加 class=&quot;pt-js&quot;）：每页 sticky 贴顶、高度等于滚动区的高，轨道的高按页数撑开，滚过第 i 页时它绕左边的书脊转过去。
+// const ctl = pageTurn(document.getElementById(&#39;book&#39;), { turn: 150, perspective: 1400, shade: 45 });
+// - 角度直接从 scrollTop 算（第 i 页的进度 = (scrollTop − i × 页高) ÷ 页高），不存动画状态：滚回去就翻回来。
+// - 键盘（book 能聚焦）：↓ / PageDown / 空格 下一页，↑ / PageUp 上一页，Home 第一页，End 最后一页，一次翻一页；
+//   页里的按钮、链接上的按键不抢。「上一页/下一页」按钮调 ctl.next() / ctl.prev()，走同一条路。
+// - 翻页时在 book 上发 pagechange 事件（detail: { index, pages }），当前页变了发一次；读屏念&quot;第 n 页，共 m 页&quot;（messages 选项换语言）。
+// - 只有当前页和正在露出来的那页能读、能聚焦：其余的页加 inert 和 aria-hidden（destroy 时摘掉）。
+// - scrollTo 选项：翻到某页时怎么滚。默认用浏览器的平滑滚动（减少动态时直接跳）；页面要自己控制滚动时传一个 (top) =&gt; void 的函数。
+// - 开启&quot;减少动态&quot;时：不转，翻过一半那一页直接换成下一页（class=&quot;is-turned&quot;）；键盘和按钮照样翻。
+// - 翻过去的部分在滚动区外面，被滚动区裁掉：书脊放在滚动区的左边缘（页面左侧不要留内边距）。
+// - 至少两页才有得翻；一页时什么都不改。窗口大小变了重新算（不用 ResizeObserver，resize 事件）。
+// 返回 { update(), next(), prev(), goTo(i), index(), destroy() }。destroy() 摘监听、清样式和属性、拿掉读屏提示，之后不再改页面。
+
+const prevs = new WeakMap();
+
+export function pageTurn(book, { turn = 150, perspective = 1400, shade = 45, ignoreReducedMotion = false, messages = {}, scrollTo = null } = {}) {
+  prevs.get(book)?.destroy();
+  const pages = book ? [...book.querySelectorAll(&#39;:scope &gt; .pt-track &gt; .pt-page&#39;)] : [];
+  if (!book || pages.length &lt; 2) return null;
+  const style = book.getAttribute(&#39;style&#39;);
+  const n = pages.length;
+  const reduce = () =&gt; !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  book.classList.add(&#39;pt-js&#39;);
+  book.style.setProperty(&#39;--pt-pages&#39;, String(n));
+  pages.forEach((page, i) =&gt; { page.style.zIndex = String(n - i); });
+
+  // 读屏提示（destroy 时移除）。同一句连着念两次：句尾交替加零宽空格
+  const live = document.createElement(&#39;div&#39;);
+  live.className = &#39;pt-live&#39;;
+  live.setAttribute(&#39;role&#39;, &#39;status&#39;);
+  live.setAttribute(&#39;aria-atomic&#39;, &#39;true&#39;);
+  book.after(live);
+  const say = (text) =&gt; { live.textContent = live.textContent === text ? `${text}\u200b` : text; };
+  const pageSay = messages.page ?? ((index, total) =&gt; `第 ${index + 1} 页，共 ${total} 页`);
+
+  let current = -1;
+  let destroyed = false;
+  // 第 i 页滚过的进度：夹在 0–1
+  const progressOf = (top, height, i) =&gt; Math.max(0, Math.min(1, (top - i * height) / height));
+  // 哪些页能读、能聚焦：当前页和正在露出来的那页；其余的 inert 加 aria-hidden（只改需要改的）
+  const setActive = (index) =&gt; {
+    pages.forEach((page, i) =&gt; {
+      const active = i === index || i === index + 1;
+      if (active) { page.removeAttribute(&#39;inert&#39;); page.removeAttribute(&#39;aria-hidden&#39;); }
+      else { page.setAttribute(&#39;inert&#39;, &#39;&#39;); page.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;); }
+    });
+  };
+  // 按现在的 scrollTop 摆每一页
+  const update = () =&gt; {
+    if (destroyed) return;
+    const height = book.clientHeight || 1;
+    const top = book.scrollTop;
+    const index = Math.max(0, Math.min(n - 1, Math.floor(top / height + 1e-4)));
+    const still = reduce();
+    pages.forEach((page, i) =&gt; {
+      const p = progressOf(top, height, i);
+      if (still) {
+        page.style.transform = &#39;&#39;;
+        page.style.removeProperty(&#39;--pt-dim&#39;);
+        page.classList.toggle(&#39;is-turned&#39;, p &gt;= 0.5);
+        return;
+      }
+      page.classList.remove(&#39;is-turned&#39;);
+      page.style.transform = `perspective(${perspective}px) rotateY(${(-p * turn).toFixed(3)}deg)`;
+      page.style.setProperty(&#39;--pt-dim&#39;, ((p * shade) / 100).toFixed(3));
+    });
+    if (index === current) return;
+    const first = current &lt; 0;
+    current = index;
+    setActive(index);
+    if (first) return; // 刚装上不算翻页：不念、不发事件（页面要初始页用 ctl.index()）
+    say(pageSay(index, n));
+    book.dispatchEvent(new CustomEvent(&#39;pagechange&#39;, { detail: { index, pages: n } }));
+  };
+  const onScroll = () =&gt; update();
+  const onResize = () =&gt; update();
+  const now = () =&gt; Math.max(0, Math.min(n - 1, Math.floor(book.scrollTop / (book.clientHeight || 1) + 1e-4)));
+  const goTo = (i) =&gt; {
+    if (destroyed) return false;
+    const target = Math.max(0, Math.min(n - 1, i));
+    const top = target * (book.clientHeight || 1);
+    if (typeof scrollTo === &#39;function&#39;) scrollTo(top);
+    else book.scrollTo({ top, behavior: reduce() ? &#39;auto&#39; : &#39;smooth&#39; });
+    return true;
+  };
+  const onKeyDown = (e) =&gt; {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target instanceof Element &amp;&amp; e.target !== book &amp;&amp; e.target.closest(&#39;a, button, input, textarea, select, [contenteditable]&#39;)) return; // 页里的按钮、链接上的按键不抢
+    const index = now();
+    let target = null;
+    if (e.key === &#39;ArrowDown&#39; || e.key === &#39;PageDown&#39; || (e.key === &#39; &#39; &amp;&amp; !e.shiftKey)) target = index + 1;
+    else if (e.key === &#39;ArrowUp&#39; || e.key === &#39;PageUp&#39; || (e.key === &#39; &#39; &amp;&amp; e.shiftKey)) target = index - 1;
+    else if (e.key === &#39;Home&#39;) target = 0;
+    else if (e.key === &#39;End&#39;) target = n - 1;
+    if (target === null) return;
+    e.preventDefault();
+    goTo(target);
+  };
+
+  const listeners = [
+    [book, &#39;scroll&#39;, onScroll],
+    [book, &#39;keydown&#39;, onKeyDown],
+    [window, &#39;resize&#39;, onResize],
+  ];
+  for (const [target, type, fn] of listeners) target.addEventListener(type, fn, type === &#39;scroll&#39; ? { passive: true } : undefined);
+  update();
+
+  const ctl = {
+    update,
+    goTo,
+    next: () =&gt; goTo(now() + 1),
+    prev: () =&gt; goTo(now() - 1),
+    index: () =&gt; current,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      for (const [target, type, fn] of listeners) target.removeEventListener(type, fn);
+      for (const page of pages) {
+        page.removeAttribute(&#39;inert&#39;);
+        page.removeAttribute(&#39;aria-hidden&#39;);
+        page.classList.remove(&#39;is-turned&#39;);
+        page.style.zIndex = &#39;&#39;;
+        page.style.transform = &#39;&#39;;
+        page.style.removeProperty(&#39;--pt-dim&#39;);
+      }
+      book.classList.remove(&#39;pt-js&#39;);
+      live.remove();
+      // 原来没有 style 属性就拿掉它（Chromium 里刚改过 style 的元素直接 removeAttribute 会补回一个空的 style=&quot;&quot;）
+      if (style === null) { void book.getAttribute(&#39;style&#39;); book.removeAttribute(&#39;style&#39;); }
+      else book.setAttribute(&#39;style&#39;, style);
+      if (prevs.get(book) === ctl) prevs.delete(book);
+    },
+  };
+  prevs.set(book, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现（参考 StPageFlip、turn.js 这类翻书库的&quot;绕书脊转&quot;的思路，自己实现，没有复制代码）；150°、透视 1400px、压暗 45% 是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

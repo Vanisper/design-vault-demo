@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>悬停上浮 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>悬停上浮 <span class="card-en">Hover lift</span></h1> <p>鼠标放上去，卡片往上浮一点，影子变深</p> </section> <motion-preview data-effect="hover-lift" data-title="悬停上浮"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播悬停上浮" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>上浮距离</span><output>4px</output><input type="range" name="distance" min="2" max="12" value="4" step="1" aria-label="上浮距离" data-unit="px"></label><label><span>时长</span><output>200ms</output><input type="range" name="duration" min="100" max="400" value="200" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.33, 1, 0.68, 1)">默认 · cubic-bezier(0.33, 1, 0.68, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/hover-lift.md</code>（版本 v1，更新于 2026-10-19）。
+ <a href="https://donglang.linter.top/lab/hover-lift/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 利落</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：鼠标放上去，卡片往上浮一点；卡片悬停时抬起来，影子变深；鼠标经过时卡片浮起来；悬浮抬升</li>
+<li>用在：卡片列表、按钮（个人网站、作品集、博客）</li>
+<li>触发：悬停</li>
+<li>感觉：利落</li>
+<li>版本：1，更新于 2026-10-19</li>
+</ul>
+<h2>原理</h2>
+<p>鼠标停上去时，卡片往上移几像素，同时影子变大变深，像离开桌面浮起来；离开时落回原位。只用 CSS 过渡。</p>
+<p>适合：作品卡片、文章卡片、价格卡片和大按钮：提示&quot;这张能点&quot;，最常见也最不打扰的悬停反馈。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>distance</code></td>
+<td>上浮距离</td>
+<td>4px</td>
+<td>2–12px</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>200ms</td>
+<td>100–400ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.33, 1, 0.68, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：照样浮起来、影子变深，但不做过渡，直接到位。</li>
+<li>手机上：手机上没有悬停：不浮起来（只在能悬停的设备上生效，免得点一下以后卡片一直停在浮起的样子），点一下照常打开；键盘选中时照样浮起来。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「悬停上浮」（Hover lift）效果：鼠标停上去时，卡片往上移几像素，同时影子变大变深，像离开桌面浮起来；离开时落回原位。只用 CSS 过渡。
+参数：上浮距离 4px，时长 200ms，缓动 cubic-bezier(0.33, 1, 0.68, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/hover-lift.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 悬停上浮：给卡片加上 class=&quot;lift&quot;（卡片最好就是链接，键盘也能选中它），不需要脚本 --&gt;
+&lt;div class=&quot;works&quot;&gt;
+  &lt;a class=&quot;card lift&quot; href=&quot;/works/1&quot;&gt;
+    &lt;img src=&quot;cover-1.jpg&quot; alt=&quot;&quot;&gt;
+    &lt;h3&gt;海报设计&lt;/h3&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;card lift&quot; href=&quot;/works/2&quot;&gt;
+    &lt;img src=&quot;cover-2.jpg&quot; alt=&quot;&quot;&gt;
+    &lt;h3&gt;记账小程序&lt;/h3&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 悬停上浮（Hover lift）· 只用 CSS，不需要脚本。
+   改写自 StyleKit 的 hover-lift（MIT License，Copyright (c) 2026 AnxForever）：动作、默认值和浮起时的影子来自它；
+   悬停只在能悬停的设备上生效、键盘选中时也浮起来，学 Animation Handbook 的 hover-state（MIT License，Copyright (c) 2026 Matin Monshizadeh）。
+   给卡片（或按钮）加上 class=&quot;lift&quot;。鼠标停上去、键盘选中时，往上浮 --lift-distance，影子换成 --lift-shadow；离开时落回原位。
+   - 用 translate 属性，不盖掉卡片原来的 transform；原来的影子在不浮的时候照旧。卡片原来就用 translate 属性挪过位置的，浮起来时要把那一段加进去。
+   - 悬停只在能悬停的设备上生效：手机点一下以后 :hover 会一直留着，卡片就一直浮着。键盘选中（:focus-visible）不分设备。
+     卡片本身不能用键盘选中、里面的链接能的，里面的链接被选中时卡片也浮起来（:has，旧浏览器不认这一条，别的照常）。
+   - 想让某一张一直浮着（比如当前选中的那张，或者用脚本控制），加 class=&quot;is-lifted&quot;。
+   - 鼠标停在卡片底边那几像素里时，卡片一浮起来鼠标就不在它上面了，会一浮一落；要完全避免，让外面一层不动、里面一层浮起来。
+   - 卡片在 overflow: hidden 的框里、又贴着框的边时，浮起来的影子会被裁掉一截：给框留一点内边距。
+   - 这个 class 会重写元素的 transition（transition 只能写一行，后写的盖掉先写的）：元素原来就有过渡的（比如悬停变色），把原来的几项并进这一行。
+   - 开启&quot;减少动态&quot;时：照样浮起来、影子变深，不做过渡。 */
+.lift {
+  --lift-distance: 4px;
+  --lift-duration: 200ms;
+  --lift-easing: cubic-bezier(0.33, 1, 0.68, 1);
+  --lift-shadow: 0 12px 20px -8px rgb(0 0 0 / 0.15), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  transition: translate var(--lift-duration) var(--lift-easing), box-shadow var(--lift-duration) var(--lift-easing);
+}
+@media (hover: hover) {
+  .lift:hover { translate: 0 calc(-1 * var(--lift-distance)); box-shadow: var(--lift-shadow); }
+}
+.lift:focus-visible, .lift.is-lifted { translate: 0 calc(-1 * var(--lift-distance)); box-shadow: var(--lift-shadow); }
+.lift:has(:focus-visible) { translate: 0 calc(-1 * var(--lift-distance)); box-shadow: var(--lift-shadow); }
+@media (prefers-reduced-motion: reduce) {
+  .lift { transition: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Hover Lift（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/hover-lift.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/hover-lift.ts，MIT）：改写自它的</a> CSS 和默认值（往上 4px、影子变大变深，200ms，cubic-bezier(0.33, 1, 0.68, 1)，浮起时的影子）；改用 translate 属性，不盖掉原来的 transform；距离、时长、缓动和影子写成 CSS 变量</li>
+<li>Animation Handbook · Hover State Animation（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/hover-state%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E4%B8%A4%E6%9D%A1%E5%81%9A%E6%B3%95%EF%BC%9A%E6%82%AC%E5%81%9C%E5%8F%AA%E5%9C%A8%E8%83%BD%E6%82%AC%E5%81%9C%E7%9A%84%E8%AE%BE%E5%A4%87%E4%B8%8A%E7%94%9F%E6%95%88%EF%BC%88@media">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/hover-state，MIT）：两条做法：悬停只在能悬停的设备上生效（@media</a> (hover: hover)，手机点一下不会一直浮着）；键盘选中（:focus-visible）写在这个条件外面，用键盘时也浮起来。没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

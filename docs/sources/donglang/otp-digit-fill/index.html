@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>验证码逐格弹入 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>验证码逐格弹入 <span class="card-en">OTP digit pop</span></h1> <p>输入或自动填充 6 位验证码时，数字按顺序带轻微回弹缩放入格，填满后整排高亮确认</p> </section> <motion-preview data-effect="otp-digit-fill" data-title="验证码逐格弹入"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播验证码逐格弹入" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>单格弹入时长</span><output>420ms</output><input type="range" name="duration" min="120" max="800" value="420" step="1" aria-label="单格弹入时长" data-unit="ms"></label><label><span>相邻格间隔</span><output>110ms</output><input type="range" name="stagger" min="0" max="260" value="110" step="1" aria-label="相邻格间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">默认 · cubic-bezier(0.34, 1.56, 0.64, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/otp-digit-fill.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/otp-digit-fill/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 俏皮</span>  </div> <article class="prose">
+<ul>
+<li>俗称：6位验证码输入框；短信验证码逐格跳入；OTP 输入框动效；手机验证码弹入</li>
+<li>用在：正文（工具和应用、个人网站）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、俏皮</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>每个格子里放原生 input 保证键盘输入、粘贴拆分与读屏语义，视觉数字层默认处于缩小透明态（scale: 0.55; opacity: 0）；填入数字或整段自动填充时切到完成态（scale: 1; opacity: 1），利用索引变量 --i 乘以间隔 stagger 计算 transition-delay，配合带轻微过冲的三次贝塞尔缓动逐格弹入；开启减少动态时直接显示数字，不做缩放过渡。</p>
+<p>适合：App 与网页端的手机/邮箱验证码登录、双重验证（2FA）与支付校验页面。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>单格弹入时长</td>
+<td>420ms</td>
+<td>120–800ms</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td>相邻格间隔</td>
+<td>110ms</td>
+<td>0–260ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.34, 1.56, 0.64, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：数字直接出现在格子里，不做缩放与错峰过渡；输入、粘贴和自动跳格逻辑不变。</li>
+<li>手机上：单格宽度至少 40px、高度至少 48px，给 inputmode=&quot;numeric&quot; 与 autocomplete=&quot;one-time-code&quot; 方便系统短信自动填充。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「验证码逐格弹入」（OTP digit pop）效果：每个格子里放原生 input 保证键盘输入、粘贴拆分与读屏语义，视觉数字层默认处于缩小透明态（scale: 0.55; opacity: 0）；填入数字或整段自动填充时切到完成态（scale: 1; opacity: 1），利用索引变量 --i 乘以间隔 stagger 计算 transition-delay，配合带轻微过冲的三次贝塞尔缓动逐格弹入；开启减少动态时直接显示数字，不做缩放过渡。
+参数：单格弹入时长 420ms，相邻格间隔 110ms，缓动 cubic-bezier(0.34, 1.56, 0.64, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/otp-digit-fill.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;otp-group&quot; data-otp role=&quot;group&quot; aria-label=&quot;6 位验证码&quot;&gt;
+  &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; autocomplete=&quot;one-time-code&quot; aria-label=&quot;第 1 位&quot;&gt;&lt;span class=&quot;otp-digit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;第 2 位&quot;&gt;&lt;span class=&quot;otp-digit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;第 3 位&quot;&gt;&lt;span class=&quot;otp-digit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;第 4 位&quot;&gt;&lt;span class=&quot;otp-digit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;第 5 位&quot;&gt;&lt;span class=&quot;otp-digit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;第 6 位&quot;&gt;&lt;span class=&quot;otp-digit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { otpDigitFill } from &#39;./otp-digit-fill.js&#39;;
+  const group = document.querySelector(&#39;[data-otp]&#39;);
+  const ctl = otpDigitFill(group);
+  // 示例：自动填入验证码触发逐格弹入
+  ctl?.fill(&#39;482916&#39;);
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 验证码逐格弹入（OTP digit pop）的样式，配合 otp-digit-fill.js。
+   参数变量 --otp-duration、--otp-stagger、--otp-easing 由脚本写在 .otp-group 上，
+   默认值写在用到的子元素 var() 第二项，不要写在 .otp-group 自身上。 */
+.otp-group {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  color: var(--otp-ink, #141519);
+}
+
+.otp-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 1.5px solid var(--otp-line, rgb(0 0 0 / 0.18));
+  border-radius: 10px;
+  background: var(--otp-bg, #fff);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.otp-cell:focus-within,
+.otp-cell.is-active {
+  border-color: var(--otp-active, #141519);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--otp-active, #141519) 12%, transparent);
+}
+
+.otp-group.is-verified .otp-cell {
+  border-color: var(--otp-ok, #1a7f37);
+}
+
+.otp-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--otp-active, #141519);
+  text-align: center;
+  font: inherit;
+  outline: none;
+}
+
+.otp-digit {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  scale: 0.55;
+  opacity: 0;
+  transition-property: scale, opacity;
+  transition-duration: var(--otp-duration, 420ms);
+  transition-timing-function: var(--otp-easing, cubic-bezier(0.34, 1.56, 0.64, 1));
+  transition-delay: calc(var(--otp-index, 0) * var(--otp-stagger, 110ms));
+}
+
+.otp-cell.is-filled .otp-digit {
+  scale: 1;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-group:not(.otp-force) .otp-cell,
+  .otp-group:not(.otp-force) .otp-digit {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 验证码逐格弹入（OTP digit pop）：挂载到 .otp-group 容器上。
+export function otpDigitFill(root, { duration = 420, stagger = 110, easing = &#39;cubic-bezier(0.34, 1.56, 0.64, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+
+  root.style.setProperty(&#39;--otp-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--otp-stagger&#39;, `${stagger}ms`);
+  root.style.setProperty(&#39;--otp-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;otp-force&#39;);
+  else root.classList.remove(&#39;otp-force&#39;);
+
+  const cells = [...root.querySelectorAll(&#39;.otp-cell&#39;)];
+  const inputs = cells.map((c) =&gt; c.querySelector(&#39;.otp-input&#39;));
+  const digits = cells.map((c) =&gt; c.querySelector(&#39;.otp-digit&#39;));
+
+  const sync = (useStagger = false) =&gt; {
+    let filledCount = 0;
+    cells.forEach((cell, i) =&gt; {
+      const val = (inputs[i]?.value ?? &#39;&#39;).replace(/\D/g, &#39;&#39;).slice(0, 1);
+      if (inputs[i] &amp;&amp; inputs[i].value !== val) inputs[i].value = val;
+      if (digits[i]) {
+        digits[i].textContent = val;
+        digits[i].style.setProperty(&#39;--otp-index&#39;, useStagger ? String(i) : &#39;0&#39;);
+      }
+      cell.classList.toggle(&#39;is-filled&#39;, Boolean(val));
+      if (val) filledCount += 1;
+    });
+    root.classList.toggle(&#39;is-verified&#39;, filledCount === cells.length &amp;&amp; cells.length &gt; 0);
+  };
+
+  const onInput = (e) =&gt; {
+    const idx = inputs.indexOf(e.target);
+    if (idx === -1) return;
+    sync(false);
+    if (inputs[idx].value &amp;&amp; idx + 1 &lt; inputs.length) {
+      inputs[idx + 1]?.focus({ preventScroll: true });
+    }
+  };
+
+  const onKeyDown = (e) =&gt; {
+    const idx = inputs.indexOf(e.target);
+    if (idx === -1) return;
+    if (e.key === &#39;Backspace&#39; &amp;&amp; !inputs[idx].value &amp;&amp; idx &gt; 0) {
+      inputs[idx - 1].value = &#39;&#39;;
+      sync(false);
+      inputs[idx - 1]?.focus({ preventScroll: true });
+    }
+  };
+
+  const onPaste = (e) =&gt; {
+    const text = (e.clipboardData?.getData(&#39;text&#39;) ?? &#39;&#39;).replace(/\D/g, &#39;&#39;).slice(0, cells.length);
+    if (!text) return;
+    e.preventDefault();
+    fill(text);
+  };
+
+  const fill = (code) =&gt; {
+    const clean = String(code ?? &#39;&#39;).replace(/\D/g, &#39;&#39;).slice(0, cells.length);
+    inputs.forEach((input, i) =&gt; {
+      if (input) input.value = clean[i] ?? &#39;&#39;;
+    });
+    sync(true);
+  };
+
+  const clear = () =&gt; {
+    inputs.forEach((input) =&gt; {
+      if (input) input.value = &#39;&#39;;
+    });
+    sync(false);
+  };
+
+  inputs.forEach((input) =&gt; {
+    input?.addEventListener(&#39;input&#39;, onInput);
+    input?.addEventListener(&#39;keydown&#39;, onKeyDown);
+    input?.addEventListener(&#39;paste&#39;, onPaste);
+  });
+
+  sync(false);
+
+  return {
+    fill,
+    clear,
+    destroy() {
+      inputs.forEach((input) =&gt; {
+        input?.removeEventListener(&#39;input&#39;, onInput);
+        input?.removeEventListener(&#39;keydown&#39;, onKeyDown);
+        input?.removeEventListener(&#39;paste&#39;, onPaste);
+      });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按 App 短信/邮箱验证码通用交互自己编写，没有复制第三方代码；默认 420ms 时长、110ms 错峰与回弹缓动由本站实测调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

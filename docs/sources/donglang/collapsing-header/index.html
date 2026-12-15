@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大标题收缩 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>大标题收缩 <span class="card-en">Collapsing large title</span></h1> <p>页面往下滑时，首屏大标题按滚动进度顺滑缩放并收进顶栏成为小标题</p> </section> <motion-preview data-effect="collapsing-header" data-title="大标题收缩"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播大标题收缩" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>收缩距离</span><output>96px</output><input type="range" name="distance" min="48" max="200" value="96" step="1" aria-label="收缩距离" data-unit="px"></label><label><span>最小缩放</span><output>0.56倍</output><input type="range" name="minScale" min="0.4" max="0.8" value="0.56" step="0.01" aria-label="最小缩放" data-unit="倍"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/collapsing-header.md</code>（版本 v1，更新于 2026-12-01）。
+ <a href="https://donglang.linter.top/lab/collapsing-header/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：往下滑大标题缩成顶栏小标题；滚动时导航大标题收进顶栏；iOS大标题吸顶缩小；滚动收缩顶栏标题</li>
+<li>用在：导航、首屏标题（个人网站、博客、移动端网页、工具站）</li>
+<li>触发：滚动</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-01</li>
+</ul>
+<h2>原理</h2>
+<p>固定高度的吸顶顶栏通过 overflow-anchor: none 与 scroll-padding-top 避免滚动锚定抖动与焦点遮挡；脚本在滚动时按 scrollTop / distance 计算进度，仅更新标题元素的 scale 与 translate（从首屏位置缩放到 minScale 并上移对齐顶栏中心），同步淡出副标题并显示顶栏底线；减少动态时跳过过渡并在跨过阈值后直接切换状态。</p>
+<p>适合：移动端导航、收件箱、个人主页或长文目录页：首屏突出页面名称，滑入正文后收成紧凑顶栏腾出阅读空间。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>distance</code></td>
+<td>收缩距离</td>
+<td>96px</td>
+<td>48–200px</td>
+</tr>
+<tr>
+<td><code>minScale</code></td>
+<td>最小缩放</td>
+<td>0.56倍</td>
+<td>0.4–0.8倍</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：取消平滑缩放插值，在滚动越过一半距离时直接切换大标题与紧凑顶栏状态。</li>
+<li>手机上：移动端最常用；固定顶栏高度并设置 scroll-padding-top，确保键盘聚焦项不被顶栏遮住。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「大标题收缩」（Collapsing large title）效果：固定高度的吸顶顶栏通过 overflow-anchor: none 与 scroll-padding-top 避免滚动锚定抖动与焦点遮挡；脚本在滚动时按 scrollTop / distance 计算进度，仅更新标题元素的 scale 与 translate（从首屏位置缩放到 minScale 并上移对齐顶栏中心），同步淡出副标题并显示顶栏底线；减少动态时跳过过渡并在跨过阈值后直接切换状态。
+参数：收缩距离 96px，最小缩放 0.56倍。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/collapsing-header.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 大标题收缩：固定高度顶栏 .ch-bar 内的 .ch-title 随滚动缩放并上移收进顶栏 --&gt;
+&lt;div class=&quot;ch-view&quot; style=&quot;height: 420px;&quot;&gt;
+  &lt;header class=&quot;ch-bar&quot; style=&quot;--ch-bar-bg: #f4f3f0; padding: 0 20px;&quot;&gt;
+    &lt;h1 class=&quot;ch-title&quot; style=&quot;margin: 0; font-size: 28px;&quot;&gt;收件箱&lt;/h1&gt;
+    &lt;button type=&quot;button&quot;&gt;编辑&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div style=&quot;padding: 46px 20px 24px;&quot;&gt;
+    &lt;p class=&quot;ch-sub&quot;&gt;3 封未读邮件&lt;/p&gt;
+    &lt;div style=&quot;height: 800px;&quot;&gt;……&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { collapsingHeader } from &#39;./collapsing-header.js&#39;;
+  collapsingHeader(document.querySelector(&#39;.ch-title&#39;), { distance: 96, minScale: 0.56 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 大标题收缩（Collapsing large title）：配合 collapsing-header.js。
+   顶栏本身高度保持恒定（--ch-bar-h），只对标题做 scale / translate 合成层变形，避免触发布局重排与滚动锚定抖动。 */
+:where(.ch-view) {
+  --ch-bar-h: 42px;
+  --ch-min-scale: 0.56;
+  --ch-offset-y: 36px;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scroll-padding-top: var(--ch-bar-h);
+}
+
+:where(.ch-bar) {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--ch-bar-h);
+}
+
+.ch-bar::before {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  background: var(--ch-bar-bg, #ffffff);
+  border-bottom: 1px solid var(--ch-bar-line, rgb(20 21 25 / 0.12));
+  opacity: var(--ch-progress, 0);
+  pointer-events: none;
+}
+
+.ch-title {
+  position: relative;
+  z-index: 1;
+  transform-origin: left center;
+  scale: 1;
+  translate: 0px var(--ch-offset-y, 36px);
+  will-change: scale, translate;
+}
+
+.ch-sub {
+  opacity: calc(1 - min(1, var(--ch-progress, 0) * 1.8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-view:not(.ch-force) .ch-title {
+    will-change: auto;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 大标题收缩（Collapsing large title）· 原生 JS，不依赖任何库。
+// 用法：滚动容器加 class=&quot;ch-view&quot;，内部吸顶顶栏加 class=&quot;ch-bar&quot;，大标题加 class=&quot;ch-title&quot;，
+// 在结构里给标题下方留一段空白（.ch-spacer），然后调用 collapsingHeader(title, { distance: 96, minScale: 0.56, root })。
+// 返回 { update(), destroy() }。
+
+/**
+ * @param {HTMLElement} title
+ * @param {{ distance?: number, minScale?: number, offset?: number, root?: Window | HTMLElement | null, ignoreReducedMotion?: boolean }} [options]
+ */
+export function collapsingHeader(title, {
+  distance = 96,
+  minScale = 0.56,
+  offset = 36,
+  root = null,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(title instanceof Element)) return null;
+  let destroyed = false;
+  const dist = Math.max(1, Number(distance) || 96);
+  const min = Math.min(0.95, Math.max(0.3, Number(minScale) || 0.56));
+  const startY = Number(offset) || 36;
+  const bar = title.closest(&#39;.ch-bar&#39;);
+  const view = root || title.closest(&#39;.ch-view&#39;) || window;
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+
+  if (view instanceof Element &amp;&amp; ignoreReducedMotion) view.classList.add(&#39;ch-force&#39;);
+
+  const scrollPos = () =&gt; {
+    if (view === window) return Math.max(0, window.scrollY || 0);
+    return Math.max(0, view.scrollTop || 0);
+  };
+
+  const update = () =&gt; {
+    if (destroyed) return;
+    const raw = Math.max(0, Math.min(1, scrollPos() / dist));
+    const reduced = Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+    const p = reduced ? (raw &gt;= 0.5 ? 1 : 0) : raw;
+    const scale = Number((1 - (1 - min) * p).toFixed(4));
+    const y = Number((startY * (1 - p)).toFixed(2));
+    title.style.scale = String(scale);
+    title.style.translate = `0px ${y}px`;
+    if (bar instanceof HTMLElement) {
+      bar.style.setProperty(&#39;--ch-progress&#39;, String(Number(p.toFixed(3))));
+      bar.classList.toggle(&#39;is-compact&#39;, p &gt;= 0.99);
+    }
+  };
+
+  let ticking = false;
+  const onScroll = () =&gt; {
+    if (ticking || destroyed) return;
+    ticking = true;
+    requestAnimationFrame(() =&gt; {
+      ticking = false;
+      update();
+    });
+  };
+
+  view.addEventListener(&#39;scroll&#39;, onScroll, { passive: true });
+  update();
+
+  return {
+    update,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      view.removeEventListener(&#39;scroll&#39;, onScroll);
+      if (view instanceof Element) view.classList.remove(&#39;ch-force&#39;);
+      title.style.removeProperty(&#39;scale&#39;);
+      title.style.removeProperty(&#39;translate&#39;);
+      if (bar instanceof HTMLElement) {
+        bar.style.removeProperty(&#39;--ch-progress&#39;);
+        bar.classList.remove(&#39;is-compact&#39;);
+      }
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：参考滚动驱动顶栏收缩规范（合成层 scale/translate、恒定顶栏高度与 scroll-padding-top），未使用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

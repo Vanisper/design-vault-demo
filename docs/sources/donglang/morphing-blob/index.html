@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>流体变形色块 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>流体变形色块 <span class="card-en">Morphing blob</span></h1> <p>一团渐变色的圆块，边缘一直慢慢变形，同时缓缓转动</p> </section> <motion-preview data-effect="morphing-blob" data-title="流体变形色块"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播流体变形色块" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一圈多久</span><output>16000ms</output><input type="range" name="duration" min="6000" max="40000" value="16000" step="1" aria-label="一圈多久" data-unit="ms"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/morphing-blob.md</code>（版本 v1，更新于 2026-11-09）。
+ <a href="https://donglang.linter.top/lab/morphing-blob/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 俏皮</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：背景里一团慢慢变形的色块；像液体一样扭动的圆形色块；不规则的彩色圆团一直变形；头像后面转着变形的渐变团</li>
+<li>用在：背景、首屏标题（个人网站、作品集、工具站）</li>
+<li>触发：一直循环</li>
+<li>感觉：柔和、俏皮</li>
+<li>版本：1，更新于 2026-11-09</li>
+</ul>
+<h2>原理</h2>
+<p>区块里垫一个渐变色的圆块，用 border-radius 的八个值（四个角的横向、纵向半径）在几组不规则的形状之间来回过渡，同时用 rotate 属性慢慢转一圈；首尾是同一个形状、同一个角度，接得上；色块在内容下面、不挡点击，区块把伸出去的部分裁掉。</p>
+<p>适合：个人网站、作品集首屏的大标题后面，头像、产品图后面：一团柔和的颜色在动，画面不呆板，又不抢文字。颜色和背景别差太多，转得慢一点。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一圈多久</td>
+<td>16000ms</td>
+<td>6000–40000ms</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不动，留一个静止的色块。</li>
+<li>手机上：和桌面一样；变形每一帧都要重画色块，一个页面放一两个就好。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「流体变形色块」（Morphing blob）效果：区块里垫一个渐变色的圆块，用 border-radius 的八个值（四个角的横向、纵向半径）在几组不规则的形状之间来回过渡，同时用 rotate 属性慢慢转一圈；首尾是同一个形状、同一个角度，接得上；色块在内容下面、不挡点击，区块把伸出去的部分裁掉。
+参数：一圈多久 16000ms。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/morphing-blob.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 流体变形色块：区块加 class=&quot;mb&quot;，最前面放色块，内容照常写在后面 --&gt;
+&lt;section class=&quot;mb&quot;&gt;
+  &lt;span class=&quot;mb-blob&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;h1&gt;你好，我是北煜ii&lt;/h1&gt;
+  &lt;p&gt;独立设计师，做网站和小工具&lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 流体变形色块（Morphing blob）· 只用 CSS，不需要脚本。区块后面垫一团渐变色，边缘一直慢慢变形，同时缓缓转一圈。
+   同类效果见 Animation Handbook 的 morphing-blob（MIT）；本站按通用做法自己实现，没有复制代码。
+   做法：色块的 border-radius 用八个值（四个角的横向、纵向半径）在四组不规则的形状之间过渡，同时用 rotate 属性转一圈；
+   首尾是同一个形状、同一个角度（0 和 360 度），接得上；用 rotate、translate 属性，不碰色块的 transform。
+   用法：区块加 class=&quot;mb&quot;，最前面放 &lt;span class=&quot;mb-blob&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;，内容照常写在后面。
+   - 色块在内容下面（区块是一个独立的层叠上下文），不挡点击（pointer-events: none），区块把伸出去的部分裁掉（overflow: hidden）。
+   - 区块要有定位（relative、absolute、sticky 都行）：默认的 position: relative 写在 :where() 里，网站自己写的定位优先；
+     但别在区块上写 position: static（色块会跑到更外层的定位祖先里）。
+   - 颜色：--mb-c1、--mb-c2（左上到右下的渐变）；大小：--mb-size（色块的直径，按区块的宽算，默认 60%）；
+     位置：--mb-x、--mb-y（色块的中心，默认在区块正中 50% 50%）。
+   - 一圈多久：--mb-duration（默认 16 秒）；转得太快会晃眼。
+   - 变形每一帧都要重画色块（border-radius 交不给显卡），一个页面放一两个就好。
+   - 开启&quot;减少动态&quot;时：不动，留一个静止的色块。 */
+/* 默认值和定位写在 :where() 里（不占优先级）：网站自己在 .mb 上改颜色、大小、时长，或者区块自己写了定位，都用网站自己的 */
+:where(.mb) {
+  --mb-duration: 16000ms;
+  --mb-c1: #ffc6d9;
+  --mb-c2: #c9d8ff;
+  --mb-size: 60%;
+  --mb-x: 50%;
+  --mb-y: 50%;
+  position: relative;
+}
+.mb {
+  overflow: hidden;
+  isolation: isolate;
+}
+.mb-blob {
+  position: absolute;
+  left: var(--mb-x);
+  top: var(--mb-y);
+  width: var(--mb-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--mb-c1), var(--mb-c2));
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: mb-morph var(--mb-duration) linear infinite;
+}
+@keyframes mb-morph {
+  0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 0deg; }
+  25% { border-radius: 63% 37% 41% 59% / 55% 62% 38% 45%; rotate: 90deg; }
+  50% { border-radius: 37% 63% 51% 49% / 37% 35% 65% 63%; rotate: 180deg; }
+  75% { border-radius: 55% 45% 32% 68% / 64% 46% 54% 36%; rotate: 270deg; }
+  100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb-blob { animation: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Animation Handbook morphing-blob（MIT），本站按通用做法自己实现，没有复制代码；border-radius 八个值在四组形状间过渡、同时转一圈、首尾接得上，颜色、大小和一圈 16 秒是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

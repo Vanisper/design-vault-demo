@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>跑马灯 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>跑马灯 <span class="card-en">Marquee</span></h1> <p>一排文字或标签一直横着滚过去，首尾接上看不出接缝</p> </section> <motion-preview data-effect="marquee" data-title="跑马灯"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播跑马灯" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚动速度</span><output>40px/s</output><input type="range" name="speed" min="10" max="200" value="40" step="1" aria-label="滚动速度" data-unit="px/s"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/marquee.md</code>（版本 v1，更新于 2026-10-17）。
+ <a href="https://donglang.linter.top/lab/marquee/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 页脚</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：一排文字或标签一直横着滚动；无限循环滚动的标签条；Logo 墙自动横向滚动；公告条一直往左走</li>
+<li>用在：页脚、首屏标题（个人网站、作品集、品牌官网）</li>
+<li>触发：一直循环</li>
+<li>感觉：俏皮、利落</li>
+<li>版本：1，更新于 2026-10-17</li>
+</ul>
+<h2>原理</h2>
+<p>内容后面接上一模一样的副本，整行匀速往左挪，正好挪过一份的宽度时从头再来；鼠标停上去就停。</p>
+<p>适合：页脚的&quot;常用工具&quot;、合作过的品牌、首屏下面的一条标语带；内容看个大概就行的地方。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>speed</code></td>
+<td>滚动速度</td>
+<td>40px/s</td>
+<td>10–200px/s</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不滚动，内容换行排开，全部看得见。</li>
+<li>手机上：照常滚动；手指按住时停下，松开接着走。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给页脚加上「跑马灯」（Marquee）效果：内容后面接上一模一样的副本，整行匀速往左挪，正好挪过一份的宽度时从头再来；鼠标停上去就停。
+参数：滚动速度 40px/s。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/marquee.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 跑马灯：外框里放一个列表，调用一次 --&gt;
+&lt;div class=&quot;marquee&quot; aria-label=&quot;我常用的工具&quot;&gt;
+  &lt;ul class=&quot;mq-list&quot;&gt;
+    &lt;li&gt;写作&lt;/li&gt;
+    &lt;li&gt;摄影&lt;/li&gt;
+    &lt;li&gt;排版&lt;/li&gt;
+    &lt;li&gt;动效&lt;/li&gt;
+    &lt;li&gt;插画&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { marquee } from &#39;./marquee.js&#39;;
+  marquee(document.querySelector(&#39;.marquee&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 跑马灯（Marquee）的样式，配合 marquee.js。
+   平时（没有脚本、减少动态时）：列表换行排开，全部看得见。脚本起来以后外框加上 .mq-on：列表排成一行、超出的裁掉，两边淡出。
+   每份列表右边留出和项目之间一样的空（padding-right），副本接上时间距不变，接缝看不出来。 */
+.mq-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mq-gap, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mq-on {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.mq-on .mq-track {
+  display: flex;
+  width: max-content;
+}
+.mq-on .mq-list {
+  flex-wrap: nowrap;
+  padding-right: var(--mq-gap, 12px);
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 跑马灯（Marquee）· 原生 JS，不依赖任何库。
+// 改写自 Animation Handbook 的 Marquee / Ticker（MIT License，Copyright (c) 2026 Matin Monshizadeh）：内容后面接上一模一样的副本，
+// 整行往左挪，正好挪过一份的宽度时从头再来，接缝看不出来；按速度（每秒多少像素）算一圈多久；鼠标停上去就停。
+// root 是跑马灯的外框，里面放一个列表 .mq-list（配合 marquee.css）。返回 { play(), pause(), destroy() }。
+// 没有脚本、开启&quot;减少动态&quot;时：列表照常换行排开，全部内容都看得见，不滚动。脚本出错时也退回这样。
+// 副本只是为了接缝：标了 aria-hidden 和 inert（读屏只读一遍，键盘也不会选到副本里的链接），里面的 id 去掉（不和原来的重复）。
+// 鼠标停在上面时停下，离开后接着走（停在半路，不跳）。键盘选中里面的链接时也停下；链接不在外框里时，把轨道挪最少的距离让它露出来。
+// 外框宽度变了、列表自己变宽了（比如字体后加载），都会重新排副本、重算一圈多久，停在原来的进度；还看不见（宽度是 0）时先不排。
+// listen 为 false 时不监听鼠标和键盘（演示用）。ignoreReducedMotion 只给演示用。
+export function marquee(root, {
+  speed = 40,
+  listen = true,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = root.querySelector(&#39;.mq-list&#39;);
+  const idle = { play() {}, pause() {}, destroy() {} };
+  if (reduce || !list) return idle;
+
+  const track = document.createElement(&#39;div&#39;);
+  track.className = &#39;mq-track&#39;;
+  let anim = null;
+  let held = false;
+  let distance = 0;
+  // 上一次排的时候外框和列表有多宽：两样都没变就不用重排
+  let built = [0, 0];
+
+  // 摆好：列表放进轨道，后面接副本，接到&quot;去掉第一份还铺得满外框&quot;为止；一圈挪过一份的宽度（从第一份到第一个副本的距离）
+  const build = () =&gt; {
+    const one = list.getBoundingClientRect().width;
+    if (!one || !root.clientWidth) return;
+    built = [root.clientWidth, one];
+    track.querySelectorAll(&#39;.mq-clone&#39;).forEach((c) =&gt; c.remove());
+    const copies = Math.max(1, Math.ceil(root.clientWidth / one));
+    for (let i = 0; i &lt; copies; i += 1) {
+      const clone = list.cloneNode(true);
+      clone.classList.add(&#39;mq-clone&#39;);
+      clone.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      clone.inert = true;
+      [clone, ...clone.querySelectorAll(&#39;[id]&#39;)].forEach((el) =&gt; el.removeAttribute(&#39;id&#39;));
+      track.append(clone);
+    }
+    distance = track.querySelector(&#39;.mq-clone&#39;).getBoundingClientRect().left - list.getBoundingClientRect().left;
+    // 重排时停在原来的进度；原来被取消了（比如页面把所有动画都停了）就还是停着，等 play() 再走
+    const duration = (distance / speed) * 1000;
+    const old = anim;
+    const was = old ? old.playState : &#39;running&#39;;
+    const last = old ? Number(old.effect.getTiming().duration) : 0;
+    const progress = old &amp;&amp; old.currentTime !== null &amp;&amp; last &gt; 0 ? (Number(old.currentTime) % last) / last : 0;
+    old?.cancel();
+    anim = track.animate(
+      [{ transform: &#39;translateX(0)&#39; }, { transform: `translateX(${-distance}px)` }],
+      { duration, iterations: Infinity, easing: &#39;linear&#39; },
+    );
+    anim.currentTime = progress * duration;
+    if (was === &#39;idle&#39;) anim.cancel();
+    else if (held || was === &#39;paused&#39;) anim.pause();
+  };
+
+  const undo = () =&gt; {
+    anim?.cancel();
+    track.querySelectorAll(&#39;.mq-clone&#39;).forEach((c) =&gt; c.remove());
+    track.before(list);
+    track.remove();
+    root.classList.remove(&#39;mq-on&#39;);
+  };
+  list.before(track);
+  track.append(list);
+  root.classList.add(&#39;mq-on&#39;);
+  try {
+    build();
+  } catch (err) {
+    // 动画起不来（比如脚本出错）：退回换行排开的样子，内容都看得见
+    undo();
+    throw err;
+  }
+
+  // 键盘选中了第一份里的某个东西：已经整个看得见就不动；看不见时把轨道挪最少的距离，让它连同焦点框（两边各留 8px）露出来。
+  // 浏览器自己为了露出焦点会滚动外框，这里滚回去，只靠挪轨道
+  const PAD = 8;
+  const reveal = (el) =&gt; {
+    root.scrollLeft = 0;
+    if (!anim || !distance || !list.contains(el)) return;
+    const a = el.getBoundingClientRect();
+    const r = root.getBoundingClientRect();
+    if (a.left &gt;= r.left + PAD &amp;&amp; a.right &lt;= r.right - PAD) return;
+    const duration = Number(anim.effect.getTiming().duration);
+    const now = ((Number(anim.currentTime) % duration) / duration) * distance;
+    // 它在第一份里的位置（不受轨道位移影响），和外框能放下它的范围
+    const left = a.left - list.getBoundingClientRect().left;
+    const lowest = left + a.width + PAD - root.clientWidth;
+    const highest = left - PAD;
+    const offset = Math.min(Math.max(now, lowest), highest);
+    anim.currentTime = (Math.min(Math.max(offset, 0), distance - 0.01) / distance) * duration;
+  };
+
+  // 鼠标停在上面、键盘选中里面的东西时停下；两样都没有了才接着走
+  let hover = false;
+  let focus = false;
+  // 键盘选中之前它是不是被取消着（页面把所有动画都停了）：是的话，焦点离开后还回到停着的样子，不自己走起来
+  let idleBefore = false;
+  const update = () =&gt; {
+    held = hover || focus;
+    if (!anim || anim.playState === &#39;idle&#39;) return;
+    if (held) anim.pause();
+    else anim.play();
+  };
+  const events = [];
+  if (listen) {
+    [
+      [&#39;pointerenter&#39;, () =&gt; { hover = true; update(); }],
+      [&#39;pointerleave&#39;, () =&gt; { hover = false; update(); }],
+      [&#39;focusin&#39;, (e) =&gt; {
+        if (!focus) idleBefore = !anim || anim.playState === &#39;idle&#39;;
+        focus = true;
+        update();
+        reveal(e.target);
+        requestAnimationFrame(() =&gt; { root.scrollLeft = 0; });
+      }],
+      [&#39;focusout&#39;, (e) =&gt; {
+        if (root.contains(e.relatedTarget)) return;
+        focus = false;
+        if (idleBefore) { held = hover; anim?.cancel(); } else update();
+      }],
+    ].forEach(([type, fn]) =&gt; {
+      root.addEventListener(type, fn);
+      events.push([type, fn]);
+    });
+  }
+  // 外框宽度变了、列表自己变宽了（字体后加载、内容变了）：重新排副本、重算一圈多久，停在原来的进度
+  const resized = new ResizeObserver(() =&gt; {
+    const now = [root.clientWidth, list.getBoundingClientRect().width];
+    if (now[0] === built[0] &amp;&amp; Math.abs(now[1] - built[1]) &lt; 0.5) return;
+    build();
+  });
+  resized.observe(root);
+  resized.observe(list);
+
+  return {
+    // 接着走；被取消过（比如页面把所有动画都停了）就从头走
+    play() {
+      if (anim &amp;&amp; !held) anim.play();
+    },
+    pause() {
+      anim?.pause();
+    },
+    destroy() {
+      resized.disconnect();
+      events.forEach(([type, fn]) =&gt; root.removeEventListener(type, fn));
+      undo();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>Animation Handbook · Marquee / Ticker（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/05-text-typography/marquee-ticker%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E5%86%85%E5%AE%B9%E6%8E%A5%E4%B8%8A%E4%B8%80%E6%A8%A1%E4%B8%80%E6%A0%B7%E7%9A%84%E5%89%AF%E6%9C%AC%EF%BC%8C%E6%8C%AA%E8%BF%87%E4%B8%80%E4%BB%BD%E7%9A%84%E5%AE%BD%E5%BA%A6%E5%B0%B1%E4%BB%8E%E5%A4%B4%E5%86%8D%E6%9D%A5%EF%BC%9B%E6%8C%89%E6%AF%8F%E7%A7%92%E5%A4%9A%E5%B0%91%E5%83%8F%E7%B4%A0%E7%AE%97%E4%B8%80%E5%9C%88%E5%A4%9A%E4%B9%85%EF%BC%9B%E9%BC%A0%E6%A0%87%E5%81%9C%E4%B8%8A%E5%8E%BB%E5%B0%B1%E5%81%9C%EF%BC%9B%E5%89%AF%E6%9C%AC%E4%B8%8D%E7%BB%99%E8%AF%BB%E5%B1%8F%E8%AF%BB%EF%BC%89%EF%BC%9B%E6%94%B9%E6%88%90%E5%8E%9F%E7%94%9F">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/05-text-typography/marquee-ticker，MIT）：改写自它的做法（内容接上一模一样的副本，挪过一份的宽度就从头再来；按每秒多少像素算一圈多久；鼠标停上去就停；副本不给读屏读）；改成原生</a> JS 的 Web Animations，副本按外框宽度接够、宽度变了重排，没有脚本和减少动态时换行排开</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

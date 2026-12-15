@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>圆环进度加载 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>圆环进度加载 <span class="card-en">Circular progress ring</span></h1> <p>沿着圆环描边平滑走到目标百分比，适合上传、同步和仪表盘进度</p> </section> <motion-preview data-effect="progress-ring" data-title="圆环进度加载"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播圆环进度加载" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>过渡时长</span><output>450ms</output><input type="range" name="duration" min="150" max="1200" value="450" step="1" aria-label="过渡时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/progress-ring.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/progress-ring/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 按钮</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：圆形进度条；圆环加载百分比；环状上传进度；倒计时圆环</li>
+<li>用在：按钮、卡片列表（工具和应用、个人网站、品牌官网）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、科技感</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>给 SVG 进度圆环设好等于周长的 stroke-dasharray，再用 stroke-dashoffset 从满周长减到目标进度对应的值，由 CSS transition 按给定耗时和缓动平滑过渡；同时同步更新 role=&quot;progressbar&quot; 的 aria-valuenow 与中心百分比文字；减少动态时关闭过渡直接跳到目标百分比。</p>
+<p>适合：文件上传、任务同步、表单完成度、计时器与数据卡片，需要紧凑的百分比进度指示时。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>过渡时长</td>
+<td>450ms</td>
+<td>150–1200ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭描边过渡动画，百分比更新时圆环和数字直接跳到新位置。</li>
+<li>手机上：与桌面相同，SVG 按容器尺寸等比缩放，线宽在手机上保持清晰。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给按钮加上「圆环进度加载」（Circular progress ring）效果：给 SVG 进度圆环设好等于周长的 stroke-dasharray，再用 stroke-dashoffset 从满周长减到目标进度对应的值，由 CSS transition 按给定耗时和缓动平滑过渡；同时同步更新 role=&quot;progressbar&quot; 的 aria-valuenow 与中心百分比文字；减少动态时关闭过渡直接跳到目标百分比。
+参数：过渡时长 450ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/progress-ring.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;cpr-ring&quot; id=&quot;ring&quot; role=&quot;progressbar&quot; aria-label=&quot;上传进度&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 96 96&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;circle class=&quot;cpr-track&quot; cx=&quot;48&quot; cy=&quot;48&quot; r=&quot;40&quot; /&gt;
+    &lt;circle class=&quot;cpr-fill&quot; cx=&quot;48&quot; cy=&quot;48&quot; r=&quot;40&quot; /&gt;
+  &lt;/svg&gt;
+  &lt;span class=&quot;cpr-value&quot; data-cpr-value&gt;0%&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { progressRing } from &#39;./progress-ring.js&#39;;
+  const ctl = progressRing(document.getElementById(&#39;ring&#39;), { value: 0 });
+  // 随真实上传或任务进度调用 ctl.set(percent)
+  ctl.set(68);
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 圆环进度加载（Circular progress ring）样式，配合 progress-ring.js。 */
+.cpr-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--cpr-size, 84px);
+  height: var(--cpr-size, 84px);
+}
+
+.cpr-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.cpr-track,
+.cpr-fill {
+  fill: none;
+  stroke-width: var(--cpr-stroke, 6);
+}
+
+.cpr-track {
+  stroke: var(--cpr-track-color, color-mix(in srgb, currentColor 14%, transparent));
+}
+
+.cpr-fill {
+  stroke: var(--cpr-color, currentColor);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--cpr-duration, 450ms) var(--cpr-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.cpr-value {
+  position: absolute;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: var(--cpr-font-size, 15px);
+  line-height: 1;
+}
+
+.cpr-ring.cpr-reduced .cpr-fill {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpr-ring:not(.cpr-force) .cpr-fill {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 圆环进度加载（Circular progress ring）参考实现。
+// 用法：容器内含 &lt;svg&gt;&lt;circle class=&quot;cpr-track&quot;/&gt;&lt;circle class=&quot;cpr-fill&quot; r=&quot;40&quot;/&gt;&lt;/svg&gt;，可选 [data-cpr-value] 显示百分比。
+// 调用 const ctl = progressRing(el, { duration: 450, easing: &#39;...&#39;, value: 0 }); 后续调 ctl.set(75)，销毁调 ctl.destroy()。
+
+const clamp = (n) =&gt; Math.min(100, Math.max(0, Number(n) || 0));
+
+export function progressRing(el, {
+  value = 0,
+  duration = 450,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  format = (v) =&gt; `${Math.round(v)}%`,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(el instanceof Element)) return null;
+  const fill = el.querySelector(&#39;.cpr-fill&#39;);
+  if (!fill) return null;
+  const r = Number(fill.getAttribute(&#39;r&#39;));
+  if (!Number.isFinite(r) || r &lt;= 0) return null;
+  const initial = value;
+
+  const circ = 2 * Math.PI * r;
+  const valueEl = el.querySelector(&#39;[data-cpr-value]&#39;);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const prevRole = el.getAttribute(&#39;role&#39;);
+  const prevMin = el.getAttribute(&#39;aria-valuemin&#39;);
+  const prevMax = el.getAttribute(&#39;aria-valuemax&#39;);
+  const prevNow = el.getAttribute(&#39;aria-valuenow&#39;);
+  const prevText = valueEl ? valueEl.textContent : null;
+
+  let current = clamp(initial);
+  let destroyed = false;
+
+  el.classList.add(&#39;cpr-ring&#39;);
+  if (ignoreReducedMotion) el.classList.add(&#39;cpr-force&#39;);
+  el.style.setProperty(&#39;--cpr-duration&#39;, `${Number(duration) || 450}ms`);
+  el.style.setProperty(&#39;--cpr-easing&#39;, String(easing));
+  if (!prevRole) el.setAttribute(&#39;role&#39;, &#39;progressbar&#39;);
+  if (!prevMin) el.setAttribute(&#39;aria-valuemin&#39;, &#39;0&#39;);
+  if (!prevMax) el.setAttribute(&#39;aria-valuemax&#39;, &#39;100&#39;);
+
+  const apply = (val, immediate) =&gt; {
+    if (destroyed) return;
+    current = clamp(val);
+    const offset = circ * (1 - current / 100);
+    if (immediate) fill.style.transition = &#39;none&#39;;
+    fill.style.strokeDasharray = `${circ}`;
+    fill.style.strokeDashoffset = `${offset}`;
+    el.setAttribute(&#39;aria-valuenow&#39;, String(Math.round(current)));
+    if (valueEl) valueEl.textContent = format(current);
+    if (immediate) {
+      void fill.getBoundingClientRect();
+      if (!(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion)) fill.style.transition = &#39;&#39;;
+    }
+  };
+
+  // 初始化位置不触发开场过渡
+  apply(current, true);
+
+  return {
+    set(next) {
+      if (destroyed) return;
+      const skipAnim = Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+      apply(next, skipAnim);
+      if (destroyed) return;
+      el.dispatchEvent(new CustomEvent(&#39;progresschange&#39;, { bubbles: true, detail: { value: current } }));
+    },
+    value() {
+      return current;
+    },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      el.classList.remove(&#39;cpr-force&#39;);
+      el.style.removeProperty(&#39;--cpr-duration&#39;);
+      el.style.removeProperty(&#39;--cpr-easing&#39;);
+      fill.style.strokeDasharray = &#39;&#39;;
+      fill.style.strokeDashoffset = &#39;&#39;;
+      fill.style.transition = &#39;&#39;;
+      if (prevRole === null) el.removeAttribute(&#39;role&#39;); else el.setAttribute(&#39;role&#39;, prevRole);
+      if (prevMin === null) el.removeAttribute(&#39;aria-valuemin&#39;); else el.setAttribute(&#39;aria-valuemin&#39;, prevMin);
+      if (prevMax === null) el.removeAttribute(&#39;aria-valuemax&#39;); else el.setAttribute(&#39;aria-valuemax&#39;, prevMax);
+      if (prevNow === null) el.removeAttribute(&#39;aria-valuenow&#39;); else el.setAttribute(&#39;aria-valuenow&#39;, prevNow);
+      if (valueEl &amp;&amp; prevText !== null) valueEl.textContent = prevText;
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站自研：标准 SVG 圆环 stroke-dashoffset 过渡方案，配合 role=&quot;progressbar&quot; 与 destroy 清理契约</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

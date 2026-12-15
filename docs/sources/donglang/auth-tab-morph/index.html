@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登录注册滑动切 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>登录注册滑动切 <span class="card-en">Auth tab morph</span></h1> <p>切换「登录 / 注册」时，胶囊滑块横向滑到位，注册多出的字段区同步平滑展开，提交按钮跟着改字</p> </section> <motion-preview data-effect="auth-tab-morph" data-title="登录注册滑动切"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播登录注册滑动切" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>切换时长</span><output>520ms</output><input type="range" name="duration" min="150" max="900" value="520" step="1" aria-label="切换时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/auth-tab-morph.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/auth-tab-morph/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 正文</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：登录注册切换动画；分段胶囊滑块表单；注册字段平滑展开；登录页模式切换</li>
+<li>用在：卡片列表、正文（工具和应用、SaaS 官网）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>顶部用两段式胶囊栏放两个原生 button，底层绝对定位一个半宽滑块 .atm-thumb，切换模式时用 transform: translateX(100%) 横向滑动；下方注册专属字段外包一层 grid-template-rows: 0fr 到 1fr 的折叠网格，与滑块共用同一组 duration 和 easing 同步展开或收起；减少动态模式下直接切换状态，不做滑动与高度过渡。</p>
+<p>适合：App 与 Web 的合一登录注册弹窗或落地页，把登录和注册收在同一张卡片里减少跳页。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>切换时长</td>
+<td>520ms</td>
+<td>150–900ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：滑块直接跳到对应标签下，注册附加字段直接展开或收起，不做过渡动画。</li>
+<li>手机上：分段按钮保持至少 40px 高度，避免表单高度展开时把底部提交按钮顶出小屏可视区。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「登录注册滑动切」（Auth tab morph）效果：顶部用两段式胶囊栏放两个原生 button，底层绝对定位一个半宽滑块 .atm-thumb，切换模式时用 transform: translateX(100%) 横向滑动；下方注册专属字段外包一层 grid-template-rows: 0fr 到 1fr 的折叠网格，与滑块共用同一组 duration 和 easing 同步展开或收起；减少动态模式下直接切换状态，不做滑动与高度过渡。
+参数：切换时长 520ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/auth-tab-morph.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;form class=&quot;atm-card&quot; data-auth data-mode=&quot;login&quot; onsubmit=&quot;return false&quot;&gt;
+  &lt;div class=&quot;atm-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;账号模式&quot;&gt;
+    &lt;span class=&quot;atm-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;button class=&quot;atm-tab&quot; type=&quot;button&quot; role=&quot;tab&quot; data-auth-mode=&quot;login&quot; aria-selected=&quot;true&quot;&gt;登录&lt;/button&gt;
+    &lt;button class=&quot;atm-tab&quot; type=&quot;button&quot; role=&quot;tab&quot; data-auth-mode=&quot;signup&quot; aria-selected=&quot;false&quot;&gt;注册&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;atm-field&quot; type=&quot;email&quot; placeholder=&quot;邮箱地址&quot; autocomplete=&quot;email&quot;&gt;
+  &lt;div class=&quot;atm-extra&quot;&gt;
+    &lt;div class=&quot;atm-extra-inner&quot;&gt;
+      &lt;input class=&quot;atm-field&quot; type=&quot;text&quot; placeholder=&quot;昵称（注册选填）&quot; autocomplete=&quot;nickname&quot;&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;atm-submit&quot; type=&quot;submit&quot; data-auth-submit data-login-label=&quot;登录&quot; data-signup-label=&quot;创建账号&quot;&gt;登录&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { authTabMorph } from &#39;./auth-tab-morph.js&#39;;
+  const card = document.querySelector(&#39;[data-auth]&#39;);
+  authTabMorph(card);
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 登录注册滑动切（Auth tab morph）的样式，配合 auth-tab-morph.js。
+   参数变量 --atm-duration、--atm-easing 由脚本写在 .atm-card 上，
+   默认值写在用到它的子元素 var() 第二项，不要写在 .atm-card 自身上。 */
+.atm-card {
+  display: grid;
+  gap: 10px;
+  color: var(--atm-ink, #141519);
+}
+
+.atm-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--atm-track, rgb(0 0 0 / 0.08));
+}
+
+.atm-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--atm-thumb, #fff);
+  box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.18);
+  transform: translateX(0);
+  transition-property: transform;
+  transition-duration: var(--atm-duration, 520ms);
+  transition-timing-function: var(--atm-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.atm-card[data-mode=&quot;signup&quot;] .atm-thumb {
+  transform: translateX(100%);
+}
+
+.atm-tab {
+  position: relative;
+  z-index: 1;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.atm-field {
+  height: 36px;
+  padding: 0 11px;
+  border: 1.5px solid var(--atm-line, rgb(0 0 0 / 0.16));
+  border-radius: 9px;
+  background: var(--atm-field-bg, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.atm-extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-property: grid-template-rows, opacity;
+  transition-duration: var(--atm-duration, 520ms);
+  transition-timing-function: var(--atm-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.atm-card[data-mode=&quot;signup&quot;] .atm-extra {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.atm-extra-inner {
+  overflow: hidden;
+  display: grid;
+  gap: 8px;
+}
+
+.atm-submit {
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--atm-accent, #141519);
+  color: var(--atm-accent-ink, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atm-card:not(.atm-force) .atm-thumb,
+  .atm-card:not(.atm-force) .atm-extra {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 登录注册滑动切（Auth tab morph）：挂载到 .atm-card 上。
+export function authTabMorph(root, { duration = 520, easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+
+  root.style.setProperty(&#39;--atm-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--atm-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;atm-force&#39;);
+  else root.classList.remove(&#39;atm-force&#39;);
+
+  const tabs = [...root.querySelectorAll(&#39;[data-auth-mode]&#39;)];
+  const submit = root.querySelector(&#39;[data-auth-submit]&#39;);
+
+  const setMode = (mode) =&gt; {
+    const next = mode === &#39;signup&#39; ? &#39;signup&#39; : &#39;login&#39;;
+    root.dataset.mode = next;
+    tabs.forEach((btn) =&gt; {
+      const active = btn.dataset.authMode === next;
+      btn.setAttribute(&#39;aria-selected&#39;, String(active));
+    });
+    if (submit) {
+      submit.textContent = next === &#39;signup&#39; ? (submit.dataset.signupLabel || &#39;创建账号&#39;) : (submit.dataset.loginLabel || &#39;登录&#39;);
+    }
+  };
+
+  const onClick = (e) =&gt; {
+    const btn = e.target.closest(&#39;[data-auth-mode]&#39;);
+    if (!btn) return;
+    setMode(btn.dataset.authMode);
+  };
+
+  root.addEventListener(&#39;click&#39;, onClick);
+  if (!root.dataset.mode) setMode(&#39;login&#39;);
+
+  return {
+    setMode,
+    destroy() {
+      root.removeEventListener(&#39;click&#39;, onClick);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按 App 登录/注册合一卡片通用做法自己编写，没有复制第三方代码；默认 520ms 时长与缓动由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

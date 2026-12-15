@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>手绘圈注 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>手绘圈注 <span class="card-en">Hand-drawn circle</span></h1> <p>重点词被手画的一笔圈起来</p> </section> <motion-preview data-effect="hand-drawn-circle" data-title="手绘圈注"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播手绘圈注" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>画圈时长</span><output>700ms</output><input type="range" name="duration" min="300" max="1500" value="700" step="1" aria-label="画圈时长" data-unit="ms"></label><label><span>线宽</span><output>3px</output><input type="range" name="thickness" min="1" max="8" value="3" step="1" aria-label="线宽" data-unit="px"></label><label><span>形状变化</span><output>4%</output><input type="range" name="wobble" min="0" max="8" value="4" step="1" aria-label="形状变化" data-unit="%"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.5, 0.05, 0.3, 1)">默认 · cubic-bezier(0.5, 0.05, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/hand-drawn-circle.md</code>（版本 v1，更新于 2026-10-17）。
+ <a href="https://donglang.linter.top/lab/hand-drawn-circle/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：用笔把重点词圈起来；手画的圈圈住关键词；像老师用红笔圈重点；Rough Notation 那种手绘标注</li>
+<li>用在：正文、首屏标题（个人网站、博客、作品集）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：俏皮、柔和</li>
+<li>版本：1，更新于 2026-10-17</li>
+</ul>
+<h2>原理</h2>
+<p>词的外面盖一层 SVG，一笔画成的圈从起笔一路画到收笔（线条的 dashoffset 从 1 拨到 0）；每个圈的几个转折点随机挪一点，所以每个圈都略有不同。</p>
+<p>适合：正文里最想让人记住的一个词、首屏的关键词：像有人拿笔替读者圈出来。一屏最多圈一两处，圈多了就没有重点了。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>画圈时长</td>
+<td>700ms</td>
+<td>300–1500ms</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>线宽</td>
+<td>3px</td>
+<td>1–8px</td>
+</tr>
+<tr>
+<td><code>wobble</code></td>
+<td>形状变化</td>
+<td>4%</td>
+<td>0–8%</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.5, 0.05, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不播画圈的过程，圈直接出现。</li>
+<li>手机上：和桌面一样；被圈的词不折行，手机上挑短一点的词来圈。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「手绘圈注」（Hand-drawn circle）效果：词的外面盖一层 SVG，一笔画成的圈从起笔一路画到收笔（线条的 dashoffset 从 1 拨到 0）；每个圈的几个转折点随机挪一点，所以每个圈都略有不同。
+参数：画圈时长 700ms，线宽 3px，形状变化 4%，缓动 cubic-bezier(0.5, 0.05, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/hand-drawn-circle.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 手绘圈注：给正文里的重点词调用一次，整个露在屏幕里时画一个手绘的圈。重点词本身用 &lt;strong&gt; 或 &lt;mark&gt;，读屏也知道它是重点 --&gt;
+&lt;p&gt;做网站最要紧的是&lt;strong class=&quot;circled&quot;&gt;慢慢来&lt;/strong&gt;，每一步都看得见。&lt;/p&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { handDrawnCircleOnView } from &#39;./hand-drawn-circle.js&#39;;
+  handDrawnCircleOnView(document.querySelectorAll(&#39;.circled&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 手绘圈注的样式，配合 hand-drawn-circle.js。
+   被圈的词在页面里本来就不折行（HTML 里给它 class=&quot;circled&quot;）：折成两行就圈不住了；
+   要是等圈出现时才不折行，词会突然整个挪到下一行。
+   圈是一层盖在词上面的 SVG：比词往外多出一点，不占位置，不挡点击。线的颜色用 --hd-color（默认是红笔的红）；圆头的线，画到哪儿笔头就是圆的。 */
+.circled {
+  white-space: nowrap;
+}
+.hd-svg {
+  position: absolute;
+  left: -0.26em;
+  top: -0.16em;
+  width: calc(100% + 0.52em);
+  height: calc(100% + 0.3em);
+  overflow: visible;
+  pointer-events: none;
+}
+.hd-svg path {
+  fill: none;
+  stroke: var(--hd-color, #e0301e);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 手绘圈注（Hand-drawn circle）· 原生 JS，不依赖任何库。
+// 画线的做法改写自 StyleKit 的 hand-drawn-annotation（MIT License，Copyright (c) 2026 AnxForever；它的批注样子来自 syabro 的
+// neat-annotations，MIT）：一笔 SVG 线条，pathLength=&quot;1&quot; 加 stroke-dasharray: 1，把 stroke-dashoffset 从 1 拨到 0，线就从起笔一路画到收笔。
+// 圈的形状和本站开屏红笔圈名字的那一笔一样：起笔在左上，顺时针绕一圈，收笔越过起笔再往上挑。
+// 每个圈的几个转折点各自随机挪一点（&quot;形状变化&quot;），所以每个圈都略有不同；转折点连着两边的控制点一起挪，线还是顺的。
+// 同一个圈在词变大变小时按原来那组随机数重画，形状不跳。
+// el 是要圈的词（配合 hand-drawn-circle.css；词本身不折行，HTML 里给它 class=&quot;circled&quot;）。返回一个清理函数：调用它会拿掉这个圈。
+// 圈只是装饰（aria-hidden）：要让读屏也知道这是重点，被圈的词本身用 &lt;strong&gt; 或 &lt;mark&gt;。
+// 开启&quot;减少动态&quot;时不画的过程，圈直接出现；脚本出错时也是画好的样子。ignoreReducedMotion 只给演示用。
+
+// 一笔的形状：起点，然后九段三次贝塞尔（每段两个控制点、一个终点），坐标是 0–100 的比例，按词的实际大小换算，线宽不会被拉变形
+const LOOP = [[16, 5.5], [40, 2.8, 72, 1.5, 90, 3], [97, 3.6, 99, 9, 99, 22], [99.2, 45, 99.6, 72, 96.5, 92], [95.5, 98, 85, 99.5, 58, 99.2], [35, 99, 16, 99.4, 7, 97], [1.8, 95.5, 1, 85, 1, 60], [1, 38, 0.8, 18, 4, 9.5], [6, 4.5, 12, 3.4, 22, 2.8], [27, 2.5, 31, 2, 35, 1.2]];
+const NS = &#39;http://www.w3.org/2000/svg&#39;;
+
+// 宽 w、高 h 的圈的路径。shift 是每个转折点挪多少（[横, 竖]，单位同样是 0–100 的比例）：起点和第 k 段的终点用 shift[k]，
+// 第 k 段的第一个控制点跟着上一段的终点走（shift[k - 1]），第二个控制点跟着这一段的终点走，所以转折处还是顺的
+export function loopPath(w, h, shift = LOOP.map(() =&gt; [0, 0])) {
+  const p = (x, y, [dx, dy]) =&gt; `${(((x + dx) / 100) * w).toFixed(1)} ${(((y + dy) / 100) * h).toFixed(1)}`;
+  const [m, ...cs] = LOOP;
+  return `M${p(m[0], m[1], shift[0])}${cs.map(([a, b, c, d, e, f], i) =&gt; `C${p(a, b, shift[i])} ${p(c, d, shift[i + 1])} ${p(e, f, shift[i + 1])}`).join(&#39;&#39;)}`;
+}
+
+export function handDrawnCircle(el, {
+  duration = 700,
+  thickness = 3,
+  wobble = 4,
+  easing = &#39;cubic-bezier(0.5, 0.05, 0.3, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const svg = document.createElementNS(NS, &#39;svg&#39;);
+  svg.setAttribute(&#39;class&#39;, &#39;hd-svg&#39;);
+  svg.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  const path = document.createElementNS(NS, &#39;path&#39;);
+  path.setAttribute(&#39;pathLength&#39;, &#39;1&#39;);
+  path.style.strokeWidth = `${thickness}px`;
+  svg.append(path);
+  // 圈按词来摆：词没有定位时补上 relative（不改变位置）；原来是 absolute 这类的不动
+  const position = el.style.position;
+  if (getComputedStyle(el).position === &#39;static&#39;) el.style.position = &#39;relative&#39;;
+  el.append(svg);
+
+  // 这个圈自己的一组随机数：每个转折点在 ±wobble 里挪一点
+  const shift = LOOP.map(() =&gt; [(Math.random() * 2 - 1) * wobble, (Math.random() * 2 - 1) * wobble]);
+  const fit = () =&gt; {
+    const cs = getComputedStyle(svg);
+    const w = parseFloat(cs.width);
+    const h = parseFloat(cs.height);
+    if (!w || !h) return;
+    svg.setAttribute(&#39;viewBox&#39;, `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+    path.setAttribute(&#39;d&#39;, loopPath(w, h, shift));
+  };
+  fit();
+  // 词变大变小（字体后加载、窗口变宽换了字号、字改了）：按同一组随机数重画，正在画的那一笔接着画。
+  // 看的是圈自己（它的大小跟着词走）：词一般是行内元素，ResizeObserver 看行内元素只报一次 0×0，之后变了也不报
+  const resized = new ResizeObserver(fit);
+  resized.observe(svg);
+
+  let anim = null;
+  if (!reduce) {
+    try {
+      anim = path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing, fill: &#39;backwards&#39; });
+    } catch {
+      // 动画起不来（比如脚本出错）：圈直接是画好的样子
+    }
+  }
+  return () =&gt; {
+    anim?.cancel();
+    resized.disconnect();
+    svg.remove();
+    el.style.position = position;
+  };
+}
+
+// 一个或一组词：各自整个露在屏幕里时开始画（只画一次）。圈不会把内容藏起来，所以不用提前开始，等看得见了再画，正好看到画的过程。
+// root 是滚动的那个框，默认整个页面（document 按元素所在页面自己的视口算，放在 iframe 里也管用）。
+/**
+ * @param {Element | Iterable&lt;Element&gt;} els
+ * @param {{ root?: Document | Element, duration?: number, thickness?: number, wobble?: number, easing?: string, ignoreReducedMotion?: boolean }} [options]
+ */
+export function handDrawnCircleOnView(els, { root = document, ...options } = {}) {
+  const list = els instanceof Element ? [els] : [...els];
+  const io = new IntersectionObserver((entries) =&gt; {
+    entries.forEach((entry) =&gt; {
+      // 差一点点算整个露出来（有小数的位置，比例可能停在 0.99 几）
+      if (!entry.isIntersecting || entry.intersectionRatio &lt; 0.98) return;
+      io.unobserve(entry.target);
+      handDrawnCircle(entry.target, options);
+    });
+  }, { root, threshold: [0, 0.98, 1] });
+  list.forEach((el) =&gt; io.observe(el));
+  return () =&gt; io.disconnect();
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Hand-Drawn Annotation（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/hand-drawn-annotation/index.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%94%BB%E7%BA%BF%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E4%B8%80%E7%AC%94">https://github.com/AnxForever/stylekit/blob/main/lib/animations/hand-drawn-annotation/index.ts，MIT）：改写自它画线的做法（一笔</a> SVG 线条，pathLength=&quot;1&quot; 加 stroke-dasharray: 1，把 stroke-dashoffset 从 1 拨到 0）；画的东西换成本站开屏红笔的那一圈，加了每个圈随机的形状变化，词变大变小时按同一组随机数重画</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

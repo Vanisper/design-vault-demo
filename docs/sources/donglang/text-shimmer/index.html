@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>文字渐变扫光 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>文字渐变扫光 <span class="card-en">Text shimmer</span></h1> <p>一道光从文字上扫过去，一直循环</p> </section> <motion-preview data-effect="text-shimmer" data-title="文字渐变扫光"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播文字渐变扫光" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>扫一次多久</span><output>2400ms</output><input type="range" name="duration" min="1200" max="6000" value="2400" step="1" aria-label="扫一次多久" data-unit="ms"></label><label><span>光带的倾斜角度</span><output>100°</output><input type="range" name="angle" min="60" max="120" value="100" step="1" aria-label="光带的倾斜角度" data-unit="°"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/text-shimmer.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/text-shimmer/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 科技感</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：一道光从文字上扫过；标题文字的渐变高光流动；文字闪光扫过；让品牌词一直微微发光</li>
+<li>用在：首屏标题（个人网站、作品集、工具站）</li>
+<li>触发：一直循环</li>
+<li>感觉：高级、科技感</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>文字用 background-clip: text 把背景画在字形里，背景是一张比文字宽 3 倍的渐变（中间一条亮带），用 CSS 动画把背景位置从 90% 挪到 0%，亮带就从左往右扫过；首尾两头看到的都是纯底色，一圈接得上；不支持的浏览器是纯色文字，减少动态时不动。</p>
+<p>适合：首屏的品牌词、标题里最想强调的那个词、&quot;即将上线&quot;这类状态词：让它一直微微发亮、吸引视线，又不打扰阅读。一页留给一两个词。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>扫一次多久</td>
+<td>2400ms</td>
+<td>1200–6000ms</td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>光带的倾斜角度</td>
+<td>100°</td>
+<td>60–120°</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不扫光，文字停在底色。</li>
+<li>手机上：和桌面一样；手机上一直在扫比较费电，可以只在首屏用。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给首屏标题加上「文字渐变扫光」（Text shimmer）效果：文字用 background-clip: text 把背景画在字形里，背景是一张比文字宽 3 倍的渐变（中间一条亮带），用 CSS 动画把背景位置从 90% 挪到 0%，亮带就从左往右扫过；首尾两头看到的都是纯底色，一圈接得上；不支持的浏览器是纯色文字，减少动态时不动。
+参数：扫一次多久 2400ms，光带的倾斜角度 100°。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/text-shimmer.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 文字渐变扫光：给要发光的那个词加 class=&quot;tsh&quot;，不需要脚本。字色、亮带颜色、一圈多久用 CSS 变量改 --&gt;
+&lt;h1&gt;把动效&lt;span class=&quot;tsh&quot; style=&quot;--tsh-base: #1f2937; --tsh-light: #ffffff;&quot;&gt;说清楚&lt;/span&gt;&lt;/h1&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 文字渐变扫光（Text shimmer）· 只用 CSS，不需要脚本。参考 StyleKit 的 text-gradient-flow、Animation Handbook 的 text-gradient-animation 的做法（都是 MIT），
+   自己实现，没有复制代码。用法：给要发光的文字加 class=&quot;tsh&quot;。
+   做法：文字用 background-clip: text 把背景画进字形里；背景是一张比文字宽 3 倍的渐变（亮带在图的 40%–60%），
+   背景位置从 90% 挪到 0%：起点时窗口只看得到图右边的底色，终点时只看得到左边的底色，所以一圈的首尾都是纯底色、接得上，亮带从左往右扫过；
+   repeat-x 保证窗口外也是底色。
+   - 颜色：--tsh-base 是平时的字色（要和底色有足够的对比度），--tsh-light 是亮带的颜色；深色背景上把亮带换成浅色、底色换成中灰。
+   - 一圈多久：--tsh-duration；亮带倾斜多少：--tsh-angle（90deg 是竖直的一条）。
+   - 不支持 background-clip: text 的浏览器：就是 --tsh-base 颜色的纯色文字，照样看得见。
+   - 开启&quot;减少动态&quot;时：不扫，文字停在底色。 */
+/* 默认值写在 :where() 里（不占优先级）：网站自己在 .tsh 上改的变量，不管写在这段代码前面还是后面，都用网站自己的 */
+:where(.tsh) {
+  --tsh-duration: 2400ms;
+  --tsh-angle: 100deg;
+  --tsh-base: #6b7280;
+  --tsh-light: #ffffff;
+}
+.tsh {
+  color: var(--tsh-base);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .tsh {
+    background: linear-gradient(var(--tsh-angle), var(--tsh-base) 40%, var(--tsh-light) 50%, var(--tsh-base) 60%) 90% 0 / 300% 100% repeat-x;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: tsh-sweep var(--tsh-duration) linear infinite;
+  }
+}
+@keyframes tsh-sweep {
+  from { background-position-x: 90%; }
+  to { background-position-x: 0%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tsh { animation: none; background-position-x: 90%; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>参考 StyleKit text-gradient-flow、Animation Handbook text-gradient-animation 的做法（背景裁成字形、挪背景位置让亮带扫过），自己实现，没有复制代码；3 倍宽的图和 90% → 0% 的位置让首尾都是纯底色、不支持时退回纯色文字、减少动态停在底色是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

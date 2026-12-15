@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>步骤条切换 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>步骤条切换 <span class="card-en">Animated step progress</span></h1> <p>切换步骤时连线平滑推进到当前节点，已完成节点高亮标记</p> </section> <motion-preview data-effect="step-indicator" data-title="步骤条切换"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播步骤条切换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>推进时长</span><output>400ms</output><input type="range" name="duration" min="150" max="1000" value="400" step="1" aria-label="推进时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/step-indicator.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/step-indicator/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 导航</span><span class="stat-pill">位置: 按钮</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：分步引导进度条；多步骤流程切换；步骤指示器连线推进；结账流程步骤条</li>
+<li>用在：导航、按钮（工具和应用、品牌官网）</li>
+<li>触发：点击</li>
+<li>感觉：利落、科技感</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>用一条左对齐缩放（transform-origin: left）的进度线代表已完成比例，切换步骤时按步骤序号算出目标 scaleX，交由 CSS transition 按设定耗时和缓动平滑推进，避免改 width 触发重排；节点同步切换 aria-current=&quot;step&quot; 并支持左右方向键切换；减少动态时关闭过渡直接高亮对应步骤。</p>
+<p>适合：多步表单、开通引导、下单结账、向导页，需要让用户清楚自己走到第几步以及还能点回前面修改时。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>推进时长</td>
+<td>400ms</td>
+<td>150–1000ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭连线和节点过渡，切换步骤时立即高亮对应节点并把进度线摆到位。</li>
+<li>手机上：步骤标签保持单行或简短词组，步骤按钮可点区域高度不小于 44px，避免横向溢出。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「步骤条切换」（Animated step progress）效果：用一条左对齐缩放（transform-origin: left）的进度线代表已完成比例，切换步骤时按步骤序号算出目标 scaleX，交由 CSS transition 按设定耗时和缓动平滑推进，避免改 width 触发重排；节点同步切换 aria-current=&quot;step&quot; 并支持左右方向键切换；减少动态时关闭过渡直接高亮对应步骤。
+参数：推进时长 400ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/step-indicator.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;ol class=&quot;stp-bar&quot; id=&quot;steps&quot; aria-label=&quot;开通步骤&quot;&gt;
+  &lt;span class=&quot;stp-track&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;stp-fill&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;li class=&quot;stp-step is-active&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;stp-btn&quot; aria-current=&quot;step&quot;&gt;&lt;span class=&quot;stp-dot&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;stp-label&quot;&gt;选效果&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;li class=&quot;stp-step&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;stp-btn&quot;&gt;&lt;span class=&quot;stp-dot&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;stp-label&quot;&gt;改参数&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;li class=&quot;stp-step&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;stp-btn&quot;&gt;&lt;span class=&quot;stp-dot&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;stp-label&quot;&gt;复制代码&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { stepIndicator } from &#39;./step-indicator.js&#39;;
+  stepIndicator(document.getElementById(&#39;steps&#39;), { step: 0 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 步骤条切换（Animated step progress）样式，配合 step-indicator.js。 */
+.stp-bar {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stp-track,
+.stp-fill {
+  position: absolute;
+  top: 13px;
+  left: var(--stp-inset, 16%);
+  right: var(--stp-inset, 16%);
+  height: 3px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.stp-track {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.stp-fill {
+  background: var(--stp-color, currentColor);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--stp-duration, 400ms) var(--stp-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.stp-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+}
+
+.stp-btn {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stp-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--stp-paper, #f4f3f0);
+  border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
+  transition:
+    background-color var(--stp-duration, 400ms) var(--stp-easing, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--stp-duration, 400ms) var(--stp-easing, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--stp-duration, 400ms) var(--stp-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.stp-label {
+  font-size: 12px;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+.stp-step.is-done .stp-dot,
+.stp-step.is-active .stp-dot {
+  border-color: var(--stp-color, currentColor);
+  background: var(--stp-color, currentColor);
+  color: var(--stp-paper, #ffffff);
+}
+
+.stp-step.is-active .stp-label,
+.stp-step.is-done .stp-label {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.stp-bar.stp-reduced .stp-fill,
+.stp-bar.stp-reduced .stp-dot {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stp-bar:not(.stp-force) .stp-fill,
+  .stp-bar:not(.stp-force) .stp-dot {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 步骤条切换（Animated step progress）参考实现。
+// 用法：容器为 &lt;ol class=&quot;stp-bar&quot;&gt;，含 .stp-fill 和若干 &lt;li class=&quot;stp-step&quot;&gt;&lt;button class=&quot;stp-btn&quot;&gt;...&lt;/button&gt;&lt;/li&gt;。
+// 调 const ctl = stepIndicator(root, { step: 0, duration: 400, easing: &#39;...&#39; }); 销毁调 ctl.destroy()。
+
+export function stepIndicator(root, {
+  step = 0,
+  duration = 400,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(root instanceof Element)) return null;
+  const steps = [...root.querySelectorAll(&#39;.stp-step&#39;)];
+  const fill = root.querySelector(&#39;.stp-fill&#39;);
+  if (steps.length &lt; 2 || !fill) return null;
+
+  const buttons = steps.map((s) =&gt; s.querySelector(&#39;.stp-btn&#39;)).filter(Boolean);
+  const dur = Number(duration) || 400;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const clampIdx = (i) =&gt; Math.min(steps.length - 1, Math.max(0, Math.round(Number(i) || 0)));
+
+  let currentIndex = clampIdx(step);
+  let destroyed = false;
+
+  root.classList.add(&#39;stp-bar&#39;);
+  if (ignoreReducedMotion) root.classList.add(&#39;stp-force&#39;);
+  root.style.setProperty(&#39;--stp-duration&#39;, `${dur}ms`);
+  root.style.setProperty(&#39;--stp-easing&#39;, easeStr);
+  root.style.setProperty(&#39;--stp-inset&#39;, `${(50 / steps.length).toFixed(2)}%`);
+
+  const apply = (idx, immediate) =&gt; {
+    if (destroyed) return;
+    currentIndex = clampIdx(idx);
+    const ratio = currentIndex / (steps.length - 1);
+    const skip = immediate || Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+    if (skip) fill.style.transition = &#39;none&#39;;
+    fill.style.transform = `scaleX(${ratio})`;
+    steps.forEach((el, i) =&gt; {
+      el.classList.toggle(&#39;is-done&#39;, i &lt; currentIndex);
+      el.classList.toggle(&#39;is-active&#39;, i === currentIndex);
+      const btn = el.querySelector(&#39;.stp-btn&#39;);
+      if (btn) {
+        if (i === currentIndex) btn.setAttribute(&#39;aria-current&#39;, &#39;step&#39;);
+        else btn.removeAttribute(&#39;aria-current&#39;);
+      }
+    });
+    if (skip) {
+      void fill.getBoundingClientRect();
+      if (!(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion)) fill.style.transition = &#39;&#39;;
+    }
+  };
+
+  const go = (idx) =&gt; {
+    if (destroyed) return;
+    const prev = currentIndex;
+    const next = clampIdx(idx);
+    if (next === prev) return;
+    apply(next, false);
+    if (destroyed) return;
+    root.dispatchEvent(new CustomEvent(&#39;stepchange&#39;, { bubbles: true, detail: { index: currentIndex, previous: prev } }));
+  };
+
+  const cleanups = [];
+  buttons.forEach((btn, idx) =&gt; {
+    const onClick = () =&gt; go(idx);
+    const onKey = (ev) =&gt; {
+      if (ev.key === &#39;ArrowRight&#39; || ev.key === &#39;ArrowDown&#39;) {
+        ev.preventDefault();
+        const next = clampIdx(idx + 1);
+        go(next);
+        buttons[next]?.focus();
+      } else if (ev.key === &#39;ArrowLeft&#39; || ev.key === &#39;ArrowUp&#39;) {
+        ev.preventDefault();
+        const prev = clampIdx(idx - 1);
+        go(prev);
+        buttons[prev]?.focus();
+      }
+    };
+    btn.addEventListener(&#39;click&#39;, onClick);
+    btn.addEventListener(&#39;keydown&#39;, onKey);
+    cleanups.push(() =&gt; {
+      btn.removeEventListener(&#39;click&#39;, onClick);
+      btn.removeEventListener(&#39;keydown&#39;, onKey);
+    });
+  });
+
+  // 初始化定位不播过渡
+  apply(currentIndex, true);
+
+  return {
+    go,
+    next() { go(currentIndex + 1); },
+    prev() { go(currentIndex - 1); },
+    current() { return currentIndex; },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cleanups.forEach((fn) =&gt; fn());
+      root.classList.remove(&#39;stp-force&#39;);
+      root.style.removeProperty(&#39;--stp-duration&#39;);
+      root.style.removeProperty(&#39;--stp-easing&#39;);
+      root.style.removeProperty(&#39;--stp-inset&#39;);
+      fill.style.transform = &#39;&#39;;
+      fill.style.transition = &#39;&#39;;
+      steps.forEach((el) =&gt; {
+        el.classList.remove(&#39;is-done&#39;, &#39;is-active&#39;);
+        el.querySelector(&#39;.stp-btn&#39;)?.removeAttribute(&#39;aria-current&#39;);
+      });
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站自研：基于 transform: scaleX 的步骤进度条与键盘左右导航控制</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

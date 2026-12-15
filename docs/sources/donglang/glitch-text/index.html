@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>故障闪烁文字 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>故障闪烁文字 <span class="card-en">Glitch text</span></h1> <p>悬停或触发时文字分裂出红蓝错位层短暂横向错动并归位</p> </section> <motion-preview data-effect="glitch-text" data-title="故障闪烁文字"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播故障闪烁文字" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>错位时长</span><output>420ms</output><input type="range" name="duration" min="180" max="900" value="420" step="1" aria-label="错位时长" data-unit="ms"></label><label><span>错位幅度</span><output>5px</output><input type="range" name="shift" min="2" max="12" value="5" step="1" aria-label="错位幅度" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/glitch-text.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/glitch-text/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 首屏标题</span><span class="stat-pill">位置: 导航</span> <span class="stat-pill">气质: 科技感</span><span class="stat-pill">气质: 戏剧化</span>  </div> <article class="prose">
+<ul>
+<li>俗称：信号错位故障文字；RGB 错位文字闪烁；赛博故障风文字；鼠标悬停文字抖动错位</li>
+<li>用在：首屏标题、导航（品牌官网、个人网站、工具和应用）</li>
+<li>触发：悬停</li>
+<li>感觉：科技感、戏剧化</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>用两个 aria-hidden=&quot;true&quot; 的彩色副本层分别朝左右横向错位（shift 像素）并在设定 duration 内迅速归位，保证读屏只念一遍原文字；严格限制单次触发只闪动 1 个来回（远低于 WCAG 每秒 3 次的安全阈值），不无限高频闪烁；减少动态时关闭错位层动画直接保持清晰文字。</p>
+<p>适合：科技感标题、游戏或独立站徽章、数字艺术海报，鼠标停上去时给一个干脆的信号错位质感。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>错位时长</td>
+<td>420ms</td>
+<td>180–900ms</td>
+</tr>
+<tr>
+<td><code>shift</code></td>
+<td>错位幅度</td>
+<td>5px</td>
+<td>2–12px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：关闭红蓝副本层和错位动画，直接保持清晰稳定的原文字。</li>
+<li>手机上：与桌面相同，触发点击或聚焦时短暂错位一次；不依赖一直悬停。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给首屏标题加上「故障闪烁文字」（Glitch text）效果：用两个 aria-hidden=&quot;true&quot; 的彩色副本层分别朝左右横向错位（shift 像素）并在设定 duration 内迅速归位，保证读屏只念一遍原文字；严格限制单次触发只闪动 1 个来回（远低于 WCAG 每秒 3 次的安全阈值），不无限高频闪烁；减少动态时关闭错位层动画直接保持清晰文字。
+参数：错位时长 420ms，错位幅度 5px，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/glitch-text.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;h2 class=&quot;glt-text&quot; id=&quot;title&quot; tabindex=&quot;0&quot;&gt;FUTURE MOTION&lt;/h2&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { glitchText } from &#39;./glitch-text.js&#39;;
+  glitchText(document.getElementById(&#39;title&#39;), { duration: 420, shift: 5 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 故障闪烁文字（Glitch text）样式，配合 glitch-text.js。 */
+.glt-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glt-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  user-select: none;
+}
+
+.glt-layer-a {
+  color: var(--glt-a, #e0301e);
+  clip-path: inset(0 0 52% 0);
+}
+
+.glt-layer-b {
+  color: var(--glt-b, #007c83);
+  clip-path: inset(48% 0 0 0);
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 故障闪烁文字（Glitch text）参考实现。
+// 用法：&lt;span class=&quot;glt-text&quot; id=&quot;t&quot;&gt;CYBER&lt;/span&gt;，调 const ctl = glitchText(el, { duration: 420, shift: 5, easing: &#39;...&#39; });
+// 悬停/聚焦或调 ctl.trigger() 时播一次低频（WCAG 安全）错位；销毁调 ctl.destroy()。
+
+export function glitchText(el, {
+  duration = 420,
+  shift = 5,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!(el instanceof Element)) return null;
+  const text = el.textContent ?? &#39;&#39;;
+  if (!text.trim()) return null;
+
+  const dur = Number(duration) || 420;
+  const dx = Number(shift) || 5;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  el.classList.add(&#39;glt-text&#39;);
+
+  const makeLayer = (cls) =&gt; {
+    const s = document.createElement(&#39;span&#39;);
+    s.className = `glt-layer ${cls}`;
+    s.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    s.textContent = text;
+    return s;
+  };
+
+  const layerA = makeLayer(&#39;glt-layer-a&#39;);
+  const layerB = makeLayer(&#39;glt-layer-b&#39;);
+  el.append(layerA, layerB);
+
+  let anims = [];
+  let destroyed = false;
+
+  const stop = () =&gt; {
+    anims.forEach((a) =&gt; a.cancel());
+    anims = [];
+  };
+
+  const trigger = () =&gt; {
+    if (destroyed || isReduced()) return;
+    stop();
+    const animA = layerA.animate(
+      [
+        { translate: `${-dx}px 0`, opacity: 0.9 },
+        { translate: &#39;0 0&#39;, opacity: 0 },
+      ],
+      { duration: dur, easing: easeStr, fill: &#39;none&#39; },
+    );
+    const animB = layerB.animate(
+      [
+        { translate: `${dx}px 0`, opacity: 0.9 },
+        { translate: &#39;0 0&#39;, opacity: 0 },
+      ],
+      { duration: dur, easing: easeStr, fill: &#39;none&#39; },
+    );
+    anims = [animA, animB];
+    Promise.all(anims.map((a) =&gt; a.finished)).then(() =&gt; {
+      if (!destroyed) anims = [];
+    }).catch(() =&gt; undefined);
+  };
+
+  const onEnter = () =&gt; trigger();
+  const onFocus = () =&gt; trigger();
+  el.addEventListener(&#39;pointerenter&#39;, onEnter);
+  el.addEventListener(&#39;focusin&#39;, onFocus);
+
+  return {
+    trigger,
+    stop,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      stop();
+      el.removeEventListener(&#39;pointerenter&#39;, onEnter);
+      el.removeEventListener(&#39;focusin&#39;, onFocus);
+      layerA.remove();
+      layerB.remove();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>第四批备选（竞品 2 家收录），本站自研受控低频（符合 WCAG ≤ 3Hz）双层错位实现，没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

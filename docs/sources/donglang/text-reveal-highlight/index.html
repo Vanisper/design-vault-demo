@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滚动逐字点亮 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>滚动逐字点亮 <span class="card-en">Scroll text highlight</span></h1> <p>整段文字先保持低对比暗态，随着阅读或滚动进度从左到右逐句点亮成清晰墨色</p> </section> <motion-preview data-effect="text-reveal-highlight" data-title="滚动逐字点亮"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播滚动逐字点亮" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>未点亮透明度</span><output>24%</output><input type="range" name="dimOpacity" min="10" max="50" value="24" step="1" aria-label="未点亮透明度" data-unit="%"></label><label><span>单段点亮时长</span><output>460ms</output><input type="range" name="duration" min="120" max="900" value="460" step="1" aria-label="单段点亮时长" data-unit="ms"></label><label><span>相邻段间隔</span><output>180ms</output><input type="range" name="stagger" min="0" max="360" value="180" step="1" aria-label="相邻段间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.2, 0, 0, 1)">默认 · cubic-bezier(0.2, 0, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/text-reveal-highlight.md</code>（版本 v1，更新于 2026-12-08）。
+ <a href="https://donglang.linter.top/lab/text-reveal-highlight/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：滚动文字逐句变亮；Apple 官网滚动高亮文字；暗字逐段点亮；滚动叙事高亮</li>
+<li>用在：正文、首屏标题（品牌官网、SaaS 官网、个人网站）</li>
+<li>触发：滚动</li>
+<li>感觉：高级、柔和</li>
+<li>版本：1，更新于 2026-12-08</li>
+</ul>
+<h2>原理</h2>
+<p>把长句拆成若干 .trh-seg 短句片段，未点亮前保持低透明度 dimOpacity（默认 24%）；点亮时按片段索引乘以 stagger 错峰，把透明度过渡到 100%，也可以随页面滚动比例逐段点亮；所有文字本身始终在文档流中可选中、可读屏，减少动态下直接保持全亮。</p>
+<p>适合：产品理念宣言、品牌官网长句陈述、功能介绍首屏与沉浸式滚动叙事段落。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dimOpacity</code></td>
+<td>未点亮透明度</td>
+<td>24%</td>
+<td>10–50%</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>单段点亮时长</td>
+<td>460ms</td>
+<td>120–900ms</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td>相邻段间隔</td>
+<td>180ms</td>
+<td>0–360ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.2, 0, 0, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：整段文字直接保持 100% 清晰墨色，不做暗态与逐段点亮过渡。</li>
+<li>手机上：移动端控制每屏高亮段落不超过 4～6 行，字号足够大以免暗态时阅读吃力。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「滚动逐字点亮」（Scroll text highlight）效果：把长句拆成若干 .trh-seg 短句片段，未点亮前保持低透明度 dimOpacity（默认 24%）；点亮时按片段索引乘以 stagger 错峰，把透明度过渡到 100%，也可以随页面滚动比例逐段点亮；所有文字本身始终在文档流中可选中、可读屏，减少动态下直接保持全亮。
+参数：未点亮透明度 24%，单段点亮时长 460ms，相邻段间隔 180ms，缓动 cubic-bezier(0.2, 0, 0, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/text-reveal-highlight.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;p class=&quot;trh-block&quot; data-trh&gt;
+  &lt;span class=&quot;trh-seg is-lit&quot;&gt;好动效不是装饰，&lt;/span&gt;
+  &lt;span class=&quot;trh-seg is-lit&quot;&gt;而是把状态变化&lt;/span&gt;
+  &lt;span class=&quot;trh-seg is-lit&quot;&gt;说清楚的&lt;/span&gt;
+  &lt;span class=&quot;trh-seg is-lit&quot;&gt;界面语言。&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { textRevealHighlight } from &#39;./text-reveal-highlight.js&#39;;
+  const block = document.querySelector(&#39;[data-trh]&#39;);
+  const ctl = textRevealHighlight(block);
+  ctl?.resetDim();
+  requestAnimationFrame(() =&gt; ctl?.playSequence());
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 滚动逐字点亮（Scroll text highlight）的样式，配合 text-reveal-highlight.js。
+   参数变量 --trh-dim、--trh-duration、--trh-stagger、--trh-easing 由脚本写在 .trh-block 上，
+   默认值写在子元素 var() 第二项，不要写在 .trh-block 自身上。 */
+.trh-block {
+  margin: 0;
+  color: var(--trh-ink, #141519);
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.trh-seg {
+  opacity: var(--trh-dim, 24%);
+  transition-property: opacity;
+  transition-duration: var(--trh-duration, 460ms);
+  transition-timing-function: var(--trh-easing, cubic-bezier(0.2, 0, 0, 1));
+  transition-delay: calc(var(--trh-index, 0) * var(--trh-stagger, 180ms));
+}
+
+.trh-seg.is-lit {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trh-block:not(.trh-force) .trh-seg {
+    opacity: 1;
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 滚动逐字点亮（Scroll text highlight）：挂载到 .trh-block 上。
+export function textRevealHighlight(root, { dimOpacity = 24, duration = 460, stagger = 180, easing = &#39;cubic-bezier(0.2, 0, 0, 1)&#39;, ignoreReducedMotion = false } = {}) {
+  if (!root) return null;
+  root.style.setProperty(&#39;--trh-dim&#39;, `${dimOpacity}%`);
+  root.style.setProperty(&#39;--trh-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--trh-stagger&#39;, `${stagger}ms`);
+  root.style.setProperty(&#39;--trh-easing&#39;, easing);
+  if (ignoreReducedMotion) root.classList.add(&#39;trh-force&#39;);
+  else root.classList.remove(&#39;trh-force&#39;);
+
+  const segs = [...root.querySelectorAll(&#39;.trh-seg&#39;)];
+  segs.forEach((seg, i) =&gt; {
+    seg.style.setProperty(&#39;--trh-index&#39;, String(i));
+    seg.style.transitionDelay = `${Math.round(i * stagger)}ms`;
+  });
+
+  const setProgress = (progress) =&gt; {
+    const p = Math.max(0, Math.min(1, Number(progress) || 0));
+    const litCount = Math.round(p * segs.length);
+    segs.forEach((seg, i) =&gt; seg.classList.toggle(&#39;is-lit&#39;, i &lt; litCount));
+  };
+
+  const playSequence = () =&gt; {
+    segs.forEach((seg) =&gt; seg.classList.add(&#39;is-lit&#39;));
+  };
+
+  const resetDim = () =&gt; {
+    segs.forEach((seg) =&gt; seg.classList.remove(&#39;is-lit&#39;));
+  };
+
+  return {
+    setProgress,
+    playSequence,
+    resetDim,
+    destroy() {},
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站按产品官网滚动逐段点亮通用做法自己编写，没有复制第三方代码；默认 24% 暗态、460ms 时长与 180ms 间隔由本站调试确定</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

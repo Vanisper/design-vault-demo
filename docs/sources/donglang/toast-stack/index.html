@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>堆叠通知弹出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>加载与状态</span> </div> <section class="hero"> <h1>堆叠通知弹出 <span class="card-en">Stacking toast notifications</span></h1> <p>新消息从下方滑入，旧消息自然缩进后排叠放；鼠标移上去展开全部</p> </section> <motion-preview data-effect="toast-stack" data-title="堆叠通知弹出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播堆叠通知弹出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>弹出时长</span><output>360ms</output><input type="range" name="duration" min="150" max="900" value="360" step="1" aria-label="弹出时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/toast-stack.md</code>（版本 v1，更新于 2026-11-17）。
+ <a href="https://donglang.linter.top/lab/toast-stack/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>加载与状态</strong></span> <span class="stat-pill">触发 <strong>状态变化</strong></span> <span class="stat-pill">位置: 卡片列表</span><span class="stat-pill">位置: 页脚</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：右下角通知弹窗；消息队列堆叠提示；Toast 通知依次弹出；多条提醒叠放展开</li>
+<li>用在：卡片列表、页脚（工具和应用、品牌官网、个人网站）</li>
+<li>触发：状态变化</li>
+<li>感觉：利落、柔和</li>
+<li>版本：1，更新于 2026-11-17</li>
+</ul>
+<h2>原理</h2>
+<p>用 CSS 变量控制每条通知的纵向偏移和缩放比例：新通知从下方淡入上移进入最前排，已有通知顺滑向后错位叠放并微缩；悬停或键盘聚焦堆栈时按实际高度展开成列表方便点击关闭；同时通过 aria-live=&quot;polite&quot; 区域用不可见零宽空格交替保证连续相同提示也能被读屏朗读；减少动态时跳过位移动画直接显示。</p>
+<p>适合：保存成功、后台任务完成、多人协作提醒，短时间内可能连续弹出多条提示而不遮挡页面。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>弹出时长</td>
+<td>360ms</td>
+<td>150–900ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：跳过滑入和叠放位移动画，新通知直接出现，关闭时直接移除；读屏仍正常提示。</li>
+<li>手机上：通知卡片宽度自适应屏幕留白，点击关闭按钮尺寸不小于 36px，不依靠悬停才能关闭。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「堆叠通知弹出」（Stacking toast notifications）效果：用 CSS 变量控制每条通知的纵向偏移和缩放比例：新通知从下方淡入上移进入最前排，已有通知顺滑向后错位叠放并微缩；悬停或键盘聚焦堆栈时按实际高度展开成列表方便点击关闭；同时通过 aria-live=&quot;polite&quot; 区域用不可见零宽空格交替保证连续相同提示也能被读屏朗读；减少动态时跳过位移动画直接显示。
+参数：弹出时长 360ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/toast-stack.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;tst-stack&quot; id=&quot;toasts&quot; role=&quot;region&quot; aria-label=&quot;通知提醒&quot;&gt;&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { toastStack } from &#39;./toast-stack.js&#39;;
+  const stack = toastStack(document.getElementById(&#39;toasts&#39;));
+  stack.push(&#39;已保存草稿&#39;);
+  stack.push(&#39;图片已同步到云端&#39;);
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 堆叠通知弹出（Stacking toast notifications）样式，配合 toast-stack.js。 */
+.tst-stack {
+  position: relative;
+  width: min(320px, 100%);
+  min-height: 52px;
+}
+
+.tst-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tst-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tst-bg, #ffffff);
+  color: var(--tst-ink, #141519);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.35);
+  transform-origin: center bottom;
+  transition:
+    transform var(--tst-duration, 360ms) var(--tst-easing, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity var(--tst-duration, 360ms) var(--tst-easing, cubic-bezier(0.22, 1, 0.36, 1));
+  will-change: transform, opacity;
+}
+
+.tst-text {
+  font-size: 13px;
+  line-height: 1.4;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tst-close {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.tst-close:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.tst-stack.tst-reduced .tst-item {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tst-stack:not(.tst-force) .tst-item {
+    transition: none;
+  }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 堆叠通知弹出（Stacking toast notifications）参考实现。
+// 用法：const stack = toastStack(el, { duration: 360, easing: &#39;...&#39; });
+//       stack.push(&#39;已保存草稿&#39;); 销毁调 stack.destroy()。
+
+export function toastStack(root, {
+  duration = 360,
+  easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39;,
+  maxVisible = 3,
+  gap = 10,
+  ignoreReducedMotion = false,
+  messages = { close: &#39;关闭通知&#39; },
+} = {}) {
+  if (!(root instanceof Element)) return null;
+
+  const dur = Number(duration) || 360;
+  const easeStr = String(easing);
+  const reduceQuery = typeof matchMedia === &#39;function&#39; ? matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; Boolean(reduceQuery?.matches &amp;&amp; !ignoreReducedMotion);
+
+  root.classList.add(&#39;tst-stack&#39;);
+  if (ignoreReducedMotion) root.classList.add(&#39;tst-force&#39;);
+  root.style.setProperty(&#39;--tst-duration&#39;, `${dur}ms`);
+  root.style.setProperty(&#39;--tst-easing&#39;, easeStr);
+
+  const live = document.createElement(&#39;div&#39;);
+  live.className = &#39;tst-live&#39;;
+  live.setAttribute(&#39;aria-live&#39;, &#39;polite&#39;);
+  live.setAttribute(&#39;aria-atomic&#39;, &#39;true&#39;);
+  root.appendChild(live);
+
+  const items = [];
+  const timers = new Map();
+  let expanded = false;
+  let destroyed = false;
+  let alt = false;
+
+  const announce = (text) =&gt; {
+    if (destroyed) return;
+    alt = !alt;
+    live.textContent = text ? `${text}${alt ? &#39;\u200b&#39; : &#39;&#39;}` : &#39;&#39;;
+  };
+
+  const layout = () =&gt; {
+    if (destroyed) return;
+    let expandOffset = 0;
+    items.forEach((el, idx) =&gt; {
+      if (idx &gt;= maxVisible) {
+        el.style.opacity = &#39;0&#39;;
+        el.style.pointerEvents = &#39;none&#39;;
+        el.style.transform = `translateY(${-(maxVisible * gap)}px) scale(0.88)`;
+        el.style.zIndex = &#39;0&#39;;
+        return;
+      }
+      el.style.pointerEvents = &#39;&#39;;
+      el.style.zIndex = String(maxVisible - idx);
+      if (expanded) {
+        el.style.opacity = &#39;1&#39;;
+        el.style.transform = `translateY(${-expandOffset}px) scale(1)`;
+        expandOffset += (el.offsetHeight || 46) + 8;
+      } else {
+        const y = -(idx * gap);
+        const s = 1 - idx * 0.05;
+        el.style.opacity = String(Math.max(0.55, 1 - idx * 0.16));
+        el.style.transform = `translateY(${y}px) scale(${s})`;
+      }
+    });
+  };
+
+  const dismiss = (el) =&gt; {
+    if (destroyed) return;
+    const idx = items.indexOf(el);
+    if (idx === -1) return;
+    const t = timers.get(el);
+    if (t) { clearTimeout(t); timers.delete(el); }
+    items.splice(idx, 1);
+    el.remove();
+    layout();
+    root.dispatchEvent(new CustomEvent(&#39;toastdismiss&#39;, { bubbles: true, detail: { remaining: items.length } }));
+  };
+
+  const onEnter = () =&gt; { expanded = true; layout(); };
+  const onLeave = () =&gt; { expanded = false; layout(); };
+  const onFocusIn = () =&gt; { expanded = true; layout(); };
+  const onFocusOut = (ev) =&gt; {
+    if (!root.contains(ev.relatedTarget)) { expanded = false; layout(); }
+  };
+
+  root.addEventListener(&#39;pointerenter&#39;, onEnter);
+  root.addEventListener(&#39;pointerleave&#39;, onLeave);
+  root.addEventListener(&#39;focusin&#39;, onFocusIn);
+  root.addEventListener(&#39;focusout&#39;, onFocusOut);
+
+  return {
+    push(text, { tone = &#39;info&#39;, autoClose = 0 } = {}) {
+      if (destroyed) return null;
+      const el = document.createElement(&#39;div&#39;);
+      el.className = &#39;tst-item&#39;;
+      el.dataset.tone = tone;
+      const span = document.createElement(&#39;span&#39;);
+      span.className = &#39;tst-text&#39;;
+      span.textContent = String(text ?? &#39;&#39;);
+      const btn = document.createElement(&#39;button&#39;);
+      btn.type = &#39;button&#39;;
+      btn.className = &#39;tst-close&#39;;
+      btn.setAttribute(&#39;aria-label&#39;, messages.close || &#39;关闭通知&#39;);
+      btn.textContent = &#39;×&#39;;
+      btn.addEventListener(&#39;click&#39;, () =&gt; dismiss(el));
+      el.append(span, btn);
+
+      items.unshift(el);
+      root.appendChild(el);
+      layout();
+
+      if (!isReduced()) {
+        el.animate(
+          [{ translate: &#39;0 16px&#39;, opacity: 0 }, { translate: &#39;0 0&#39;, opacity: 1 }],
+          { duration: dur, easing: easeStr, fill: &#39;none&#39; },
+        );
+      }
+
+      if (autoClose &gt; 0) {
+        timers.set(el, setTimeout(() =&gt; dismiss(el), autoClose));
+      }
+      announce(String(text ?? &#39;&#39;));
+      if (destroyed) return null;
+      root.dispatchEvent(new CustomEvent(&#39;toastpush&#39;, { bubbles: true, detail: { count: items.length } }));
+      return el;
+    },
+    dismiss,
+    clear() {
+      if (destroyed) return;
+      for (const t of timers.values()) clearTimeout(t);
+      timers.clear();
+      while (items.length) items.pop().remove();
+    },
+    count() {
+      return items.length;
+    },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      for (const t of timers.values()) clearTimeout(t);
+      timers.clear();
+      while (items.length) items.pop().remove();
+      live.remove();
+      root.removeEventListener(&#39;pointerenter&#39;, onEnter);
+      root.removeEventListener(&#39;pointerleave&#39;, onLeave);
+      root.removeEventListener(&#39;focusin&#39;, onFocusIn);
+      root.removeEventListener(&#39;focusout&#39;, onFocusOut);
+      root.classList.remove(&#39;tst-force&#39;);
+      root.style.removeProperty(&#39;--tst-duration&#39;);
+      root.style.removeProperty(&#39;--tst-easing&#39;);
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站自研：通用堆叠通知（Stacking Toasts）交互，支持悬停/聚焦展开、aria-live 读屏与自动销毁清理</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

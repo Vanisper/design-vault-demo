@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D 书本侧转 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>3D 书本侧转 <span class="card-en">3D book</span></h1> <p>文章像一本立体的书，鼠标放上去，书转过来露出书页</p> </section> <motion-preview data-effect="book-3d" data-title="3D 书本侧转"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播3D 书本侧转" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>转过来的角度</span><output>30°</output><input type="range" name="angle" min="10" max="60" value="30" step="1" aria-label="转过来的角度" data-unit="°"></label><label><span>时长</span><output>700ms</output><input type="range" name="duration" min="200" max="1500" value="700" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/book-3d.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/book-3d/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 高级</span> <span class="stat-pill"><strong>纯 CSS</strong></span> </div> <article class="prose">
+<ul>
+<li>俗称：文章做成一本本立体的书；鼠标放上去，书转过来露出书页的厚度；像书架上的书，悬停时侧过来；立体书封面</li>
+<li>用在：卡片列表（博客、个人网站、作品集）</li>
+<li>触发：悬停</li>
+<li>感觉：俏皮、高级</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>书由封面、书页的侧面和封底三层叠成（封面在前、封底在后、书页立在右边），平时正对着人；鼠标停上去时整本书绕竖轴转过来一个角度，露出书页的厚度，离开时转回去。只用 CSS（3D 变换和过渡）。</p>
+<p>适合：文章合集、书单、系列教程这类&quot;一本一本&quot;的东西：比平平的卡片多一点实物感。一排放三五本，太多会挤。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>angle</code></td>
+<td>转过来的角度</td>
+<td>30°</td>
+<td>10–60°</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>700ms</td>
+<td>200–1500ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：照样转过来，但不做过渡，直接到位。</li>
+<li>手机上：手机上没有悬停：手指按住时转过来（:active），松开转回去，点一下照常打开；iOS Safari 要页面上有触摸监听才认 :active。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「3D 书本侧转」（3D book）效果：书由封面、书页的侧面和封底三层叠成（封面在前、封底在后、书页立在右边），平时正对着人；鼠标停上去时整本书绕竖轴转过来一个角度，露出书页的厚度，离开时转回去。只用 CSS（3D 变换和过渡）。
+参数：转过来的角度 30°，时长 700ms，缓动 cubic-bezier(0.22, 1, 0.36, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/book-3d.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 3D 书本侧转：每篇文章（每个合集）一本书，书是链接；封面里写标题，书页和封底是空的装饰层（不给读屏读）。不需要脚本 --&gt;
+&lt;div class=&quot;shelf&quot;&gt;
+  &lt;a class=&quot;book&quot; href=&quot;/series/opening&quot;&gt;
+    &lt;span class=&quot;book-body&quot;&gt;
+      &lt;span class=&quot;book-cover&quot;&gt;&lt;b&gt;开屏笔记&lt;/b&gt;&lt;small&gt;12 篇&lt;/small&gt;&lt;/span&gt;
+      &lt;span class=&quot;book-pages&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;book-back&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;book&quot; href=&quot;/series/motion&quot;&gt;
+    &lt;span class=&quot;book-body&quot;&gt;
+      &lt;span class=&quot;book-cover&quot;&gt;&lt;b&gt;动效小记&lt;/b&gt;&lt;small&gt;8 篇&lt;/small&gt;&lt;/span&gt;
+      &lt;span class=&quot;book-pages&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;book-back&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 3D 书本侧转（3D book）· 只用 CSS，不需要脚本。
+   思路来自 x/UI 的 Book（许可没查到，只学原理，没有用它的代码）。
+   一本书由三层叠成：封面（.book-cover）往前挪半本书的厚度，封底（.book-back）往后挪半本，书页的侧面（.book-pages）转 90 度立在右边。
+   平时正对着人，看起来就是一张封面；鼠标停上去、键盘选中时，整本书绕竖轴转过来 --book-angle，露出右边书页的厚度；离开时转回去。
+   转的是里面那一层（.book-body），外面的链接（.book）不动：转的时候鼠标不会滑出去，不会一转一停。
+   - 书的大小、厚度按自己的网站改（--book-width、--book-depth），封面、封底的颜色写在下面。封面超出的部分会被裁掉（overflow: hidden），书名长的话把字改小或者让它折行。
+   - 想让某一本一直转着（比如&quot;正在读&quot;的那本），加 class=&quot;is-open&quot;。
+   - 悬停只在能悬停的设备上生效；手机上手指按住时转过来（:active）。iOS Safari 要页面上有触摸监听才认 :active：
+     页面里别处已经有就不用管，没有的话给 body 加 ontouchstart（空的就行）。
+   - 不认 3D 变换的浏览器上，书就是一张平的封面。
+   - 开启&quot;减少动态&quot;时：照样转过来，不做过渡。 */
+.book {
+  --book-angle: 30deg;
+  --book-duration: 700ms;
+  --book-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --book-width: 140px;
+  --book-depth: 22px;
+  display: inline-block;
+  perspective: 900px;
+  color: inherit;
+  text-decoration: none;
+}
+.book-body {
+  position: relative;
+  display: block;
+  width: var(--book-width);
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  transition: rotate var(--book-duration) var(--book-easing);
+}
+.book-cover,
+.book-back { position: absolute; inset: 0; border-radius: 2px 8px 8px 2px; }
+.book-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px 14px 14px 18px;
+  overflow: hidden;
+  background: #2f3a33;
+  color: #fff;
+  translate: 0 0 calc(var(--book-depth) / 2);
+}
+/* 书脊那一侧的压痕和高光 */
+.book-cover::before { content: &quot;&quot;; position: absolute; inset: 0 auto 0 0; width: 8%; background: linear-gradient(90deg, rgb(0 0 0 / 0.18), rgb(255 255 255 / 0.18) 55%, rgb(0 0 0 / 0.1)); }
+.book-back { background: #232b26; translate: 0 0 calc(var(--book-depth) / -2); box-shadow: 6px 8px 22px rgb(0 0 0 / 0.25); }
+.book-pages {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  right: calc(var(--book-depth) / -2);
+  width: var(--book-depth);
+  background: repeating-linear-gradient(90deg, #fff 0 2px, #e9e9e6 2px 3px);
+  rotate: y 90deg;
+}
+@media (hover: hover) {
+  .book:hover .book-body { rotate: y calc(-1 * var(--book-angle)); }
+}
+@media (hover: none) {
+  .book:active .book-body { rotate: y calc(-1 * var(--book-angle)); }
+}
+.book:focus-visible .book-body,
+.book.is-open .book-body { rotate: y calc(-1 * var(--book-angle)); }
+@media (prefers-reduced-motion: reduce) {
+  .book-body { transition: none; }
+}
+</code></pre>
+<p>不需要 JS：这个效果只用 CSS（参数写在 CSS 变量里）。</p>
+<h2>出处</h2>
+<ul>
+<li>本站自己实现：思路来自 x/UI 的 Book（<a href="https://ui.3x.gl/docs/book%EF%BC%9BInspira">https://ui.3x.gl/docs/book；Inspira</a> UI 的 Book.vue 是它的移植），x/UI 的许可没查到，只学原理（封面、书页侧面、封底三层叠成一本书，悬停时绕竖轴转过来），没有用它们的代码。</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

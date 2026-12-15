@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>连线光点传递 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>背景与装饰</span> </div> <section class="hero"> <h1>连线光点传递 <span class="card-en">Connector beam</span></h1> <p>节点之间的连线上，一颗光点从起点走到终点，到站时节点闪一下，再传给下一段</p> </section> <motion-preview data-effect="connector-beam" data-title="连线光点传递"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>自动循环</span><button type="button" data-replay aria-label="重播连线光点传递" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>一圈的时间</span><output>1500ms</output><input type="range" name="duration" min="600" max="4000" value="1500" step="1" aria-label="一圈的时间" data-unit="ms"></label><label><span>光点走完一条线用一圈的几成</span><output>30%</output><input type="range" name="duty" min="10" max="60" value="30" step="1" aria-label="光点走完一条线用一圈的几成" data-unit="%"></label><label><span>光点大小</span><output>10px</output><input type="range" name="size" min="4" max="24" value="10" step="1" aria-label="光点大小" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.45, 0, 0.55, 1)">默认 · cubic-bezier(0.45, 0, 0.55, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/connector-beam.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/connector-beam/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>背景与装饰</strong></span> <span class="stat-pill">触发 <strong>一直循环</strong></span> <span class="stat-pill">位置: 背景</span><span class="stat-pill">位置: 首屏标题</span> <span class="stat-pill">气质: 科技感</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：节点之间连线上有个光点往前走；流程图的连线上光点一段一段传过去；架构图连线数据流动光点；Node link light pulse</li>
+<li>用在：背景、首屏标题（工具和应用、品牌官网、企业官网）</li>
+<li>触发：一直循环</li>
+<li>感觉：科技感、高级</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>节点和连线写在 HTML 里（连线是铺满外框的一张 SVG，每条 &lt;line&gt; 一条线），脚本按 viewBox 把每条线的起点、终点换算成像素，给每条线加一条按线方向旋转的轨道，光点在轨道里用 translate 从 0 走到线的长度（像素）；一圈的时间是 duration，第 i 条线的光点在一圈的第 i/n 段出发，用一圈进度的前 duty% 走完，缓动作用在一圈上；到站时终点节点的 ::after 光环用同一个时钟闪一下。光点和光环都是 aria-hidden 的装饰，读屏只读节点；没有脚本、开启&quot;减少动态&quot;时就是节点和连线。</p>
+<p>适合：首页的产品架构图、工作流编辑器的节点之间、数据链路示意图、步骤说明：静态的连线看不出&quot;方向&quot;和&quot;在流动&quot;，一颗光点顺着线走一遍就都说清了。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>一圈的时间</td>
+<td>1500ms</td>
+<td>600–4000ms</td>
+</tr>
+<tr>
+<td><code>duty</code></td>
+<td>光点走完一条线用一圈的几成</td>
+<td>30%</td>
+<td>10–60%</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>光点大小</td>
+<td>10px</td>
+<td>4–24px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.45, 0, 0.55, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不加光点和到站的光环，只留节点和连线。</li>
+<li>手机上：光点只动 translate、光环只动透明度和缩放，都在合成层上；连线随外框宽度缩放（非等比），线宽用 non-scaling-stroke 保持不变。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给背景加上「连线光点传递」（Connector beam）效果：节点和连线写在 HTML 里（连线是铺满外框的一张 SVG，每条 &lt;line&gt; 一条线），脚本按 viewBox 把每条线的起点、终点换算成像素，给每条线加一条按线方向旋转的轨道，光点在轨道里用 translate 从 0 走到线的长度（像素）；一圈的时间是 duration，第 i 条线的光点在一圈的第 i/n 段出发，用一圈进度的前 duty% 走完，缓动作用在一圈上；到站时终点节点的 ::after 光环用同一个时钟闪一下。光点和光环都是 aria-hidden 的装饰，读屏只读节点；没有脚本、开启&quot;减少动态&quot;时就是节点和连线。
+参数：一圈的时间 1500ms，光点走完一条线用一圈的几成 30%，光点大小 10px，缓动 cubic-bezier(0.45, 0, 0.55, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/connector-beam.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 连线光点传递：外框 .cb 里放一张铺满外框的 SVG（每条 &lt;line data-cb-link&gt; 是一条连线，按光点出发的顺序排，坐标按 viewBox 写），
+     节点用百分比摆（--cb-x、--cb-y 是节点中心）。节点里的字和连线没有脚本也在；光点和到站时的光环由脚本加上。
+     读屏只读节点，按顺序念出来就是这条流程。 --&gt;
+&lt;div class=&quot;cb flow&quot; style=&quot;min-height: 120px&quot;&gt;
+  &lt;svg class=&quot;cb-lines&quot; viewBox=&quot;0 0 400 120&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;line data-cb-link x1=&quot;40&quot; y1=&quot;84&quot; x2=&quot;200&quot; y2=&quot;36&quot;&gt;&lt;/line&gt;
+    &lt;line data-cb-link x1=&quot;200&quot; y1=&quot;36&quot; x2=&quot;360&quot; y2=&quot;84&quot;&gt;&lt;/line&gt;
+  &lt;/svg&gt;
+  &lt;span class=&quot;cb-node&quot; style=&quot;--cb-x: 10%; --cb-y: 70%&quot;&gt;提交&lt;/span&gt;
+  &lt;span class=&quot;cb-node&quot; style=&quot;--cb-x: 50%; --cb-y: 30%&quot;&gt;审核&lt;/span&gt;
+  &lt;span class=&quot;cb-node&quot; style=&quot;--cb-x: 90%; --cb-y: 70%&quot;&gt;发布&lt;/span&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { connectorBeam } from &#39;./connector-beam.js&#39;;
+  connectorBeam(document.querySelector(&#39;.flow&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 连线光点传递的样式，配合 connector-beam.js。
+   外框加 class=&quot;cb&quot;：position: relative，节点和连线按它定位。连线画在一张铺满外框的 SVG 里（.cb-lines，没有脚本也在）：
+   viewBox 随意，脚本按 viewBox 把线的坐标换算成像素；preserveAspectRatio=&quot;none&quot; 让线跟着外框变宽变高，
+   线宽用 vector-effect: non-scaling-stroke 保持不变（非等比缩放时线不会一处粗一处细）。
+   节点 .cb-node 用 --cb-x、--cb-y（百分比）摆中心；::after 是到站时闪的光环（脚本用 Web Animations 让它往外扩、淡掉，平时透明）。
+   脚本加的轨道 .cb-track 放在线的起点上、宽是线的长度、按线的方向旋转；里面的 .cb-beam 用 translate 从 0 走到 100%，
+   光点 .cb-dot 画在 .cb-beam 的左端（出发时正好在线的起点）。颜色：--cb-color 是光点和光环，--cb-track 是连线，--cb-size 是光点直径。 */
+.cb {
+  --cb-size: 10px;
+  --cb-color: #18ccfc;
+  --cb-track: rgb(0 0 0 / 0.14);
+  --cb-node-bg: #fff;
+  position: relative;
+}
+.cb-lines {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cb-lines line {
+  stroke: var(--cb-track);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.cb-node {
+  position: absolute;
+  left: var(--cb-x);
+  top: var(--cb-y);
+  translate: -50% -50%;
+  padding: 0.35em 0.85em;
+  border-radius: 999px;
+  background: var(--cb-node-bg);
+  white-space: nowrap;
+}
+.cb-node::after {
+  content: &#39;&#39;;
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid var(--cb-color);
+  opacity: 0;
+  pointer-events: none;
+}
+.cb-track {
+  position: absolute;
+  display: block;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.cb-beam {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 0;
+}
+.cb-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cb-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cb-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cb-color) 24%, transparent), 0 0 14px var(--cb-color);
+  opacity: 0;
+  translate: -50% -50%;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 连线光点传递（Connector beam）· 原生 JS，不依赖任何库。本站原创实现，没有复制第三方代码。
+// 用法：外框 &lt;div class=&quot;cb&quot;&gt; 里放一张铺满外框的 SVG（class=&quot;cb-lines&quot;，每条 &lt;line data-cb-link&gt; 是一条连线，按光点出发的顺序排），
+// 节点用百分比摆在外框里（class=&quot;cb-node&quot;，--cb-x、--cb-y 是节点中心），调 connectorBeam(外框)，配合 connector-beam.css。
+// 每条连线上有一颗光点：按 &lt;line&gt; 的顺序一颗接一颗出发，沿着线从起点走到终点，到站时终点那个节点闪一下光环；一直循环。
+// - 一圈的时间是 duration，第 i 条线（从 0 数）的光点在一圈的第 i/n 段出发（n 是连线数）；光点用自己一圈进度的前 duty% 走完这条线，
+//   之后停在线的末端（看不见）。缓动作用在一圈上：光点从起点出发时慢慢加速，到终点时多快由缓动决定（linear 是匀速）。
+// - 连线的坐标用浏览器给的 getScreenCTM 换算成外框里的像素（含 viewBox 的换算和 preserveAspectRatio 留的边；浏览器不给矩阵时按 viewBox 算，
+//   没有 viewBox 时就当像素）；外框缩放过后重新调用一次，轨道就对齐实际的线段。线可以是斜的，光点沿着线的方向走。
+// - 到站的光环闪在连线的终点所在的那个节点上（节点中心离线的终点 4px 以内就算）；找不到节点就不闪。
+// - 光点和光环是脚本加的装饰（aria-hidden），没有脚本、开启&quot;减少动态&quot;时就是节点和连线。
+// - 外框宽或高是 0（藏着）时什么都不加；之后外框变大了也不会自己补，重新调用一次。连线变少、变多同理。
+// 选项：duration（一圈的时间，ms）、duty（光点走完一条线用一圈的几成，%）、size（光点直径，px）、easing（缓动）。
+// 开启&quot;减少动态&quot;时不加光点和光环。ignoreReducedMotion 只给演示用。
+// 返回 { animations(), destroy() }：animations 是它加的、还没被取消的动画（播放调度取消动画时调用方据此收尾）；
+// destroy 停掉动画、拿掉光点和光环，回到没有脚本时的样子，之后 animations() 是空的；对同一个外框重复调用，先 destroy 旧的。
+
+const prevs = new WeakMap();
+const make = (name) =&gt; {
+  const el = document.createElement(&#39;span&#39;);
+  el.className = name;
+  el.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  return el;
+};
+
+export function connectorBeam(root, {
+  duration = 1500,
+  duty = 30,
+  size = 10,
+  easing = &#39;cubic-bezier(0.45, 0, 0.55, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(root)?.destroy();
+  const none = { animations: () =&gt; [], destroy() {} };
+  if (!root || (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches)) return none;
+  const svg = root.querySelector(&#39;svg.cb-lines&#39;);
+  const lines = svg ? [...svg.querySelectorAll(&#39;[data-cb-link]&#39;)] : [];
+  if (!svg || !lines.length || !(root.clientWidth &gt; 0)) return none;
+
+  const style = root.getAttribute(&#39;style&#39;);
+  root.classList.add(&#39;cb-js&#39;);
+  root.style.setProperty(&#39;--cb-size&#39;, `${size}px`);
+  const added = [];
+  const anims = [];
+  const share = lines.length;
+  const reach = Math.min(1, Math.max(0.01, Number(duty) / 100));
+  const base = root.getBoundingClientRect();
+  // viewBox 是&quot;最小 x、最小 y、宽、高&quot;四个数（不够四个的浏览器不当 viewBox 用，这里也一样）；没有 viewBox 时线的坐标就是像素
+  const vb = (svg.getAttribute(&#39;viewBox&#39;) ?? &#39;&#39;).trim().split(/[\s,]+/).map(Number);
+  const [vx, vy, vw, vh] = vb.length === 4 ? vb : [0, 0, 0, 0];
+  // 线的坐标（SVG 的单位）换算成外框里的像素：用浏览器给的 getScreenCTM，它含 viewBox 的换算，外框和 viewBox 宽高比不一样时
+  // preserveAspectRatio 留的边也算在内；浏览器不给矩阵（没画出来）时退回按 viewBox 自己算：一个单位 = SVG 的宽 ÷ viewBox 的宽（高同理）
+  const box = svg.getBoundingClientRect();
+  const sx = vw &gt; 0 ? box.width / vw : 1;
+  const sy = vh &gt; 0 ? box.height / vh : 1;
+  const where = (el, x, y) =&gt; {
+    const m = el.getScreenCTM();
+    if (m) return [m.a * x + m.c * y + m.e - base.left, m.b * x + m.d * y + m.f - base.top];
+    return [box.left - base.left + (x - vx) * sx, box.top - base.top + (y - vy) * sy];
+  };
+  const nodes = [...root.querySelectorAll(&#39;.cb-node&#39;)].map((el) =&gt; {
+    const r = el.getBoundingClientRect();
+    return { el, x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 };
+  });
+
+  // 每条线一条轨道：放在线的起点上、宽是线的长度、按线的方向旋转；光点在轨道里用 translate 从 0 走到线的长度
+  for (const line of lines) {
+    const [ax, ay] = where(line, line.x1.baseVal.value, line.y1.baseVal.value);
+    const [bx, by] = where(line, line.x2.baseVal.value, line.y2.baseVal.value);
+    const length = Math.hypot(bx - ax, by - ay);
+    if (!(length &gt; 0)) continue;
+    const track = make(&#39;cb-track&#39;);
+    track.style.left = `${ax}px`;
+    track.style.top = `${ay}px`;
+    track.style.width = `${length}px`;
+    track.style.rotate = `${(Math.atan2(by - ay, bx - ax) * 180) / Math.PI}deg`;
+    const beam = make(&#39;cb-beam&#39;);
+    beam.append(make(&#39;cb-dot&#39;));
+    track.append(beam);
+    root.append(track);
+    added.push({ track, length, end: [bx, by] });
+  }
+  // 原来没有 style 属性就拿掉它。先读一次属性：Chromium 里刚改过 style 的元素直接 removeAttribute，之后会补回一个空的 style=&quot;&quot;
+  const restyle = () =&gt; {
+    root.classList.remove(&#39;cb-js&#39;);
+    if (style === null) { void root.getAttribute(&#39;style&#39;); root.removeAttribute(&#39;style&#39;); }
+    else root.setAttribute(&#39;style&#39;, style);
+  };
+  if (!added.length) {
+    restyle();
+    return none;
+  }
+
+  try {
+    added.forEach(({ track, length, end }, i) =&gt; {
+      const beam = track.firstChild;
+      const dot = beam.firstChild;
+      const delay = (i * duration) / share;
+      const timing = { duration, delay, easing, iterations: Infinity };
+      // 光点：前 reach 的进度走完这条线（位移按线的长度写成像素，外框变宽后要重新调用一次才会跟着变），之后停着；
+      // 每一段都是线性插值，快慢由作用在一圈上的缓动决定
+      anims.push(beam.animate([
+        { translate: &#39;0px 0px&#39;, offset: 0, easing: &#39;linear&#39; },
+        { translate: `${length.toFixed(2)}px 0px`, offset: reach, easing: &#39;linear&#39; },
+        { translate: `${length.toFixed(2)}px 0px`, offset: 1 },
+      ], timing));
+      // 出发时亮起来、到站时暗下去（和位置同一个时钟）；两头都是 0，一圈接一圈看不出接缝
+      anims.push(dot.animate([
+        { opacity: 0, offset: 0 },
+        { opacity: 1, offset: reach * 0.2 },
+        { opacity: 1, offset: reach * 0.85 },
+        { opacity: 0, offset: reach },
+        { opacity: 0, offset: 1 },
+      ], timing));
+      // 到站的节点闪一下光环：光点到的那一刻开始往外扩（duty 大到 95% 以上时后面没有时间闪，就不闪）
+      const node = reach &lt; 0.95 ? nodes.find((n) =&gt; Math.hypot(n.x - end[0], n.y - end[1]) &lt;= 4) : undefined;
+      if (node) anims.push(node.el.animate([
+        { opacity: 0, scale: &#39;0.6&#39;, offset: 0 },
+        { opacity: 0, scale: &#39;0.6&#39;, offset: reach },
+        { opacity: &#39;0.9&#39;, scale: &#39;0.7&#39;, offset: reach + 0.02 },
+        { opacity: 0, scale: &#39;1.9&#39;, offset: Math.min(0.99, reach + 0.24) },
+        { opacity: 0, scale: &#39;1.9&#39;, offset: 1 },
+      ], { ...timing, pseudoElement: &#39;::after&#39; }));
+    });
+  } catch (err) {
+    // 动画起不来（比如脚本出错）：拿掉刚加的光点，回到节点和连线
+    added.forEach(({ track }) =&gt; track.remove());
+    restyle();
+    throw err;
+  }
+
+  let dead = false;
+  const ctl = {
+    animations: () =&gt; anims.filter((a) =&gt; a.playState !== &#39;idle&#39;),
+    destroy() {
+      if (dead) return;
+      dead = true;
+      anims.forEach((a) =&gt; a.cancel());
+      added.forEach(({ track }) =&gt; track.remove());
+      restyle();
+      if (prevs.get(root) === ctl) prevs.delete(root);
+    },
+  };
+  prevs.set(root, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：光点沿 SVG &lt;line&gt; 换算出的旋转轨道走 translate、一圈等分成 n 段依次出发、缓动作用在一圈上的做法都是本站自己定的，没有用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>里程表数字滚动 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>里程表数字滚动 <span class="card-en">Odometer counter</span></h1> <p>每一位数字像里程表一样竖着滚，停在最终的数</p> </section> <motion-preview data-effect="counter" data-title="里程表数字滚动"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>进入画面时播放，点重播再看一次</span><button type="button" data-replay aria-label="重播里程表数字滚动" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>1800ms</output><input type="range" name="duration" min="500" max="4000" value="1800" step="1" aria-label="时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/counter.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/counter/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>文字</strong></span> <span class="stat-pill">触发 <strong>进入屏幕</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：数字从 0 滚到最终的数；数字一位一位翻上来；里程表那样滚动的数字；统计数字往上涨</li>
+<li>用在：正文、卡片列表（个人网站、品牌官网、工具和应用）</li>
+<li>触发：进入屏幕</li>
+<li>感觉：利落、科技感</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>每一位数字是一个小窗口，里面一列 0–9 竖着往上滚，停在最终的那一位；低位多转几圈、高位少转，一起停下，像一路数上去。</p>
+<p>适合：&quot;关于我&quot;里的几个数字（写了几篇、做了几年、多少位读者）、作品的数据：比直接摆着更醒目。数字要是真的，滚完停在页面里写好的那个数。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>1800ms</td>
+<td>500–4000ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.16, 1, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不滚，直接是最终的数字。</li>
+<li>手机上：和桌面一样；数字等宽，滚的时候不会把旁边的字挤来挤去。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「里程表数字滚动」（Odometer counter）效果：每一位数字是一个小窗口，里面一列 0–9 竖着往上滚，停在最终的那一位；低位多转几圈、高位少转，一起停下，像一路数上去。
+参数：时长 1800ms，缓动 cubic-bezier(0.16, 1, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/counter.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 里程表数字滚动：最终的数字直接写在页面里（加上 class=&quot;counter&quot;），进入屏幕时从 0 滚上来；单位写在数字外面 --&gt;
+&lt;ul class=&quot;stats&quot;&gt;
+  &lt;li&gt;&lt;b class=&quot;counter&quot;&gt;128&lt;/b&gt; 篇文章&lt;/li&gt;
+  &lt;li&gt;&lt;b class=&quot;counter&quot;&gt;6&lt;/b&gt; 年&lt;/li&gt;
+  &lt;li&gt;&lt;b class=&quot;counter&quot;&gt;1,280&lt;/b&gt; 位读者&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { counterOnEnter } from &#39;./counter.js&#39;;
+  counterOnEnter(document.querySelectorAll(&#39;.counter&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 里程表数字滚动的样式，配合 counter.js。
+   数字等宽：滚的时候和滚完以后一样宽，左右不晃（.counter 写在 HTML 里，平时就是等宽数字）。
+   下面几条只在滚的时候用：每一位是一个小窗口，里面一个看不见的同样数字撑开大小、对齐基线；一列数字贴着窗口底边竖着排，
+   窗口用 clip-path 裁（不用 overflow: hidden，它会让窗口的基线跑到底边，数字比旁边的字高出一截）。
+   窗口就是一行的高度：数字的行高不要小于 1，不然滚的时候数字的上下边会被裁掉一点。 */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+/* 一串数字（连同中间的逗号、小数点）不折行：原文的数字不会从中间断开，一个个小窗口之间却可以断，窄的地方会断成两行。单位、空格不在里面，照原文折行 */
+.ct-num {
+  white-space: nowrap;
+}
+.ct-digit {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0);
+}
+.ct-ghost {
+  visibility: hidden;
+}
+.ct-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.ct-strip &gt; span {
+  display: block;
+  text-align: center;
+}
+/* 滚动的那一层不让选中复制（里面一列列都是滚动过程中的数字），滚的时候复制拿到的是下面这份最终的数字 */
+.ct-roll {
+  user-select: none;
+}
+/* 给读屏读的最终数字：看不见 */
+.ct-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 里程表数字滚动（Odometer counter）· 原生 JS，不依赖任何库。
+// 改写自 StyleKit 的 counter-roll（MIT License，Copyright (c) 2026 AnxForever）：每一位数字是一个小窗口，里面一列数字竖着滚到最终的那一位，
+// 只动位置（不改文字），ease-out。参考了 Animation Handbook 的 Rolling Numbers（MIT License，Copyright (c) 2026 Matin Monshizadeh）：
+// 数字等宽（tabular-nums），滚的时候左右不晃；滚动的数字不给读屏读，读屏只读最终的数字。
+// 和它们不同：最终的数字一直写在页面里（脚本没执行时也是对的），脚本只在滚的时候临时拆开，滚完换回原来的文字；
+// 低位多转一两圈、高位少转，一起停下，看起来像一路数上去。
+// el 里放写好的最终数字，可以带逗号、小数点、单位（&quot;1,280&quot;、&quot;4.9 分&quot;、&quot;128+&quot;），只有 0–9 会滚。配合 counter.css。
+// 返回一个清理函数：调用它会停掉动画，文字回到原样。
+// 开启&quot;减少动态&quot;时不滚，直接是最终的数字；脚本出错或没执行时也是。ignoreReducedMotion 只给演示用。
+const LOOPS = 2; // 低位最多多转几圈
+
+export function counter(el, {
+  duration = 1800,
+  easing = &#39;cubic-bezier(0.16, 1, 0.3, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return () =&gt; {};
+  const text = el.textContent ?? &#39;&#39;;
+  const digits = [...text].filter((ch) =&gt; ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;);
+  if (!digits.length) return () =&gt; {};
+
+  // 读屏读这一份最终的数字（滚的时候复制拿到的也是它）；滚动的那份标 aria-hidden、不让选中
+  const sr = document.createElement(&#39;span&#39;);
+  sr.className = &#39;ct-sr&#39;;
+  sr.textContent = text.replace(/\s+/g, &#39; &#39;).trim();
+  // 每一位要转几格：从 0 转到它自己，再按它左边那几位有多大多转几圈（左边是 0 就不多转，最多 LOOPS 圈）
+  let seen = 0;
+  const steps = () =&gt; {
+    const higher = Number(digits.slice(0, seen).join(&#39;&#39;) || 0);
+    const own = Number(digits[seen]);
+    seen += 1;
+    return own + 10 * Math.min(higher, LOOPS);
+  };
+  // 拆开：每段文字换成一个 aria-hidden 的 span，里面每一串数字（连同中间的逗号、小数点）放进一个不折行的 span、每一位变成小窗口，
+  // 别的字（单位、空格）照原样、该折行的地方还能折（原文的数字不会从中间断开，拆成小窗口以后窗口之间却可以断）。
+  // 记下原来的文字节点，滚完换回去
+  const nodes = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+  const swaps = [];
+  const strips = [];
+  nodes.forEach((node) =&gt; {
+    if (!node.data) return;
+    const box = document.createElement(&#39;span&#39;);
+    box.className = &#39;ct-roll&#39;;
+    box.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    node.data.split(/(\d(?:[\d.,]*\d)?)/).forEach((part, i) =&gt; {
+      if (!part) return;
+      if (i % 2 === 0) { box.append(part); return; }
+      const run = document.createElement(&#39;span&#39;);
+      run.className = &#39;ct-num&#39;;
+      box.append(run);
+      [...part].forEach((ch) =&gt; {
+        if (ch &lt; &#39;0&#39; || ch &gt; &#39;9&#39;) { run.append(ch); return; }
+        // 小窗口：里面一个看不见的同样数字撑开大小、对齐基线；一列数字贴着窗口底边，平时露出的是最后一个（就是最终的那一位）
+        const n = steps();
+        const win = document.createElement(&#39;span&#39;);
+        win.className = &#39;ct-digit&#39;;
+        const ghost = document.createElement(&#39;span&#39;);
+        ghost.className = &#39;ct-ghost&#39;;
+        ghost.textContent = ch;
+        const strip = document.createElement(&#39;span&#39;);
+        strip.className = &#39;ct-strip&#39;;
+        for (let k = 0; k &lt;= n; k += 1) {
+          const d = document.createElement(&#39;span&#39;);
+          d.textContent = String(k % 10);
+          strip.append(d);
+        }
+        win.append(ghost, strip);
+        run.append(win);
+        strips.push([strip, n]);
+      });
+    });
+    node.replaceWith(box);
+    swaps.push([node, box]);
+  });
+  el.prepend(sr);
+
+  const anims = [];
+  let done = false;
+  const restore = () =&gt; {
+    if (done) return;
+    done = true;
+    anims.forEach((a) =&gt; a.cancel());
+    // 这段文字已经被别的脚本换掉了：不动它
+    if (sr.parentNode !== el) return;
+    swaps.forEach(([node, box]) =&gt; box.replaceWith(node));
+    sr.remove();
+  };
+  try {
+    // 每一列从露出第一个（0）开始往上滚，回到原位露出最后一个；一起开始、一起停下
+    strips.forEach(([strip, n]) =&gt; {
+      anims.push(strip.animate([{ translate: `0 ${(100 * n) / (n + 1)}%` }, { translate: &#39;0 0&#39; }], { duration, easing, fill: &#39;backwards&#39; }));
+    });
+  } catch (err) {
+    // 动画起不来（比如脚本出错）：换回原来的文字
+    restore();
+    throw err;
+  }
+  Promise.all(anims.map((a) =&gt; a.finished)).then(restore, restore);
+  return restore;
+}
+
+// 一个或一组数字：各自快进入屏幕时开始滚（只滚一次）。
+// 离屏幕底边还有 40px 时就开始：滚的第一帧是 0，等露出一截再开始，会先看到最终的数字、再跳回 0 滚上去。
+// 调用时已经在屏幕里的马上开始（等观察器报告要晚一帧，那一帧最终的数字已经露过了）。已经滚过去的、往回滚从上边进来的不滚。
+// root 是滚动的那个框，默认整个页面（document 让提前量按元素所在页面自己的视口算，放在 iframe 里也管用）。
+/**
+ * @param {Element | Iterable&lt;Element&gt;} els
+ * @param {{ root?: Document | Element, duration?: number, easing?: string, ignoreReducedMotion?: boolean }} [options]
+ */
+export function counterOnEnter(els, { root = document, ...options } = {}) {
+  const list = els instanceof Element ? [els] : [...els];
+  const io = new IntersectionObserver((entries) =&gt; {
+    entries.forEach((entry) =&gt; {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      if (entry.boundingClientRect.top &gt;= (entry.rootBounds?.top ?? 0)) counter(entry.target, options);
+    });
+  }, { root, threshold: 0, rootMargin: &#39;0px 0px 40px 0px&#39; });
+  const view = root === document ? { top: 0, bottom: innerHeight } : root.getBoundingClientRect();
+  list.forEach((el) =&gt; {
+    const r = el.getBoundingClientRect();
+    if (r.bottom &lt;= view.top) return;
+    if (r.top &lt; view.bottom) counter(el, options);
+    else io.observe(el);
+  });
+  return () =&gt; io.disconnect();
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Counter Roll（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/counter-roll.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%EF%BC%88%E6%AF%8F%E4%B8%80%E4%BD%8D%E4%B8%80%E4%B8%AA%E5%B0%8F%E7%AA%97%E5%8F%A3%EF%BC%8C%E4%B8%80%E5%88%97%E6%95%B0%E5%AD%97%E7%AB%96%E7%9D%80%E6%BB%9A%E5%88%B0%E6%9C%80%E7%BB%88%E7%9A%84%E9%82%A3%E4%B8%80%E4%BD%8D%EF%BC%8C%E5%8F%AA%E5%8A%A8%E4%BD%8D%E7%BD%AE%EF%BC%89%E5%92%8C%E7%BC%93%E5%8A%A8%EF%BC%9B%E6%94%B9%E6%88%90%E5%8E%9F%E7%94%9F">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/counter-roll.ts，MIT）：改写自它的做法（每一位一个小窗口，一列数字竖着滚到最终的那一位，只动位置）和缓动；改成原生</a> JS 的 Web Animations，最终的数字一直写在页面里、只在滚的时候临时拆开，低位多转一两圈、一起停下</li>
+<li>Animation Handbook · Rolling Numbers（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/rolling-numbers%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%8F%82%E8%80%83%E5%AE%83%E7%9A%84%E4%B8%A4%E6%9D%A1%E5%81%9A%E6%B3%95%EF%BC%9A%E6%95%B0%E5%AD%97%E7%AD%89%E5%AE%BD%EF%BC%88tabular-nums%EF%BC%89%E5%85%8D%E5%BE%97%E5%B7%A6%E5%8F%B3%E6%99%83%EF%BC%9B%E6%BB%9A%E5%8A%A8%E7%9A%84%E6%95%B0%E5%AD%97%E4%B8%8D%E7%BB%99%E8%AF%BB%E5%B1%8F%E8%AF%BB%EF%BC%8C%E8%AF%BB%E5%B1%8F%E5%8F%AA%E8%AF%BB%E6%9C%80%E7%BB%88%E7%9A%84%E6%95%B0%E5%AD%97">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/04-micro-interactions/rolling-numbers，MIT）：参考它的两条做法：数字等宽（tabular-nums）免得左右晃；滚动的数字不给读屏读，读屏只读最终的数字</a></li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

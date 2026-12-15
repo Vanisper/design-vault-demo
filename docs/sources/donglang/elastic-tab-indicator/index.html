@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>弹性下划线 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>弹性下划线 <span class="card-en">Elastic tab underline</span></h1> <p>切换标签时，下划线前沿先冲过头、后沿慢半拍跟上，先拉长再收拢，并带动文字和内容页联动回弹</p> </section> <motion-preview data-effect="elastic-tab-indicator" data-title="弹性下划线"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播弹性下划线" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>前沿刚度</span><output>300</output><input type="range" name="leadStiffness" min="150" max="500" value="300" step="1" aria-label="前沿刚度" data-unit></label><label><span>前沿阻尼</span><output>20</output><input type="range" name="leadDamping" min="10" max="40" value="20" step="1" aria-label="前沿阻尼" data-unit></label><label><span>后沿刚度</span><output>90</output><input type="range" name="trailStiffness" min="40" max="200" value="90" step="1" aria-label="后沿刚度" data-unit></label><label><span>后沿阻尼</span><output>17</output><input type="range" name="trailDamping" min="8" max="35" value="17" step="1" aria-label="后沿阻尼" data-unit></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/elastic-tab-indicator.md</code>（版本 v2，更新于 2026-12-01）。
+ <a href="https://donglang.linter.top/lab/elastic-tab-indicator/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>点击与反馈</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 导航</span> <span class="stat-pill">气质: 俏皮</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：标签弹性下划线；带回弹的标签下划线；前沿后沿双弹簧下划线；先拉长再收拢下划线；粘滞拖拽感标签指示线</li>
+<li>用在：导航（个人网站、作品集、产品官网、移动端网页）</li>
+<li>触发：点击</li>
+<li>感觉：俏皮、利落</li>
+<li>版本：2，更新于 2026-12-01</li>
+</ul>
+<h2>原理</h2>
+<p>在 role=&quot;tablist&quot; 中放置绝对定位的指示条 .eti-bar，左右两边各自运行一条质量为 1 的阻尼弹簧：移动方向的前沿用硬弹簧（stiffness 300、damping 20，约 0.58 阻尼比）先冲过头再回弹，后沿用软弹簧（stiffness 90、damping 17，约 0.90 阻尼比）慢半拍收拢，连点时继承实时位置与速度而不重置；将采样轨迹通过 WAAPI 作用在 .eti-bar 上，同时在 rAF 中根据下划线中心点插值出小数标签索引，驱动标签色值、1.08 倍字号缩放、过半加粗及下方内容页带过冲平移淡入淡出。</p>
+<p>适合：音乐频道、信息流顶栏、内容分类导航切换：用物理弹簧把切换方向和惯性直接画在下划线上，交互手感活泼有韧性。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>leadStiffness</code></td>
+<td>前沿刚度</td>
+<td>300</td>
+<td>150–500</td>
+</tr>
+<tr>
+<td><code>leadDamping</code></td>
+<td>前沿阻尼</td>
+<td>20</td>
+<td>10–40</td>
+</tr>
+<tr>
+<td><code>trailStiffness</code></td>
+<td>后沿刚度</td>
+<td>90</td>
+<td>40–200</td>
+</tr>
+<tr>
+<td><code>trailDamping</code></td>
+<td>后沿阻尼</td>
+<td>17</td>
+<td>8–35</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：跳过双弹簧拉长与过冲动画，切换标签后下划线、文字样式与内容页直接到位。</li>
+<li>手机上：与桌面一致；触屏点按或尺寸变化时自动重算各标签几何位置，快速连点保留当前速度平滑接管。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给导航加上「弹性下划线」（Elastic tab underline）效果：在 role=&quot;tablist&quot; 中放置绝对定位的指示条 .eti-bar，左右两边各自运行一条质量为 1 的阻尼弹簧：移动方向的前沿用硬弹簧（stiffness 300、damping 20，约 0.58 阻尼比）先冲过头再回弹，后沿用软弹簧（stiffness 90、damping 17，约 0.90 阻尼比）慢半拍收拢，连点时继承实时位置与速度而不重置；将采样轨迹通过 WAAPI 作用在 .eti-bar 上，同时在 rAF 中根据下划线中心点插值出小数标签索引，驱动标签色值、1.08 倍字号缩放、过半加粗及下方内容页带过冲平移淡入淡出。
+参数：前沿刚度 300，前沿阻尼 20，后沿刚度 90，后沿阻尼 17。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/elastic-tab-indicator.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;div class=&quot;eti-shell&quot;&gt;
+  &lt;div class=&quot;eti-toolbar&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;eti-slow-toggle&quot; aria-pressed=&quot;false&quot;&gt;0.3× 慢放&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;eti-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;频道导航&quot;&gt;
+    &lt;button role=&quot;tab&quot; aria-selected=&quot;true&quot; class=&quot;eti-tab&quot; tabindex=&quot;0&quot;&gt;
+      &lt;span class=&quot;eti-label&quot; data-text=&quot;关注&quot;&gt;关注&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; class=&quot;eti-tab&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;eti-label&quot; data-text=&quot;推荐&quot;&gt;推荐&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; class=&quot;eti-tab&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;eti-label&quot; data-text=&quot;新品首发&quot;&gt;新品首发&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; class=&quot;eti-tab&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;eti-label&quot; data-text=&quot;家居&quot;&gt;家居&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; class=&quot;eti-tab&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;eti-label&quot; data-text=&quot;数码测评&quot;&gt;数码测评&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;span class=&quot;eti-bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;eti-pages&quot;&gt;
+    &lt;div class=&quot;eti-track&quot;&gt;
+      &lt;section class=&quot;eti-page&quot;&gt;关注动态：订阅作者的近况与更新摘要&lt;/section&gt;
+      &lt;section class=&quot;eti-page&quot; inert&gt;精选推荐：按兴趣匹配的今日图文与灵感合集&lt;/section&gt;
+      &lt;section class=&quot;eti-page&quot; inert&gt;新品首发：本周上线的设计工具与硬件新品&lt;/section&gt;
+      &lt;section class=&quot;eti-page&quot; inert&gt;家居灵感：原木色调与小户型桌面收纳方案&lt;/section&gt;
+      &lt;section class=&quot;eti-page&quot; inert&gt;数码测评：续航实测与键盘手感横向对比&lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 弹性下划线（双弹簧前沿过冲 + 后沿跟上 + 标签/内容页联动）参考样式
+   色板与尺寸按要求定义：背景 #F6F5F2、分隔线 2px rgba(21,23,28,0.07)、
+   标签 38px / padding-inline 24px、文字色 #7B808C -&gt; #15171C、下划线 7px 圆角 4px #E2603A */
+.eti-shell {
+  background: #F6F5F2;
+  color: #15171C;
+  padding: 20px 24px 28px;
+}
+
+.eti-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.eti-slow-toggle {
+  appearance: none;
+  border: 1px solid rgba(21, 23, 28, 0.14);
+  background: transparent;
+  color: #7B808C;
+  font: 500 13px/1.2 system-ui, -apple-system, sans-serif;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.eti-slow-toggle[aria-pressed=&#39;true&#39;] {
+  background: #E2603A;
+  border-color: #E2603A;
+  color: #FFFFFF;
+}
+
+.eti-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid rgba(21, 23, 28, 0.07);
+}
+
+.eti-tab {
+  position: relative;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 12px 24px 16px;
+  font-size: 38px;
+  line-height: 1.25;
+  color: #7B808C;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eti-label {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* 预留 700 字重宽度，避免缩放和加粗时相邻标签发生横向挤压抖动 */
+.eti-label::after {
+  content: attr(data-text);
+  font-weight: 700;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.eti-tab[aria-selected=&#39;true&#39;] {
+  color: #15171C;
+}
+
+.eti-tab[aria-selected=&#39;true&#39;] .eti-label {
+  font-weight: 700;
+  scale: 1.08;
+}
+
+.eti-tab:focus-visible {
+  outline: 2px solid #E2603A;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 无脚本时的静态高亮下划线，宽度同样只贴合文字本身 */
+.eti-tabs:not([data-eti-ready]) .eti-tab[aria-selected=&#39;true&#39;] .eti-label::before {
+  content: &#39;&#39;;
+  position: absolute;
+  left: 0;
+  bottom: -18px;
+  width: 100%;
+  height: 7px;
+  border-radius: 4px;
+  background: #E2603A;
+}
+
+.eti-bar {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 7px;
+  width: 0;
+  border-radius: 4px;
+  background: #E2603A;
+  pointer-events: none;
+  will-change: translate, width;
+}
+
+.eti-tabs:not([data-eti-ready]) .eti-bar {
+  display: none;
+}
+
+.eti-pages {
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.eti-track {
+  display: flex;
+  width: 100%;
+  will-change: translate;
+}
+
+.eti-page {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 0;
+  will-change: opacity;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 弹性下划线：原生实现（约 190 行，无依赖）
+// 左右两条边各自运行一条 mass=1 的阻尼弹簧：前沿硬弹簧过冲，后沿软弹簧慢半拍跟上；
+// 快速连点保留实时位置与速度；下划线中心点插值联动标签色彩/缩放/粗细与下方内容页平移淡入淡出。
+const SETTLE_MS = 850;
+const SUBSTEP_SEC = 1 / 240;
+const KEYFRAME_COUNT = 102;
+const MUTED_RGB = [123, 128, 140]; // #7B808C
+const ACTIVE_RGB = [21, 23, 28]; // #15171C
+
+export function elasticTabIndicator(
+  tablist,
+  {
+    leadStiffness = 300,
+    leadDamping = 20,
+    trailStiffness = 90,
+    trailDamping = 17,
+    pages = null,
+    timeScale = 1,
+    ignoreReducedMotion = false,
+  } = {},
+) {
+  const tabs = Array.from(tablist.querySelectorAll(&#39;[role=&quot;tab&quot;]&#39;));
+  const bar = tablist.querySelector(&#39;.eti-bar&#39;);
+  if (!tabs.length || !bar) return { select() {}, setTimeScale() {}, destroy() {} };
+
+  const track = pages?.querySelector(&#39;.eti-track&#39;) ?? null;
+  const pageNodes = pages ? Array.from(pages.querySelectorAll(&#39;.eti-page&#39;)) : [];
+  const reducedQuery = typeof window !== &#39;undefined&#39; ? window.matchMedia?.(&#39;(prefers-reduced-motion: reduce)&#39;) : null;
+  const isReduced = () =&gt; !ignoreReducedMotion &amp;&amp; Boolean(reducedQuery?.matches);
+
+  let activeIndex = Math.max(
+    0,
+    tabs.findIndex((t) =&gt; t.getAttribute(&#39;aria-selected&#39;) === &#39;true&#39;),
+  );
+  let curL = 0;
+  let curR = 0;
+  let velL = 0;
+  let velR = 0;
+  let currentScale = Number.isFinite(timeScale) &amp;&amp; timeScale &gt; 0 ? timeScale : 1;
+  let activeAnim = null;
+  let activeSamples = null;
+  let rafId = 0;
+  let destroyed = false;
+
+  tablist.setAttribute(&#39;data-eti-ready&#39;, &#39;&#39;);
+
+  function measureMetrics() {
+    const rects = tabs.map((tab) =&gt; {
+      const label = tab.querySelector(&#39;.eti-label&#39;) ?? tab;
+      const w = label.offsetWidth;
+      const l = tab.offsetLeft + (tab.offsetWidth - w) / 2;
+      return { left: l, width: w, right: l + w, center: l + w / 2 };
+    });
+    return { rects, centers: rects.map((r) =&gt; r.center) };
+  }
+
+  function interpolateIndex(center, centers) {
+    if (centers.length &lt;= 1) return 0;
+    if (center &lt;= centers[0]) {
+      const span = centers[1] - centers[0] || 1;
+      return (center - centers[0]) / span;
+    }
+    const last = centers.length - 1;
+    if (center &gt;= centers[last]) {
+      const span = centers[last] - centers[last - 1] || 1;
+      return last + (center - centers[last]) / span;
+    }
+    for (let i = 0; i &lt; last; i++) {
+      if (center &gt;= centers[i] &amp;&amp; center &lt;= centers[i + 1]) {
+        const span = centers[i + 1] - centers[i] || 1;
+        return i + (center - centers[i]) / span;
+      }
+    }
+    return activeIndex;
+  }
+
+  function applyLinkage(p) {
+    tabs.forEach((tab, k) =&gt; {
+      const w = Math.max(0, 1 - Math.abs(k - p));
+      const r = Math.round(MUTED_RGB[0] + (ACTIVE_RGB[0] - MUTED_RGB[0]) * w);
+      const g = Math.round(MUTED_RGB[1] + (ACTIVE_RGB[1] - MUTED_RGB[1]) * w);
+      const b = Math.round(MUTED_RGB[2] + (ACTIVE_RGB[2] - MUTED_RGB[2]) * w);
+      const label = tab.querySelector(&#39;.eti-label&#39;) ?? tab;
+      label.style.color = `rgb(${r} ${g} ${b})`;
+      label.style.scale = (1 + 0.08 * w).toFixed(4);
+      label.style.fontWeight = w &gt; 0.5 ? &#39;700&#39; : &#39;400&#39;;
+    });
+    if (track) track.style.translate = `${(-p * 100).toFixed(4)}% 0px`;
+    pageNodes.forEach((node, k) =&gt; {
+      const op = Math.max(0, 1 - Math.abs(k - p));
+      node.style.opacity = op.toFixed(4);
+      node.inert = op &lt;= 0.01;
+    });
+  }
+
+  function readLiveEdgeState() {
+    if (!activeAnim || !activeSamples || activeAnim.playState === &#39;idle&#39;) return [curL, velL, curR, velR];
+    const tSec = Math.max(0, Math.min(SETTLE_MS / 1000, (Number(activeAnim.currentTime) || 0) / 1000));
+    const idxFloat = (tSec / (SETTLE_MS / 1000)) * (activeSamples.length - 1);
+    const i0 = Math.min(activeSamples.length - 1, Math.floor(idxFloat));
+    const i1 = Math.min(activeSamples.length - 1, i0 + 1);
+    const frac = idxFloat - i0;
+    const a = activeSamples[i0];
+    const b = activeSamples[i1];
+    return [
+      a.xL + (b.xL - a.xL) * frac,
+      a.vL + (b.vL - a.vL) * frac,
+      a.xR + (b.xR - a.xR) * frac,
+      a.vR + (b.vR - a.vR) * frac,
+    ];
+  }
+
+  function stopAnim(commit = false) {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (activeAnim) {
+      const anim = activeAnim;
+      activeAnim = null;
+      activeSamples = null;
+      if (commit) {
+        const [xL, vL, xR, vR] = [curL, velL, curR, velR];
+        void [xL, vL, xR, vR];
+      }
+      anim.cancel();
+    }
+  }
+
+  function buildDualSpringSamples(fromL, fromVL, fromR, fromVR, targetL, targetR) {
+    const movingRight = (targetL + targetR) / 2 &gt;= (fromL + fromR) / 2;
+    const [kL, dL] = movingRight ? [trailStiffness, trailDamping] : [leadStiffness, leadDamping];
+    const [kR, dR] = movingRight ? [leadStiffness, leadDamping] : [trailStiffness, trailDamping];
+    const totalSubsteps = Math.round((SETTLE_MS / 1000) / SUBSTEP_SEC);
+    const samples = [{ xL: fromL, vL: fromVL, xR: fromR, vR: fromVR }];
+    let xL = fromL;
+    let vL = fromVL;
+    let xR = fromR;
+    let vR = fromVR;
+    for (let s = 1; s &lt;= totalSubsteps; s++) {
+      [xL, vL] = stepSpring(xL, vL, targetL, kL, dL, SUBSTEP_SEC);
+      [xR, vR] = stepSpring(xR, vR, targetR, kR, dR, SUBSTEP_SEC);
+      samples.push({ xL, vL, xR, vR });
+    }
+    return samples;
+  }
+
+  function syncAttributes(index) {
+    tabs.forEach((tab, i) =&gt; {
+      const selected = i === index;
+      tab.setAttribute(&#39;aria-selected&#39;, selected ? &#39;true&#39; : &#39;false&#39;);
+      if (!tab.hasAttribute(&#39;data-eti-managed-tabindex&#39;)) {
+        tab.tabIndex = selected ? 0 : -1;
+      }
+    });
+  }
+
+  function select(index, { animate = true } = {}) {
+    if (destroyed) return;
+    const clamped = Math.max(0, Math.min(tabs.length - 1, index));
+    const { rects, centers } = measureMetrics();
+    const target = rects[clamped];
+    const [liveL, liveVL, liveR, liveVR] = readLiveEdgeState();
+
+    activeIndex = clamped;
+    syncAttributes(clamped);
+    stopAnim(false);
+
+    if (!animate || isReduced()) {
+      curL = target.left;
+      curR = target.right;
+      velL = 0;
+      velR = 0;
+      bar.style.translate = `${curL}px 0px`;
+      bar.style.width = `${target.width}px`;
+      applyLinkage(clamped);
+      return;
+    }
+
+    const samples = buildDualSpringSamples(liveL, liveVL, liveR, liveVR, target.left, target.right);
+    const keyframes = [];
+    for (let i = 0; i &lt;= KEYFRAME_COUNT; i++) {
+      const p = i / KEYFRAME_COUNT;
+      const sample = samples[Math.round(p * (samples.length - 1))];
+      const left = i === KEYFRAME_COUNT ? target.left : sample.xL;
+      const width = Math.max(4, i === KEYFRAME_COUNT ? target.width : sample.xR - sample.xL);
+      keyframes.push({
+        offset: p,
+        translate: `${left}px 0px`,
+        width: `${width}px`,
+      });
+    }
+
+    curL = target.left;
+    curR = target.right;
+    velL = 0;
+    velR = 0;
+    bar.style.translate = `${target.left}px 0px`;
+    bar.style.width = `${target.width}px`;
+
+    activeSamples = samples;
+    activeAnim = bar.animate(keyframes, {
+      duration: SETTLE_MS,
+      easing: &#39;linear&#39;,
+      fill: &#39;none&#39;,
+    });
+    activeAnim.playbackRate = currentScale;
+
+    const myAnim = activeAnim;
+    const tick = () =&gt; {
+      if (destroyed || activeAnim !== myAnim || myAnim.playState === &#39;idle&#39;) {
+        rafId = 0;
+        return;
+      }
+      if (myAnim.playState === &#39;finished&#39;) {
+        rafId = 0;
+        activeAnim = null;
+        activeSamples = null;
+        applyLinkage(activeIndex);
+        return;
+      }
+      const [xL, , xR] = readLiveEdgeState();
+      applyLinkage(interpolateIndex((xL + xR) / 2, centers));
+      rafId = requestAnimationFrame(tick);
+    };
+    applyLinkage(interpolateIndex((liveL + liveR) / 2, centers));
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setTimeScale(rate) {
+    currentScale = Number.isFinite(rate) &amp;&amp; rate &gt; 0 ? rate : 1;
+    if (activeAnim) activeAnim.playbackRate = currentScale;
+  }
+
+  function onClick(event) {
+    const tab = event.target instanceof Element ? event.target.closest(&#39;[role=&quot;tab&quot;]&#39;) : null;
+    const idx = tab ? tabs.indexOf(tab) : -1;
+    if (idx !== -1) select(idx, { animate: true });
+  }
+
+  function onKeydown(event) {
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = -1;
+    if (event.key === &#39;ArrowRight&#39;) next = (idx + 1) % tabs.length;
+    else if (event.key === &#39;ArrowLeft&#39;) next = (idx - 1 + tabs.length) % tabs.length;
+    else if (event.key === &#39;Home&#39;) next = 0;
+    else if (event.key === &#39;End&#39;) next = tabs.length - 1;
+    if (next === -1) return;
+    event.preventDefault();
+    tabs[next].focus();
+    select(next, { animate: true });
+  }
+
+  let lastWidth = tablist.clientWidth;
+  const ro = new ResizeObserver(() =&gt; {
+    if (destroyed) return;
+    const nextWidth = tablist.clientWidth;
+    if (Math.abs(nextWidth - lastWidth) &lt; 0.5) return;
+    lastWidth = nextWidth;
+    select(activeIndex, { animate: false });
+  });
+  ro.observe(tablist);
+  tablist.addEventListener(&#39;click&#39;, onClick);
+  tablist.addEventListener(&#39;keydown&#39;, onKeydown);
+
+  const initial = measureMetrics().rects[activeIndex];
+  curL = initial.left;
+  curR = initial.right;
+  bar.style.translate = `${initial.left}px 0px`;
+  bar.style.width = `${initial.width}px`;
+  syncAttributes(activeIndex);
+  applyLinkage(activeIndex);
+
+  return {
+    select,
+    setTimeScale,
+    destroy() {
+      destroyed = true;
+      stopAnim(false);
+      ro.disconnect();
+      tablist.removeEventListener(&#39;click&#39;, onClick);
+      tablist.removeEventListener(&#39;keydown&#39;, onKeydown);
+      tablist.removeAttribute(&#39;data-eti-ready&#39;);
+      bar.style.translate = &#39;&#39;;
+      bar.style.width = &#39;&#39;;
+      if (track) track.style.translate = &#39;&#39;;
+      tabs.forEach((tab) =&gt; {
+        const label = tab.querySelector(&#39;.eti-label&#39;) ?? tab;
+        label.style.color = &#39;&#39;;
+        label.style.scale = &#39;&#39;;
+        label.style.fontWeight = &#39;&#39;;
+      });
+      pageNodes.forEach((node) =&gt; {
+        node.style.opacity = &#39;&#39;;
+        node.inert = false;
+      });
+    },
+  };
+}
+
+export function stepSpring(x, v, target, stiffness, damping, dt) {
+  const a = -stiffness * (x - target) - damping * v;
+  const nextV = v + a * dt;
+  const nextX = x + nextV * dt;
+  return [nextX, nextV];
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>本站原创实现：基于双独立阻尼弹簧与 ARIA 标签页规范编写原生 JS 与 CSS，未使用第三方代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

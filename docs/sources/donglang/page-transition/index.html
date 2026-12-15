@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滑动淡入淡出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>滑动淡入淡出 <span class="card-en">Slide-fade page transition</span></h1> <p>点链接换页时，旧页面往一边滑走、淡出，新页面从另一边滑进来、淡入</p> </section> <motion-preview data-effect="page-transition" data-title="滑动淡入淡出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播滑动淡入淡出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>400ms</output><input type="range" name="duration" min="200" max="800" value="400" step="1" aria-label="时长" data-unit="ms"></label><label><span>挪动距离</span><output>30px</output><input type="range" name="distance" min="0" max="120" value="30" step="1" aria-label="挪动距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/page-transition.md</code>（版本 v2，更新于 2026-10-23）。
+ <a href="https://donglang.linter.top/lab/page-transition/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 利落</span><span class="stat-pill">气质: 柔和</span>  </div> <article class="prose">
+<ul>
+<li>俗称：点链接换页时整页滑过去；跳到另一页时旧页面淡出新页面淡入；换页的时候有过渡动画；页面切换不是一下子跳过去；页面转场</li>
+<li>用在：页面切换（个人网站、博客、作品集）</li>
+<li>触发：点击</li>
+<li>感觉：利落、柔和</li>
+<li>版本：2，更新于 2026-10-23</li>
+</ul>
+<h2>原理</h2>
+<p>换页时浏览器先给旧页面截一张图，换好新页面再截一张，两张同时动：旧的往左挪一点、淡出，新的从右边挪进来、淡入（View Transitions）；往回走时方向反过来。</p>
+<p>适合：个人网站、博客在文章列表和文章、栏目和栏目之间换页；多页网站和单页应用都能用，一个网站全站用同一种。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>时长</td>
+<td>400ms</td>
+<td>200–800ms</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>挪动距离</td>
+<td>30px</td>
+<td>0–120px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.16, 1, 0.3, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：直接换页，不做转场。</li>
+<li>手机上：和桌面一样；手指从屏幕边上划回上一页时浏览器自己有返回的动画，单页应用遇到这种返回直接换页（看 hasUAVisualTransition）。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给页面切换加上「滑动淡入淡出」（Slide-fade page transition）效果：换页时浏览器先给旧页面截一张图，换好新页面再截一张，两张同时动：旧的往左挪一点、淡出，新的从右边挪进来、淡入（View Transitions）；往回走时方向反过来。
+参数：时长 400ms，挪动距离 30px，缓动 cubic-bezier(0.16, 1, 0.3, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/page-transition.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 滑动淡入淡出（页面转场）：两种用法，按网站的做法选一种 --&gt;
+
+&lt;!-- 一、多页网站（每一页是一个 HTML）：每一页的 &lt;head&gt; 里都引入 page-transition.css，点站内链接换页时就有转场，不用脚本 --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;page-transition.css&quot;&gt;
+&lt;!-- （可选）按浏览器的&quot;后退&quot;回来时反过来滑：也放在每一页的 &lt;head&gt; 里。
+     要在页面第一次显示之前运行，所以是普通的 script（不加 type=&quot;module&quot;、defer）；不支持 Navigation API 的浏览器照常往前滑 --&gt;
+&lt;script&gt;
+  addEventListener(&#39;pagereveal&#39;, (e) =&gt; {
+    const nav = window.navigation?.activation;
+    if (!e.viewTransition || nav?.navigationType !== &#39;traverse&#39; || !nav.from || nav.entry.index &gt; nav.from.index) return;
+    document.documentElement.dataset.ptDirection = &#39;back&#39;;
+    e.viewTransition.finished.finally(() =&gt; { delete document.documentElement.dataset.ptDirection; });
+  });
+&lt;/script&gt;
+
+&lt;!-- 二、单页应用（自己切路由）：换页的代码放进 pageTransition。renderPage 换成自己的渲染函数。
+     update 返回的时候新页面要已经换好（浏览器接着就给新页面截图）：
+     React 写成 pageTransition(() =&gt; flushSync(() =&gt; setPage(next)))（flushSync 从 react-dom 引入，让 React 马上换好）；
+     Vue 写成 pageTransition(() =&gt; { page.value = next; return nextTick(); })（返回 Promise，等 Vue 换好）；
+     React Router 7 的 &lt;Link viewTransition&gt;、Astro 的 &lt;ClientRouter /&gt; 自己会调用 View Transitions，用它们时只要 page-transition.css --&gt;
+&lt;main id=&quot;app&quot;&gt;……&lt;/main&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { pageTransition } from &#39;./page-transition.js&#39;;
+  const app = document.getElementById(&#39;app&#39;);
+  history.scrollRestoration = &#39;manual&#39;; // 往回走时自己恢复滚动位置（在新页面换好的同时滚过去）
+  document.addEventListener(&#39;click&#39;, (e) =&gt; {
+    const link = e.target.closest(&#39;a[data-route]&#39;);
+    if (!link) return;
+    e.preventDefault();
+    history.replaceState({ y: scrollY }, &#39;&#39;); // 记下这一页滚到了哪里，回来时用
+    pageTransition(() =&gt; {
+      app.replaceChildren(renderPage(link.pathname));
+      history.pushState(null, &#39;&#39;, link.href);
+      scrollTo(0, 0);
+    });
+  });
+  // 浏览器的&quot;后退&quot;&quot;前进&quot;：当成往回走，回到当时滚到的地方；手机上手指划回来时浏览器自己有动画（hasUAVisualTransition），直接换页
+  addEventListener(&#39;popstate&#39;, (e) =&gt; {
+    const show = () =&gt; { app.replaceChildren(renderPage(location.pathname)); scrollTo(0, e.state?.y ?? 0); };
+    if (e.hasUAVisualTransition) show();
+    else pageTransition(show, { direction: &#39;back&#39; });
+  });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 滑动淡入淡出（Slide-fade page transition）· 用浏览器原生的 View Transitions：换页时旧页面往一边挪一点、淡出，新页面从另一边挪进来、淡入，两页同时动。
+   动法和默认值改写自 StyleKit 的 slide-swap（MIT License，Copyright (c) 2026 AnxForever）：两页往同一个方向挪 30px、同时淡入淡出，400ms，cubic-bezier(0.16, 1, 0.3, 1)；
+   用 View Transitions 的写法学 Animation Handbook 的 view-transitions-api（MIT License，Copyright (c) 2026 Matin Monshizadeh）。
+   - 多页网站（每一页是一个 HTML，比如 Astro、Hugo、WordPress、纯 HTML）：每一页都引入这份 CSS 就行，不用脚本（下面的 @view-transition）。
+     只在同一个网站里的页面之间生效；要往回走时反过来滑，见 structure.html 里那段可选的脚本。
+   - 单页应用（React、Vue 切路由）：换页的代码放进 page-transition.js 的 pageTransition(() =&gt; { … }) 里；参数从那里传，会写到下面这几个变量上。
+   - 往回走时反过来滑（旧页往右、新页从左边进来）：&lt;html data-pt-direction=&quot;back&quot;&gt;。
+   - 不支持 View Transitions 的浏览器直接换页，没有过渡；开启&quot;减少动态&quot;时也直接换页。
+   - 转场期间浏览器给整页截图在动，点击没有反应：时长不要太长（一般 200–500ms）。
+   - 页面里有别的元素设了 view-transition-name（比如共享元素过渡），它们自己单独动，不跟着整页挪。
+   - 挪的是整个屏幕，顶栏也跟着挪。顶栏是 sticky 或 fixed（两页上都在屏幕同一个地方）的，可以给它单独起名字让它不动：
+     .site-header { view-transition-name: site-header; }（不是 sticky、fixed 的顶栏别这样做：往下滚过以后它在屏幕外面，会从外面滑进来）。 */
+:root {
+  --pt-duration: 400ms;
+  --pt-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --pt-distance: 30px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root) { animation: pt-out var(--pt-duration) var(--pt-easing) both; }
+::view-transition-new(root) { animation: pt-in var(--pt-duration) var(--pt-easing) both; }
+html[data-pt-direction=&quot;back&quot;]::view-transition-old(root) { animation-name: pt-out-back; }
+html[data-pt-direction=&quot;back&quot;]::view-transition-new(root) { animation-name: pt-in-back; }
+@keyframes pt-out { to { opacity: 0; translate: calc(-1 * var(--pt-distance)) 0; } }
+@keyframes pt-in { from { opacity: 0; translate: var(--pt-distance) 0; } }
+@keyframes pt-out-back { to { opacity: 0; translate: var(--pt-distance) 0; } }
+@keyframes pt-in-back { from { opacity: 0; translate: calc(-1 * var(--pt-distance)) 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 滑动淡入淡出（Slide-fade page transition）· 单页应用用（React、Vue 这类自己切路由的）；多页网站不需要这个脚本，只要 page-transition.css。
+// 把换页的代码放进 update：浏览器原生的 View Transitions 先给旧页面截一张图，调用 update 换好新页面，再按 page-transition.css 里的动画
+// 让旧页往一边挪走淡出、新页从另一边挪进来淡入（写法学 Animation Handbook 的 view-transitions-api，MIT License，Copyright (c) 2026 Matin Monshizadeh）。
+//   pageTransition(() =&gt; { main.replaceChildren(renderPost(id)); scrollTo(0, 0); });            // 往前
+//   pageTransition(() =&gt; { main.replaceChildren(renderList()); }, { direction: &#39;back&#39; });         // 往回（浏览器的&quot;后退&quot;）
+// update 要在它返回（或者它返回的 Promise 完成）时把新页面换好；数据先准备好再调用，不然等数据的时候页面一直停在截图上。
+// 参数写到 &lt;html&gt; 的 CSS 变量上（--pt-duration、--pt-easing、--pt-distance），覆盖 CSS 里的默认值；往回走时 &lt;html&gt; 加 data-pt-direction=&quot;back&quot;，播完拿掉。
+// 返回一个 Promise：转场播完（或者被下一次换页跳过）时完成；update 出错时它也报错。
+// 不支持 View Transitions 的浏览器、开启&quot;减少动态&quot;时：直接调用 update 换页，没有转场。
+// 手机上手指从屏幕边上划回上一页时，浏览器自己有一段返回的动画：路由能拿到 hasUAVisualTransition（Navigation API 的 navigate 事件、popstate 事件）的，
+// 它为真时直接换页、不要再调用这个函数。
+let latest = 0; // 第几次换页：上一次的收尾晚到时，不能拿掉这一次的方向
+
+/**
+ * @param {() =&gt; unknown} update
+ * @param {{ duration?: number, easing?: string, distance?: number, direction?: &#39;forward&#39; | &#39;back&#39; }} [options]
+ */
+export function pageTransition(update, {
+  duration = 400,
+  easing = &#39;cubic-bezier(0.16, 1, 0.3, 1)&#39;,
+  distance = 30,
+  direction = &#39;forward&#39;,
+} = {}) {
+  if (!document.startViewTransition || matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) {
+    return Promise.resolve().then(update).then(() =&gt; undefined);
+  }
+  const html = document.documentElement;
+  html.style.setProperty(&#39;--pt-duration&#39;, `${duration}ms`);
+  html.style.setProperty(&#39;--pt-easing&#39;, easing);
+  html.style.setProperty(&#39;--pt-distance&#39;, `${distance}px`);
+  const mine = ++latest;
+  if (direction === &#39;back&#39;) html.dataset.ptDirection = &#39;back&#39;;
+  else delete html.dataset.ptDirection;
+  const transition = document.startViewTransition(update);
+  // 被下一次换页跳过（连点）时 ready 会报错；没人接的话控制台会多一条错误。换页本身照常，这里接住
+  transition.ready.catch(() =&gt; undefined);
+  return transition.finished.finally(() =&gt; {
+    if (mine === latest) delete html.dataset.ptDirection;
+  });
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Slide Swap（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/slide-swap.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%8A%A8%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E6%97%A7%E7%9A%84%E5%BE%80%E5%B7%A6%E6%8C%AA">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/slide-swap.ts，MIT）：改写自它的动法和默认值（旧的往左挪</a> 30px 淡出、新的从右边挪 30px 进来淡入，两页同时动；400ms、cubic-bezier(0.16, 1, 0.3, 1)）；改成 View Transitions 的写法，用 translate 属性，往回走时反过来</li>
+<li>Animation Handbook · View Transitions API（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/03-page-transitions/view-transitions-api%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%AD%A6%E5%AE%83%E7%9A%84%E5%86%99%E6%B3%95%EF%BC%88%E5%8D%95%E9%A1%B5%E5%BA%94%E7%94%A8%E7%94%A8">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/03-page-transitions/view-transitions-api，MIT）：学它的写法（单页应用用</a> document.startViewTransition 包住换页的代码，多页网站用 @view-transition { navigation: auto; }，动画写在 ::view-transition-old/new(root) 上，不支持时直接换页，减少动态时不做）；没有复制代码</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

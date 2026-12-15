@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>图片百叶切换 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>图片百叶切换 <span class="card-en">Blinds image swap</span></h1> <p>换图时画面切成一条条竖条，从左到右依次翻个面，翻过来已经是下一张</p> </section> <motion-preview data-effect="blinds-swap" data-title="图片百叶切换"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播图片百叶切换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>每条翻过去的时长</span><output>600ms</output><input type="range" name="duration" min="200" max="1200" value="600" step="1" aria-label="每条翻过去的时长" data-unit="ms"></label><label><span>每条比前一条晚</span><output>70ms</output><input type="range" name="stagger" min="0" max="300" value="70" step="1" aria-label="每条比前一条晚" data-unit="ms"></label><label><span>每条大概多宽</span><output>48px</output><input type="range" name="strip" min="16" max="160" value="48" step="1" aria-label="每条大概多宽" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/blinds-swap.md</code>（版本 v1，更新于 2026-12-05）。
+ <a href="https://donglang.linter.top/lab/blinds-swap/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>页面与布局</strong></span> <span class="stat-pill">触发 <strong>点击</strong></span> <span class="stat-pill">位置: 图片</span><span class="stat-pill">位置: 页面切换</span> <span class="stat-pill">气质: 戏剧化</span><span class="stat-pill">气质: 利落</span>  </div> <article class="prose">
+<ul>
+<li>俗称：换图时像百叶窗一样一条条翻过去换成下一张；图片切成竖条错开时间翻转切换；百叶窗式的翻页轮播；Blinds 图片切换</li>
+<li>用在：图片、页面切换（作品集、品牌官网、个人网站）</li>
+<li>触发：点击</li>
+<li>感觉：戏剧化、利落</li>
+<li>版本：1，更新于 2026-12-05</li>
+</ul>
+<h2>原理</h2>
+<p>两张图叠在原地，切换时把画面切成几条竖条（条数 = 容器宽度 ÷ 每条的宽度 strip，取整），每条是一个 3D 的页片：正面是旧图对应的那一竖条、背面是下一张对应的（克隆出来的，读屏和键盘都碰不到），每条绕自己的左边从 0 转到 -180°（rotateY），转到 90° 侧过去看不见、转过来背面朝人已经是新图；第 k 条比第 k-1 条晚 stagger 毫秒，全部翻完把新的那张设为当前、旧的藏起来、页片拿掉，再发事件；翻到一半又切先提交上一次；没有脚本时几张竖着排都看得见；减少动态时直接换图。</p>
+<p>适合：作品集首页的大图轮播、品牌官网的首屏海报切换、活动页换图：比整张淡入淡出更有&quot;翻篇&quot;的仪式感；几张最好一样大、不透明。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code></td>
+<td>每条翻过去的时长</td>
+<td>600ms</td>
+<td>200–1200ms</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td>每条比前一条晚</td>
+<td>70ms</td>
+<td>0–300ms</td>
+</tr>
+<tr>
+<td><code>strip</code></td>
+<td>每条大概多宽</td>
+<td>48px</td>
+<td>16–160px</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不翻页片，直接换成下一张；事件照发。</li>
+<li>手机上：条数按容器宽度算，窄图自动少几条；每条的翻转只动 transform，不重排。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给图片加上「图片百叶切换」（Blinds image swap）效果：两张图叠在原地，切换时把画面切成几条竖条（条数 = 容器宽度 ÷ 每条的宽度 strip，取整），每条是一个 3D 的页片：正面是旧图对应的那一竖条、背面是下一张对应的（克隆出来的，读屏和键盘都碰不到），每条绕自己的左边从 0 转到 -180°（rotateY），转到 90° 侧过去看不见、转过来背面朝人已经是新图；第 k 条比第 k-1 条晚 stagger 毫秒，全部翻完把新的那张设为当前、旧的藏起来、页片拿掉，再发事件；翻到一半又切先提交上一次；没有脚本时几张竖着排都看得见；减少动态时直接换图。
+参数：每条翻过去的时长 600ms，每条比前一条晚 70ms，每条大概多宽 48px，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/blinds-swap.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 图片百叶切换：容器里每个子元素是一张；几张撑满容器、一样大、不透明时最好看。没有脚本时几张竖着排、都看得见。
+     图是画在页面里的（内联 SVG，本站原创，不依赖图片文件）；换成 &lt;img&gt; 也行 --&gt;
+&lt;div class=&quot;bs-stage&quot; id=&quot;poster&quot;&gt;
+  &lt;figure class=&quot;bs-slide&quot; data-current&gt;
+    &lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;rect width=&quot;640&quot; height=&quot;360&quot; fill=&quot;#e6f2ea&quot;/&gt;
+      &lt;circle cx=&quot;496&quot; cy=&quot;92&quot; r=&quot;44&quot; fill=&quot;#f5c451&quot;/&gt;
+      &lt;g fill=&quot;#f2a09b&quot;&gt;&lt;circle cx=&quot;96&quot; cy=&quot;128&quot; r=&quot;7&quot;/&gt;&lt;circle cx=&quot;150&quot; cy=&quot;96&quot; r=&quot;5&quot;/&gt;&lt;circle cx=&quot;196&quot; cy=&quot;142&quot; r=&quot;6&quot;/&gt;&lt;circle cx=&quot;256&quot; cy=&quot;80&quot; r=&quot;5&quot;/&gt;&lt;/g&gt;
+      &lt;ellipse cx=&quot;120&quot; cy=&quot;430&quot; rx=&quot;340&quot; ry=&quot;200&quot; fill=&quot;#a9d3a6&quot;/&gt;
+      &lt;ellipse cx=&quot;560&quot; cy=&quot;460&quot; rx=&quot;340&quot; ry=&quot;220&quot; fill=&quot;#74b07f&quot;/&gt;
+    &lt;/svg&gt;
+    &lt;figcaption&gt;春 · 新品上架&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class=&quot;bs-slide&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;rect width=&quot;640&quot; height=&quot;360&quot; fill=&quot;#bfe4f0&quot;/&gt;
+      &lt;circle cx=&quot;112&quot; cy=&quot;88&quot; r=&quot;40&quot; fill=&quot;#ffd166&quot;/&gt;
+      &lt;g fill=&quot;#fff&quot;&gt;&lt;ellipse cx=&quot;400&quot; cy=&quot;98&quot; rx=&quot;64&quot; ry=&quot;22&quot;/&gt;&lt;ellipse cx=&quot;452&quot; cy=&quot;86&quot; rx=&quot;44&quot; ry=&quot;18&quot;/&gt;&lt;ellipse cx=&quot;350&quot; cy=&quot;88&quot; rx=&quot;38&quot; ry=&quot;16&quot;/&gt;&lt;/g&gt;
+      &lt;rect y=&quot;232&quot; width=&quot;640&quot; height=&quot;128&quot; fill=&quot;#2a86ab&quot;/&gt;
+      &lt;path d=&quot;M0 240Q40 226 80 240T160 240T240 240T320 240T400 240T480 240T560 240T640 240V262H0Z&quot; fill=&quot;#fff&quot; opacity=&quot;.4&quot;/&gt;
+      &lt;path d=&quot;M-40 286Q0 272 40 286T120 286T200 286T280 286T360 286T440 286T520 286T600 286T680 286V308H-40Z&quot; fill=&quot;#fff&quot; opacity=&quot;.25&quot;/&gt;
+    &lt;/svg&gt;
+    &lt;figcaption&gt;夏 · 清凉限定&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class=&quot;bs-slide&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;rect width=&quot;640&quot; height=&quot;360&quot; fill=&quot;#f4e4cc&quot;/&gt;
+      &lt;circle cx=&quot;112&quot; cy=&quot;150&quot; r=&quot;38&quot; fill=&quot;#f0a35e&quot;/&gt;
+      &lt;rect y=&quot;286&quot; width=&quot;640&quot; height=&quot;74&quot; fill=&quot;#d9a15b&quot;/&gt;
+      &lt;g transform=&quot;translate(150 122) rotate(-28)&quot;&gt;&lt;path d=&quot;M0 0C24 -34 62 -34 62 0 62 34 24 34 0 0Z&quot; fill=&quot;#c9502e&quot;/&gt;&lt;path d=&quot;M8 0H54&quot; fill=&quot;none&quot; stroke=&quot;#8c3b2e&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;
+      &lt;g transform=&quot;translate(330 96) rotate(22)&quot;&gt;&lt;path d=&quot;M0 0C24 -34 62 -34 62 0 62 34 24 34 0 0Z&quot; fill=&quot;#e08a3c&quot;/&gt;&lt;path d=&quot;M8 0H54&quot; fill=&quot;none&quot; stroke=&quot;#a5551f&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;
+      &lt;g transform=&quot;translate(474 168) rotate(-48)&quot;&gt;&lt;path d=&quot;M0 0C24 -34 62 -34 62 0 62 34 24 34 0 0Z&quot; fill=&quot;#8c3b2e&quot;/&gt;&lt;path d=&quot;M8 0H54&quot; fill=&quot;none&quot; stroke=&quot;#5e241c&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;figcaption&gt;秋 · 展览预告&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; id=&quot;poster-next&quot;&gt;下一张&lt;/button&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { blindsSwap } from &#39;./blinds-swap.js&#39;;
+  const poster = blindsSwap(document.getElementById(&#39;poster&#39;), { duration: 600, stagger: 70, strip: 48 });
+  document.getElementById(&#39;poster-next&#39;).addEventListener(&#39;click&#39;, () =&gt; poster.next());
+  document.getElementById(&#39;poster&#39;).addEventListener(&#39;blindsswap&#39;, (e) =&gt; console.log(`第 ${e.detail.from + 1} 张换成第 ${e.detail.to + 1} 张`));
+  // 路由卸载时 poster.destroy()
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 图片百叶切换的样式，配合 blinds-swap.js。脚本装好以后（容器带 data-bs-ready）几张叠在同一个 grid 格子里，高度取最高的那张；
+   没有脚本时几张按正常顺序排，内容都看得见。谁看得见由脚本写在每张的行内样式上（visibility、opacity）。
+   页片（.bs-blind）由脚本加进来：每条是一个 3D 的页片，绕自己的左边转（transform-origin: left center），
+   正面（.bs-front）朝人、背面（.bs-back）转了 180 度，两面背朝人时都不显示（backface-visibility: hidden）；
+   里面是整张的克隆（.bs-clone），按这一条的位置往左挪，露出对应的那一竖条。 */
+[data-bs-ready] {
+  position: relative;
+  display: grid;
+}
+[data-bs-ready] &gt; :not(.bs-blind) {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+/* 几张里的图（内联 SVG 或 &lt;img&gt;）撑满这一张、按原来的比例，不撑破容器；几张要一样大 */
+.bs-slide &gt; svg,
+.bs-slide &gt; img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.bs-blind {
+  position: absolute;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.bs-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.bs-back {
+  transform: rotateY(180deg);
+}
+.bs-clone {
+  position: absolute;
+  top: 0;
+  max-width: none;
+}
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 图片百叶切换（Blinds swap）· 原生 JS，不依赖任何库。
+// 参考 Motion Lexicon 的 blinds、Animation Handbook 的 blinds（都是 MIT）的做法，自己实现，没有复制代码。
+// 用法：blindsSwap(容器)，容器的每个子元素是一张（图、卡片都行，配合 blinds-swap.css）。返回 { show(index), next(), prev(), index, destroy() }。
+// 装上以后给容器加 data-bs-ready：CSS 把几张叠在同一个 grid 格子里（高度取最高的那张，不用 position: absolute）。
+// 当前那张（开始是第一张，或者带 data-current 的那张）看得见；别的 visibility: hidden，加 inert 和 aria-hidden（里面的链接、按钮 Tab 不到、读屏读不到）。
+// 切换用的按钮放在容器外面（放在某一张里面的话，那张被藏起来时按钮跟着变成 inert，焦点会丢）。
+// show(i)：越界或就是当前，什么都不做、返回 false。否则把画面切成几条竖条（条数 = 当前那张的宽度 ÷ strip，四舍五入，至少 1 条），
+// 每条是一个 3D 的页片（.bs-blind，脚本加进来，aria-hidden、inert）：正面是旧的那张对应的一竖条、背面是新的那张对应的（整张克隆出来往左挪，
+// 露出这一条），每条绕自己的左边从 0 转到 -180 度（rotateY，带透视），转到 90 度正好侧过去看不见，转过来背面朝人已经是新图；
+// 第 k 条比第 k-1 条晚 stagger 毫秒，每条翻 duration 毫秒，像百叶从左到右一片片翻过去。
+// 全部翻完：新的那张成为当前、旧的藏起来、页片拿掉，最后在容器上发 CustomEvent(&#39;blindsswap&#39;, { detail: { from, to } })（下标从 0 起；
+// 样式清好、状态还好以后再发）。返回 true。
+// 上一次还没翻完又来一次：先把上一次提交（立刻换成那张、发事件），再开始新的，不丢。页面上的动画被外部全部取消时也当成翻完了，提交。
+// 建不出动画（浏览器不支持、脚本出错）时页片拿掉，直接换成新的一张，照样发事件。
+// 开启&quot;减少动态&quot;时不翻页片，直接换（照样提交、发事件）；ignoreReducedMotion 只给演示强制播放用。
+// 几张要撑满容器（叠起来一样大）、不透明时最好看。样式写在每张自己身上（比如 .bs-slide），别用&quot;容器的第几个子元素&quot;这类选择器：
+// 页片里的克隆不在那个位置上。装上以后新加进容器的子元素不归它管。
+// 容器宽度是 0、少于两张时不处理，返回 null。没有脚本时几张按正常顺序排，内容都看得见。
+// destroy()：取消还在播的翻转（不提交、不发事件），拿掉页片和 data-bs-ready，原样恢复每张的 inert、aria-hidden 和行内样式，回到没有脚本时的样子；
+// 之后 show()、next()、prev() 返回 false、不改页面（index 还是最后一次的下标）；对同一个容器重复调用 blindsSwap()，先 destroy 旧的。
+
+const prevs = new WeakMap();
+
+export function blindsSwap(stage, {
+  duration = 600,
+  stagger = 70,
+  strip = 48,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const slides = [...stage.children].filter((el) =&gt; el instanceof HTMLElement);
+  if (slides.length &lt; 2 || !stage.clientWidth) return null;
+  prevs.get(stage)?.destroy();
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  // 装之前每张的样子（destroy() 原样还原）
+  const saved = slides.map((el) =&gt; ({ el, style: el.getAttribute(&#39;style&#39;), inert: el.hasAttribute(&#39;inert&#39;), hidden: el.getAttribute(&#39;aria-hidden&#39;) }));
+  const hadReady = stage.hasAttribute(&#39;data-bs-ready&#39;);
+  let current = Math.max(0, slides.findIndex((el) =&gt; el.hasAttribute(&#39;data-current&#39;)));
+  let running = null; // 正在翻的那一次：{ from, to, blinds, animations }
+  let dead = false;
+
+  // 改幻灯片样式的那一下先关掉它们身上的过渡：write() 里写样式，写完强制回流让它们在没有过渡的情况下先落定，再还原每张原来的行内 transition
+  const quiet = (write) =&gt; {
+    const held = slides.map((el) =&gt; [el.style.getPropertyValue(&#39;transition&#39;), el.style.getPropertyPriority(&#39;transition&#39;)]);
+    slides.forEach((el) =&gt; el.style.setProperty(&#39;transition&#39;, &#39;none&#39;, &#39;important&#39;));
+    write();
+    if (dead) return; // write() 里的步骤可能同步触发页面的回调，里面 destroy() 了：页面已经原样还原，不再回流、不再写回过渡
+    void stage.offsetHeight;
+    slides.forEach((el, k) =&gt; {
+      if (held[k][0]) el.style.setProperty(&#39;transition&#39;, held[k][0], held[k][1]);
+      else el.style.removeProperty(&#39;transition&#39;);
+    });
+  };
+  const conceal = (el) =&gt; {
+    el.style.opacity = &#39;0&#39;;
+    el.style.visibility = &#39;hidden&#39;;
+    el.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    // inert 放在最后一步：加 inert 会让里面的焦点掉出去，有的浏览器同步触发页面的 blur 回调，里面可能 destroy()
+    el.setAttribute(&#39;inert&#39;, &#39;&#39;);
+  };
+  const reveal = (el) =&gt; {
+    el.style.visibility = &#39;&#39;;
+    el.style.opacity = &#39;1&#39;;
+    el.removeAttribute(&#39;inert&#39;);
+    el.removeAttribute(&#39;aria-hidden&#39;);
+  };
+  quiet(() =&gt; {
+    stage.setAttribute(&#39;data-bs-ready&#39;, &#39;&#39;);
+    slides.forEach((el, i) =&gt; { if (i === current) reveal(el); else conceal(el); });
+  });
+
+  // 页片的一面：里面是整张的克隆（aria-hidden、inert），往左挪到这一条的位置，露出对应的那一竖条
+  const face = (side, slide, k, w, W, H) =&gt; {
+    const el = document.createElement(&#39;div&#39;);
+    el.className = `bs-face bs-${side}`;
+    const copy = slide.cloneNode(true);
+    copy.classList.add(&#39;bs-clone&#39;);
+    copy.removeAttribute(&#39;id&#39;);
+    copy.removeAttribute(&#39;data-current&#39;);
+    copy.querySelectorAll(&#39;[id]&#39;).forEach((node) =&gt; node.removeAttribute(&#39;id&#39;));
+    copy.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    copy.setAttribute(&#39;inert&#39;, &#39;&#39;);
+    copy.style.position = &#39;absolute&#39;;
+    copy.style.left = `${-k * w}px`;
+    copy.style.top = &#39;0&#39;;
+    copy.style.width = `${W}px`;
+    copy.style.height = `${H}px`;
+    copy.style.margin = &#39;0&#39;;
+    copy.style.visibility = &#39;visible&#39;;
+    copy.style.opacity = &#39;1&#39;;
+    el.append(copy);
+    return el;
+  };
+  // 切成竖条：按当前那张的框量（它撑满叠起来的那一格）
+  const build = (next) =&gt; {
+    const base = slides[current];
+    const W = base.offsetWidth;
+    const H = base.offsetHeight;
+    const n = Math.max(1, Math.round(W / Math.max(1, strip)));
+    const w = W / n;
+    const blinds = [];
+    for (let k = 0; k &lt; n; k += 1) {
+      const blind = document.createElement(&#39;div&#39;);
+      blind.className = &#39;bs-blind&#39;;
+      blind.setAttribute(&#39;aria-hidden&#39;, &#39;&#39;);
+      blind.setAttribute(&#39;inert&#39;, &#39;&#39;);
+      blind.style.left = `${base.offsetLeft + k * w}px`;
+      blind.style.top = `${base.offsetTop}px`;
+      blind.style.width = `${w}px`;
+      blind.style.height = `${H}px`;
+      blind.append(face(&#39;front&#39;, base, k, w, W, H), face(&#39;back&#39;, next, k, w, W, H));
+      blinds.push(blind);
+    }
+    stage.append(...blinds);
+    return blinds;
+  };
+
+  // 提交：页片拿掉，新的那张成为当前、旧的藏起来，最后发事件
+  const commit = () =&gt; {
+    if (!running) return;
+    const { from, to, blinds, animations } = running;
+    running = null;
+    animations.forEach((a) =&gt; a.cancel());
+    quiet(() =&gt; {
+      blinds.forEach((b) =&gt; b.remove());
+      reveal(slides[to]);
+      conceal(slides[from]);
+    });
+    if (dead) return; // 销毁了：不再发事件（destroy() 已经把页面还原成没有脚本的样子）
+    current = to;
+    stage.dispatchEvent(new CustomEvent(&#39;blindsswap&#39;, { detail: { from, to } }));
+  };
+  // 直接换（减少动态、建不出动画时）
+  const swapNow = (from, i) =&gt; {
+    quiet(() =&gt; {
+      reveal(slides[i]);
+      conceal(slides[from]);
+    });
+    if (dead) return false;
+    current = i;
+    stage.dispatchEvent(new CustomEvent(&#39;blindsswap&#39;, { detail: { from, to: i } }));
+    // 提交是同步的，事件回调里可能已经 destroy() 了、或者又切到了别的一张：那样这一次就不算数
+    return !dead &amp;&amp; current === i;
+  };
+  // 先把还没走完的那一次提交；提交时的事件回调里 destroy() 了、或者又开始了新的一次，返回 false（外面这次不做了）
+  const settle = () =&gt; {
+    if (running) commit();
+    return !dead &amp;&amp; !running;
+  };
+
+  const start = (i) =&gt; {
+    if (!Number.isInteger(i) || i &lt; 0 || i &gt;= slides.length || i === current) return false;
+    const from = current;
+    if (reduce) return swapNow(from, i);
+    const job = { from, to: i, blinds: [], animations: [] };
+    running = job;
+    try {
+      job.blinds = build(slides[i]);
+      job.animations = job.blinds.map((blind, k) =&gt; blind.animate(
+        [{ transform: &#39;perspective(800px) rotateY(0deg)&#39; }, { transform: &#39;perspective(800px) rotateY(-180deg)&#39; }],
+        { duration, delay: k * stagger, easing, fill: &#39;forwards&#39; },
+      ));
+    } catch {
+      job.blinds.forEach((b) =&gt; b.remove());
+      running = null;
+      return swapNow(from, i);
+    }
+    // 全部翻完、或者被外部取消（页面暂停时全部动画被取消）：都提交（提交、destroy() 先把 running 换掉，不会提交两次）
+    const done = () =&gt; { if (running === job) commit(); };
+    Promise.all(job.animations.map((a) =&gt; a.finished)).then(done, done);
+    return true;
+  };
+
+  const ctl = {
+    get index() { return current; },
+    show(i) { return settle() &amp;&amp; start(i); },
+    next() { return settle() &amp;&amp; start((current + 1) % slides.length); },
+    prev() { return settle() &amp;&amp; start((current - 1 + slides.length) % slides.length); },
+    destroy() {
+      if (dead) return;
+      dead = true;
+      const job = running;
+      running = null;
+      job?.animations.forEach((a) =&gt; a.cancel());
+      job?.blinds.forEach((b) =&gt; b.remove());
+      if (!hadReady) stage.removeAttribute(&#39;data-bs-ready&#39;);
+      const put = (el, name, value) =&gt; { if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); };
+      // 还原也先关过渡（理由同 quiet）：先换成&quot;原来的样式 + transition: none !important&quot;，强制回流，再换回原样
+      for (const { el, style, inert, hidden } of saved) {
+        el.setAttribute(&#39;style&#39;, `${style ?? &#39;&#39;};transition: none !important`);
+        el.toggleAttribute(&#39;inert&#39;, inert);
+        put(el, &#39;aria-hidden&#39;, hidden);
+      }
+      void stage.offsetHeight;
+      for (const { el, style } of saved) put(el, &#39;style&#39;, style);
+      if (prevs.get(stage) === ctl) prevs.delete(stage);
+    },
+  };
+  prevs.set(stage, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>同类效果见 Motion Lexicon blinds、Animation Handbook blinds（都是 MIT），本站按通用做法自己实现，没有复制代码；页片正反两面各克隆一张、绕左边转 -180°、每条晚 stagger 毫秒、翻完才提交、没有脚本时竖着排是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

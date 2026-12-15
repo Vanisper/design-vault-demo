@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滚动描线绘制 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>滚动描线绘制 <span class="card-en">Scroll line drawing</span></h1> <p>往下滑时，一条线跟着滚动一路画出来</p> </section> <motion-preview data-effect="scroll-line-draw" data-title="滚动描线绘制"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播滚动描线绘制" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>开始画的位置（屏幕从上往下）</span><output>80%</output><input type="range" name="start" min="60" max="100" value="80" step="1" aria-label="开始画的位置（屏幕从上往下）" data-unit="%"></label><label><span>画完的位置（屏幕从上往下）</span><output>30%</output><input type="range" name="end" min="0" max="50" value="30" step="1" aria-label="画完的位置（屏幕从上往下）" data-unit="%"></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/scroll-line-draw.md</code>（版本 v1，更新于 2026-11-05）。
+ <a href="https://donglang.linter.top/lab/scroll-line-draw/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>滚动</strong></span> <span class="stat-pill">触发 <strong>滚动</strong></span> <span class="stat-pill">位置: 正文</span><span class="stat-pill">位置: 图片</span> <span class="stat-pill">气质: 柔和</span><span class="stat-pill">气质: 高级</span>  </div> <article class="prose">
+<ul>
+<li>俗称：往下滑时一条线一路画出来；滚动时线条跟着一笔一笔描出来；随着滚动画线；滑到哪里线就画到哪里</li>
+<li>用在：正文、图片（个人网站、作品集、博客）</li>
+<li>触发：滚动</li>
+<li>感觉：柔和、高级</li>
+<li>版本：1，更新于 2026-11-05</li>
+</ul>
+<h2>原理</h2>
+<p>给 SVG 里的每条线设 pathLength=&quot;1&quot;、stroke-dasharray: 1，再按图形在屏幕里的位置算一个 0 到 1 的进度：图形上边到了屏幕的 80% 处开始画，下边到了 30% 处画完，stroke-dashoffset = 1 − 进度；滚动里只排一次逐帧更新；没有脚本、减少动态时线是画完的。</p>
+<p>适合：文章里的手绘插图、时间线的连线、作品介绍里的示意图：往下读的时候线一笔一笔画出来，带着读的人往下走；往回滑线就收回去。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>start</code></td>
+<td>开始画的位置（屏幕从上往下）</td>
+<td>80%</td>
+<td>60–100%</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>画完的位置（屏幕从上往下）</td>
+<td>30%</td>
+<td>0–50%</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：不跟着滚动画，线一直是画完的样子。</li>
+<li>手机上：和桌面一样；手机屏幕矮，开始和画完的位置靠近一点（比如 85% 和 45%），线不会画得太快。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给正文加上「滚动描线绘制」（Scroll line drawing）效果：给 SVG 里的每条线设 pathLength=&quot;1&quot;、stroke-dasharray: 1，再按图形在屏幕里的位置算一个 0 到 1 的进度：图形上边到了屏幕的 80% 处开始画，下边到了 30% 处画完，stroke-dashoffset = 1 − 进度；滚动里只排一次逐帧更新；没有脚本、减少动态时线是画完的。
+参数：开始画的位置（屏幕从上往下） 80%，画完的位置（屏幕从上往下） 30%。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/scroll-line-draw.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 滚动描线绘制：文章里的一张 SVG 插图，里面每一条有描边的线都会跟着滚动画出来；没有脚本时线是画完的 --&gt;
+&lt;figure class=&quot;sketch&quot;&gt;
+  &lt;svg id=&quot;sketch&quot; viewBox=&quot;0 0 400 200&quot; width=&quot;100%&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;path d=&quot;M10 150 C 80 20, 160 20, 200 100 S 330 180, 390 40&quot; /&gt;
+    &lt;circle cx=&quot;200&quot; cy=&quot;100&quot; r=&quot;24&quot; /&gt;
+  &lt;/svg&gt;
+  &lt;figcaption&gt;往下滑时线一路画出来&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { scrollLineDraw } from &#39;./scroll-line-draw.js&#39;;
+  scrollLineDraw(document.getElementById(&#39;sketch&#39;), { start: 80, end: 30 });
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 滚动描线绘制不需要额外的样式：stroke-dasharray、stroke-dashoffset 只由脚本写在线的行内样式上。
+   CSS 里不要写 stroke-dasharray：没有脚本、脚本出错、开了减少动态时，线照样是画完的。线的粗细、颜色、圆头照你的设计写在 SVG 上。 */
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 滚动描线绘制（Scroll line drawing）· 原生 JS，不依赖任何库。
+// 参考 Animation Handbook 的 svg-line-draw、Motion Lexicon 的 line-drawing 的做法（都是 MIT），自己实现，没有复制代码。
+// 用法：scrollLineDraw(svg)，返回 { update(), destroy() }。svg 里的图形（path、line、polyline、polygon、circle、ellipse、rect；藏在 defs、clipPath、mask、pattern、marker、symbol 里的不算）都当成&quot;线&quot;，
+// 一起跟着滚动画出来。给每条线临时设 pathLength=&quot;1&quot;（线的总长就当 1）、行内 stroke-dasharray: 1，stroke-dashoffset 从 1（没画）走到 0（画完）。
+// 进度 k = clamp((H × start/100 − 上边) / (高 + H × (start − end)/100), 0, 1)：H 是屏幕（或 root 框）的可视高，上边、高是 svg 的框相对屏幕（框）上边的位置和高度——
+// 图形的上边到了屏幕从上往下 start% 处开始画，下边到了 end% 处画完；stroke-dashoffset = 1 − k。
+// 选项：start、end 写百分数（80 就是 80%，和数据里一样）；start 要比 end 大（开始画的位置在画完的位置上面），数据里的范围已经分开；root 是滚动的容器，默认整个页面（window），放在自己会滚动的框里时传那个框。
+// 滚动（passive）里只排一次逐帧更新，同一帧里再多次滚动也只算一次；改窗口大小、svg 或滚动框自己变大小时也重算；update() 手动重算一次。
+// 开启&quot;减少动态&quot;时：不监听滚动、不排逐帧更新，线是画完的样子（不碰行内样式）；ignoreReducedMotion 只给演示强制播放用。
+// 没有脚本、脚本出错时线是画完的（CSS 里不写 stroke-dasharray，只有脚本写）。
+// destroy()：摘掉所有监听、取消排好还没跑的逐帧更新、把每条线的行内样式和 pathLength 还原，之后 update() 什么都不做；对同一个 svg 重复调用，先 destroy 旧的。
+
+// 每个 svg 现在装着的控制对象（对同一个 svg 重复调用时先拆旧的）
+const prevs = new WeakMap();
+const SHAPES = &#39;path, line, polyline, polygon, circle, ellipse, rect&#39;;
+
+export function scrollLineDraw(svg, {
+  start = 80,
+  end = 30,
+  root = window,
+  ignoreReducedMotion = false,
+} = {}) {
+  prevs.get(svg)?.destroy();
+  const nothing = { update() {}, destroy() {} };
+  if (!ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) return nothing;
+  // defs、clipPath、mask、pattern、marker、symbol 里的图形不是画出来的线（是别处引用的模板），不算
+  const lines = [...svg.querySelectorAll(SHAPES)].filter((el) =&gt; !el.closest(&#39;defs, clipPath, mask, pattern, marker, symbol&#39;)).map((el) =&gt; ({ el, style: el.getAttribute(&#39;style&#39;), length: el.getAttribute(&#39;pathLength&#39;) }));
+  if (!lines.length) return nothing;
+  for (const { el } of lines) {
+    el.setAttribute(&#39;pathLength&#39;, &#39;1&#39;);
+    el.style.strokeDasharray = &#39;1&#39;;
+  }
+  let dead = false;
+  let frame = 0;
+
+  // 屏幕（或滚动框里看得见的那一块）的上边和高度
+  const view = () =&gt; {
+    if (root === window) return [0, innerHeight];
+    const r = root.getBoundingClientRect();
+    return [r.top + root.clientTop, root.clientHeight];
+  };
+  const update = () =&gt; {
+    if (dead) return;
+    const [top, height] = view();
+    const r = svg.getBoundingClientRect();
+    const begin = (height * start) / 100;
+    const span = r.height + (height * (start - end)) / 100;
+    const at = r.top - top;
+    const k = span &gt; 0 ? Math.min(1, Math.max(0, (begin - at) / span)) : at &lt;= begin ? 1 : 0;
+    const offset = (1 - k).toFixed(4);
+    for (const { el } of lines) el.style.strokeDashoffset = offset;
+  };
+  const schedule = () =&gt; {
+    if (dead || frame) return;
+    frame = requestAnimationFrame(() =&gt; { frame = 0; update(); });
+  };
+  root.addEventListener(&#39;scroll&#39;, schedule, { passive: true });
+  window.addEventListener(&#39;resize&#39;, schedule, { passive: true });
+  const resized = new ResizeObserver(schedule);
+  resized.observe(svg);
+  if (root !== window) resized.observe(root);
+  update();
+
+  const ctl = {
+    update,
+    destroy() {
+      if (dead) return;
+      dead = true;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      root.removeEventListener(&#39;scroll&#39;, schedule);
+      window.removeEventListener(&#39;resize&#39;, schedule);
+      resized.disconnect();
+      for (const { el, style, length } of lines) {
+        // 先摘掉自己写的两项，再还原原来的行内样式（原来没有 style 属性的，摘完是空的就把属性去掉）
+        el.style.removeProperty(&#39;stroke-dasharray&#39;);
+        el.style.removeProperty(&#39;stroke-dashoffset&#39;);
+        if (style !== null) el.setAttribute(&#39;style&#39;, style);
+        else if (!el.getAttribute(&#39;style&#39;)) el.removeAttribute(&#39;style&#39;);
+        if (length === null) el.removeAttribute(&#39;pathLength&#39;); else el.setAttribute(&#39;pathLength&#39;, length);
+      }
+      if (prevs.get(svg) === ctl) prevs.delete(svg);
+    },
+  };
+  prevs.set(svg, ctl);
+  return ctl;
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>参考 Animation Handbook svg-line-draw、Motion Lexicon line-drawing 的做法（SVG 描边的 stroke-dashoffset 跟着滚动变），自己实现，没有复制代码；pathLength=&quot;1&quot; 的写法、按开始和画完的位置算进度、滚动里只排一次逐帧更新、没有脚本和减少动态时画完是本站自己定的</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>

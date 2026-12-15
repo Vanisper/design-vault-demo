@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>聚光灯卡片 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>聚光灯卡片 <span class="card-en">Spotlight card</span></h1> <p>鼠标在卡片上移动，一团柔光跟着走</p> </section> <motion-preview data-effect="spotlight-card" data-title="聚光灯卡片"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播聚光灯卡片" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>光斑直径</span><output>260px</output><input type="range" name="size" min="120" max="800" value="260" step="1" aria-label="光斑直径" data-unit="px"></label><label><span>光的亮度</span><output>24%</output><input type="range" name="intensity" min="4" max="50" value="24" step="1" aria-label="光的亮度" data-unit="%"></label><label><span>淡入淡出时长</span><output>300ms</output><input type="range" name="duration" min="0" max="800" value="300" step="1" aria-label="淡入淡出时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+来源备份文档：<code>sources/donglang/effects/spotlight-card.md</code>（版本 v1，更新于 2026-10-15）。
+ <a href="https://donglang.linter.top/lab/spotlight-card/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
+打开动廊在线交互演示 ↗
+</a>  </div> <div class="stats-row" style="margin: 0 0 18px;"> <span class="stat-pill">分类 <strong>悬停与指针</strong></span> <span class="stat-pill">触发 <strong>悬停</strong></span> <span class="stat-pill">位置: 卡片列表</span> <span class="stat-pill">气质: 高级</span><span class="stat-pill">气质: 科技感</span>  </div> <article class="prose">
+<ul>
+<li>俗称：鼠标在卡片上移动，有一团光跟着走；卡片上的光跟着鼠标；鼠标放上去，卡片那一块会发光；鼠标经过卡片时那一块变亮；像手电筒照在卡片上</li>
+<li>用在：卡片列表（作品集、品牌官网、博物馆和展览）</li>
+<li>触发：悬停</li>
+<li>感觉：高级、科技感</li>
+<li>版本：1，更新于 2026-10-15</li>
+</ul>
+<h2>原理</h2>
+<p>卡片的背景上叠一层径向渐变的光，光的中心跟着鼠标的位置走；鼠标进来时光淡入，离开时淡出。</p>
+<p>适合：作品卡片、功能卡片、价格卡片：鼠标经过时像展柜里的灯照着，提示&quot;这张能点&quot;，又不改变卡片的排版。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>含义</th>
+<th>默认值</th>
+<th>建议范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>size</code></td>
+<td>光斑直径</td>
+<td>260px</td>
+<td>120–800px</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>光的亮度</td>
+<td>24%</td>
+<td>4–50%</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>淡入淡出时长</td>
+<td>300ms</td>
+<td>0–800ms</td>
+</tr>
+<tr>
+<td><code>easing</code></td>
+<td>缓动</td>
+<td>cubic-bezier(0.4, 0, 0.2, 1)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2>质量要求</h2>
+<ul>
+<li>开启&quot;减少动态&quot;时：光照样跟着鼠标（是用户自己在移动），出现和消失不做淡入淡出。</li>
+<li>手机上：手机上没有悬停：手指按住的地方亮起，松开后淡出；拖动照常滚动页面。</li>
+<li>动画只在播放时改变元素；脚本出错或没有执行时，内容照样可见（不要先用 CSS 把内容藏起来再等脚本显示）。</li>
+</ul>
+<h2>提示词（可以直接交给 AI）</h2>
+<pre><code class="language-text">请在我的项目里给卡片列表加上「聚光灯卡片」（Spotlight card）效果：卡片的背景上叠一层径向渐变的光，光的中心跟着鼠标的位置走；鼠标进来时光淡入，离开时淡出。
+参数：光斑直径 260px，光的亮度 24%，淡入淡出时长 300ms，缓动 cubic-bezier(0.4, 0, 0.2, 1)。
+要求：保留原有的内容和布局；系统开启&quot;减少动态&quot;时直接显示最终状态；脚本出错或没有执行时内容仍然可见。
+参考：https://donglang.linter.top/effects/spotlight-card.md（原理、参数和参考代码）
+</code></pre>
+<h2>参考代码</h2>
+<p>HTML 结构：</p>
+<pre><code class="language-html">&lt;!-- 聚光灯卡片：给要加光的卡片标上 data-spotlight，脚本会给它加上 class=&quot;spotlight&quot; 和一层光 --&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;a class=&quot;card&quot; href=&quot;/works/1&quot; data-spotlight&gt;
+    &lt;h3&gt;作品一&lt;/h3&gt;
+    &lt;p&gt;一句话介绍&lt;/p&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;card&quot; href=&quot;/works/2&quot; data-spotlight&gt;
+    &lt;h3&gt;作品二&lt;/h3&gt;
+    &lt;p&gt;一句话介绍&lt;/p&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { spotlight } from &#39;./spotlight.js&#39;;
+  spotlight(document.querySelectorAll(&#39;[data-spotlight]&#39;));
+&lt;/script&gt;
+</code></pre>
+<p>CSS：</p>
+<pre><code class="language-css">/* 聚光灯卡片（Spotlight card）的样式，配合 spotlight.js。--spot-x、--spot-y、--spot-size、--spot-intensity 由脚本设置。
+   光在卡片的背景上面、内容下面：isolation 让卡片自成一层，光的 z-index: -1 只沉到卡片背景上面，不会沉到页面后面去；
+   文字压在光上面，不会被光冲淡。光的圆角跟着卡片，卡片不用 overflow: hidden。
+   跟着鼠标变的只有位置变量，只影响光这一层的背景，不会引起重新排版。
+   光默认是白色，适合深色卡片；浅色卡片把 --spot-color 换成主题色或深一点的颜色。
+   卡片要有定位（光按它来摆）：原来没有定位的，脚本会补上 position: relative；原来是 absolute、sticky 的不动。 */
+.spotlight { isolation: isolate; }
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle calc(var(--spot-size) / 2) at var(--spot-x) var(--spot-y), var(--spot-color, #fff), transparent);
+}
+.spotlight.is-lit .spotlight-glow { opacity: var(--spot-intensity); }
+</code></pre>
+<p>JS（原生，不依赖任何库）：</p>
+<pre><code class="language-js">// 聚光灯卡片（Spotlight card）· 原生 JS，不依赖任何库。
+// 改写自 StyleKit 的 spotlight-card（MIT License，Copyright (c) 2026 AnxForever）：做法（卡片上叠一层径向渐变的光，中心跟着鼠标）和进出时的淡入淡出来自它。
+// cards 是一张或一组卡片（配合 spotlight.css）。鼠标在卡片上移动时，一团柔光跟着走；鼠标进来时光淡入，离开时淡出。
+// 返回 { show(card, x, y), move(card, x, y), hide(card), destroy() }，坐标是相对卡片内边框左上角的像素；
+// show、hide 返回的 Promise 在淡入、淡出播完（或被打断）后结束。
+// 开启&quot;减少动态&quot;时：光照样跟着鼠标（是用户自己在移动），出现和消失不做淡入淡出。
+// 脚本出错或没执行时：卡片原样显示，只是没有光。手机上没有悬停：手指按住的地方亮起，松开后淡出。
+// ignoreReducedMotion 只给&quot;用户主动点播放&quot;的演示用，网站自己的卡片不要打开它。
+export function spotlight(cards, {
+  size = 260,
+  intensity = 24,
+  duration = 300,
+  easing = &#39;cubic-bezier(0.4, 0, 0.2, 1)&#39;,
+  ignoreReducedMotion = false,
+} = {}) {
+  const reduce = !ignoreReducedMotion &amp;&amp; matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  const list = cards instanceof Element ? [cards] : [...cards];
+  const level = intensity / 100;
+  const fade = [{ opacity: 0 }, { opacity: level }];
+  const state = new Map();
+
+  const move = (card, x, y) =&gt; {
+    card.style.setProperty(&#39;--spot-x&#39;, `${x}px`);
+    card.style.setProperty(&#39;--spot-y&#39;, `${y}px`);
+  };
+  // 淡入、淡出：还没播完又反过来时，从当前的亮度倒回去，不跳
+  const turn = (card, frames) =&gt; {
+    const s = state.get(card);
+    if (s.anim &amp;&amp; s.anim.playState === &#39;running&#39;) s.anim.reverse();
+    else s.anim = s.glow.animate(frames, { duration, easing });
+    return s.anim.finished.then(() =&gt; undefined, () =&gt; undefined);
+  };
+  const show = (card, x, y) =&gt; {
+    move(card, x, y);
+    if (card.classList.contains(&#39;is-lit&#39;)) return Promise.resolve();
+    card.classList.add(&#39;is-lit&#39;);
+    return reduce ? Promise.resolve() : turn(card, fade);
+  };
+  const hide = (card) =&gt; {
+    if (!card.classList.contains(&#39;is-lit&#39;)) return Promise.resolve();
+    card.classList.remove(&#39;is-lit&#39;);
+    return reduce ? Promise.resolve() : turn(card, [...fade].reverse());
+  };
+
+  // 鼠标位置换成卡片里的像素：卡片被缩放过也对（横竖分开算），再减掉边框，和光的坐标对齐
+  const local = (card, e) =&gt; {
+    const r = card.getBoundingClientRect();
+    const kx = r.width ? card.offsetWidth / r.width : 1;
+    const ky = r.height ? card.offsetHeight / r.height : 1;
+    return [(e.clientX - r.left) * kx - card.clientLeft, (e.clientY - r.top) * ky - card.clientTop];
+  };
+  const listeners = (card) =&gt; [
+    [&#39;pointerenter&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) show(card, ...local(card, e)); }],
+    [&#39;pointermove&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39; || card.classList.contains(&#39;is-lit&#39;)) move(card, ...local(card, e)); }],
+    [&#39;pointerleave&#39;, (e) =&gt; { if (e.pointerType !== &#39;touch&#39;) hide(card); }],
+    [&#39;pointerdown&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) show(card, ...local(card, e)); }],
+    [&#39;pointerup&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) hide(card); }],
+    [&#39;pointercancel&#39;, (e) =&gt; { if (e.pointerType === &#39;touch&#39;) hide(card); }],
+  ];
+
+  list.forEach((card) =&gt; {
+    const glow = document.createElement(&#39;span&#39;);
+    glow.className = &#39;spotlight-glow&#39;;
+    glow.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    // 光按卡片来摆：卡片没有定位时补上 relative（不改变位置）；原来是 absolute、sticky 的不动
+    const position = card.style.position;
+    if (getComputedStyle(card).position === &#39;static&#39;) card.style.position = &#39;relative&#39;;
+    card.classList.add(&#39;spotlight&#39;);
+    card.style.setProperty(&#39;--spot-size&#39;, `${size}px`);
+    card.style.setProperty(&#39;--spot-intensity&#39;, String(level));
+    card.append(glow);
+    const events = listeners(card);
+    events.forEach(([type, fn]) =&gt; card.addEventListener(type, fn));
+    state.set(card, { glow, anim: null, events, position });
+  });
+
+  return {
+    show,
+    move,
+    hide,
+    destroy() {
+      state.forEach(({ glow, anim, events, position }, card) =&gt; {
+        anim?.cancel();
+        events.forEach(([type, fn]) =&gt; card.removeEventListener(type, fn));
+        glow.remove();
+        card.style.position = position;
+        card.classList.remove(&#39;spotlight&#39;, &#39;is-lit&#39;);
+        [&#39;--spot-x&#39;, &#39;--spot-y&#39;, &#39;--spot-size&#39;, &#39;--spot-intensity&#39;].forEach((name) =&gt; card.style.removeProperty(name));
+      });
+      state.clear();
+    },
+  };
+}
+</code></pre>
+<h2>出处</h2>
+<ul>
+<li>StyleKit · Spotlight Card（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/spotlight-card.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%81%9A%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E5%8D%A1%E7%89%87%E4%B8%8A%E5%8F%A0%E4%B8%80%E5%B1%82%E7%99%BD%E8%89%B2%E5%BE%84%E5%90%91%E5%85%89%EF%BC%8C%E4%B8%AD%E5%BF%83%E8%B7%9F%E7%9D%80%E9%BC%A0%E6%A0%87%EF%BC%9B%E8%BF%9B%E5%87%BA%E6%97%B6">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/spotlight-card.ts，MIT）：改写自它的做法和默认值（卡片上叠一层白色径向光，中心跟着鼠标；进出时</a> 300ms 淡入淡出）；改成原生 JS，光放在内容下面，不用 overflow: hidden；加了手机上按住亮起；光斑大小和亮度改成参数</li>
+</ul>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
