@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>歌单里移错一首歌，怎么找回？ · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>.motion-card[data-astro-cid-qa4wznia]{padding:0;gap:0;overflow:hidden;min-width:0}.motion-card[data-astro-cid-qa4wznia]:hover{transform:none}.motion-info[data-astro-cid-qa4wznia]{position:relative;padding:0 16px 16px;display:flex;flex-direction:column;flex:1;border-top:1px solid var(--line)}.motion-heading[data-astro-cid-qa4wznia]{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px}.motion-link[data-astro-cid-qa4wznia]{display:inline-flex;align-items:center;min-height:44px}.motion-link[data-astro-cid-qa4wznia]:after{content:"";position:absolute;inset:0}.motion-link[data-astro-cid-qa4wznia]:hover,.compare[data-astro-cid-qa4wznia]{color:var(--accent)}.compare[data-astro-cid-qa4wznia]{position:relative;display:flex;align-items:center;gap:5px;flex:none;font-size:13px;font-weight:600;min-height:44px}.compare[data-astro-cid-qa4wznia]:hover{text-decoration:underline;text-underline-offset:4px}.chips[data-astro-cid-qa4wznia]{align-items:center;padding-top:14px}.card-en[data-astro-cid-qa4wznia]{margin:0}
+</style>
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics" aria-current="page">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/#topics">聚焦专题</a> </div> <section class="hero"> <h1>歌单里移错一首歌，怎么找回？</h1> <p>移除前，四种操作如何防误触？移除后，哪种恢复方式更顺手？用同一份歌单比较。</p> <div class="stats-row"> <span class="stat-pill"><strong>Web</strong></span><span class="stat-pill"><strong>移动端</strong></span> <a class="stat-pill" href="#guide">阅读选型建议 ↓</a> <span class="stat-pill">更新于 2026-12-16</span> </div> </section> <section class="stage-wrap" aria-label="歌单移除与恢复"><div class="stage-bar"><a href="/design-vault-demo/patterns/remove-undo/">歌单移除与恢复 · 源码</a><div class="filter-pills" role="group" aria-label="预览宽度" hidden><button class="pill-btn" type="button" data-width="full" aria-pressed="true">标准宽度</button><button class="pill-btn" type="button" data-width="mobile" aria-pressed="false">窄屏视口</button></div><a class="demo-open" href="/design-vault-demo/demos/remove-undo/index.html">独立体验 <span aria-hidden="true">↗</span></a></div><div class="stage-frame-box"><iframe class="stage-frame" title="歌单移除与恢复 实时演示" loading="lazy" sandbox="allow-scripts" src="/design-vault-demo/demos/remove-undo/index.html"></iframe></div></section><script type="module">for(const i of document.querySelectorAll(".stage-wrap")){const r=i.querySelector("iframe");window.addEventListener("message",({source:t,data:e})=>{t!==r.contentWindow||e?.type!=="vault:height"||Number.isFinite(e.height)&&(r.style.height=Math.max(240,Math.min(1200,Math.ceil(e.height)))+"px")});const o=i.querySelectorAll("[data-width]");i.querySelector(".filter-pills")?.removeAttribute("hidden");for(const t of o)t.addEventListener("click",()=>{r.classList.toggle("mobile-width",t.dataset.width==="mobile"),o.forEach(e=>e.setAttribute("aria-pressed",String(e===t)))})}</script><article class="prose" id="guide"><h2>先决定丢掉的是什么</h2>
+<p>把歌从个人歌单移走，曲库里仍然有这首歌。真正容易丢掉的是你精心排好的顺序。<strong>恢复后插回原位</strong>，比让人重新搜索、添加、再拖回第二行少了好几步。</p>
+<p>这次我会选<strong>即时撤销，辅以随时能打开的已移除列表</strong>。整理歌单时会频繁连续操作，每首都要确认很打断节奏。只留一条短暂提示也有问题，移错第一首、接着又移了第二首，撤销按钮已经换了对象。</p>
+<h2>先比较如何防误触</h2>
+<p>把恢复方式固定在「即时撤销」。反复对《午夜渡轮》做同一件事，只换移除动作。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>试着犯一次错</th>
+<th>我的选择</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接移除</td>
+<td>左滑一半再退回来</td>
+<td>频繁整理且可恢复，用它最省步骤</td>
+</tr>
+<tr>
+<td>滑出按钮</td>
+<td>露出红色按钮，换到另一行</td>
+<td>想在动作生效前看清对象，又不想弹窗打断</td>
+</tr>
+<tr>
+<td>长按确认</td>
+<td>还没填满就松手</td>
+<td>防轻触，但手势不易发现，需有键盘替代</td>
+</tr>
+<tr>
+<td>先确认</td>
+<td>看清歌名后取消</td>
+<td>需要说明连带影响，例如会同时移除协作者的标注</td>
+</tr>
+</tbody></table>
+<h2>再比较怎么找回</h2>
+<p>切回「直接移除」，连续移走第二、第三首，在两种恢复方式之间切换。</p>
+<table>
+<thead>
+<tr>
+<th>试一试</th>
+<th>观察哪里</th>
+<th>什么时候选它</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>即时撤销。连续移除两首，找回先移走的那首</td>
+<td>短提示只管最近一首，早先的记录还在「已移除」里</td>
+<td>高频整理，列表需要尽快收起空位</td>
+</tr>
+<tr>
+<td>原位恢复。移除第二、三首，只恢复第二首</td>
+<td>原处仍留着歌名，手指几乎不用换位置</td>
+<td>核对短清单，行与行之间的顺序很重要。长列表容易被占位挤满</td>
+</tr>
+</tbody></table>
+<p><strong>反过来想</strong>，如果按钮会删除团队唯一的录音，就先停下来说明影响范围和恢复途径。歌单示例里的轻操作无法直接覆盖这个场景。</p>
+<h2>两个容易漏掉的瞬间</h2>
+<ul>
+<li><strong>提示刚好消失。</strong> 等八秒再打开「已移除」。短提示控制的是入口显示多久。本页的记录保留到重置或刷新为止，离开页面后不会保存。</li>
+<li><strong>移除没能保存。</strong> 勾选「下次移除失败」，移走一首歌。先让出空位，模拟保存失败后自动放回原行。「重试」应操作同一首歌。刚才成功移走的其他歌仍然可以恢复。</li>
+</ul>
+<h2>落到产品里</h2>
+<p>记录歌单内每一项的独立标识，同一首歌可能出现两次。演示只有固定曲序，按原始顺序重新显示即可。若还允许多人同时排序，需要再决定恢复时以哪个相邻条目为准。</p>
+<p>下方四个动廊例子分别展示滑动、通知、弹窗与长按的视觉反馈。上面的歌单独立实现了它们之间的操作顺序、错误处理和恢复逻辑。</p>
+</article> <section class="section"> <div class="section-head"> <h2>动廊参考</h2> <a class="more" href="/design-vault-demo/sources/donglang/">查看全部 109 项 →</a> </div> <div class="grid"> <article class="card motion-card" data-cat="点击与反馈" data-verdict="再设计" data-comparable="1" data-css="0" data-haystack="swipe-dismiss 滑走移除 swipe to dismiss 往旁边一滑就删掉这一条 左滑删除 手机上滑走通知 划掉列表项 按住一条往旁边滑，越滑越淡，过了线就飞走、下面的补上来 点击与反馈 卡片列表 个人网站 工具和应用 利落 俏皮 点击 再设计 清理低风险通知时滑走很快。重要留言若也能随手移除，应在松手前说清后果并允许找回。 沿滑动方向写清松手的后果。短距离快速一甩也不越过移除门槛，移除后可以撤销，回到原位。  同屏对照" data-astro-cid-qa4wznia> <motion-preview data-effect="swipe-dismiss" data-title="滑走移除" compact="true"><div class="motion-display"><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>左右滑动</span><button type="button" data-replay aria-label="重播滑走移除" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div></motion-preview> <div class="motion-info" data-astro-cid-qa4wznia> <div class="motion-heading" data-astro-cid-qa4wznia> <h3 class="card-title" data-astro-cid-qa4wznia><a class="motion-link" href="/design-vault-demo/sources/donglang/swipe-dismiss/" data-astro-cid-qa4wznia>滑走移除</a></h3> <a class="compare" href="/design-vault-demo/sources/donglang/swipe-dismiss/?view=pair#compare" aria-label="同屏对照滑走移除" data-astro-cid-qa4wznia> <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-qa4wznia> <rect x="1.5" y="3" width="15" height="12" rx="2.5" data-astro-cid-qa4wznia></rect> <path d="M9 3v12" data-astro-cid-qa4wznia></path> </svg>
+同屏对照
+</a> </div> <p class="card-desc" data-astro-cid-qa4wznia>清理低风险通知时滑走很快。重要留言若也能随手移除，应在松手前说清后果并允许找回。</p> <div class="chips" data-astro-cid-qa4wznia> <span class="chip" data-astro-cid-qa4wznia>点击与反馈</span>  <span class="card-en" data-astro-cid-qa4wznia>Swipe to dismiss</span> </div> </div> </article> <article class="card motion-card" data-cat="加载与状态" data-verdict="重构" data-comparable="1" data-css="0" data-haystack="toast-stack 堆叠通知弹出 stacking toast notifications 右下角通知弹窗 消息队列堆叠提示 toast 通知依次弹出 多条提醒叠放展开 新消息从下方滑入，旧消息自然缩进后排叠放；鼠标移上去展开全部 加载与状态 卡片列表 页脚 工具和应用 品牌官网 个人网站 利落 柔和 状态变化 重构 编辑器里保存、加书签和换封面接连发生时，需要优先让人看清最近的结果。 仅让可见通知的按钮接收焦点。多余记录放到「更早的通知」里，并标出数量，想回看时再展开。  同屏对照" data-astro-cid-qa4wznia> <motion-preview data-effect="toast-stack" data-title="堆叠通知弹出" compact="true"><div class="motion-display"><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>状态变化</span><button type="button" data-replay aria-label="重播堆叠通知弹出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div></motion-preview> <div class="motion-info" data-astro-cid-qa4wznia> <div class="motion-heading" data-astro-cid-qa4wznia> <h3 class="card-title" data-astro-cid-qa4wznia><a class="motion-link" href="/design-vault-demo/sources/donglang/toast-stack/" data-astro-cid-qa4wznia>堆叠通知弹出</a></h3> <a class="compare" href="/design-vault-demo/sources/donglang/toast-stack/?view=pair#compare" aria-label="同屏对照堆叠通知弹出" data-astro-cid-qa4wznia> <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-qa4wznia> <rect x="1.5" y="3" width="15" height="12" rx="2.5" data-astro-cid-qa4wznia></rect> <path d="M9 3v12" data-astro-cid-qa4wznia></path> </svg>
+同屏对照
+</a> </div> <p class="card-desc" data-astro-cid-qa4wznia>编辑器里保存、加书签和换封面接连发生时，需要优先让人看清最近的结果。</p> <div class="chips" data-astro-cid-qa4wznia> <span class="chip" data-astro-cid-qa4wznia>加载与状态</span>  <span class="card-en" data-astro-cid-qa4wznia>Stacking toast notifications</span> </div> </div> </article> <article class="card motion-card" data-cat="页面与布局" data-verdict="精修" data-comparable="1" data-css="0" data-haystack="modal-dialog 居中弹窗缩放 modal scale-fade dialog 居中确认弹窗放大 对话框淡入缩放 dialog 弹出动画 模态框缩放打开 弹窗打开时遮罩淡暗，主体从微缩平滑放大淡入到位；关闭时反向收回 页面与布局 卡片列表 页面切换 工具和应用 品牌官网 个人网站 利落 柔和 点击 精修 导出设置前可以短暂打断操作，让人确认这次会带走哪些内容。 入口改为「导出设置」，给「确认导出」清晰的按钮底色。保留轻微放大和关闭后回到原按钮的焦点。  同屏对照" data-astro-cid-qa4wznia> <motion-preview data-effect="modal-dialog" data-title="居中弹窗缩放" compact="true"><div class="motion-display"><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点击</span><button type="button" data-replay aria-label="重播居中弹窗缩放" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div></motion-preview> <div class="motion-info" data-astro-cid-qa4wznia> <div class="motion-heading" data-astro-cid-qa4wznia> <h3 class="card-title" data-astro-cid-qa4wznia><a class="motion-link" href="/design-vault-demo/sources/donglang/modal-dialog/" data-astro-cid-qa4wznia>居中弹窗缩放</a></h3> <a class="compare" href="/design-vault-demo/sources/donglang/modal-dialog/?view=pair#compare" aria-label="同屏对照居中弹窗缩放" data-astro-cid-qa4wznia> <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-qa4wznia> <rect x="1.5" y="3" width="15" height="12" rx="2.5" data-astro-cid-qa4wznia></rect> <path d="M9 3v12" data-astro-cid-qa4wznia></path> </svg>
+同屏对照
+</a> </div> <p class="card-desc" data-astro-cid-qa4wznia>导出设置前可以短暂打断操作，让人确认这次会带走哪些内容。</p> <div class="chips" data-astro-cid-qa4wznia> <span class="chip" data-astro-cid-qa4wznia>页面与布局</span>  <span class="card-en" data-astro-cid-qa4wznia>Modal scale-fade dialog</span> </div> </div> </article> <article class="card motion-card" data-cat="点击与反馈" data-verdict="重构" data-comparable="1" data-css="0" data-haystack="hold-to-confirm 长按填充确认 hold to confirm 长按按钮填充确认 按住进度条走满才触发 防误触长按删除 长按确认操作 按住按钮时底色从左到右填满，松手退回，填满才触发确认 点击与反馈 按钮 工具和应用 个人网站 利落 戏剧化 点击 重构 移除收藏时，长按可以给人留一点反悔时间，松手取消必须足够可靠。 松手时从当前填充位置退回。按住期间持续检查手指位置，滑出按钮就取消，避免无意中完成删除。  同屏对照" data-astro-cid-qa4wznia> <motion-preview data-effect="hold-to-confirm" data-title="长按填充确认" compact="true"><div class="motion-display"><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>长按</span><button type="button" data-replay aria-label="重播长按填充确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+重播
+</button></div></div></motion-preview> <div class="motion-info" data-astro-cid-qa4wznia> <div class="motion-heading" data-astro-cid-qa4wznia> <h3 class="card-title" data-astro-cid-qa4wznia><a class="motion-link" href="/design-vault-demo/sources/donglang/hold-to-confirm/" data-astro-cid-qa4wznia>长按填充确认</a></h3> <a class="compare" href="/design-vault-demo/sources/donglang/hold-to-confirm/?view=pair#compare" aria-label="同屏对照长按填充确认" data-astro-cid-qa4wznia> <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-qa4wznia> <rect x="1.5" y="3" width="15" height="12" rx="2.5" data-astro-cid-qa4wznia></rect> <path d="M9 3v12" data-astro-cid-qa4wznia></path> </svg>
+同屏对照
+</a> </div> <p class="card-desc" data-astro-cid-qa4wznia>移除收藏时，长按可以给人留一点反悔时间，松手取消必须足够可靠。</p> <div class="chips" data-astro-cid-qa4wznia> <span class="chip" data-astro-cid-qa4wznia>点击与反馈</span>  <span class="card-en" data-astro-cid-qa4wznia>Hold to confirm</span> </div> </div> </article>  </div> </section> </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

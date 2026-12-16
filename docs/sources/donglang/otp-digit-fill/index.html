@@ -1,8 +1,192 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>验证码逐格弹入 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>验证码逐格弹入 <span class="card-en">OTP digit pop</span></h1> <p>输入或自动填充 6 位验证码时，数字按顺序带轻微回弹缩放入格，填满后整排高亮确认</p> </section> <motion-preview data-effect="otp-digit-fill" data-title="验证码逐格弹入"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播验证码逐格弹入" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>验证码逐格弹入 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>验证码逐格弹入 <span class="card-en">OTP digit pop</span></h1> <p>输入或自动填充 6 位验证码时，数字按顺序带轻微回弹缩放入格，填满后整排高亮确认</p> </section> <motion-preview data-effect="otp-digit-fill" data-title="验证码逐格弹入"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue=".example-action" disabled>换一组数字</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>只试示例数字，对照局部补位和整组替换</span><button type="button" data-replay aria-label="重播验证码逐格弹入" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>单格弹入时长</span><output>420ms</output><input type="range" name="duration" min="120" max="800" value="420" step="1" aria-label="单格弹入时长" data-unit="ms"></label><label><span>相邻格间隔</span><output>110ms</output><input type="range" name="stagger" min="0" max="260" value="110" step="1" aria-label="相邻格间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">默认 · cubic-bezier(0.34, 1.56, 0.64, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>单格弹入时长</span><output>420ms</output><input type="range" name="duration" min="120" max="800" value="420" step="1" aria-label="单格弹入时长" data-unit="ms"></label><label><span>相邻格间隔</span><output>110ms</output><input type="range" name="stagger" min="0" max="260" value="110" step="1" aria-label="相邻格间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">默认 · cubic-bezier(0.34, 1.56, 0.64, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 再设计</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>在改进版点「从第三格补 12」，核对其余四格。再整组替换，比较「位数齐全」和「校验成功」传达的区别。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>任意一格粘贴都会从头重填并清空余格。六格有值即设绿色边框，没有外部验证。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>分格输入能帮助用户逐位核对示例数字，填完后还需要分清是否已得到验证结果。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>短串从当前格补入，完整六位才整组替换。填满只提示输入完成，绿色成功提示留给确实通过的结果。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>otp-digit-fill.html</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>&lt;section class=&quot;otp-practice&quot;&gt;
+  &lt;header&gt;&lt;strong&gt;离线数字练习&lt;/strong&gt;&lt;span role=&quot;status&quot;&gt;已填 4 / 6 位&lt;/span&gt;&lt;/header&gt;
+  &lt;p id=&quot;otp-note&quot;&gt;请勿输入真实验证码&lt;/p&gt;
+  &lt;div class=&quot;otp-group&quot; data-otp role=&quot;group&quot; aria-label=&quot;六位示例数字&quot; aria-describedby=&quot;otp-note&quot;&gt;
+    &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; autocomplete=&quot;off&quot; aria-label=&quot;第 1 位&quot; value=&quot;4&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; autocomplete=&quot;off&quot; aria-label=&quot;第 2 位&quot; value=&quot;8&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; autocomplete=&quot;off&quot; aria-label=&quot;第 3 位&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; autocomplete=&quot;off&quot; aria-label=&quot;第 4 位&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; autocomplete=&quot;off&quot; aria-label=&quot;第 5 位&quot; value=&quot;1&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;otp-cell&quot;&gt;&lt;input class=&quot;otp-input&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; autocomplete=&quot;off&quot; aria-label=&quot;第 6 位&quot; value=&quot;6&quot;&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;
+    &lt;button type=&quot;button&quot; class=&quot;otp-patch&quot;&gt;从第三格补 12&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;example-action&quot;&gt;换一组示例数字&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/section&gt;
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>otp-digit-fill.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>.otp-practice {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 342px);
+  padding: 16px 12px 12px;
+  color: #19233c;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px #3544630d;
+}
+.otp-practice header { display: flex; justify-content: space-between; align-items: center; }
+.otp-practice [role=&quot;status&quot;] { color: var(--blue); font-size: 13px; font-variant-numeric: tabular-nums; }
+.otp-practice p { margin-top: -7px; color: #526381; font-size: 13px; }
+.otp-practice .otp-group { --otp-active: var(--blue); --otp-line: #c5cfe5; gap: 5px; }
+.otp-practice .otp-cell { background: #f8faff; }
+.otp-practice .otp-cell:focus-within { background: white; }
+.otp-practice .otp-input { color: #19233c; font: 700 21px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.otp-practice footer { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.otp-practice button { min-height: 44px; border-radius: 11px; padding: 4px; font-size: 13px; font-weight: 600; }
+.otp-patch { background: var(--paper); color: var(--blue); }
+@media (max-width: 350px) {
+  body[data-id=&quot;otp-digit-fill&quot;] { padding-inline: 3px; }
+  .otp-practice { padding-inline: 4px; }
+  .otp-practice .otp-group { gap: 2px; }
+  .otp-practice :is(header, p, footer) { margin-inline: 8px; }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>otp-digit-fill.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, { duration, stagger, easing }) {
+  const events = new AbortController();
+  const { signal } = events;
+  const motion = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  const panel = root.closest(&#39;.otp-practice&#39;);
+  const inputs = [...root.querySelectorAll(&#39;.otp-input&#39;)];
+  const status = panel.querySelector(&#39;[role=&quot;status&quot;]&#39;);
+  const initialStatus = status.textContent;
+  const initial = inputs.map(input =&gt; input.defaultValue);
+  const values = inputs.map(() =&gt; &#39;&#39;);
+  let composing = null;
+
+  function stop() {
+    for (const input of inputs) input.getAnimations().forEach(animation =&gt; animation.cancel());
+  }
+
+  // 只对新提交的内容播放一次。原生输入可能已先改写某个格子，始终把它收回到单个数字。
+  function write(start, digits) {
+    const changed = digits.some((digit, i) =&gt; values[start + i] !== digit);
+    if (changed) stop();
+    digits.forEach((digit, i) =&gt; {
+      const input = inputs[start + i];
+      if (input.value !== digit) input.value = digit;
+      values[start + i] = digit;
+      if (!changed || motion.matches || !digit) return;
+      input.animate([
+        { transform: &#39;scale(.64)&#39;, opacity: .45 },
+        { transform: &#39;scale(1)&#39;, opacity: 1 },
+      ], { duration, easing, delay: i * stagger, fill: &#39;backwards&#39; });
+    });
+    if (changed) {
+      const size = values.filter(Boolean).length;
+      status.textContent = size === inputs.length ? &#39;位数齐全&#39; : &#39;已填 &#39; + size + &#39; / &#39; + inputs.length + &#39; 位&#39;;
+    }
+  }
+
+  function focus(index) {
+    const input = inputs[Math.max(0, Math.min(index, inputs.length - 1))];
+    input.focus({ preventScroll: true });
+    input.select();
+  }
+
+  function insert(index, text, advance = true) {
+    cancelComposition();
+    const digits = text.normalize(&#39;NFKC&#39;).replace(/\D/g, &#39;&#39;).slice(0, inputs.length);
+    if (!digits) {
+      inputs[index].value = values[index];
+      return;
+    }
+    const start = digits.length === inputs.length ? 0 : index;
+    const chunk = digits.slice(0, inputs.length - start);
+    write(start, [...chunk]);
+    if (advance &amp;&amp; document.activeElement === inputs[index]) focus(start + chunk.length);
+  }
+
+  function erase(index, backward) {
+    if (backward &amp;&amp; !values[index]) focus(index - 1);
+    else write(index, [&#39;&#39;]);
+  }
+
+  // 输入法选字中断或外层换了一组示例时，迟到的 compositionend 不能再覆盖数字。
+  function cancelComposition() {
+    if (!composing) return;
+    composing.value = values[inputs.indexOf(composing)];
+    composing = null;
+  }
+  root.addEventListener(&#39;compositionstart&#39;, e =&gt; { composing = e.target; }, { signal });
+  root.addEventListener(&#39;compositionend&#39;, e =&gt; {
+    if (composing !== e.target) return;
+    composing = null;
+    insert(inputs.indexOf(e.target), e.data || &#39;&#39;);
+  }, { signal });
+  root.addEventListener(&#39;focusin&#39;, e =&gt; e.target.select(), { signal });
+  root.addEventListener(&#39;focusout&#39;, cancelComposition, { signal });
+
+  function onEdit(type, handle) {
+    root.addEventListener(type, e =&gt; {
+      if (e.defaultPrevented || e.isComposing || composing === e.target) return;
+      const index = inputs.indexOf(e.target);
+      if (index &gt;= 0) handle(e, index);
+    }, { signal });
+  }
+
+  // 能取消时接手本次编辑。系统替换、自动填充等不可取消的输入留给 input 兜底。
+  onEdit(&#39;paste&#39;, (e, i) =&gt; {
+    if (!e.cancelable) return;
+    const text = e.clipboardData?.getData(&#39;text/plain&#39;);
+    if (!text) return;
+    e.preventDefault();
+    insert(i, text);
+  });
+  onEdit(&#39;beforeinput&#39;, (e, i) =&gt; {
+    if (!e.cancelable) return;
+    if (e.inputType?.startsWith(&#39;delete&#39;)) {
+      e.preventDefault();
+      return erase(i, e.inputType === &#39;deleteContentBackward&#39;);
+    }
+    if (e.inputType &amp;&amp; !e.inputType.startsWith(&#39;insert&#39;)) return;
+    const text = e.data || e.dataTransfer?.getData(&#39;text/plain&#39;);
+    if (!text) return;
+    e.preventDefault();
+    insert(i, text);
+  });
+  onEdit(&#39;input&#39;, (e, i) =&gt; {
+    const text = e.data || e.target.value;
+    if (text) insert(i, text);
+    else write(i, [&#39;&#39;]);
+  });
+  onEdit(&#39;keydown&#39;, (e, i) =&gt; {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.keyCode === 229) return;
+    if (e.key === &#39;Backspace&#39; || e.key === &#39;Delete&#39;) {
+      e.preventDefault();
+      erase(i, e.key === &#39;Backspace&#39;);
+    } else if (e.key === &#39;ArrowLeft&#39; || e.key === &#39;ArrowRight&#39;) {
+      e.preventDefault();
+      focus(i + (e.key === &#39;ArrowRight&#39; ? 1 : -1));
+    }
+  });
+
+  const samples = [&#39;635847&#39;, &#39;482916&#39;];
+  let next = 0;
+  panel.querySelector(&#39;.otp-patch&#39;).addEventListener(&#39;click&#39;, () =&gt; insert(2, &#39;12&#39;, false), { signal });
+  panel.querySelector(&#39;.example-action&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    insert(0, samples[next], false);
+    next = 1 - next;
+  }, { signal });
+  motion.addEventListener(&#39;change&#39;, stop, { signal });
+  write(0, initial);
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      stop();
+      values.fill(&#39;&#39;);
+      inputs.forEach(input =&gt; { input.value = input.defaultValue; });
+      status.textContent = initialStatus;
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/otp-digit-fill.md</code>（版本 v1，更新于 2026-12-08）。
  <a href="https://donglang.linter.top/lab/otp-digit-fill/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -249,4 +433,4 @@ export function otpDigitFill(root, { duration = 420, stagger = 110, easing = &#3
 <ul>
 <li>本站按 App 短信/邮箱验证码通用交互自己编写，没有复制第三方代码；默认 420ms 时长、110ms 错峰与回弹缓动由本站实测调试确定</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

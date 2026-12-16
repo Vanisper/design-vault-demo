@@ -1,8 +1,104 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数字滚轮切换 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>文字</span> </div> <section class="hero"> <h1>数字滚轮切换 <span class="card-en">Number roll</span></h1> <p>数字变化时，每个数位在定高裁切窗口里纵向平滑滚动到新值，并带轻微错峰节奏</p> </section> <motion-preview data-effect="number-flow" data-title="数字滚轮切换"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播数字滚轮切换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数字滚轮切换 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>数字滚轮切换 <span class="card-en">Number roll</span></h1> <p>数字变化时，每个数位在定高裁切窗口里纵向平滑滚动到新值，并带轻微错峰节奏</p> </section> <motion-preview data-effect="number-flow" data-title="数字滚轮切换"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue=".example-action" disabled>切换数字</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>操作画面中的控件，观察状态变化</span><button type="button" data-replay aria-label="重播数字滚轮切换" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚动时长</span><output>600ms</output><input type="range" name="duration" min="150" max="1000" value="600" step="1" aria-label="滚动时长" data-unit="ms"></label><label><span>相邻位间隔</span><output>100ms</output><input type="range" name="stagger" min="0" max="240" value="100" step="1" aria-label="相邻位间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚动时长</span><output>600ms</output><input type="range" name="duration" min="150" max="1000" value="600" step="1" aria-label="滚动时长" data-unit="ms"></label><label><span>相邻位间隔</span><output>100ms</output><input type="range" name="stagger" min="0" max="240" value="100" step="1" aria-label="相邻位间隔" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>连续点「切换数字」，比较 128 和 256 来回切换时的滚动方向。改进版再切到 1,024，看新增的千位。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>预览固定三列，新数统一从下方进入。超出列数时只读取左边三位。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>看板的数字更新可以用滚轮提示变化，但应优先让人读准最新值和变化方向。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>让增加和减少有不同方向，连续更新时只追到最新值。先按完整数字安排位数，避免跨位时截掉尾数。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>number-flow.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>.nf-demo {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 342px);
+  padding: 16px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 24px #3544630d;
+  font-variant-numeric: tabular-nums;
+}
+.nf-demo header { display: flex; justify-content: space-between; align-items: center; }
+.nf-demo [role=&quot;status&quot;] { color: #526381; font-size: 13px; }
+.nf-demo .nf-value { font-size: clamp(42px, 18vw, 74px); color: #19233c; }
+.nf-demo .nf-value::before { content: &#39;↑&#39;; color: var(--blue); margin-right: auto; font-size: .62em; }
+.nf-demo[data-direction=&quot;down&quot;] .nf-value::before { content: &#39;↓&#39;; }
+.nf-demo .nf-reel {
+  grid-auto-rows: 1.2em;
+  text-align: right;
+  transform: translateY(calc(var(--nf-row, 0) * -100%));
+  transition: transform var(--nf-duration) var(--nf-easing) calc(var(--nf-index) * var(--nf-stagger, 0ms));
+}
+.nf-demo footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nf-demo button { min-height: 44px; padding: 4px; border-radius: 11px; font-size: 14px; font-weight: 600; }
+.nf-boundary { color: var(--blue); background: var(--paper); }
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>number-flow.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options) {
+  const { duration = 600, stagger = 100, easing = &#39;cubic-bezier(.22, 1, .36, 1)&#39; } = options;
+  const events = new AbortController();
+  const { signal } = events;
+  const original = [...root.childNodes];
+  const panel = document.createElement(&#39;section&#39;);
+  panel.className = &#39;nf-demo&#39;;
+  panel.innerHTML = `
+    &lt;header&gt;&lt;strong&gt;导出宽度&lt;/strong&gt;&lt;span role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/header&gt;
+    &lt;footer&gt;
+      &lt;button type=&quot;button&quot; class=&quot;example-action&quot;&gt;切换数字&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;nf-boundary&quot;&gt;&lt;/button&gt;
+    &lt;/footer&gt;`;
+  const status = panel.querySelector(&#39;[role=&quot;status&quot;]&#39;);
+  const boundary = panel.querySelector(&#39;.nf-boundary&#39;);
+  root.before(panel);
+  panel.querySelector(&#39;header&#39;).after(root);
+  panel.style.setProperty(&#39;--nf-duration&#39;, duration + &#39;ms&#39;);
+  panel.style.setProperty(&#39;--nf-easing&#39;, easing);
+  root.setAttribute(&#39;role&#39;, &#39;img&#39;);
+
+  // 每一行是一组完整读数。按个位对齐，千位分隔符随前一位数字一起滚动。
+  const values = [128, 256, 1024].map(n =&gt; n.toLocaleString(&#39;en-US&#39;));
+  const rows = values.map(text =&gt; text.match(/\d,?/g).reverse());
+  const columns = Math.max(...rows.map(row =&gt; row.length));
+  root.replaceChildren();
+  for (let i = 0; i &lt; columns; i++) {
+    const slot = document.createElement(&#39;span&#39;);
+    slot.className = &#39;nf-slot&#39;;
+    const reel = document.createElement(&#39;span&#39;);
+    reel.className = &#39;nf-reel&#39;;
+    reel.style.setProperty(&#39;--nf-index&#39;, i);
+    for (const row of rows) {
+      const digit = document.createElement(&#39;span&#39;);
+      digit.textContent = row[i] ?? &#39;&#39;;
+      reel.append(digit);
+    }
+    slot.append(reel);
+    root.prepend(slot);
+  }
+
+  let current = 0;
+  function show(next) {
+    // 中途换向从屏幕上的位置继续，取消新一轮的逐位等待。
+    const moving = root.getAnimations({ subtree: true }).length &gt; 0;
+    panel.style.setProperty(&#39;--nf-stagger&#39;, (moving ? 0 : stagger) + &#39;ms&#39;);
+    panel.style.setProperty(&#39;--nf-row&#39;, next);
+    panel.dataset.direction = next &gt; current ? &#39;up&#39; : &#39;down&#39;;
+    root.setAttribute(&#39;aria-label&#39;, values[next]);
+    status.textContent = values[current] + &#39; → &#39; + values[next] + &#39; px&#39;;
+    boundary.textContent = next === 2 ? &#39;回到 256&#39; : &#39;切至 1,024&#39;;
+    current = next;
+  }
+
+  panel.querySelector(&#39;.example-action&#39;).addEventListener(&#39;click&#39;, () =&gt; show(current === 0 ? 1 : 0), { signal });
+  boundary.addEventListener(&#39;click&#39;, () =&gt; show(current === 2 ? 1 : 2), { signal });
+  show(1);
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      root.getAnimations({ subtree: true }).forEach(animation =&gt; animation.cancel());
+      root.replaceChildren(...original);
+      root.setAttribute(&#39;aria-label&#39;, values[0]);
+      root.removeAttribute(&#39;role&#39;);
+      panel.replaceWith(root);
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/number-flow.md</code>（版本 v1，更新于 2026-12-08）。
  <a href="https://donglang.linter.top/lab/number-flow/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -175,4 +271,4 @@ export function numberFlow(root, { duration = 600, stagger = 100, easing = &#39;
 <ul>
 <li>本站按数位滚轮过渡通用做法自己编写，没有复制第三方代码；默认 600ms 时长与 100ms 间隔由本站调试确定</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

@@ -1,8 +1,180 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>粘性分屏叙事 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>粘性分屏叙事 <span class="card-en">Sticky scrollytelling</span></h1> <p>左边的图留在原处，右边说明滚过一段，配图就换一张</p> </section> <motion-preview data-effect="scrollytelling" data-title="粘性分屏叙事"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或点「模拟滚动」</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播粘性分屏叙事" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>粘性分屏叙事 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>粘性分屏叙事 <span class="card-en">Sticky scrollytelling</span></h1> <p>左边的图留在原处，右边说明滚过一段，配图就换一张</p> </section> <motion-preview data-effect="scrollytelling" data-title="粘性分屏叙事"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-scroll disabled>一起滚动</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面内滚动，或用按钮逐段浏览</span><button type="button" data-scroll disabled>模拟滚动</button><button type="button" data-replay aria-label="重播粘性分屏叙事" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>配图换过去的时长</span><output>400ms</output><input type="range" name="duration" min="150" max="1000" value="400" step="1" aria-label="配图换过去的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>配图换过去的时长</span><output>400ms</output><input type="range" name="duration" min="150" max="1000" value="400" step="1" aria-label="配图换过去的时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.4, 0, 0.2, 1)">默认 · cubic-bezier(0.4, 0, 0.2, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>慢慢往下滚，看看「慢慢理」的标题出现时，灵感箱何时换成草稿。再往回滚，留意配图是否跟得上。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>段落只设最小高度，切图却按滚动距离除以视口高度后四舍五入。三幅图都使用通用风景插画。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>产品介绍把操作步骤和配图并排时，读者需要知道眼前的图对应哪句话。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>配图换成笔记从收集到发布的三个画面。以各段标题的实际位置切图，避免长段文字还没读完就跳到下一步。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>scrollytelling.html</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>&lt;section class=&quot;st&quot; tabindex=&quot;0&quot; aria-label=&quot;一篇手记从记录到发布&quot;&gt;
+  &lt;div class=&quot;st-layout&quot;&gt;
+    &lt;div class=&quot;st-visual&quot;&gt;
+      &lt;figure class=&quot;st-picture&quot;&gt;
+        &lt;figcaption&gt;灵感箱&lt;/figcaption&gt;
+        &lt;div class=&quot;st-draft&quot;&gt;&lt;small&gt;周六　07:12&lt;/small&gt;&lt;p&gt;船过桥时，汽笛响了两遍。&lt;/p&gt;&lt;/div&gt;
+      &lt;/figure&gt;
+      &lt;figure class=&quot;st-picture&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;figcaption&gt;整理草稿&lt;/figcaption&gt;
+        &lt;ol&gt;&lt;li&gt;一声汽笛&lt;/li&gt;&lt;li&gt;桥洞的回声&lt;/li&gt;&lt;li&gt;散开的水纹&lt;/li&gt;&lt;/ol&gt;
+      &lt;/figure&gt;
+      &lt;figure class=&quot;st-picture&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;figcaption&gt;已发布&lt;/figcaption&gt;
+        &lt;div class=&quot;st-post&quot;&gt;&lt;strong&gt;桥下的回声&lt;/strong&gt;&lt;small&gt;周末手记 · 01&lt;/small&gt;&lt;/div&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;st-steps&quot;&gt;
+      &lt;section class=&quot;st-step&quot;&gt;&lt;h2&gt;随手记&lt;/h2&gt;&lt;p&gt;在河边听见两声汽笛，先记下一句话。&lt;/p&gt;&lt;/section&gt;
+      &lt;section class=&quot;st-step&quot;&gt;&lt;h2&gt;慢慢理&lt;/h2&gt;&lt;p&gt;第二声原来是回声。把桥洞和水纹也放进草稿，按听见、看见的顺序排好。&lt;/p&gt;&lt;/section&gt;
+      &lt;section class=&quot;st-step&quot;&gt;&lt;h2&gt;发布&lt;/h2&gt;&lt;p&gt;配上桥拱封面，收进第一期《周末手记》。&lt;/p&gt;&lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>scrollytelling.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>.st-notes {
+  --st-height: min(87vh, 352px);
+  position: relative;
+  width: min(100%, 610px);
+  height: var(--st-height);
+  overflow: auto;
+  scrollbar-width: thin;
+  font-size: clamp(13px, 4vmin, 16px);
+}
+.st-notes .st-layout {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(10px, 4vmin, 24px);
+  padding-inline: 4px;
+  counter-reset: chapter;
+}
+.st-notes .st-visual {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: grid;
+  align-items: center;
+  height: var(--st-height);
+}
+.st-notes .st-picture {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: min(64vh, 228px);
+  padding: clamp(10px, 4vmin, 18px);
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 4px 12px #233a7a0d;
+  transition: opacity var(--st-duration) var(--st-easing);
+}
+.st-notes [aria-hidden=true] { opacity: 0; pointer-events: none; }
+.st-notes figcaption {
+  padding-bottom: 7px;
+  border-bottom: 1px solid #dce1f1;
+  color: var(--blue);
+  font-weight: 650;
+}
+.st-notes small { font-size: 12px; color: #586785; }
+.st-draft p { margin-top: 5px; }
+.st-draft p::after { content: &quot;&quot;; border-left: 2px solid var(--blue); }
+.st-notes ol { display: grid; gap: 5px; }
+.st-notes li {
+  padding: 3px 4px;
+  border-radius: 4px;
+  list-style: decimal-leading-zero inside;
+  background: #f1f4ff;
+}
+.st-notes li::marker { color: #4f6295; font-size: 11px; }
+.st-post { display: grid; gap: 3px; }
+.st-post::before {
+  content: &quot;&quot;;
+  height: min(17vh, 76px);
+  margin-bottom: 4px;
+  border-radius: 5px;
+  background: linear-gradient(transparent 76%, #629193 76%),
+    radial-gradient(circle at 50% 96%, #ffdcaa 39%, #283e73 40% 57%, transparent 58%), #f5a982;
+}
+.st-notes .st-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--st-height);
+  padding: 14px 0;
+  counter-increment: chapter;
+}
+.st-notes .st-step::before {
+  content: counter(chapter, decimal-leading-zero) &quot; / 03&quot;;
+  color: #52658e;
+  font: 600 12px/1.3 system-ui;
+}
+.st-notes h2 { font-size: clamp(20px, 6vmin, 28px); line-height: 1.3; }
+.st-notes [aria-current=step] h2 { color: var(--blue); }
+@media (prefers-reduced-motion: reduce) {
+  .st-notes .st-layout { grid-auto-flow: column; grid-template-rows: repeat(3, auto); align-items: center; }
+  .st-notes .st-visual, .st-notes .st-steps { display: contents; }
+  .st-notes .st-picture { grid-area: auto; opacity: 1; }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>scrollytelling.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, { duration, easing }) {
+  const motion = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  const events = new AbortController();
+  const { signal } = events;
+  const layout = root.querySelector(&#39;.st-layout&#39;);
+  const pictures = [...layout.querySelectorAll(&#39;.st-picture&#39;)];
+  const steps = [...layout.querySelectorAll(&#39;.st-step&#39;)];
+  const titles = steps.map(step =&gt; step.querySelector(&#39;h2&#39;));
+  root.style.setProperty(&#39;--st-duration&#39;, duration + &#39;ms&#39;);
+  root.style.setProperty(&#39;--st-easing&#39;, easing);
+  root.classList.add(&#39;st-notes&#39;);
+  let current = null, frame = 0;
+
+  function paint() {
+    frame = 0;
+    if (signal.aborted) return;
+    // 等下一段标题进入阅读区再切图。长段落换行时，后面的标题也会随之下移。
+    const line = root.scrollTop + root.clientHeight * 0.65;
+    const next = motion.matches ? -1 : Math.max(0, titles.findLastIndex(title =&gt; title.offsetTop &lt;= line));
+    if (next === current) return;
+    current = next;
+    pictures.forEach((picture, i) =&gt; {
+      picture.setAttribute(&#39;aria-hidden&#39;, String(next &gt;= 0 &amp;&amp; next !== i));
+      if (i === next) steps[i].setAttribute(&#39;aria-current&#39;, &#39;step&#39;);
+      else steps[i].removeAttribute(&#39;aria-current&#39;);
+    });
+    if (next &gt;= 0) root.dispatchEvent(new CustomEvent(&#39;storychange&#39;, { detail: { index: next } }));
+  }
+
+  function schedule() {
+    if (!frame &amp;&amp; !signal.aborted) frame = requestAnimationFrame(paint);
+  }
+  root.addEventListener(&#39;scroll&#39;, schedule, { passive: true, signal });
+  root.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (motion.matches || event.target !== root || event.defaultPrevented || event.altKey ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.isComposing) return;
+    const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+    if (!direction) return;
+    const target = direction &gt; 0
+      ? steps.find(step =&gt; step.offsetTop &gt; root.scrollTop + 1)
+      : steps.findLast(step =&gt; step.offsetTop &lt; root.scrollTop - 1);
+    if (!target) return;
+    event.preventDefault();
+    root.scrollTop = target.offsetTop;
+  }, { signal });
+  motion.addEventListener(&#39;change&#39;, schedule, { signal });
+  const observer = new ResizeObserver(schedule);
+  observer.observe(root);
+  steps.forEach(step =&gt; observer.observe(step));
+  paint();
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      root.classList.remove(&#39;st-notes&#39;);
+      root.style.removeProperty(&#39;--st-duration&#39;);
+      root.style.removeProperty(&#39;--st-easing&#39;);
+      steps.forEach(step =&gt; step.removeAttribute(&#39;aria-current&#39;));
+      pictures.forEach((picture, index) =&gt; picture.setAttribute(&#39;aria-hidden&#39;, String(index &gt; 0)));
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/scrollytelling.md</code>（版本 v1，更新于 2026-11-13）。
  <a href="https://donglang.linter.top/lab/scrollytelling/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -160,4 +332,4 @@ export function scrollytelling(root, {
 <ul>
 <li>同类效果见第四批清单中的 Animation Handbook scrollytelling 收录名；本站独立实现，没有复制代码、文字或图片；sticky、按半屏切换和键盘处理均为本站编写</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

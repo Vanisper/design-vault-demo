@@ -1,8 +1,272 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>消息贴底跟随 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>滚动</span> </div> <section class="hero"> <h1>消息贴底跟随 <span class="card-en">Chat stick to bottom</span></h1> <p>聊天记录一直贴着最新一条：你往上翻的时候来新消息，位置不被抢走，回到底部又接着跟</p> </section> <motion-preview data-effect="chat-stick-bottom" data-title="消息贴底跟随"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>滚到上方再发送示例消息，观察未读提示</span><button type="button" data-scroll>模拟滚动</button><button type="button" data-replay aria-label="重播消息贴底跟随" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>消息贴底跟随 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>消息贴底跟随 <span class="card-en">Chat stick to bottom</span></h1> <p>聊天记录一直贴着最新一条：你往上翻的时候来新消息，位置不被抢走，回到底部又接着跟</p> </section> <motion-preview data-effect="chat-stick-bottom" data-title="消息贴底跟随"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-scroll disabled>一起滚动</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>向上翻，再模拟收到新消息，观察未读提示</span><button type="button" data-scroll disabled>模拟滚动</button><button type="button" data-replay aria-label="重播消息贴底跟随" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚回底部和按钮出没的时长</span><output>320ms</output><input type="range" name="duration" min="150" max="900" value="320" step="1" aria-label="滚回底部和按钮出没的时长" data-unit="ms"></label><label><span>离底部多近算贴着底</span><output>32px</output><input type="range" name="threshold" min="8" max="120" value="32" step="1" aria-label="离底部多近算贴着底" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滚回底部和按钮出没的时长</span><output>320ms</output><input type="range" name="duration" min="150" max="900" value="320" step="1" aria-label="滚回底部和按钮出没的时长" data-unit="ms"></label><label><span>离底部多近算贴着底</span><output>32px</output><input type="range" name="threshold" min="8" max="120" value="32" step="1" aria-label="离底部多近算贴着底" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>在改进版往上翻，让第一行只露出一半。点两次「模拟收到」，再点「补历史」。核对那半行的位置和未读数。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>距底默认 32 像素内跟随，脱离时按新增子项计未读。若顶部补入的是历史消息，也会被算作刚收到的内容。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>群聊里读旧消息的人需要守住阅读位置，正在等回复的人则希望直接看到最新一条。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>保留未读入口。向上补历史记录时守住第一条可见消息的位置，只有末尾追加的新消息才计入未读。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>chat-stick-bottom.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>body[data-id=&quot;chat-stick-bottom&quot;] {
+  --outer: clamp(4px, 2vmin, 12px);
+  padding: var(--outer);
+}
+.chat-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 44px minmax(0, 1fr) 44px;
+  width: min(100%, 398px);
+  height: min(420px, 100vh - 2 * var(--outer));
+  gap: 5px;
+  padding: 0 10px 9px;
+  font-size: 14px;
+}
+.chat-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 4px;
+}
+.chat-room, .chat-head .cs-pill { grid-area: 1 / 1; white-space: nowrap; }
+.chat-room { font-size: 13px; padding-left: 4px; }
+.chat-head:has(.cs-show) .chat-room { visibility: hidden; }
+.chat-head .cs-pill:not(.cs-show) { visibility: hidden; }
+.chat-head button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 7px;
+  border-radius: 10px;
+  color: var(--blue);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.chat-head .cs-pill {
+  position: static;
+  width: max-content;
+  margin: 0;
+  gap: 4px;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.cs-pill .cs-badge { background: var(--blue); color: white; }
+.chat-head button:hover { background: var(--paper); }
+.chat-window :focus-visible { outline: 2px solid #526bea; outline-offset: -2px; }
+
+#chat {
+  min-height: 0;
+  height: auto;
+  padding: 0 3px;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  border-block: 1px solid #e9edfa;
+}
+#chat .msg {
+  width: fit-content;
+  max-width: 97%;
+  padding: 7px 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#chat .msg b { display: inline-block; margin-right: 7px; color: #3653a3; }
+#chat .mine { margin-left: auto; background: #d5f4e9; }
+#chat .mine b { color: #03624f; }
+.chat-composer { gap: 6px; }
+.chat-composer input { min-width: 0; flex: 1 1 0; height: 44px; font-size: 16px; }
+.chat-composer input::placeholder { color: #67738e; font-size: 13px; }
+.chat-composer button { flex: none; padding: 6px 14px; }
+@media (max-width: 310px) {
+  .chat-head button { padding-inline: 4px; font-size: 12px; }
+  .chat-room { font-size: 12px; }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>chat-stick-bottom.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, { duration, threshold, easing }) {
+  const events = new AbortController();
+  const { signal } = events;
+  const motion = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  const panel = root.parentElement;
+  const head = panel.querySelector(&#39;.chat-head&#39;);
+  const input = panel.querySelector(&#39;input&#39;);
+  const send = panel.querySelector(&#39;.chat-composer button&#39;);
+  const title = head.textContent;
+  const placeholder = input.placeholder;
+  const original = [...root.childNodes];
+  const mine = [...root.children].filter(row =&gt; row.querySelector(&#39;b&#39;)?.textContent === &#39;我&#39;);
+  mine.forEach(row =&gt; row.classList.add(&#39;mine&#39;));
+
+  head.innerHTML = `
+    &lt;span class=&quot;chat-room&quot;&gt;&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cs-pill&quot; aria-controls=&quot;chat&quot;&gt;↓ 回到底部 &lt;span class=&quot;cs-badge&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chat-history&quot;&gt;补历史&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;chat-receive&quot;&gt;模拟收到&lt;/button&gt;
+    &lt;span class=&quot;cs-live&quot; role=&quot;status&quot;&gt;&lt;/span&gt;`;
+  head.querySelector(&#39;.chat-room&#39;).textContent = title;
+  const back = head.querySelector(&#39;.cs-pill&#39;);
+  const badge = head.querySelector(&#39;.cs-badge&#39;);
+  const history = head.querySelector(&#39;.chat-history&#39;);
+  const receive = head.querySelector(&#39;.chat-receive&#39;);
+  const live = head.querySelector(&#39;.cs-live&#39;);
+  head.style.setProperty(&#39;--cs-duration&#39;, duration + &#39;ms&#39;);
+  head.style.setProperty(&#39;--cs-easing&#39;, easing);
+
+  function message(author, text) {
+    const row = document.createElement(&#39;div&#39;);
+    row.className = author === &#39;我&#39; ? &#39;msg mine&#39; : &#39;msg&#39;;
+    const name = document.createElement(&#39;b&#39;);
+    name.textContent = author;
+    row.append(name, text);
+    return row;
+  }
+
+  const replies = [&#39;标题再留一点呼吸感。&#39;, &#39;第二张封面更清楚。&#39;, &#39;横屏时也看一下？&#39;, &#39;我再传一份对照稿。&#39;];
+  let received = 0, days = 0, unread = 0;
+  let following = true;
+  let clock = null, frame = 0;
+  const end = () =&gt; Math.max(0, root.scrollHeight - root.clientHeight);
+  const near = () =&gt; end() - root.scrollTop &lt;= threshold;
+
+  function display(pinned) {
+    following = pinned;
+    if (pinned) {
+      if (unread) live.textContent = &#39;已回到最新消息&#39;;
+      unread = 0;
+      input.placeholder = &#39;发消息，留空发示例&#39;;
+    }
+    if (pinned &amp;&amp; document.activeElement === back) root.focus({ preventScroll: true });
+    back.inert = pinned;
+    back.classList.toggle(&#39;cs-show&#39;, !pinned);
+    badge.hidden = !unread;
+    badge.textContent = unread &gt; 99 ? &#39;99+&#39; : String(unread);
+    back.setAttribute(&#39;aria-label&#39;, unread ? &#39;回到底部，&#39; + unread + &#39; 条未读&#39; : &#39;回到底部&#39;);
+  }
+
+  function sync() {
+    if (clock) return;
+    const pinned = near();
+    if (pinned !== following) display(pinned);
+  }
+
+  function stop() {
+    if (!clock) return;
+    cancelAnimationFrame(frame);
+    clock.cancel();
+    clock = null;
+  }
+
+  function interrupt() {
+    if (!clock) return;
+    stop();
+    sync();
+  }
+
+  function pin() {
+    stop();
+    root.scrollTop = end();
+    display(true);
+  }
+
+  function jump() {
+    if (clock || motion.matches) return pin();
+    const from = Math.max(0, root.scrollTop);
+    // 由浏览器解析缓动曲线。每帧重取末尾，让返回途中收到的消息也在终点内。
+    const timer = root.animate([], { duration, easing, fill: &#39;both&#39; });
+    clock = timer;
+    function tick() {
+      if (timer !== clock) return;
+      if (timer.playState === &#39;finished&#39;) return pin();
+      const target = end();
+      const eased = timer.effect.getComputedTiming().progress ?? 0;
+      const progress = Math.min(1, Math.max(0, eased));
+      // 弹性曲线可能提早越过 1。贴底区按真实剩余时间收窄，最后一像素留到时钟结束。
+      const remaining = 1 - (timer.currentTime ?? 0) / duration;
+      const reserve = Math.ceil(Math.min(threshold, Math.max(0, target - from)) * remaining);
+      root.scrollTop = Math.min(target - reserve, from + (target - from) * progress);
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function append(author, text) {
+    const follow = !clock &amp;&amp; near();
+    root.append(message(author, text));
+    if (follow) pin();
+    else {
+      if (author !== &#39;我&#39;) unread++;
+      display(false);
+    }
+    live.textContent = author === &#39;我&#39; ? &#39;已发送到末尾&#39; : follow ? author + &#39;，&#39; + text : unread + &#39; 条未读&#39;;
+  }
+
+  function prepend() {
+    stop();
+    // 保留第一条可见消息露出的那一截，补入的历史不经过新消息计数。
+    const first = [...root.children].find(row =&gt; row.offsetTop + row.offsetHeight &gt; root.scrollTop)
+      ?? root.firstElementChild;
+    const y = first.offsetTop - root.scrollTop;
+    days++;
+    const day = days + &#39; 天前&#39;;
+    root.prepend(
+      message(&#39;林晚 · &#39; + day, &#39;这版先看封面。&#39;),
+      message(&#39;阿杉&#39;, &#39;把配图放到标题下面试试？&#39;),
+      message(&#39;我&#39;, &#39;两种排法都留一份。&#39;),
+    );
+    root.scrollTop = first.offsetTop - y;
+    history.textContent = &#39;补历史 &#39; + (days &gt; 33 ? &#39;99+&#39; : &#39;+&#39; + days * 3);
+    live.textContent = &#39;已补至 &#39; + day + &#39;，向上翻阅可查看&#39;;
+    sync();
+  }
+
+  history.addEventListener(&#39;click&#39;, prepend, { signal });
+  receive.addEventListener(&#39;click&#39;, () =&gt; append(&#39;林晚&#39;, replies[received++ % replies.length]), { signal });
+  send.addEventListener(&#39;click&#39;, () =&gt; {
+    append(&#39;我&#39;, input.value.trim() || &#39;收到，我再看看。&#39;);
+    input.value = &#39;&#39;;
+    if (!following) input.placeholder = &#39;已发到末尾，继续输入&#39;;
+  }, { signal });
+  input.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key !== &#39;Enter&#39; || event.isComposing || event.defaultPrevented) return;
+    event.preventDefault();
+    if (!event.repeat) send.click();
+  }, { signal });
+  back.addEventListener(&#39;click&#39;, jump, { signal });
+  root.addEventListener(&#39;scroll&#39;, sync, { signal, passive: true });
+  for (const name of [&#39;wheel&#39;, &#39;pointerdown&#39;, &#39;keydown&#39;]) {
+    root.addEventListener(name, interrupt, { signal, passive: true });
+  }
+  back.addEventListener(&#39;keydown&#39;, event =&gt; { if (event.key === &#39;Escape&#39;) interrupt(); }, { signal });
+  motion.addEventListener(&#39;change&#39;, () =&gt; { if (clock &amp;&amp; motion.matches) pin(); }, { signal });
+  const observer = new ResizeObserver(() =&gt; {
+    if (signal.aborted || clock) return;
+    if (following) root.scrollTop = end();
+    sync();
+  });
+
+  root.append(
+    message(&#39;阿杉&#39;, &#39;封面准备好了。&#39;),
+    message(&#39;我&#39;, &#39;先用海边那张。&#39;),
+    message(&#39;小许&#39;, &#39;看起来很舒服。&#39;),
+    message(&#39;林晚&#39;, &#39;移到标题下方试过吗？&#39;),
+    message(&#39;我&#39;, &#39;两组都放在相簿里了。&#39;),
+    message(&#39;阿禾&#39;, &#39;喜欢第二组的留白。&#39;),
+    message(&#39;小许&#39;, &#39;我用手机看过一遍。&#39;),
+    message(&#39;林晚&#39;, &#39;小屏上字号刚好。&#39;),
+    message(&#39;我&#39;, &#39;那我把这一稿存下来。&#39;),
+  );
+  pin();
+  observer.observe(root);
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      observer.disconnect();
+      stop();
+      mine.forEach(row =&gt; row.classList.remove(&#39;mine&#39;));
+      root.replaceChildren(...original);
+      head.textContent = title;
+      head.style.removeProperty(&#39;--cs-duration&#39;);
+      head.style.removeProperty(&#39;--cs-easing&#39;);
+      input.placeholder = placeholder;
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/chat-stick-bottom.md</code>（版本 v1，更新于 2026-12-05）。
  <a href="https://donglang.linter.top/lab/chat-stick-bottom/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -425,4 +689,4 @@ export function chatStickBottom(root, {
 <ul>
 <li>本站原创实现（聊天记录贴底是通用做法），没有复制代码；&quot;贴不贴底&quot;由离底部的距离判定、按钮用 position: sticky 粘在滚动框里、滚回去的进度交给一个看不见的元素上的动画（取消动画就停）、32px 和这条缓动是本站自己定的</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

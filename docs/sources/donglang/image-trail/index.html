@@ -1,8 +1,115 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>光标图片拖尾 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>光标图片拖尾 <span class="card-en">Image trail</span></h1> <p>光标在区域内移动时，按移动距离依次在轨迹上弹出卡片或图片并渐隐</p> </section> <motion-preview data-effect="image-trail" data-title="光标图片拖尾"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面中连续移动指针</span><button type="button" data-replay aria-label="重播光标图片拖尾" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>光标图片拖尾 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>光标图片拖尾 <span class="card-en">Image trail</span></h1> <p>光标在区域内移动时，按移动距离依次在轨迹上弹出卡片或图片并渐隐</p> </section> <motion-preview data-effect="image-trail" data-title="光标图片拖尾"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-replay>一起重播</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>在画面中移动指针。触屏可直接看小画</span><button type="button" data-replay aria-label="重播光标图片拖尾" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>触发距离</span><output>48px</output><input type="range" name="threshold" min="20" max="140" value="48" step="1" aria-label="触发距离" data-unit="px"></label><label><span>淡出时长</span><output>650ms</output><input type="range" name="duration" min="250" max="1400" value="650" step="1" aria-label="淡出时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>触发距离</span><output>48px</output><input type="range" name="threshold" min="20" max="140" value="48" step="1" aria-label="触发距离" data-unit="px"></label><label><span>淡出时长</span><output>650ms</output><input type="range" name="duration" min="250" max="1400" value="650" step="1" aria-label="淡出时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 再设计</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>在参考版里来回移动指针，观察色块停留多久。改进版停下后看最后一幅小画，也可以点「下一幅」。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>四块纯色矩形共用左上角起点，默认每移动 48 像素出现一块。忽略触摸移动，减动时只改透明度。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>摄影作品集首页可以沿鼠标走过的路径露出缩略图，让读者预览整组作品。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>将色块换成能辨认主题的插画，停下后保留最后一幅。触屏和减少动态时，直接平铺四幅小画。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>image-trail.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>#trail {
+  display: grid;
+  place-items: center;
+  width: min(100%, 500px);
+  max-height: calc(90vh - 62px);
+  background: #f7f5ed;
+  border-color: #c2bfb5;
+}
+#trail::before { content: none; }
+#trail figure {
+  grid-area: 1 / 1;
+  width: min(38vw, 42vh, 164px);
+  background: white;
+  padding: 5px;
+  box-shadow: 0 3px 10px #1420351a;
+  text-align: center;
+}
+#trail svg { display: block; width: 100%; }
+#trail figcaption { padding-top: 3px; font-size: 12px; color: #334456; }
+#trail.prints { grid-template-columns: repeat(2,1fr); max-height: 90vh; padding: 7px; gap: 6px; }
+#trail.prints figure { grid-area: auto; width: min(37vw, calc(60vh - 24px), 123px); box-shadow: none; }
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>image-trail.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, { threshold, duration, easing }) {
+  const original = [...root.childNodes];
+  const scenes = [
+    [&#39;暮色灯塔&#39;, &#39;#ffae76&#39;, &#39;&lt;circle cx=&quot;61&quot; cy=&quot;67&quot; r=&quot;42&quot; fill=&quot;#fff0b3&quot;/&gt;&lt;path fill=&quot;#a24967&quot; d=&quot;M0 129L115 91L240 124V160H0Z&quot;/&gt;&lt;path fill=&quot;#492949&quot; d=&quot;M0 147L167 108L240 97V160H0Z&quot;/&gt;&lt;path fill=&quot;#fff5dd&quot; d=&quot;M154 116L162 40H178L186 110Z&quot;/&gt;&lt;path fill=&quot;#b32e34&quot; d=&quot;M151 43L170 27L189 43ZM160 60H180L182 77H158Z&quot;/&gt;&#39;],
+    [&#39;浮空之旅&#39;, &#39;#87ced3&#39;, &#39;&lt;path fill=&quot;#fff0cc&quot; d=&quot;M0 94q32-33 64 0t74 0t102 0v66H0Z&quot;/&gt;&lt;path fill=&quot;#db402b&quot; d=&quot;M137 97Q66 19 137 13Q208 19 137 97Z&quot;/&gt;&lt;path fill=&quot;#ffd98b&quot; d=&quot;M137 97Q108 19 137 13Q166 19 137 97Z&quot;/&gt;&lt;path fill=&quot;#583744&quot; d=&quot;M129 98H145L143 109H131Z&quot;/&gt;&lt;path fill=&quot;#1a7164&quot; d=&quot;M0 115L127 146L240 108V160H0Z&quot;/&gt;&#39;],
+    [&#39;雨后松林&#39;, &#39;#d7e2cd&#39;, &#39;&lt;path fill=&quot;#779788&quot; d=&quot;M0 85L97 25L240 99V160H0Z&quot;/&gt;&lt;path fill=&quot;#415f64&quot; d=&quot;M0 122L196 44L240 60V160H0Z&quot;/&gt;&lt;path fill=&quot;#143e43&quot; d=&quot;M0 128L36 58L72 128L103 81L127 119L174 26L200 92L219 66L240 109V160H0Z&quot;/&gt;&#39;],
+    [&#39;湾区夜桥&#39;, &#39;#333667&#39;, &#39;&lt;circle fill=&quot;#fbdc8d&quot; cx=&quot;178&quot; cy=&quot;54&quot; r=&quot;30&quot;/&gt;&lt;path fill=&quot;#1b2544&quot; d=&quot;M0 107H240V160H0Z&quot;/&gt;&lt;path stroke=&quot;#eb7b56&quot; stroke-width=&quot;6&quot; d=&quot;M0 95H240M63 35V120M151 53V120&quot;/&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#efb387&quot; stroke-width=&quot;2&quot; d=&quot;M0 84L63 36Q86 107 151 54Q180 80 240 84&quot;/&gt;&lt;path stroke=&quot;#eb7b56&quot; d=&quot;M138 127H196M160 136H201M8 128H99M44 133H84&quot;/&gt;&#39;],
+  ];
+  const cards = scenes.map(([name, sky, art]) =&gt; {
+    const card = document.createElement(&#39;figure&#39;);
+    card.innerHTML = &#39;&lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;240&quot; height=&quot;160&quot; fill=&quot;&#39; +
+      sky + &#39;&quot;/&gt;&#39; + art + &#39;&lt;/svg&gt;&lt;figcaption&gt;&#39; + name + &#39;&lt;/figcaption&gt;&#39;;
+    return card;
+  });
+  const advance = document.createElement(&#39;button&#39;);
+  advance.type = &#39;button&#39;;
+  advance.textContent = &#39;下一幅&#39;;
+  root.replaceChildren(...cards);
+  root.after(advance);
+  const reduce = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  const pointer = matchMedia(&#39;(hover: hover) and (pointer: fine)&#39;);
+  let index = 0;
+  let last = null;
+
+  function arrange() {
+    last = null;
+    const grid = !pointer.matches || reduce.matches;
+    root.classList.toggle(&#39;prints&#39;, grid);
+    advance.hidden = grid;
+    cards.forEach((card, i) =&gt; {
+      card.getAnimations().forEach(a =&gt; a.cancel());
+      card.style.transform = &#39;&#39;;
+      card.hidden = !grid &amp;&amp; i !== index;
+      card.removeAttribute(&#39;aria-hidden&#39;);
+    });
+  }
+
+  function show(x, y) {
+    const old = cards[index];
+    const fade = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing });
+    old.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    fade.onfinish = () =&gt; { if (old !== cards[index] &amp;&amp; !root.classList.contains(&#39;prints&#39;)) old.hidden = true; };
+
+    index = (index + 1) % cards.length;
+    const next = cards[index];
+    next.getAnimations().forEach(a =&gt; a.cancel());
+    next.hidden = false;
+    next.removeAttribute(&#39;aria-hidden&#39;);
+    root.append(next);
+    const limit = (n, room) =&gt; Math.min(room / 2, Math.max(-room / 2, n - room / 2));
+    const dx = limit(x - next.offsetWidth / 2, root.clientWidth - next.offsetWidth);
+    const dy = limit(y - next.offsetHeight / 2, root.clientHeight - next.offsetHeight);
+    next.style.transform = &#39;translate(&#39; + dx + &#39;px,&#39; + dy + &#39;px)&#39;;
+    last = { x, y };
+  }
+  function move(event) {
+    if (event.pointerType === &#39;touch&#39; || root.classList.contains(&#39;prints&#39;)) return;
+    const box = root.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    if (last &amp;&amp; Math.hypot(x - last.x, y - last.y) &lt; threshold) return;
+    show(x, y);
+  }
+
+  advance.onclick = () =&gt; show(root.clientWidth / 2, root.clientHeight / 2);
+  root.addEventListener(&#39;pointermove&#39;, move);
+  pointer.addEventListener(&#39;change&#39;, arrange);
+  reduce.addEventListener(&#39;change&#39;, arrange);
+  const observer = new ResizeObserver(arrange);
+  observer.observe(root);
+  arrange();
+  return {
+    destroy() {
+      observer.disconnect();
+      pointer.removeEventListener(&#39;change&#39;, arrange);
+      reduce.removeEventListener(&#39;change&#39;, arrange);
+      root.removeEventListener(&#39;pointermove&#39;, move);
+      cards.forEach(card =&gt; card.getAnimations().forEach(a =&gt; a.cancel()));
+      root.classList.remove(&#39;prints&#39;);
+      root.replaceChildren(...original);
+      advance.remove();
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/image-trail.md</code>（版本 v1，更新于 2026-11-17）。
  <a href="https://donglang.linter.top/lab/image-trail/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -221,4 +328,4 @@ export function imageTrail(stage, {
 <ul>
 <li>第四批备选（竞品 2 家收录），本站按指针阈值采样与节点池复用方案自研实现，没有复制代码</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

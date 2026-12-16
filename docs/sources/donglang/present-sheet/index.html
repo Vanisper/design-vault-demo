@@ -1,8 +1,170 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>底部卡片弹出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>底部卡片弹出 <span class="card-en">Present modal sheet</span></h1> <p>触发临时任务时，圆角卡片从底部整张滑出，背后的主页面向后微微缩小并压暗；关闭时向下收回、底层弹回</p> </section> <motion-preview data-effect="present-sheet" data-title="底部卡片弹出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播底部卡片弹出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>底部卡片弹出 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>底部卡片弹出 <span class="card-en">Present modal sheet</span></h1> <p>触发临时任务时，圆角卡片从底部整张滑出，背后的主页面向后微微缩小并压暗；关闭时向下收回、底层弹回</p> </section> <motion-preview data-effect="present-sheet" data-title="底部卡片弹出"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue="[data-present-viewport]:not([data-open=true]) [data-present-open], [data-present-viewport][data-open=true] [data-present-close]" disabled>开合卡片</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点新建后收回卡片，留意键盘焦点</span><button type="button" data-replay aria-label="重播底部卡片弹出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>420ms</output><input type="range" name="duration" min="200" max="700" value="420" step="1" aria-label="时长" data-unit="ms"></label><label><span>底层缩放</span><output>0.94</output><input type="range" name="backdropScale" min="0.85" max="0.98" value="0.94" step="0.01" aria-label="底层缩放" data-unit></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>420ms</output><input type="range" name="duration" min="200" max="700" value="420" step="1" aria-label="时长" data-unit="ms"></label><label><span>底层缩放</span><output>0.94</output><input type="range" name="backdropScale" min="0.85" max="0.98" value="0.94" step="0.01" aria-label="底层缩放" data-unit></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 精修</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>把时长调到 700 毫秒，点「新建」后再点「完成」，收回途中用 Tab 检查焦点去向。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>底层默认缩至 94%。关闭起步时恢复背景交互，弹层到动画结束才失去交互。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>在备忘录里临时新建笔记，底层轻轻退后，能让人记住完成后会回到原列表。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>卡片完全收回后再恢复底层操作，把焦点交还给新建按钮，避免键盘提前选到仍被遮住的控件。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>present-sheet.html</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>&lt;div class=&quot;present-viewport&quot; data-present-viewport data-open=&quot;false&quot;&gt;
+  &lt;section class=&quot;present-bg&quot; data-present-bg&gt;
+    &lt;header&gt;&lt;strong&gt;备忘录&lt;/strong&gt;&lt;button type=&quot;button&quot; data-present-open&gt;＋ 新建&lt;/button&gt;&lt;/header&gt;
+    &lt;ul aria-live=&quot;polite&quot;&gt;&lt;li&gt;周六去看灯塔&lt;/li&gt;&lt;li&gt;冲洗上一卷胶片&lt;/li&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;div class=&quot;present-scrim&quot; data-present-scrim aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;section class=&quot;present-sheet&quot; data-present-sheet role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;新建笔记&quot; inert&gt;
+    &lt;header&gt;
+      &lt;button type=&quot;button&quot; data-present-cancel&gt;取消&lt;/button&gt;
+      &lt;strong&gt;新建笔记&lt;/strong&gt;
+      &lt;button type=&quot;button&quot; data-present-close&gt;完成&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;input type=&quot;text&quot; aria-label=&quot;笔记内容&quot; maxlength=&quot;32&quot; value=&quot;带上新胶卷&quot;&gt;
+    &lt;p&gt;仅在本次演示中保留&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>present-sheet.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>/* 仅由 CSS 过渡驱动收回与折返，底层在卡片完全退场后再解除 inert。 */
+.present-viewport {
+  overflow: clip;
+  background: white;
+  height: min(84vh, 280px);
+  box-shadow: 0 10px 28px #20396712;
+}
+.present-viewport[data-open=&quot;true&quot;] { background: #141519; }
+
+.present-bg,
+.present-sheet {
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.present-bg header,
+.present-sheet header {
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+}
+
+.present-viewport button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.present-bg li {
+  padding: 7px 0;
+  font-size: 15px;
+  border-top: 1px solid #e4e7f1;
+  overflow-wrap: anywhere;
+}
+
+.present-sheet header { margin: 0 -8px 10px; }
+.present-sheet input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #cdd4e5;
+  border-radius: 8px;
+}
+.present-sheet p { margin-top: 8px; font-size: 13px; color: #465371; }
+.present-sheet button:disabled { color: #68748b; }
+
+.present-bg[inert],
+.present-sheet[inert] {
+  pointer-events: none;
+}
+
+.present-viewport:not([data-open=&quot;true&quot;]) .present-sheet {
+  box-shadow: none;
+}
+
+.present-viewport[data-open=&quot;true&quot;] .present-scrim {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .present-viewport[data-open] .present-bg {
+    transition:
+      scale var(--present-duration, 420ms) var(--present-easing, cubic-bezier(0.32, 0.72, 0, 1)),
+      border-radius var(--present-duration, 420ms) var(--present-easing, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .present-viewport[data-open] .present-sheet {
+    transition: translate var(--present-duration, 420ms) var(--present-easing, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .present-viewport[data-open] .present-scrim {
+    transition: opacity var(--present-duration, 420ms) var(--present-easing, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>present-sheet.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, { duration, backdropScale, easing }) {
+  const home = root.querySelector(&#39;[data-present-bg]&#39;);
+  const sheet = root.querySelector(&#39;[data-present-sheet]&#39;);
+  const create = home.querySelector(&#39;[data-present-open]&#39;);
+  const input = sheet.querySelector(&#39;input&#39;);
+  const save = sheet.querySelector(&#39;[data-present-close]&#39;);
+  const events = new AbortController();
+  const { signal } = events;
+  root.style.setProperty(&#39;--present-duration&#39;, duration + &#39;ms&#39;);
+  root.style.setProperty(&#39;--present-backdrop-scale&#39;, backdropScale);
+  root.style.setProperty(&#39;--present-easing&#39;, easing);
+
+  let closing;
+  function open() {
+    closing = null;
+    input.value = input.defaultValue;
+    save.disabled = false;
+    root.dataset.open = &#39;true&#39;;
+    home.inert = true;
+    sheet.inert = false;
+    save.focus({ preventScroll: true });
+  }
+
+  async function close() {
+    if (sheet.inert) return;
+    root.dataset.open = &#39;false&#39;;
+    sheet.inert = true;
+    // 两层在收回期间都不可操作。直接等待过渡，折返和减少动态无需估算时间。
+    const transition = Promise.allSettled(sheet.getAnimations().map(animation =&gt; animation.finished));
+    closing = transition;
+    await transition;
+    if (closing !== transition || signal.aborted) return;
+    home.inert = false;
+    create.focus({ preventScroll: true });
+  }
+
+  function addNote() {
+    if (sheet.inert || !input.value.trim()) return;
+    const item = document.createElement(&#39;li&#39;);
+    item.textContent = input.value.trim();
+    home.querySelector(&#39;ul&#39;).prepend(item);
+    home.scrollTop = 0;
+    close();
+  }
+
+  create.addEventListener(&#39;click&#39;, open, { signal });
+  save.addEventListener(&#39;click&#39;, addNote, { signal });
+  input.addEventListener(&#39;input&#39;, () =&gt; { save.disabled = !input.value.trim(); }, { signal });
+  input.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key === &#39;Enter&#39; &amp;&amp; !event.isComposing &amp;&amp; !event.repeat) addNote();
+  }, { signal });
+  root.querySelector(&#39;[data-present-cancel]&#39;).addEventListener(&#39;click&#39;, close, { signal });
+  root.querySelector(&#39;[data-present-scrim]&#39;).addEventListener(&#39;click&#39;, close, { signal });
+  document.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key === &#39;Escape&#39; &amp;&amp; !event.isComposing) close();
+  }, { signal });
+
+  return {
+    destroy() {
+      events.abort();
+      home.inert = false;
+      sheet.inert = true;
+      root.dataset.open = &#39;false&#39;;
+      for (const key of [&#39;duration&#39;, &#39;backdrop-scale&#39;, &#39;easing&#39;]) root.style.removeProperty(&#39;--present-&#39; + key);
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/present-sheet.md</code>（版本 v1，更新于 2026-12-02）。
  <a href="https://donglang.linter.top/lab/present-sheet/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -286,4 +448,4 @@ export function presentSheet(root, {
 <ul>
 <li>本站原创实现：参考 iOS 卡片式模态呈递（Present / Page Sheet）的景深缩放规律自研原生 JS + CSS 实现，未使用第三方代码</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

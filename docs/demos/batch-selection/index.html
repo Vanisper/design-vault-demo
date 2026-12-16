@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>末班列车 · 跨分类选曲</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+<main>
+  <header class="poster">
+    <div class="identity">
+      <div class="edition">NIGHT SERVICE　/　B 面</div>
+      <h1>末班列车</h1>
+      <p>跨分类选曲 · 模拟歌单</p>
+    </div>
+    <svg class="print" viewBox="0 0 320 320" aria-hidden="true">
+      <rect width="320" height="320" fill="#f5a369"/>
+      <circle cx="202" cy="104" r="74" fill="#fff3bd"/>
+      <path d="M0 95Q130 203 223 127T330 95V320H0Z" fill="#e5613f"/>
+      <path d="M0 164Q60 121 160 183T320 118V320H0Z" fill="#386e70"/>
+      <path d="M0 209Q135 155 320 207V320H0Z" fill="#1f4551"/>
+      <g transform="translate(0 150) rotate(-8)">
+        <path d="M-26 13H334V128H-26Z" fill="#112e3b"/>
+        <path d="M-27 128v-36a40 40 0 0 1 80 0v36h25V92a40 40 0 0 1 80 0v36h25V92a40 40 0 0 1 80 0v36h26V92a40 40 0 0 1 80 0v36" fill="#f5c587"/>
+        <path d="M-10 20H332" stroke="#e99247" stroke-width="3"/>
+        <path d="M-4 101H344v35H-4z" fill="#1f4551"/>
+        <path d="M-5 96h78m19 0h92m13 0h71M65 114h81m47 0h39" stroke="#fff2c1" stroke-width="3"/>
+        <path d="M-6 -22H181q24 0 44 35H-6z" fill="#fff1d1"/>
+        <path d="M-5 -16H165" stroke="#113847" stroke-width="14" stroke-dasharray="19 7"/>
+        <path d="M-5 4H218" stroke="#e45935" stroke-width="7"/>
+      </g>
+      <path d="M0 300Q115 225 242 286L320 302V320H0Z" fill="#103442"/>
+      <path d="M32 50q12-5 17 4q4-10 16-8M65 69q9-4 13 3q4-8 12-6" fill="none" stroke="#193243" stroke-width="3"/>
+      <text x="302" y="299" text-anchor="end" fill="#fff5dd" font-family="monospace" font-weight="bold" font-size="18" letter-spacing="3">SIDE B</text>
+    </svg>
+    <aside><strong>先选前三首，再点「夜行」</strong><p>此时只看得到一首已选曲目。你准备移除几首？</p></aside>
+  </header>
+
+  <section class="panel" aria-labelledby="title">
+    <div class="bar">
+      <h2 id="title">批量整理</h2>
+      <button id="reset" hidden>重置</button>
+    </div>
+    <div class="options" role="group" aria-label="多选入口" hidden>
+      <button data-mode="edit" aria-pressed="false">显式编辑</button>
+      <button data-mode="hold" aria-pressed="false">长按多选</button>
+      <button data-mode="always" aria-pressed="true">常驻勾选</button>
+    </div>
+    <p id="hint" hidden>点歌曲勾选。换分类后，已选曲目会保留。</p>
+    <div class="bar filters" hidden>
+      <div role="group" aria-label="筛选曲目">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="night" aria-pressed="false">夜行</button>
+        <button data-filter="day" aria-pressed="false">白昼</button>
+      </div>
+      <button id="edit">编辑</button>
+    </div>
+    <ol id="tracks">
+      <li data-id="letter" data-category="day">
+        <span class="jacket" aria-hidden="true"></span>
+        <span class="song"><strong>月台来信</strong><small>南方慢车</small></span>
+        <span class="category">白昼</span>
+      </li>
+      <li data-id="ferry" data-category="night">
+        <span class="jacket" aria-hidden="true"></span>
+        <span class="song"><strong>午夜渡轮</strong><small>岛屿来客</small></span>
+        <span class="category">夜行</span>
+      </li>
+      <li data-id="moss" data-category="day">
+        <span class="jacket" aria-hidden="true"></span>
+        <span class="song"><strong>苔藓花园</strong><small>雨林电台</small></span>
+        <span class="category">白昼</span>
+      </li>
+      <li data-id="wind" data-category="night">
+        <span class="jacket" aria-hidden="true"></span>
+        <span class="song"><strong>旧城晚风</strong><small>夏日回声</small></span>
+        <span class="category">夜行</span>
+      </li>
+    </ol>
+    <p id="empty" hidden></p>
+    <noscript>曲目为虚构示例。启用脚本后可比较三种多选入口，核对筛选前后的操作范围。</noscript>
+    <footer hidden>
+      <div class="bar totals">
+        <span id="summary" role="status" aria-atomic="true"></span>
+        <button id="review" disabled>核对所选</button>
+      </div>
+      <div class="bar tools">
+        <label><input id="fail" type="checkbox">模拟一首失败</label>
+        <button id="retry" hidden>仅重试失败项</button>
+      </div>
+      <p id="result" role="status" aria-atomic="true"></p>
+    </footer>
+  </section>
+</main>
+<dialog aria-labelledby="dialog-title" aria-describedby="scope-note">
+  <h2 id="dialog-title">核对所选</h2>
+  <fieldset>
+    <legend>本次移除范围</legend>
+    <label><input type="radio" name="scope" value="visible" checked><span id="visible-label">当前可见</span></label>
+    <label><input type="radio" name="scope" value="all"><span id="all-label">全部所选</span></label>
+  </fieldset>
+  <ul id="review-list"></ul>
+  <p id="scope-note" aria-live="polite"></p>
+  <div class="buttons">
+    <button id="cancel">取消</button>
+    <button id="confirm">确认移除</button>
+  </div>
+</dialog>
+</body>
+</html>

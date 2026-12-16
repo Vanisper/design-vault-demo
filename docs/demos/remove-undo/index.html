@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>末班列车 · 歌单移除与恢复</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+<main>
+  <section class="art" aria-label="示例歌单">
+    <header>
+      <div class="meta"><span>STEREO &nbsp; / &nbsp; 024</span><span>33 ⅓ RPM</span></div>
+      <h1>末班列车</h1>
+      <p id="info">4 首 · 14 分 26 秒</p>
+    </header>
+    <div class="album" aria-hidden="true">
+      <div class="record"></div>
+      <svg class="sleeve" viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#2335a8"/><stop offset=".48" stop-color="#6269d1"/><stop offset=".72" stop-color="#f59882"/>
+          </linearGradient>
+          <pattern id="windows" width="20" height="19" patternUnits="userSpaceOnUse">
+            <path fill="#ffd87d" d="M4 4h6v7H4z"/><path fill="#5472cd" d="M14 5h4v6h-4z"/>
+          </pattern>
+          <pattern id="train" width="80" height="45" patternUnits="userSpaceOnUse">
+            <path fill="#ffe9b3" d="M0 0h77v45H0z"/><path fill="#fc653a" d="M0 32h77v8H0z"/>
+            <path fill="#1b3264" d="M4 5h20v19H4zM28 5h20v19H28zM55 5h18v40H55z"/>
+            <path fill="#ffc676" d="M7 9h14v10H7zM31 9h14v10H31zM58 9h12v14H58z"/>
+          </pattern>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h320v320H0z"/>
+        <circle cx="216" cy="99" r="61" fill="#ffe693"/>
+        <path stroke="#fff3cc" stroke-width="2" d="M140 30v15m-8-8h16M283 41v9m-5-5h10M43 80v9m-5-5h10"/>
+        <path fill="#384689" d="M0 220v-94h29v35h11v-19h28v-24h19V86h6v32h13v46h21v-28h21v45h14v-24h18v45h65v-68h22v-18h33v31h20v73z"/>
+        <path fill="#17285e" d="M0 230V160h20v-32h26v58h49v-12h35v21h55v-27h23v-12h20v46h12v-15h41v-42h41v85z"/>
+        <path fill="url(#windows)" d="M0 190h106v37H0zM186 175h34v36h-34zM285 159h38v42h-38z"/>
+        <g transform="rotate(-8 160 220)">
+          <path stroke="#182459" stroke-width="3" d="M32 109v123m-18-86h325M259 120v124M-10 162q115 23 270 0t120-2"/>
+          <path fill="#131e45" d="M-20 238h365v116H-20z"/>
+          <g transform="translate(-22 193)"><path fill="url(#train)" d="M0 0h300v45H0z"/><path fill="#ff6539" d="M300 0h13q13 0 16 12l4 33h-33z"/><path fill="#1a2758" d="M304 6h13q6 0 9 18h-22z"/></g>
+          <path stroke="#ffa05c" stroke-width="3" d="M-15 244h360"/>
+        </g>
+        <g fill="#fff1c8" font-family="Arial,sans-serif" font-weight="bold">
+          <text x="15" y="29" font-size="14" letter-spacing="2">NIGHT</text><text x="15" y="46" font-size="14" letter-spacing="2">SERVICE</text>
+          <text x="237" y="300" font-size="28">23:46</text>
+        </g>
+      </svg>
+    </div>
+    <div class="note">
+      <strong id="insight">把决定留到操作之后</strong>
+      <p id="tradeoff">连着移除多首后，仍能从「已移除」找回。</p>
+    </div>
+  </section>
+  <section class="editor" aria-label="移除与恢复演示">
+    <div class="bar">
+      <h2>整理歌单</h2>
+      <button id="reset" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2v5h5"/><path d="M2 7a6 6 0 1 1 1.5 5"/></svg>
+        重置
+      </button>
+    </div>
+    <div class="modes" hidden>
+      <span aria-hidden="true">移除</span>
+      <div role="group" aria-label="移除方式">
+        <button data-trigger="direct" aria-pressed="true">直接移除</button>
+        <button data-trigger="reveal" aria-pressed="false">滑出按钮</button>
+        <button data-trigger="hold" aria-pressed="false">长按确认</button>
+        <button data-trigger="confirm" aria-pressed="false">先确认</button>
+      </div>
+      <span aria-hidden="true">恢复</span>
+      <div role="group" aria-label="恢复方式">
+        <button data-recovery="undo" aria-pressed="true">即时撤销</button>
+        <button data-recovery="inline" aria-pressed="false">原位恢复</button>
+      </div>
+    </div>
+    <div class="feedback" data-type="tip" hidden>
+      <span id="status" role="status" aria-live="polite" aria-atomic="true">左滑或点「移除」，再找回《午夜渡轮》。</span>
+      <button id="action" hidden></button>
+      <span id="timer" hidden></span>
+    </div>
+    <ol id="queue">
+      <li class="item" data-id="letter" data-seconds="213">
+        <div class="track">
+          <span class="index" aria-hidden="true">01</span>
+          <span class="cover c1"></span>
+          <div class="song"><strong>月台来信</strong><small>南方慢车</small></div>
+          <span class="duration">03:33</span>
+        </div>
+      </li>
+      <li class="item" data-id="ferry" data-seconds="246">
+        <div class="track">
+          <span class="index" aria-hidden="true">02</span>
+          <span class="cover c2"></span>
+          <div class="song"><strong>午夜渡轮</strong><small>岛屿来客</small></div>
+          <span class="duration">04:06</span>
+        </div>
+      </li>
+      <li class="item" data-id="moss" data-seconds="182">
+        <div class="track">
+          <span class="index" aria-hidden="true">03</span>
+          <span class="cover c3"></span>
+          <div class="song"><strong>苔藓花园</strong><small>雨林电台</small></div>
+          <span class="duration">03:02</span>
+        </div>
+      </li>
+      <li class="item" data-id="wind" data-seconds="225">
+        <div class="track">
+          <span class="index" aria-hidden="true">04</span>
+          <span class="cover c4"></span>
+          <div class="song"><strong>旧城晚风</strong><small>夏日回声</small></div>
+          <span class="duration">03:45</span>
+        </div>
+      </li>
+    </ol>
+    <noscript>这是虚构歌单。启用脚本后可以切换四种移除方式和两种恢复方式。</noscript>
+    <div id="controls" hidden>
+      <div class="actions">
+        <span>模拟歌单 · 不会删除音频</span>
+        <button id="history" aria-haspopup="dialog">已移除 (0)</button>
+      </div>
+      <div class="switches">
+        <label><input type="checkbox" id="fail">下次移除失败</label>
+        <label><input type="checkbox" id="reduce">减少动态</label>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="dialog-title" aria-describedby="description">
+  <h2 id="dialog-title"></h2>
+  <p id="description"></p>
+  <div id="records"></div>
+  <div class="dialog-buttons">
+    <button id="cancel">取消</button>
+    <button id="confirm">移除</button>
+  </div>
+</dialog>
+</body>
+</html>

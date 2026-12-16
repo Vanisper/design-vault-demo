@@ -1,8 +1,214 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>弹性下划线 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>弹性下划线 <span class="card-en">Elastic tab underline</span></h1> <p>切换标签时，下划线前沿先冲过头、后沿慢半拍跟上，先拉长再收拢，并带动文字和内容页联动回弹</p> </section> <motion-preview data-effect="elastic-tab-indicator" data-title="弹性下划线"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播弹性下划线" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>弹性下划线 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>弹性下划线 <span class="card-en">Elastic tab underline</span></h1> <p>切换标签时，下划线前沿先冲过头、后沿慢半拍跟上，先拉长再收拢，并带动文字和内容页联动回弹</p> </section> <motion-preview data-effect="elastic-tab-indicator" data-title="弹性下划线"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue=".eti-tab:is(:first-of-type,:last-of-type)[aria-selected=false]" disabled>切换频道</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播弹性下划线" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>前沿刚度</span><output>300</output><input type="range" name="leadStiffness" min="150" max="500" value="300" step="1" aria-label="前沿刚度" data-unit></label><label><span>前沿阻尼</span><output>20</output><input type="range" name="leadDamping" min="10" max="40" value="20" step="1" aria-label="前沿阻尼" data-unit></label><label><span>后沿刚度</span><output>90</output><input type="range" name="trailStiffness" min="40" max="200" value="90" step="1" aria-label="后沿刚度" data-unit></label><label><span>后沿阻尼</span><output>17</output><input type="range" name="trailDamping" min="8" max="35" value="17" step="1" aria-label="后沿阻尼" data-unit></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>前沿刚度</span><output>300</output><input type="range" name="leadStiffness" min="150" max="500" value="300" step="1" aria-label="前沿刚度" data-unit></label><label><span>前沿阻尼</span><output>20</output><input type="range" name="leadDamping" min="10" max="40" value="20" step="1" aria-label="前沿阻尼" data-unit></label><label><span>后沿刚度</span><output>90</output><input type="range" name="trailStiffness" min="40" max="200" value="90" step="1" aria-label="后沿刚度" data-unit></label><label><span>后沿阻尼</span><output>17</output><input type="range" name="trailDamping" min="8" max="35" value="17" step="1" aria-label="后沿阻尼" data-unit></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>把后沿刚度调到 40、阻尼调到 35，开慢放从关注跳到数码测评，观察尾端收拢。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>双弹簧固定计算 850 毫秒，最后一帧硬设目标，页面位移另按采样中点算。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>频道栏跨过多个标签时，下划线先伸展再收拢，能把视线带向目标页。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>给先走和后追的两端各一条回弹轨迹。途中换目标时从当前位置继续，等尾端真正收拢再停止。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>elastic-tab-indicator.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>.eti-shell { max-width: 480px; padding: clamp(6px, 2vw, 14px); }
+.eti-toolbar { align-items: center; justify-content: space-between; margin-bottom: 2px; }
+.eti-toolbar::before { content: &quot;切换频道&quot;; color: #555961; font-size: 13px; }
+.eti-slow-toggle { min-height: 44px; color: #545967; }
+.eti-slow-toggle:disabled { cursor: default; opacity: .6; }
+.eti-slow-toggle[aria-pressed=&quot;true&quot;] { color: white; background: #b83d1e; border-color: #b83d1e; }
+.eti-tabs { display: flex; }
+.eti-tab {
+  flex: 1 1 auto;
+  min-width: min(44px, 20%);
+  min-height: 44px;
+  padding: 12px 2px;
+  font-size: clamp(12px, 4.4vw, 18px);
+  color: #575d6a;
+}
+.eti-label { max-width: 100%; white-space: normal; text-wrap: balance; }
+.eti-tab[aria-selected=&quot;true&quot;] .eti-label { scale: 1; }
+.eti-tab:focus-visible, .eti-page:focus-visible { outline-offset: -3px; }
+.eti-bar { height: 5px; transform-origin: left center; will-change: transform; }
+.eti-pages { margin-top: 16px; overflow: clip; }
+.eti-page {
+  min-height: 78px;
+  text-wrap: balance;
+  line-height: 1.65;
+  background: white;
+  border-radius: 10px;
+  color: #343948;
+  font-size: clamp(14px, 3.8vw, 16px);
+}
+.eti-page[inert] { visibility: hidden; }
+@media (max-width: 280px) {
+  /* 3 个 44px 短标签和 2 个 48px 长标签约需 230px，余量分给四侧留白和轨道。 */
+  body, .eti-shell { padding-inline: max(1vw, (100vw - 230px) / 5); }
+  .eti-toolbar { padding-inline: 5px; }
+  .eti-tab { padding-inline: 0; }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>elastic-tab-indicator.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options) {
+  const tabs = [...root.querySelectorAll(&#39;.eti-tab&#39;)];
+  const bar = root.querySelector(&#39;.eti-bar&#39;);
+  const track = document.querySelector(&#39;.eti-track&#39;);
+  const pages = [...track.children];
+  const slow = document.querySelector(&#39;.eti-slow-toggle&#39;);
+  const motion = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  const events = new AbortController();
+  const { signal } = events;
+  const left = { x: 0, v: 0 }, right = { x: 0, v: 0 };
+  let index = 0, width = 0, rate = 1, frame = null, lastTime = 0;
+  let lead, trail, distance, remaining, minSpan;
+
+  // 单位质量的阻尼弹簧。中途改向只交换前后沿的参数，保留两端的位置与速度。
+  function spring(edge, stiffness, damping, dt) {
+    edge.v += ((edge.goal - edge.x) * stiffness - edge.v * damping) * dt;
+    edge.x += edge.v * dt;
+  }
+
+  function step(dt) {
+    spring(lead, options.leadStiffness, options.leadDamping, dt);
+    spring(trail, options.trailStiffness, options.trailDamping, dt);
+    if (left.x &lt; 0) { left.x = 0; left.v = 0; }
+    if (right.x &gt; width) { right.x = width; right.v = 0; }
+    // 两端碰到一起时共用瞬时速度，避免后沿追过前沿把指示条翻转。
+    if (right.x - left.x &lt; minSpan) {
+      left.x = Math.max(0, Math.min(width - minSpan, (left.x + right.x - minSpan) / 2));
+      right.x = left.x + minSpan;
+      left.v = right.v = (left.v + right.v) / 2;
+    }
+  }
+
+  function draw() {
+    const scale = (right.x - left.x) / (right.goal - left.goal);
+    bar.style.transform = `translateX(${left.x}px) scaleX(${scale})`;
+    // 只揭示选中的内容。前沿回弹时文字保持清晰，不经过中间频道。
+    if (distance) remaining = Math.max(0, Math.min(remaining, (lead.goal - lead.x) / distance));
+    pages[index].style.opacity = String(1 - remaining * .2);
+    pages[index].style.translate = `${Math.sign(distance) * remaining * 12}px 0`;
+  }
+
+  function stop() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+  }
+
+  function finish() {
+    stop();
+    left.x = left.goal;
+    right.x = right.goal;
+    left.v = right.v = remaining = 0;
+    draw();
+  }
+
+  const settled = edge =&gt; Math.abs(edge.x - edge.goal) &lt; .08 &amp;&amp; Math.abs(edge.v) &lt; .5;
+  function tick(now) {
+    if (frame === null) return;
+    let dt = Math.min(.05, Math.max(0, now - lastTime) / 1000) * rate;
+    lastTime = now;
+    // 刷新率不同也采用相同的积分步长上限，停下看误差和速度，不设固定截止帧。
+    while (dt &gt; 0) {
+      const h = Math.min(dt, 1 / 240);
+      step(h);
+      dt -= h;
+    }
+    if (settled(left) &amp;&amp; settled(right)) return finish();
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function measure(animate = false) {
+    if (signal.aborted) return;
+    const bounds = root.getBoundingClientRect();
+    const label = tabs[index].querySelector(&#39;.eti-label&#39;).getBoundingClientRect();
+    if (!label.width || !bounds.width) {
+      width = 0;
+      return stop();
+    }
+    const resized = width !== bounds.width;
+    width = bounds.width;
+    // 目标和弹簧共用轨道边界，否则局部越界的标签会让弹簧永远追不到终点。
+    minSpan = Math.min(8, width, label.width);
+    left.goal = Math.max(0, Math.min(width - minSpan, label.left - bounds.left));
+    right.goal = Math.min(width, Math.max(left.goal + minSpan, label.right - bounds.left));
+    [lead, trail] = left.goal + right.goal &gt;= left.x + right.x ? [right, left] : [left, right];
+    distance = lead.goal - lead.x;
+    remaining = distance ? 1 : 0;
+    bar.style.width = `${right.goal - left.goal}px`;
+    if (!animate || resized || motion.matches) return finish();
+    draw();
+    if (frame === null) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function select(next) {
+    if (next === index) return;
+    index = next;
+    tabs.forEach((tab, i) =&gt; {
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.setAttribute(&#39;aria-selected&#39;, String(i === index));
+      pages[i].inert = i !== index;
+    });
+    tabs[index].focus({ preventScroll: true });
+    track.style.translate = `${-index * 100}% 0`;
+    measure(true);
+  }
+
+  root.setAttribute(&#39;data-eti-ready&#39;, &#39;&#39;);
+  tabs.forEach((tab, i) =&gt; {
+    tab.id = `channel-${i}`;
+    pages[i].id = `panel-${i}`;
+    tab.setAttribute(&#39;aria-controls&#39;, pages[i].id);
+    pages[i].setAttribute(&#39;role&#39;, &#39;tabpanel&#39;);
+    pages[i].setAttribute(&#39;aria-labelledby&#39;, tab.id);
+    pages[i].tabIndex = 0;
+    tab.addEventListener(&#39;click&#39;, () =&gt; select(i), { signal });
+  });
+  root.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    const n = tabs.length;
+    const next = { ArrowRight: (index + 1) % n, ArrowLeft: (index + n - 1) % n, Home: 0, End: n - 1 }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    select(next);
+  }, { signal });
+  slow.addEventListener(&#39;click&#39;, () =&gt; {
+    rate = rate === 1 ? .3 : 1;
+    slow.setAttribute(&#39;aria-pressed&#39;, String(rate &lt; 1));
+  }, { signal });
+  function syncMotion() {
+    slow.disabled = motion.matches;
+    if (motion.matches) {
+      rate = 1;
+      slow.setAttribute(&#39;aria-pressed&#39;, &#39;false&#39;);
+    }
+    measure();
+  }
+  motion.addEventListener(&#39;change&#39;, syncMotion, { signal });
+  const observer = new ResizeObserver(() =&gt; {
+    if (root.getBoundingClientRect().width !== width) measure();
+  });
+  observer.observe(root);
+  syncMotion();
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      observer.disconnect();
+      stop();
+      root.removeAttribute(&#39;data-eti-ready&#39;);
+      bar.style.width = bar.style.transform = track.style.translate = &#39;&#39;;
+      slow.disabled = false;
+      slow.setAttribute(&#39;aria-pressed&#39;, &#39;false&#39;);
+      tabs.forEach((tab, i) =&gt; {
+        tab.tabIndex = i === 0 ? 0 : -1;
+        tab.setAttribute(&#39;aria-selected&#39;, String(i === 0));
+        tab.removeAttribute(&#39;id&#39;);
+        tab.removeAttribute(&#39;aria-controls&#39;);
+        for (const key of [&#39;id&#39;, &#39;role&#39;, &#39;aria-labelledby&#39;, &#39;tabindex&#39;]) pages[i].removeAttribute(key);
+        pages[i].style.opacity = pages[i].style.translate = &#39;&#39;;
+        pages[i].inert = i !== 0;
+      });
+    },
+  };
+}
+</code></pre></section></details> <nav aria-label="相关专题" data-astro-cid-meus4auq><span data-astro-cid-meus4auq>相关专题</span><a href="/design-vault-demo/topics/drag-release/" data-astro-cid-meus4auq>横划同样的距离，松手后该翻页吗？<span aria-hidden="true" data-astro-cid-meus4auq>→</span></a><a href="/design-vault-demo/topics/mobile-top-bar/" data-astro-cid-meus4auq>移动端顶部栏什么时候该让出空间？<span aria-hidden="true" data-astro-cid-meus4auq>→</span></a></nav> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/elastic-tab-indicator.md</code>（版本 v2，更新于 2026-12-01）。
  <a href="https://donglang.linter.top/lab/elastic-tab-indicator/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -550,4 +756,4 @@ export function stepSpring(x, v, target, stiffness, damping, dt) {
 <ul>
 <li>本站原创实现：基于双独立阻尼弹簧与 ARIA 标签页规范编写原生 JS 与 CSS，未使用第三方代码</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

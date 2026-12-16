@@ -1,8 +1,210 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滑块解锁确认 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>滑块解锁确认 <span class="card-en">Slide to verify</span></h1> <p>沿着轨道把滑块推到终点，进度填充条同步跟进并在抵达时切换为已确认状态</p> </section> <motion-preview data-effect="slide-to-verify" data-title="滑块解锁确认"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>向右拖动滑块，或点按手柄</span><button type="button" data-replay aria-label="重播滑块解锁确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滑块解锁确认 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>滑块解锁确认 <span class="card-en">Slide to verify</span></h1> <p>沿着轨道把滑块推到终点，进度填充条同步跟进并在抵达时切换为已确认状态</p> </section> <motion-preview data-effect="slide-to-verify" data-title="滑块解锁确认"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-replay>一起重播</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>改进版向右拖动再松手，参考版点按手柄</span><button type="button" data-replay aria-label="重播滑块解锁确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滑行时长</span><output>680ms</output><input type="range" name="duration" min="180" max="1200" value="680" step="1" aria-label="滑行时长" data-unit="ms"></label><label><span>滑行距离</span><output>148px</output><input type="range" name="distance" min="80" max="220" value="148" step="1" aria-label="滑行距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滑行时长</span><output>680ms</output><input type="range" name="duration" min="180" max="1200" value="680" step="1" aria-label="滑行时长" data-unit="ms"></label><label><span>滑行距离</span><output>148px</output><input type="range" name="distance" min="80" max="220" value="148" step="1" aria-label="滑行距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.22, 1, 0.36, 1)">默认 · cubic-bezier(0.22, 1, 0.36, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 再设计</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>按住向右拖到一半松手，再拖过标线松手。比较手柄是否跟手、何时确认，单点手柄又会怎样。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>滑块外观像一个可以拖动的手柄，参考代码却只在点击时切换两态，没有记录位移和松手位置。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>需要防止误触的确认动作适合用可撤回的拖动，让人有机会在松手前改变决定。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>让手柄和填充一起跟随拖动，过线松手才确认，未到就回弹。另给键盘用户一个明确的确认方式。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>slide-to-verify.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>/* 进度始终夹在两端之间，弹性缓动也不会把手柄送出轨道。 */
+@property --stv-position {
+  syntax: &#39;&lt;number&gt;&#39;;
+  inherits: true;
+  initial-value: 0;
+}
+
+.stv-demo {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 308px);
+  padding: 16px 14px 10px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #3443700f;
+}
+.stv-demo :is(header, footer) { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stv-demo header { padding-inline: 4px; font-size: 16px; }
+.stv-demo header span { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--blue); }
+.stv-demo p { text-align: center; font-size: 14px; color: #384869; }
+.stv-demo footer { border-top: 1px solid #e7ecf9; padding: 6px 0 0 4px; font-size: 13px; color: #53627f; }
+.stv-demo button { min-height: 44px; padding: 0 12px; color: var(--blue); font-weight: 650; border-radius: 12px; }
+.stv-demo button:is(:hover, :focus-visible) { background: var(--paper); }
+
+.stv-demo .stv-track {
+  --stv-progress: clamp(0, var(--stv-position, 0), 1);
+  container-type: inline-size;
+  justify-self: center;
+  width: min(100%, calc(var(--stv-distance) + 54px));
+  height: 54px;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid #dce3fa;
+  transition: --stv-position var(--stv-duration) var(--stv-easing);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stv-demo .stv-track::after {
+  content: &#39;&#39;;
+  position: absolute;
+  inset-block: 14px;
+  left: calc(26px + (100% - 52px) * var(--stv-gate));
+  width: 2px;
+  background: #7483b2;
+  pointer-events: none;
+}
+.stv-demo .stv-track.is-moving { transition: none; }
+.stv-demo .stv-track .stv-fill {
+  transition: none;
+  background: #dce6ff;
+  transform: scaleX(var(--stv-progress));
+}
+.stv-demo .stv-track .stv-handle {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  font-size: 21px;
+  background: var(--blue);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  transition: none;
+  transform: translateX(calc((100cqi - 44px) * var(--stv-progress)));
+}
+.stv-demo .stv-handle:focus-visible { outline: 2px solid #11224f; outline-offset: 2px; }
+.stv-demo .stv-handle:active { cursor: grabbing; }
+.stv-demo .is-armed .stv-handle { background: #087463; }
+.stv-demo .is-armed .stv-fill { background: #d5f5eb; }
+.stv-demo .is-armed::after { opacity: 0; }
+.stv-demo .is-verified .stv-handle { cursor: default; }
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>slide-to-verify.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options) {
+  const { distance = 148, duration = 680, easing = &#39;cubic-bezier(0.22, 1, 0.36, 1)&#39; } = options;
+  const gate = 85;
+  const events = new AbortController();
+  const { signal } = events;
+  const original = [...root.childNodes];
+  const panel = document.createElement(&#39;section&#39;);
+  panel.className = &#39;stv-demo&#39;;
+  panel.innerHTML = `
+    &lt;header&gt;&lt;strong&gt;滑动确认&lt;/strong&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/header&gt;
+    &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;footer&gt;&lt;span&gt;仅作演示&lt;/span&gt;&lt;button type=&quot;button&quot;&gt;点按确认&lt;/button&gt;&lt;/footer&gt;`;
+  panel.style.setProperty(&#39;--stv-duration&#39;, duration + &#39;ms&#39;);
+  panel.style.setProperty(&#39;--stv-easing&#39;, easing);
+  panel.style.setProperty(&#39;--stv-distance&#39;, distance + &#39;px&#39;);
+  panel.style.setProperty(&#39;--stv-gate&#39;, gate / 100);
+
+  root.before(panel);
+  panel.querySelector(&#39;header&#39;).after(root);
+  root.innerHTML = `
+    &lt;span class=&quot;stv-fill&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;stv-handle&quot; role=&quot;slider&quot; tabindex=&quot;0&quot; aria-label=&quot;向右滑动，或用方向键调节后按回车确认&quot;
+          aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;→&lt;/span&gt;`;
+  const handle = root.querySelector(&#39;.stv-handle&#39;);
+  const value = panel.querySelector(&#39;header span&#39;);
+  const note = panel.querySelector(&#39;p&#39;);
+  const button = panel.querySelector(&#39;button&#39;);
+  let drag = null;
+  let progress = 0;
+  let done = false;
+
+  function display(percent, message) {
+    progress = Math.max(0, Math.min(100, percent));
+    const n = Math.floor(progress);
+    root.style.setProperty(&#39;--stv-position&#39;, progress / 100);
+    root.classList.toggle(&#39;is-armed&#39;, n &gt;= gate);
+    value.textContent = n + &#39;%&#39;;
+    handle.setAttribute(&#39;aria-valuenow&#39;, String(n));
+    handle.setAttribute(&#39;aria-valuetext&#39;, n + &#39;%，&#39; + message);
+    if (note.textContent !== message) note.textContent = message;
+  }
+
+  function settle(confirmed, message = &#39;向右滑至 &#39; + gate + &#39;% 再松手&#39;) {
+    const id = drag?.id;
+    drag = null;
+    if (id != null &amp;&amp; handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
+    done = confirmed;
+    root.classList.remove(&#39;is-moving&#39;);
+    root.classList.toggle(&#39;is-verified&#39;, done);
+    handle.textContent = done ? &#39;✓&#39; : &#39;→&#39;;
+    handle.setAttribute(&#39;aria-disabled&#39;, String(done));
+    handle.tabIndex = done ? -1 : 0;
+    button.textContent = done ? &#39;重新体验&#39; : &#39;点按确认&#39;;
+    display(done ? 100 : 0, done ? &#39;已确认 · 仅改变演示状态&#39; : message);
+    if (done &amp;&amp; document.activeElement === handle) button.focus({ preventScroll: true });
+  }
+
+  function cancel() {
+    if (!done &amp;&amp; (drag || progress)) settle(false, &#39;已取消 · 向右滑至 &#39; + gate + &#39;% 再松手&#39;);
+  }
+
+  handle.addEventListener(&#39;pointerdown&#39;, event =&gt; {
+    if (done || drag || !event.isPrimary || event.button !== 0) return;
+    const width = root.clientWidth - 8 - handle.offsetWidth;
+    if (width &lt;= 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width, initial: progress, locked: false };
+    if (event.isTrusted) handle.setPointerCapture(event.pointerId);
+  }, { signal });
+
+  function move(event) {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.locked) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) &lt; 6) return;
+      if (Math.abs(dx) &lt; Math.abs(dy) * 1.3 || (dx &lt; 0 &amp;&amp; !drag.initial)) return cancel();
+      drag.locked = true;
+      root.classList.add(&#39;is-moving&#39;);
+    }
+    const percent = drag.initial + dx * 100 / drag.width;
+    display(percent, percent &gt;= gate ? &#39;松手确认&#39; : &#39;松手取消 · 目标 &#39; + gate + &#39;%&#39;);
+  }
+
+  handle.addEventListener(&#39;pointermove&#39;, move, { signal });
+  handle.addEventListener(&#39;pointerup&#39;, event =&gt; {
+    if (event.pointerId !== drag?.id) return;
+    move(event);
+    if (drag) settle(drag.locked &amp;&amp; progress &gt;= gate, &#39;未确认 · 向右滑至 &#39; + gate + &#39;% 再松手&#39;);
+  }, { signal });
+
+  for (const name of [&#39;pointercancel&#39;, &#39;lostpointercapture&#39;]) {
+    handle.addEventListener(name, event =&gt; { if (event.pointerId === drag?.id) cancel(); }, { signal });
+  }
+  window.addEventListener(&#39;blur&#39;, cancel, { signal });
+  window.addEventListener(&#39;resize&#39;, cancel, { signal });
+  window.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key === &#39;Escape&#39;) cancel();
+  }, { signal });
+  handle.addEventListener(&#39;blur&#39;, () =&gt; { if (!drag) cancel(); }, { signal });
+  handle.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (done || drag) return;
+    if (event.key === &#39; &#39; || event.key === &#39;Enter&#39;) {
+      event.preventDefault();
+      if (!event.repeat) settle(progress &gt;= gate, &#39;用方向键移至 &#39; + gate + &#39;% 以上再按回车&#39;);
+      return;
+    }
+    const next = { ArrowRight: progress + 5, ArrowUp: progress + 5, ArrowLeft: progress - 5,
+      ArrowDown: progress - 5, Home: 0, End: 100 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    root.classList.add(&#39;is-moving&#39;);
+    display(next, next &gt;= gate ? &#39;按回车确认 · Esc 取消&#39; : &#39;用方向键移至 &#39; + gate + &#39;% 再按回车&#39;);
+  }, { signal });
+  button.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key === &#39;Enter&#39; &amp;&amp; event.repeat) event.preventDefault();
+  }, { signal });
+  button.addEventListener(&#39;click&#39;, () =&gt; settle(!done), { signal });
+  settle(false);
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      cancel();
+      root.replaceChildren(...original);
+      root.classList.remove(&#39;is-moving&#39;, &#39;is-armed&#39;, &#39;is-verified&#39;);
+      root.style.removeProperty(&#39;--stv-position&#39;);
+      panel.replaceWith(root);
+    }
+  };
+}
+</code></pre></section></details> <nav aria-label="相关专题" data-astro-cid-meus4auq><span data-astro-cid-meus4auq>相关专题</span><a href="/design-vault-demo/topics/drag-release/" data-astro-cid-meus4auq>横划同样的距离，松手后该翻页吗？<span aria-hidden="true" data-astro-cid-meus4auq>→</span></a></nav> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/slide-to-verify.md</code>（版本 v1，更新于 2026-12-08）。
  <a href="https://donglang.linter.top/lab/slide-to-verify/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -186,4 +388,4 @@ export function slideToVerify(root, { duration = 680, distance = 148, easing = &
 <ul>
 <li>本站按 App 滑块验证通用交互自己编写，没有复制第三方代码；默认 680ms 时长与 148px 滑距由本站调试确定</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

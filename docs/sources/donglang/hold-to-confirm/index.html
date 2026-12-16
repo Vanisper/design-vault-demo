@@ -1,8 +1,132 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>长按填充确认 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>点击与反馈</span> </div> <section class="hero"> <h1>长按填充确认 <span class="card-en">Hold to confirm</span></h1> <p>按住按钮时底色从左到右填满，松手退回，填满才触发确认</p> </section> <motion-preview data-effect="hold-to-confirm" data-title="长按填充确认"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>长按至填满，只模拟确认</span><button type="button" data-replay aria-label="重播长按填充确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>长按填充确认 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>长按填充确认 <span class="card-en">Hold to confirm</span></h1> <p>按住按钮时底色从左到右填满，松手退回，填满才触发确认</p> </section> <motion-preview data-effect="hold-to-confirm" data-title="长按填充确认"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-replay>一起重播</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>长按到一半再松手，只模拟确认</span><button type="button" data-replay aria-label="重播长按填充确认" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>长按时长</span><output>900ms</output><input type="range" name="duration" min="400" max="2500" value="900" step="1" aria-label="长按时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="linear">默认 · linear</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>长按时长</span><output>900ms</output><input type="range" name="duration" min="400" max="2500" value="900" step="1" aria-label="长按时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="linear">默认 · linear</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>把长按时长延到两秒，按到一半松手，再试着按住移出按钮，比较填充条如何退回。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>取消时先停动画再取填充宽度，可能丢失中间位置。监听离开事件，未按移动坐标判断是否越界。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>移除收藏时，长按可以给人留一点反悔时间，松手取消必须足够可靠。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>松手时从当前填充位置退回。按住期间持续检查手指位置，滑出按钮就取消，避免无意中完成删除。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>hold-to-confirm.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>#delete-btn {
+  --htc-fill: #a42546;
+  width: min(100%, 208px);
+  height: 52px;
+  color: #8e1c3d;
+  background: white;
+  border-color: var(--htc-fill);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+/* 按住时保持按钮边缘不动，手指贴边也有稳定的取消边界。 */
+#delete-btn.is-holding {
+  transform: none;
+  box-shadow: 0 0 0 4px #a4254619;
+}
+.htc-hint {
+  font-size: 13px;
+  color: #465371;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>hold-to-confirm.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options) {
+  const { duration = 900, easing = &#39;linear&#39; } = options;
+  const motion = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;);
+  const events = new AbortController();
+  const { signal } = events;
+  const fill = root.querySelector(&#39;.htc-fill&#39;);
+  const label = root.querySelector(&#39;.htc-label&#39;);
+  const original = label.textContent;
+  const hint = document.createElement(&#39;p&#39;);
+  hint.className = &#39;htc-hint&#39;;
+  hint.setAttribute(&#39;role&#39;, &#39;status&#39;);
+  const instruction = &#39;按住 &#39; + duration / 1000 + &#39; 秒 · 仅作演示&#39;;
+  hint.textContent = instruction;
+  root.after(hint);
+  label.textContent = &#39;长按移除收藏&#39;;
+  let owner = null;
+  let timer;
+  let animation;
+
+  function begin(source) {
+    if (owner !== null || document.hidden) return;
+    owner = source;
+    animation?.cancel();
+    root.classList.remove(&#39;is-confirmed&#39;);
+    root.classList.add(&#39;is-holding&#39;);
+    label.textContent = &#39;长按移除收藏&#39;;
+    hint.textContent = &#39;松开或移出按钮即可取消&#39;;
+    // 最后一小段匀速填满，弹性缓动不会提前显示完成。
+    if (!motion.matches) {
+      animation = fill.animate([
+        { transform: &#39;scaleX(0)&#39;, easing },
+        { transform: &#39;scaleX(.9)&#39;, offset: .9 },
+        { transform: &#39;scaleX(1)&#39; },
+      ], { duration, fill: &#39;forwards&#39; });
+    }
+    timer = setTimeout(() =&gt; end(!document.hidden), duration);
+  }
+
+  function end(confirmed) {
+    if (owner === null) return;
+    const source = owner;
+    owner = null;
+    clearTimeout(timer);
+    if (typeof source === &#39;number&#39; &amp;&amp; root.hasPointerCapture(source)) root.releasePointerCapture(source);
+    // 先读可见长度。停止动画后再读，只能得到样式表里的零。
+    const amount = !confirmed &amp;&amp; !motion.matches &amp;&amp; !signal.aborted &amp;&amp; fill.offsetWidth
+      ? fill.getBoundingClientRect().width / fill.offsetWidth : 0;
+    animation?.cancel();
+    root.classList.remove(&#39;is-holding&#39;);
+    root.classList.toggle(&#39;is-confirmed&#39;, confirmed);
+    if (confirmed) {
+      label.textContent = &#39;已确认 ✓&#39;;
+      hint.textContent = &#39;未实际移除 · 可再次长按&#39;;
+      root.dispatchEvent(new CustomEvent(&#39;confirm&#39;, { bubbles: true, detail: { simulated: true } }));
+    } else {
+      hint.textContent = &#39;已取消 · &#39; + instruction;
+      if (amount) animation = fill.animate({ transform: [&#39;scaleX(&#39; + amount + &#39;)&#39;, &#39;scaleX(0)&#39;] },
+        { duration: 180, easing: &#39;ease-out&#39; });
+    }
+  }
+  const cancel = () =&gt; end(false);
+
+  root.addEventListener(&#39;pointerdown&#39;, event =&gt; {
+    if (document.hidden || !event.isPrimary || event.button !== 0 || owner !== null) return;
+    if (event.isTrusted) root.setPointerCapture(event.pointerId);
+    begin(event.pointerId);
+  }, { signal });
+  root.addEventListener(&#39;pointermove&#39;, event =&gt; {
+    if (owner !== event.pointerId) return;
+    const { left, right, top, bottom } = root.getBoundingClientRect();
+    const { clientX: x, clientY: y } = event;
+    if (x &lt; left || x &gt;= right || y &lt; top || y &gt;= bottom) cancel();
+  }, { signal });
+  for (const name of [&#39;pointerup&#39;, &#39;pointercancel&#39;, &#39;lostpointercapture&#39;, &#39;pointerleave&#39;]) {
+    root.addEventListener(name, event =&gt; { if (owner === event.pointerId) cancel(); }, { signal });
+  }
+  root.addEventListener(&#39;contextmenu&#39;, event =&gt; event.preventDefault(), { signal });
+  root.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key !== &#39; &#39; &amp;&amp; event.key !== &#39;Enter&#39;) return;
+    event.preventDefault();
+    if (!event.repeat) begin(event.key);
+  }, { signal });
+  root.addEventListener(&#39;keyup&#39;, event =&gt; { if (event.key === owner) cancel(); }, { signal });
+  root.addEventListener(&#39;blur&#39;, cancel, { signal });
+  window.addEventListener(&#39;keydown&#39;, event =&gt; { if (event.key === &#39;Escape&#39;) cancel(); }, { signal });
+  window.addEventListener(&#39;blur&#39;, cancel, { signal });
+  document.addEventListener(&#39;visibilitychange&#39;, () =&gt; { if (document.hidden) cancel(); }, { signal });
+  motion.addEventListener(&#39;change&#39;, () =&gt; { cancel(); animation?.cancel(); }, { signal });
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      cancel();
+      animation?.cancel();
+      root.classList.remove(&#39;is-confirmed&#39;);
+      label.textContent = original;
+      hint.remove();
+    },
+  };
+}
+</code></pre></section></details> <nav aria-label="相关专题" data-astro-cid-meus4auq><span data-astro-cid-meus4auq>相关专题</span><a href="/design-vault-demo/topics/batch-selection/" data-astro-cid-meus4auq>筛掉的曲目，还在批量选择里吗？<span aria-hidden="true" data-astro-cid-meus4auq>→</span></a><a href="/design-vault-demo/topics/list-removal/" data-astro-cid-meus4auq>歌单里移错一首歌，怎么找回？<span aria-hidden="true" data-astro-cid-meus4auq>→</span></a></nav> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/hold-to-confirm.md</code>（版本 v1，更新于 2026-11-17）。
  <a href="https://donglang.linter.top/lab/hold-to-confirm/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -274,4 +398,4 @@ export function holdToConfirm(btn, {
 <ul>
 <li>第四批备选（竞品常见长按确认交互），本站按通用做法自研实现，没有复制代码；支持指针与键盘空格/回车长按及中途取消回退</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

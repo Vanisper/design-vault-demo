@@ -1,8 +1,112 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>放大镜 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>悬停与指针</span> </div> <section class="hero"> <h1>放大镜 <span class="card-en">Magnifier lens</span></h1> <p>鼠标移到图上（手机上按住），出现一个圆形放大镜看细节</p> </section> <motion-preview data-effect="lens" data-title="放大镜"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>将指针移入画面试试</span><button type="button" data-replay aria-label="重播放大镜" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>放大镜 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>放大镜 <span class="card-en">Magnifier lens</span></h1> <p>鼠标移到图上（手机上按住），出现一个圆形放大镜看细节</p> </section> <motion-preview data-effect="lens" data-title="放大镜"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-replay>一起重播</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>移动指针或按住拖动镜片，改进版可用方向键</span><button type="button" data-replay aria-label="重播放大镜" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>放大倍数</span><output>2.5倍</output><input type="range" name="zoom" min="1.2" max="4" value="2.5" step="0.01" aria-label="放大倍数" data-unit="倍"></label><label><span>镜片直径</span><output>100px</output><input type="range" name="size" min="60" max="240" value="100" step="1" aria-label="镜片直径" data-unit="px"></label><label><span>出现时的起始大小</span><output>58%</output><input type="range" name="from" min="30" max="100" value="58" step="1" aria-label="出现时的起始大小" data-unit="%"></label><label><span>出现时长</span><output>300ms</output><input type="range" name="duration" min="0" max="600" value="300" step="1" aria-label="出现时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="ease-out">默认 · ease-out</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>放大倍数</span><output>2.5倍</output><input type="range" name="zoom" min="1.2" max="4" value="2.5" step="0.01" aria-label="放大倍数" data-unit="倍"></label><label><span>镜片直径</span><output>100px</output><input type="range" name="size" min="60" max="240" value="100" step="1" aria-label="镜片直径" data-unit="px"></label><label><span>出现时的起始大小</span><output>58%</output><input type="range" name="from" min="30" max="100" value="58" step="1" aria-label="出现时的起始大小" data-unit="%"></label><label><span>出现时长</span><output>300ms</output><input type="range" name="duration" min="0" max="600" value="300" step="1" aria-label="出现时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="ease-out">默认 · ease-out</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 精修</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>在电脑上沿山脊移动镜片，再用手指按住同一处，比较放大的细节有多少被挡住。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>镜片默认直径 100px、放大 2.5 倍，触摸按下与指针移动共用局部坐标。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>商品图上查看纹理或版画细节时，局部放大能让人保留对整张图的方位感。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>桌面沿用就地放大。触屏把镜片抬到指尖上方，靠近上沿时换边，镜片里的取样点仍对准手指。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站用适配器调整交互。复用时，把下方动廊原文中的参考函数作为 run 传给 enhance。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>lens.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>.lens {
+  container-type: size;
+  aspect-ratio: 8 / 5;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.lens[data-lift] { overflow: visible; }
+.lens[data-lift=&quot;above&quot;] { --side: -1; }
+.lens[data-lift=&quot;below&quot;] { --side: 1; }
+
+/* 触屏的镜框可伸出原图。先定位镜框，再把放大图的取样点对准圆心。 */
+.lens[data-lift] .lens-glass {
+  --r: var(--glass-radius);
+  --x: clamp(0px, var(--lens-x), 100cqw);
+  --y: clamp(0px, var(--lens-y), 100cqh);
+  --cx: clamp(var(--r), var(--x), 100cqw - var(--r));
+  --cy: calc(var(--y) + var(--side) * (var(--r) + var(--glass-gap)));
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  translate: calc(var(--cx) - var(--r)) calc(var(--cy) - var(--r));
+  transform-origin: center;
+}
+.lens[data-lift] .lens-zoom {
+  mask: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #25324d;
+}
+.lens[data-lift] .lens-inner {
+  width: 100cqw;
+  height: 100cqh;
+  translate: calc(var(--r) - var(--x)) calc(var(--r) - var(--y));
+  transform-origin: var(--x) var(--y);
+}
+.lens[data-lift] .lens-ring {
+  width: 100%;
+  height: 100%;
+  translate: none;
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>lens.adapter.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options, run) {
+  const lens = run(root, options);
+  const events = new AbortController();
+  const { signal } = events;
+  root.tabIndex = 0;
+  root.setAttribute(&#39;role&#39;, &#39;group&#39;);
+  root.setAttribute(&#39;aria-label&#39;, &#39;局部放大，方向键移动镜片，Esc 收起&#39;);
+
+  // 触摸只改变镜片位置。图片上的取样点仍由原函数给出。
+  const gap = 16;
+  root.style.setProperty(&#39;--glass-gap&#39;, gap + &#39;px&#39;);
+  let threshold;
+  function lift(event) {
+    if (event.pointerType !== &#39;touch&#39;) {
+      if (root.dataset.lift) delete root.dataset.lift;
+      return;
+    }
+    if (event.type === &#39;pointerdown&#39;) {
+      const diameter = Math.min(options.size, innerHeight / 2 - gap - 6, root.clientWidth - 8);
+      root.style.setProperty(&#39;--glass-radius&#39;, diameter / 2 + &#39;px&#39;);
+      threshold = diameter + gap + 6;
+    }
+    if (!threshold) return;
+    const side = event.clientY &gt;= threshold ? &#39;above&#39; : &#39;below&#39;;
+    if (root.dataset.lift !== side) root.dataset.lift = side;
+  }
+  for (const type of [&#39;pointerenter&#39;, &#39;pointerdown&#39;, &#39;pointermove&#39;]) {
+    root.addEventListener(type, lift, { signal });
+  }
+
+  let x = .5;
+  let y = .5;
+  function inspect() {
+    delete root.dataset.lift;
+    lens.show(x * root.clientWidth, y * root.clientHeight);
+  }
+  root.addEventListener(&#39;focus&#39;, () =&gt; {
+    if (root.matches(&#39;:focus-visible&#39;)) inspect();
+  }, { signal });
+  root.addEventListener(&#39;blur&#39;, lens.hide, { signal });
+  root.addEventListener(&#39;keydown&#39;, e =&gt; {
+    if (e.key === &#39;Escape&#39;) return lens.hide();
+    if (!e.key.startsWith(&#39;Arrow&#39;)) return;
+    e.preventDefault();
+    const clamp = n =&gt; Math.min(1, Math.max(0, n));
+    x = clamp(x + (e.key === &#39;ArrowRight&#39; ? .05 : e.key === &#39;ArrowLeft&#39; ? -.05 : 0));
+    y = clamp(y + (e.key === &#39;ArrowDown&#39; ? .05 : e.key === &#39;ArrowUp&#39; ? -.05 : 0));
+    inspect();
+  }, { signal });
+
+  return {
+    destroy() {
+      events.abort();
+      lens.destroy();
+      delete root.dataset.lift;
+      for (const attr of [&#39;tabindex&#39;, &#39;role&#39;, &#39;aria-label&#39;]) root.removeAttribute(attr);
+      for (const key of [&#39;--lens-x&#39;, &#39;--lens-y&#39;, &#39;--lens-zoom&#39;, &#39;--lens-size&#39;, &#39;--glass-radius&#39;, &#39;--glass-gap&#39;]) {
+        root.style.removeProperty(key);
+      }
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/lens.md</code>（版本 v2，更新于 2026-10-23）。
  <a href="https://donglang.linter.top/lab/lens/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -230,4 +334,4 @@ export function lens(root, {
 <ul>
 <li>Inspira UI · Lens（<a href="https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/lens/Lens.vue%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%8F%82%E8%80%83%E4%BA%86%E5%8E%9F%E7%90%86%EF%BC%88%E6%94%BE%E5%A4%A7%E7%9A%84%E5%89%AF%E6%9C%AC%E5%8A%A0%E5%9C%86%E5%BD%A2%E9%81%AE%E7%BD%A9%EF%BC%8C%E4%BB%A5%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE%E4%B8%BA%E4%B8%AD%E5%BF%83%EF%BC%89%E5%92%8C%E5%87%BA%E7%8E%B0%E5%8A%A8%E7%94%BB%EF%BC%88%E4%BB%8E">https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/lens/Lens.vue，MIT）：参考了原理（放大的副本加圆形遮罩，以鼠标位置为中心）和出现动画（从</a> 0.58 倍放大、0.3 秒）；代码是本站用原生 JS 重写的。原设计来自 Aceternity UI 的 Lens</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

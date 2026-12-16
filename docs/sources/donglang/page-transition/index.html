@@ -1,8 +1,118 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滑动淡入淡出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>滑动淡入淡出 <span class="card-en">Slide-fade page transition</span></h1> <p>点链接换页时，旧页面往一边滑走、淡出，新页面从另一边滑进来、淡入</p> </section> <motion-preview data-effect="page-transition" data-title="滑动淡入淡出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播滑动淡入淡出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>滑动淡入淡出 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>滑动淡入淡出 <span class="card-en">Slide-fade page transition</span></h1> <p>点链接换页时，旧页面往一边滑走、淡出，新页面从另一边滑进来、淡入</p> </section> <motion-preview data-effect="page-transition" data-title="滑动淡入淡出"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue=".example-action:enabled" disabled>一起翻页</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播滑动淡入淡出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>400ms</output><input type="range" name="duration" min="200" max="800" value="400" step="1" aria-label="时长" data-unit="ms"></label><label><span>挪动距离</span><output>30px</output><input type="range" name="distance" min="0" max="120" value="30" step="1" aria-label="挪动距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>400ms</output><input type="range" name="duration" min="200" max="800" value="400" step="1" aria-label="时长" data-unit="ms"></label><label><span>挪动距离</span><output>30px</output><input type="range" name="distance" min="0" max="120" value="30" step="1" aria-label="挪动距离" data-unit="px"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.16, 1, 0.3, 1)">默认 · cubic-bezier(0.16, 1, 0.3, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>点「下一页」再点「返回」。把挪动距离调大，观察按钮是否和山景标题一起横移，再试快速连点。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>支持时切换整页快照，包含下方按钮。点击时决定方向，稍后在更新回调翻转当前页。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>相册前进和返回可以靠相反的移动方向交代顺序。切换时手指还需要一个稳定的翻页入口。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>把运动限制在内容区，让手指下的翻页按钮留在原位。每个按钮都指向固定的一页，连点同一侧不会反复跳。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>page-transition.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>#app {
+  width: min(90vw, 388px);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+}
+.album {
+  display: grid;
+  overflow: hidden;
+  border-radius: 16px;
+  color: white;
+  background-color: #165758;
+  background-image: linear-gradient(163deg, transparent 74%, #12163340 74%);
+}
+#app[data-page=&quot;1&quot;] .album { background-color: #863c33; }
+.album article {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: clamp(152px, 54vh, 226px);
+  padding: clamp(16px, 6vmin, 28px);
+  background:
+    radial-gradient(circle at 84% 24%, #ffe3a4 0 17px, transparent 18px),
+    linear-gradient(147deg, transparent 69%, #c4fff51c 69% 82%, #071a3130 82%);
+}
+.album article:last-child {
+  background: radial-gradient(circle at 82% 64%, #ffb57a 0 15px, transparent 16px);
+}
+.album h2 { font-size: clamp(24px, 7.6vw, 32px); }
+.album p { font-size: 14px; }
+.album small { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.album article[inert] { opacity: 0; translate: var(--pt-distance) 0; }
+.album article:first-child[inert] { translate: calc(-1 * var(--pt-distance)) 0; }
+.album-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+.album-nav button { width: 98px; padding: 8px 0; }
+.album-nav button:disabled { background: #e0e6f8; color: #50618b; box-shadow: none; cursor: default; }
+.album-nav output { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .album { transition: background-color var(--pt-duration) var(--pt-easing); }
+  .album article {
+    transition: translate calc(var(--pt-duration) * .6) var(--pt-easing), opacity calc(var(--pt-duration) * .6) linear;
+    transition-delay: calc(var(--pt-duration) * .4);
+  }
+  .album article[inert] {
+    transition: translate var(--pt-duration) var(--pt-easing), opacity calc(var(--pt-duration) * .4) linear;
+  }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>page-transition.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options) {
+  const { duration, distance, easing } = options;
+  const events = new AbortController();
+  const { signal } = events;
+  const original = root.textContent;
+  root.style.setProperty(&#39;--pt-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--pt-distance&#39;, `${distance}px`);
+  root.style.setProperty(&#39;--pt-easing&#39;, easing);
+  root.innerHTML = `
+    &lt;div class=&quot;album&quot;&gt;
+      &lt;article&gt;&lt;small&gt;06:12 · 北坡&lt;/small&gt;&lt;h2&gt;山间一日&lt;/h2&gt;&lt;p&gt;第一班车，穿过还没散的雾。&lt;/p&gt;&lt;/article&gt;
+      &lt;article&gt;&lt;small&gt;18:06 · 西岭&lt;/small&gt;&lt;h2&gt;落日之后&lt;/h2&gt;&lt;p&gt;回程的路上，山下亮起了灯。&lt;/p&gt;&lt;/article&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;album-nav&quot; aria-label=&quot;游记翻篇&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;example-action&quot;&gt;← 返回&lt;/button&gt;
+      &lt;output&gt;&lt;/output&gt;
+      &lt;button type=&quot;button&quot; class=&quot;example-action&quot;&gt;下一页 →&lt;/button&gt;
+    &lt;/nav&gt;`;
+
+  const scenes = [...root.querySelectorAll(&#39;article&#39;)];
+  const buttons = [...root.querySelectorAll(&#39;button&#39;)];
+  const count = root.querySelector(&#39;output&#39;);
+
+  // 按钮指向固定页。连点同一个目标不会翻回去，中途反向则从当前画面接续。
+  function select(index) {
+    const first = !root.hasAttribute(&#39;data-page&#39;);
+    if (root.dataset.page === String(index)) return;
+    root.dataset.page = String(index);
+    scenes.forEach((scene, i) =&gt; {
+      scene.inert = i !== index;
+      buttons[i].disabled = i === index;
+    });
+    count.textContent = `${index + 1} / ${scenes.length}`;
+    count.setAttribute(&#39;aria-label&#39;, scenes[index].querySelector(&#39;h2&#39;).textContent);
+    if (!first) buttons[1 - index].focus({ preventScroll: true });
+  }
+
+  buttons.forEach((button, index) =&gt; {
+    button.addEventListener(&#39;click&#39;, () =&gt; select(index), { signal });
+  });
+  root.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.isComposing) return;
+    if (event.repeat &amp;&amp; event.key === &#39;Enter&#39;) event.preventDefault();
+    if (![&#39;ArrowLeft&#39;, &#39;ArrowRight&#39;, &#39;Escape&#39;].includes(event.key)) return;
+    event.preventDefault();
+    select(event.key === &#39;ArrowRight&#39; ? 1 : 0);
+  }, { signal });
+  select(0);
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      root.removeAttribute(&#39;data-page&#39;);
+      root.textContent = original;
+      for (const name of [&#39;duration&#39;, &#39;distance&#39;, &#39;easing&#39;]) root.style.removeProperty(&#39;--pt-&#39; + name);
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/page-transition.md</code>（版本 v2，更新于 2026-10-23）。
  <a href="https://donglang.linter.top/lab/page-transition/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -186,4 +296,4 @@ export function pageTransition(update, {
 <li>StyleKit · Slide Swap（<a href="https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/slide-swap.ts%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E6%94%B9%E5%86%99%E8%87%AA%E5%AE%83%E7%9A%84%E5%8A%A8%E6%B3%95%E5%92%8C%E9%BB%98%E8%AE%A4%E5%80%BC%EF%BC%88%E6%97%A7%E7%9A%84%E5%BE%80%E5%B7%A6%E6%8C%AA">https://github.com/AnxForever/stylekit/blob/main/lib/animations/_legacy/slide-swap.ts，MIT）：改写自它的动法和默认值（旧的往左挪</a> 30px 淡出、新的从右边挪 30px 进来淡入，两页同时动；400ms、cubic-bezier(0.16, 1, 0.3, 1)）；改成 View Transitions 的写法，用 translate 属性，往回走时反过来</li>
 <li>Animation Handbook · View Transitions API（<a href="https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/03-page-transitions/view-transitions-api%EF%BC%8CMIT%EF%BC%89%EF%BC%9A%E5%AD%A6%E5%AE%83%E7%9A%84%E5%86%99%E6%B3%95%EF%BC%88%E5%8D%95%E9%A1%B5%E5%BA%94%E7%94%A8%E7%94%A8">https://github.com/matinmonshizadeh/animation-handbook/tree/main/animations/03-page-transitions/view-transitions-api，MIT）：学它的写法（单页应用用</a> document.startViewTransition 包住换页的代码，多页网站用 @view-transition { navigation: auto; }，动画写在 ::view-transition-old/new(root) 上，不支持时直接换页，减少动态时不做）；没有复制代码</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

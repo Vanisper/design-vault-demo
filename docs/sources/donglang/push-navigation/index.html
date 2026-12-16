@@ -1,8 +1,102 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>侧滑压栈转场 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>页面与布局</span> </div> <section class="hero"> <h1>侧滑压栈转场 <span class="card-en">Push navigation transition</span></h1> <p>点进下一级页面时，新页从右侧整屏滑入覆盖，旧页同步向左退移一点并微暗；返回时原路滑回</p> </section> <motion-preview data-effect="push-navigation" data-title="侧滑压栈转场"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播侧滑压栈转场" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>侧滑压栈转场 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>侧滑压栈转场 <span class="card-en">Push navigation transition</span></h1> <p>点进下一级页面时，新页从右侧整屏滑入覆盖，旧页同步向左退移一点并微暗；返回时原路滑回</p> </section> <motion-preview data-effect="push-navigation" data-title="侧滑压栈转场"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue="[data-push-root]:not([inert]) li:last-child button, [data-push-detail]:not([inert]) [data-push-pop]" disabled>进入或返回</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播侧滑压栈转场" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>420ms</output><input type="range" name="duration" min="200" max="700" value="420" step="1" aria-label="时长" data-unit="ms"></label><label><span>旧页退移</span><output>28%</output><input type="range" name="parallax" min="10" max="50" value="28" step="1" aria-label="旧页退移" data-unit="%"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>时长</span><output>420ms</output><input type="range" name="duration" min="200" max="700" value="420" step="1" aria-label="时长" data-unit="ms"></label><label><span>旧页退移</span><output>28%</output><input type="range" name="parallax" min="10" max="50" value="28" step="1" aria-label="旧页退移" data-unit="%"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 重构</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>先点「动效参数规范」，核对详情标题，再返回打开「设计评审纪要」，看看内容有无变化。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>两个入口都只调用同一个推入动作，详情标题写死。返回动画开始时列表已恢复交互。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>从收件箱进入不同邮件时，旧页轻退可以提示返回路径，选中哪封信也必须准确。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>选中哪封就显示哪封。返回后焦点和视线都回到原来的那行，让人知道下一封从哪里开始读。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站独立实现交互，沿用基础样式。改进版运行时不载入参考脚本。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>push-navigation.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>.push-viewport {
+  overflow: clip;
+  height: min(84vh, 280px);
+  background: #fff;
+  box-shadow: 0 10px 28px #2039670d;
+}
+.push-page { padding: 18px; overflow-y: auto; overscroll-behavior: contain; }
+.push-page header { align-items: center; min-height: 44px; margin-bottom: 10px; }
+[data-push-root] strong { font-size: 21px; }
+[data-push-go] {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+  background: #f2f5ff;
+  border-radius: 12px;
+  font-weight: 550;
+}
+.push-page li + li { margin-top: 8px; }
+.push-page[data-push-detail] { box-shadow: -12px 0 28px #1415191c, 48px 0 white; }
+.push-page [data-push-pop] { min-height: 44px; padding: 8px 4px; }
+[data-push-detail] p { padding-top: 14px; border-top: 1px solid #e2e7f4; line-height: 1.8; }
+.push-page[inert] { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .push-viewport[data-pushed] .push-page { transition: translate var(--push-duration) var(--push-easing); }
+  .push-viewport[data-pushed] .push-scrim { transition: opacity var(--push-duration) var(--push-easing); }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>push-navigation.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options) {
+  const { duration, easing, parallax } = options;
+  const list = root.querySelector(&#39;[data-push-root]&#39;);
+  const detail = root.querySelector(&#39;[data-push-detail]&#39;);
+  const back = detail.querySelector(&#39;[data-push-pop]&#39;);
+  const subject = detail.querySelector(&#39;strong&#39;);
+  const body = detail.querySelector(&#39;p&#39;);
+  const original = [subject.textContent, body.textContent];
+  const entries = [...list.querySelectorAll(&#39;[data-push-go]&#39;)];
+  const messages = [
+    &#39;周四评审确定保留横向浏览。看完大图回到相册时，让刚才选中的照片留在原位。&#39;,
+    `当前设置为 ${duration} 毫秒，列表向左退移 ${parallax}%。返回时两页沿原路复位。开启减少动态后直接切页。`,
+  ];
+  const events = new AbortController();
+  const { signal } = events;
+  root.style.setProperty(&#39;--push-duration&#39;, `${duration}ms`);
+  root.style.setProperty(&#39;--push-easing&#39;, easing);
+  root.style.setProperty(&#39;--push-parallax&#39;, `${parallax}%`);
+  root.dataset.pushed = &#39;false&#39;;
+
+  // 发起导航的那一行同时决定正文和归还焦点的位置。动画中途折返也只认最近一次选择。
+  let selected = null;
+  function navigate(entry) {
+    const opening = entry !== null;
+    if (opening === Boolean(selected)) return;
+    if (opening) {
+      subject.textContent = entry.textContent.replace(/\s*→\s*$/, &#39;&#39;);
+      body.textContent = messages[entries.indexOf(entry)];
+    }
+    const focus = opening ? back : selected;
+    const [active, inactive] = opening ? [detail, list] : [list, detail];
+    selected = entry;
+    root.dataset.pushed = String(opening);
+    active.inert = false;
+    active.removeAttribute(&#39;aria-hidden&#39;);
+    inactive.inert = true;
+    focus.focus({ preventScroll: true });
+    inactive.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    root.dispatchEvent(new CustomEvent(&#39;pushchange&#39;, { bubbles: true, detail: { pushed: opening } }));
+  }
+
+  for (const entry of entries) {
+    entry.addEventListener(&#39;click&#39;, () =&gt; navigate(entry), { signal });
+  }
+  back.addEventListener(&#39;click&#39;, () =&gt; navigate(null), { signal });
+  root.addEventListener(&#39;keydown&#39;, event =&gt; {
+    if (event.key !== &#39;Escape&#39; || !selected || event.isComposing) return;
+    event.preventDefault();
+    navigate(null);
+  }, { signal });
+
+  return {
+    destroy() {
+      if (signal.aborted) return;
+      events.abort();
+      root.removeAttribute(&#39;data-pushed&#39;);
+      list.inert = false;
+      list.removeAttribute(&#39;aria-hidden&#39;);
+      if (selected &amp;&amp; detail.contains(document.activeElement)) selected.focus({ preventScroll: true });
+      detail.inert = true;
+      detail.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+      [subject.textContent, body.textContent] = original;
+      for (const name of [&#39;duration&#39;, &#39;easing&#39;, &#39;parallax&#39;]) root.style.removeProperty(&#39;--push-&#39; + name);
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/push-navigation.md</code>（版本 v1，更新于 2026-12-02）。
  <a href="https://donglang.linter.top/lab/push-navigation/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -275,4 +369,4 @@ export function pushNavigation(root, {
 <ul>
 <li>本站原创实现：参考 iOS 导航压栈（Push）的空间视差规律自研原生 JS + CSS 实现，未使用第三方代码</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

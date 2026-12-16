@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>北岸影集 · 照片备份</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./model.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body data-mode="strip">
+  <svg class="artwork" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dawn-sky" x2="0" y2="1">
+        <stop stop-color="#89bbc2"/><stop offset=".36" stop-color="#fce1b8"/><stop offset=".67" stop-color="#fa9e72"/>
+      </linearGradient>
+      <linearGradient id="dawn-sea" x2=".1" y2="1">
+        <stop stop-color="#ffe9be"/><stop offset=".42" stop-color="#97c1b5"/><stop offset="1" stop-color="#286567"/>
+      </linearGradient>
+      <linearGradient id="shore" x2=".75" y2="1">
+        <stop stop-color="#88cfcf"/><stop offset=".4" stop-color="#279b9b"/><stop offset="1" stop-color="#075e68"/>
+      </linearGradient>
+      <linearGradient id="dusk" x2=".2" y2="1">
+        <stop stop-color="#163b5d"/><stop offset=".4" stop-color="#706d92"/><stop offset=".7" stop-color="#fb9b79"/>
+      </linearGradient>
+      <linearGradient id="beam">
+        <stop stop-color="#ffe8ad" stop-opacity="0"/><stop offset="1" stop-color="#fff9b9" stop-opacity=".84"/>
+      </linearGradient>
+      <linearGradient id="dusk-sea" x2="0" y2="1">
+        <stop stop-color="#957c90"/><stop offset=".2" stop-color="#496c84"/><stop offset="1" stop-color="#163650"/>
+      </linearGradient>
+      <path id="bird" d="M0 2q10-1 14 7Q20 0 30 0Q19 3 14 13Q11 6 0 2" fill="currentColor"/>
+      <path id="pine" d="M0 0 8 24H5L15 39H9L20 57H3V73H-3V57H-20L-9 39H-15L-5 24H-8Z" fill="currentColor"/>
+      <symbol id="mist" viewBox="0 0 720 380">
+        <path fill="url(#dawn-sky)" d="M0 0h720v380H0z"/>
+        <circle cx="372" cy="132" r="94" fill="#ffcb8a" opacity=".28"/>
+        <circle cx="372" cy="132" r="61" fill="#fff7d1"/>
+        <g fill="#fff3dc" opacity=".58">
+          <path d="M20 90q119-12 167-4l171 6H20M408 72l171-9 113 7z"/>
+          <path d="M311 136q33-5 82-7l162 8H311"/>
+        </g>
+        <path fill="#bc9385" opacity=".58" d="M0 100 75 88 184 156 211 147 260 159 300 148 340 167 378 166 447 143 472 150 548 111 593 137 690 99 720 86V248H0Z"/>
+        <path fill="#83988c" d="m0 126 100 12 45 37 56-14 34 15 47-7 39 23 65-12 86-24 15 3 62-24 43 11 75-26 53 19v82H0Z"/>
+        <path fill="url(#dawn-sea)" d="M0 195h720v185H0z"/>
+        <path fill="#417675" d="M0 128q80 4 117 26l63 12 31 21 72 8 42 9H0ZM720 94l-77 42-48 14-37 26-63 8-58 26 283 6Z"/>
+        <path fill="#245457" d="M0 87q38 5 86 51l46 10 53 52 86 20-271 8ZM720 134q-30-2-80 29l-53 8-20 18-38 6-25 18-56 13h272Z"/>
+        <g fill="none" stroke="#fff8d4" stroke-linecap="round">
+          <path stroke-width="3" d="M317 198h96m-57 5h44m-70 5h84m-94 5h57m-20 6h49m-70 5h37m-8 7h29m-57 8h46"/>
+          <path stroke-width="2" d="M258 214h49m92 20h20m-93 12h35m-5 8h39m-65 12h27m-12 8h26m-36 8h16m16 8h12m-57 9h20"/>
+          <path opacity=".5" d="M130 241h119m-56 18h95m-44 25h56m120-29h90m-61 15h123m-143-33h165m-123 52h99m-332 20h115"/>
+        </g>
+        <g color="#204447">
+          <use href="#bird" transform="translate(250 82) scale(.84)"/>
+          <use href="#bird" transform="translate(287 58) scale(.65)"/>
+          <use href="#bird" transform="translate(306 88) scale(.44)"/>
+        </g>
+        <g transform="translate(396 233)">
+          <path d="M-32 23h60l-9 7h-41Z" fill="#123d41"/>
+          <path d="M0 20v-52l-25 52Z" fill="#fff8da"/><path d="M3 20V-18l17 38Z" fill="#ec8056"/>
+          <path d="M1-34v59" stroke="#4e5953" stroke-width="1.8"/>
+          <path d="M-20 35h35m-14 4h15m-21 6H5" opacity=".5" stroke="#1e5352" stroke-width="2"/>
+        </g>
+        <path fill="#103d40" d="M0 190 87 232l19 32 77 25 69 64 128 27H0ZM720 233l-124 34-48 49-106 37-20 27h298Z"/>
+        <g color="#103d40">
+          <use href="#pine" transform="translate(44 88) scale(2.7)"/><use href="#pine" transform="translate(93 165) scale(1.6)"/>
+          <use href="#pine" transform="translate(136 199) scale(1.4)"/><use href="#pine" transform="translate(176 244) scale(.94)"/>
+          <use href="#pine" transform="translate(210 276) scale(.7)"/><use href="#pine" transform="translate(620 180) scale(1.6)"/>
+          <use href="#pine" transform="translate(666 126) scale(2.1)"/><use href="#pine" transform="translate(579 242)"/>
+        </g>
+      </symbol>
+      <symbol id="cove" viewBox="0 0 440 360">
+        <path fill="url(#shore)" d="M0 0h440v360H0z"/>
+        <path fill="#7cd7be" d="M440 0v360H87Q64 270 175 235T305 137Q342 9 440 0Z"/>
+        <path fill="#c2eee2" d="M440 38v322H136q-13-69 93-99 76-20 94-105Q345 54 440 38Z"/>
+        <path fill="#f8d7a5" d="M440 48v312H148q1-62 91-91 84-31 92-101Q355 63 440 48Z"/>
+        <path fill="#1a6254" d="m440 96-49 31-21 52-20 53-37 23-17 26-50 14-32 28-20 37h246Z"/>
+        <path fill="#125147" d="m440 134-46 45-14 47-20 11-28 48-55 35-18 40h181Z"/>
+        <path fill="#205b53" d="M0 0h159l-3 22-44 34-9 29-57 41-46 7Z"/>
+        <path fill="#19493f" d="M0 0h113L70 54l-6 26-64 29Z"/>
+        <path d="M190 58q-28 95-95 121M165 41Q144 110 89 142M229 205q54-14 64-95M233 231q75-7 86-108" fill="none" stroke="#c2f7f1" stroke-width="2" opacity=".65"/>
+        <g fill="#225957"><ellipse cx="269" cy="88" rx="16" ry="9"/><ellipse cx="291" cy="62" rx="7" ry="5"/><ellipse cx="114" cy="212" rx="9" ry="5"/></g>
+        <g transform="translate(206 150) rotate(23)">
+          <path d="M-8 27 -30 98 -6 49 0 102 8 48 33 94 8 26Z" fill="#def6e7" opacity=".8"/>
+          <path d="M0-34Q22-8 10 29h-20Q-21-6 0-34" fill="#fff5d8"/>
+          <path d="M-8 0H8V18H-8Z" fill="#ca6b3e"/><path fill="#234650" d="M-7-3H7L0-22Z"/>
+        </g>
+      </symbol>
+      <symbol id="beacon" viewBox="0 0 440 360">
+        <path fill="url(#dusk)" d="M0 0h440v360H0z"/>
+        <path fill="#ffeabe" d="M127 50a24 24 0 1 0 25 31q-34 0-25-31"/>
+        <g fill="#fffbd4"><circle cx="278" cy="40" r="2"/><circle cx="360" cy="83" r="1.9"/><circle cx="65" cy="105" r="2.4"/><circle cx="202" cy="62" r="1.6"/><circle cx="188" cy="102" r="1.7"/></g>
+        <path fill="#745e79" d="M0 196 34 185 95 213 172 194 189 203 321 182 352 187 408 173 440 153v103H0Z"/>
+        <path fill="url(#dusk-sea)" d="M0 222h440v138H0z"/>
+        <path stroke="#ffcdad" opacity=".75" stroke-width="2" d="M0 243h102m-42 18h86M13 278h88m45-44h39M78 302h87m-134 16h111"/>
+        <path fill="url(#beam)" d="M0 47 246 121v9L0 201Z"/>
+        <path fill="#163447" d="m440 154-103 26-17 26-96 9-44 36-60 74-120 35h440Z"/>
+        <path fill="#102a38" d="m440 173-90 35-27 39-58-3-86 52-25 33-46 31h332Z"/>
+        <path fill="#fdf0d9" d="M237 144h24l11 82h-46Z"/>
+        <path fill="#d75e44" d="m234 161 29-8 3 21-35 8ZM229 201l40-11 3 22-46 11Z"/>
+        <path fill="#c3b5ac" opacity=".42" d="M252 144h9l11 82h-15Z"/>
+        <path fill="#163447" d="M231 106h36v36h-36zM226 110l23-20 23 20ZM225 139h48v7h-48Z"/>
+        <path fill="#fff392" d="M236 115h26v19h-26Z"/>
+        <circle cx="249" cy="125" r="28" fill="#ffdd7b" opacity=".24"/>
+        <path fill="#f5c399" d="M274 203h39v26h-39Z"/><path fill="#ca4c40" d="M266 203l24-18 30 18Z"/><path fill="#102a38" d="M284 211h10v18h-10Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <header class="controls">
+      <div class="heading">
+        <h1>照片备份</h1>
+        <button id="reset" type="button">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 3v6h6M3 9a7 7 0 1 1 1 5"/>
+          </svg>重置
+        </button>
+      </div>
+      <div class="modes" role="group" aria-label="备份进度显示方式">
+        <button type="button" data-mode="button" aria-pressed="false">按钮内</button>
+        <button type="button" data-mode="strip" aria-pressed="true">常驻进度</button>
+        <button type="button" data-mode="center" aria-pressed="false">任务中心</button>
+      </div>
+      <p id="tip">切换相簿后，仍能看到整体进度。展开明细，查看哪一张没有完成。</p>
+    </header>
+
+    <section id="album" aria-labelledby="album-title">
+      <div class="heading">
+        <div>
+          <p class="kicker">NORTH COAST <span>·</span> 01—03</p>
+          <h2 id="album-title">北岸影集</h2>
+        </div>
+        <button id="leave" type="button">去看相簿 <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="photos">
+        <figure data-photo="dawn">
+          <svg viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="晨雾中的山谷与帆船"><use href="#mist"/></svg>
+          <figcaption><span class="name">朝雾</span><time>05:18</time></figcaption>
+        </figure>
+        <figure data-photo="bay">
+          <svg viewBox="0 0 440 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="俯瞰碧绿色海湾中的小艇"><use href="#cove"/></svg>
+          <figcaption><span class="name">浅湾</span><time>13:27</time></figcaption>
+        </figure>
+        <figure data-photo="light">
+          <svg viewBox="0 0 440 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="傍晚的灯塔照亮海面"><use href="#beacon"/></svg>
+          <figcaption><span class="name">塔灯</span><time>18:42</time></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="library" aria-labelledby="library-title" hidden>
+      <div class="heading">
+        <div>
+          <p class="kicker">PHOTO COLLECTION</p>
+          <h2 id="library-title">我的相簿</h2>
+        </div>
+        <button id="back" type="button"><span aria-hidden="true">←</span> 返回北岸影集</button>
+      </div>
+      <div class="photos shelf">
+        <figure>
+          <svg viewBox="0 0 440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cove"/></svg>
+          <figcaption>在海边</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#beacon"/></svg>
+          <figcaption>暮色拾遗</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mist"/></svg>
+          <figcaption>旅途清晨</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="task" data-phase="idle" aria-label="北岸影集备份">
+      <div id="summary">3 张照片待备份</div>
+      <progress id="progress" value="0" max="100" aria-label="总备份进度"></progress>
+      <div id="files" hidden>
+        <div data-job="dawn"><span class="name">朝雾</span><progress value="0" max="100" aria-label="朝雾进度"></progress><span class="state">等待中</span></div>
+        <div data-job="bay"><span class="name">浅湾</span><progress value="0" max="100" aria-label="浅湾进度"></progress><span class="state">等待中</span></div>
+        <div data-job="light"><span class="name">塔灯</span><progress value="0" max="100" aria-label="塔灯进度"></progress><span class="state">等待中</span></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="primary">开始备份</button>
+        <button type="button" id="cancel" hidden>取消任务</button>
+        <button type="button" id="details" aria-expanded="false" aria-controls="files">展开明细</button>
+      </div>
+    </section>
+
+    <footer>
+      <label><input type="checkbox" id="fail" checked>模拟第二张失败</label>
+      <p>本地模拟，不会上传照片</p>
+    </footer>
+    <noscript>这是三幅虚构海岸插画，启用脚本后可以试用备份进度与重试。</noscript>
+  </main>
+</body>
+</html>

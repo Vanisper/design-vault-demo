@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>百叶换景 · 原理对照</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+<svg class="library" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="early" x2="0" y2="1">
+      <stop stop-color="#79b7bc"/><stop offset=".55" stop-color="#ffe4ac"/><stop offset="1" stop-color="#eab587"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#b2e0d0"/><stop offset=".48" stop-color="#5baaa6"/><stop offset="1" stop-color="#1a6575"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#615893"/><stop offset=".34" stop-color="#da7a82"/><stop offset=".66" stop-color="#ffb664"/>
+    </linearGradient>
+    <linearGradient id="ocean" x2="0" y2="1">
+      <stop stop-color="#83547d"/><stop offset=".38" stop-color="#44487e"/><stop offset="1" stop-color="#1c2856"/>
+    </linearGradient>
+    <linearGradient id="summer" x2="0" y2="1">
+      <stop stop-color="#57a8cd"/><stop offset=".6" stop-color="#def2e4"/>
+    </linearGradient>
+    <path id="pine" d="M-2 0v-15l-18 4 13-21-9 3 11-19-7 2L0-72l12 26-7-2 11 19-9-3 13 21-18-4V0z"/>
+    <g id="pines">
+      <use href="#pine" x="0"/><use href="#pine" x="23" y="8"/>
+      <use href="#pine" x="35" y="-8"/><use href="#pine" x="59" y="-3"/>
+      <use href="#pine" x="79" y="9"/><use href="#pine" x="94" y="-10"/>
+    </g>
+    <path id="bird" d="M0 0Q10-2 17 5Q26-6 38-5Q26-3 17 11Q11 3 0 0Z"/>
+    <g id="carriage">
+      <rect width="148" height="49" rx="6" fill="#234d4d"/>
+      <rect width="148" height="44" rx="5" fill="#fc6437"/>
+      <path fill="#ffefc8" d="M0 8h148v24H0zM3 1l8-5h119l15 5z"/>
+      <path stroke="#2a5965" stroke-width="14" stroke-dasharray="17 6" d="M8 19h132"/>
+      <path fill="#ce4629" d="M27 7h18v36H27zM107 7h18v36h-18z"/>
+      <path stroke="#204b52" stroke-width="12" d="M31 18h10M111 18h10"/>
+    </g>
+  </defs>
+  <symbol id="mountains" viewBox="0 0 960 480">
+    <path fill="url(#early)" d="M0 0h960v480H0z"/>
+    <circle cx="708" cy="136" r="79" fill="#fff2ce"/>
+    <path fill="#fff5dc" opacity=".65" d="M30 73l171-9 59 6 85-1-146 9zm603 42 81-7 134 3 112-6v12zM0 104l79 2 66 5H0z"/>
+    <path fill="#99b9b1" d="M0 144l80-33 54 41 21-5 38 27 157-60 76 46 87-79 124 116 64-31 24 9 77-56 43 8 115-78v250H0z"/>
+    <path fill="#458395" d="M0 190l89-53 55 19 85-80 37 25 64-67 84 77 16-7 76 90 73-49 24 8 22-19 117 73 86-36 50 48 102-58v134H0z"/>
+    <path fill="#fff5d9" d="M169 132l60-56 37 25 64-67 84 77 16-7 42 50-45-26-13 4-28-19 4 18-37-36-9 12-14-41-21 44-9-11-43 41 9-24-22-7-14-18zM547 166l32-21 24 8 22-19 66 41-65-25-17 17-25-11z"/>
+    <path fill="#295f72" d="M133 246l96-114-12 51 72-37-27 42 68-86-11 72 23-35 17 24 24-29 39 52-19-41 51 39 30 8 59 44 108-52 74 40 38 31 197-63v108H0z"/>
+    <path fill="#254e56" d="M0 149q86 9 151 55l171 54 183 28 162-15 120-40 91-50 82-16v152H0z"/>
+    <path fill="url(#lake)" d="M0 282h960v198H0z"/>
+    <path fill="#345e67" opacity=".44" d="M56 283h408l-74 13 15 5-100 8 72 3-119 28-13-27zM713 283h247v40l-71-13 26-7z"/>
+    <path stroke="#ffe3a6" stroke-width="3" opacity=".8" d="M660 289h115m-131 10h91m-50 8h74m-43 12h99m-190 2h65m-17 23h99m-43 21h34m-120 17h116M249 358h145m-88 18h102M336 320h147m81 119h116"/>
+    <path stroke="#204e59" stroke-width="2" opacity=".65" d="M91 391h230m110 7h37m-89 25h147m-64 19h40m144-79h62M553 335h52M340 350h119"/>
+    <g fill="#123e43">
+      <use href="#pines" transform="translate(10 260) scale(2.7 2.4)"/>
+      <use href="#pines" transform="translate(264 276) scale(1.1 .85)"/>
+      <use href="#pines" transform="translate(920 298) scale(-1.7 1.4)"/>
+      <use href="#pines" transform="translate(955 245) scale(-1.3 2.1)"/>
+      <path d="M0 214l200 14 112 32 117 15 14 13H111l52 17-163 8zm960 14-92 8-55 32-100 11-19 8h266z"/>
+    </g>
+    <g fill="#092f37">
+      <path d="M0 322l90 27 43 30 158 47 70 54H0zM960 371l-114 23-86 65-82 21h282z"/>
+      <use href="#pine" transform="translate(37 401) scale(4.5)"/>
+      <use href="#pine" transform="translate(152 408) scale(2.4)"/>
+      <use href="#pines" transform="translate(112 438) scale(1.3 1.1)"/>
+      <use href="#pine" transform="translate(900 458) scale(3.2)"/>
+    </g>
+    <g transform="translate(476 338)">
+      <ellipse cx="47" cy="36" rx="54" ry="3" fill="#155466" opacity=".7"/>
+      <path fill="#f8562d" d="M-8 18q51 10 113-2l-17 14H6Z"/>
+      <path fill="#eebf73" d="M-8 18l113-2q-56 10-113 2"/>
+      <circle cx="49" cy="0" r="6" fill="#132f3a"/><path fill="#e73821" d="M39 20l4-15h12l6 15z"/>
+      <path stroke="#1b3943" stroke-width="3" d="M37 2l31 32"/><path stroke="#ffd2a6" stroke-width="5" d="M60 26l14 14"/>
+    </g>
+    <g fill="#245166"><use href="#bird" x="589" y="75"/><use href="#bird" transform="translate(550 61) scale(.65)"/></g>
+  </symbol>
+  <symbol id="beacon" viewBox="0 0 960 480">
+    <path fill="url(#dusk)" d="M0 0h960v480H0z"/>
+    <circle cx="268" cy="221" r="107" fill="#ffdb7d"/>
+    <path fill="#f8a08a" opacity=".8" d="M0 154l120 1 107 9 46 1-273 3zm132 72 224-9 74 8-106 4zM520 72l184-22 112 5L680 70z"/>
+    <g fill="#383461">
+      <path d="M0 241l54 9 66 27 84 17 13 13H0zM381 305l78-11 55-24 76 1 47 34Z"/>
+      <use href="#bird" x="367" y="98"/><use href="#bird" x="406" y="128"/>
+      <use href="#bird" transform="translate(325 119) scale(.6)"/>
+    </g>
+    <path fill="url(#ocean)" d="M0 300h960v180H0z"/>
+    <path fill="#f7976c" d="M140 301h248l-92 7 60 4-14 7-159-4 79-5zm76 25 87-4 34 6-69 3zm-39 22 81-9 57 4-46 4zm61 17 75-4 13 4-41 5zm-41 17 75 4-55 3z"/>
+    <path fill="#ed969e" d="M0 333l143-3 14 3-157 5zm43 28 112-7-56 8zm262 40 147-5-81 8zm116-92 147 4-40 2zM90 414l186-5-101 7zM0 447l189 1-189 6z"/>
+    <path fill="#32355d" d="M960 117 795 172 742 300l-184 17-18 18h420zM0 398l129 42 110 40H0z"/>
+    <g transform="translate(683 86)">
+      <path fill="#ffdfa1" opacity=".29" d="M-3 21-510-4l30 76L-5 31z"/>
+      <path fill="#ffebc0" d="M-18 38h36l18 147h-72z"/>
+      <path fill="#c64b46" d="M-23 76h46l4 30h-54zm-9 68h64l4 41h-72z"/>
+      <path fill="#4d3456" opacity=".65" d="M5 39h13l18 146H12z"/>
+      <path fill="#352746" d="M-3 55h6v12h-6zm0 64h6v12h-6zM-28 34h56v9h-56zm9-19L0-2l19 17zM-2-19h4V3h-4zM-18 15h36v20h-36z"/>
+      <path fill="#ffeb9c" d="M-14 18h8v14h-8zm11 0h10v14H-3zm13 0h5v14h-5z"/>
+      <path fill="#ffe2ac" d="M41 152h79v35H41z"/><path fill="#582c44" d="M32 153l15-20h64l16 20zm30 11h15v23H62zm28-1h13v14H90z"/>
+    </g>
+    <path fill="#c75546" d="M960 210l-87 20-53 34-149-4-78 17-22 27-56 45-40 78 485-9z"/>
+    <path fill="#361e41" d="M960 221l-71 69-97-15-74 8-116 13-46 71-43 15-30 51-111 34-32 13h620z"/>
+    <path fill="#1b1b38" d="M960 248 815 342l-85 13-84 42-35 39-66 4-67 40h482zM0 446l53-1 83 35H0z"/>
+    <path fill="#883b4e" d="M609 298l42-24 32-3-76 84-41 17zm143-16 33-4-91 57zm-243 83 28-17-54 71-35 13z"/>
+    <path fill="#926382" d="m295 439 90-33 83 11-39 16-65 5zM26 400l35-19 74 18-42 5z"/>
+  </symbol>
+  <symbol id="train" viewBox="0 0 960 480">
+    <path fill="url(#summer)" d="M0 0h960v480H0z"/>
+    <path fill="#fff9dd" d="M0 131q42-28 66-22 13-34 56-30 56-105 136-17 74-15 97 49 38-8 57 22zm529 44q49-52 98-36 34-95 97-58 72-114 164-4 34-20 72 4v96z"/>
+    <path fill="#76a891" d="M0 177q100-4 192 51l175-36 100-42 102 72 49-16 189 37 153-99v188H0z"/>
+    <path fill="#417b65" d="M0 134l149 67 230 75 75-32 224-22 116-53 166-34v208H0z"/>
+    <path fill="#bbcd61" d="M0 231q216-13 508 89 165-29 452-100v192H0z"/>
+    <g transform="rotate(-4 480 280)">
+      <path stroke="#194b4d" stroke-width="13" d="M-20 309H980"/>
+      <path stroke="#285850" stroke-width="26" stroke-dasharray="22 155" d="M0 326h960"/>
+      <path stroke="#9c6654" stroke-width="6" d="M-30 300H990"/>
+      <use href="#carriage" x="237" y="247"/><use href="#carriage" x="388" y="247"/>
+      <use href="#carriage" x="539" y="247"/>
+      <path fill="#ffe8c3" d="M687 259h16l9 25h-25z"/><path fill="#fb6035" d="M687 276h24l5 13h-29z"/>
+      <path stroke="#16464c" stroke-width="5" d="M128 145v155m411-156v153m354-158v160M105 158h80m333 0h80m263 0h80"/>
+      <path stroke="#19464e" stroke-width="2.6" fill="none" d="M0 165q100-3 160-7 187 34 410 0 199 25 338 0l70 6M0 196h980"/>
+      <path fill="none" stroke="#335360" stroke-width="4" d="M459 244l22-23-29-24h30"/>
+    </g>
+    <path fill="#ffd548" d="M0 301q270-10 617 59l343-60v180H0z"/>
+    <path fill="#f19330" d="M0 346l388 73 43 26L0 363zm84-5 359 42 31 11zM0 399l276 81H0z"/>
+    <path fill="#708934" d="M960 331q-266 0-575 149h575z"/>
+    <path fill="#345c32" d="M960 364 464 480h119l377-97zm0 55-222 61h222z"/>
+    <g fill="#143d3b"><use href="#pines" transform="translate(960 330) scale(-1.55 2.7)"/><use href="#pine" transform="translate(55 352) scale(3.1)"/></g>
+    <path stroke="#ffeb93" stroke-width="7" stroke-dasharray="13 33 9 51" d="M0 442l960-46M100 467l650-63M90 382l800 20"/>
+  </symbol>
+</svg>
+
+<main>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 30 26"><path fill="currentColor" d="M0 4h5v18H0zm8-2 4 1v20l-4 1zm8-2 4 2v22l-4 2zm8 3h5v20h-5z"/></svg>百叶换景</h1>
+    <div class="segments" id="view" role="group" aria-label="查看版本" hidden>
+      <button value="fixed" aria-pressed="true">改进版</button>
+      <button value="pair" aria-pressed="false">同步对照</button>
+      <button value="origin" aria-pressed="false">参考复现</button>
+    </div>
+  </header>
+
+  <section id="gallery" aria-label="沿途风景">
+    <figure>
+      <svg viewBox="0 0 960 480" role="img" aria-label="清晨的湖面上，一叶红舟划向远处的雪山"><use href="#mountains"/></svg>
+      <figcaption><span>雾谷泛舟</span><small>01 / 03</small></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 960 480" role="img" aria-label="夕阳落向海面，红白灯塔立在右岸断崖上"><use href="#beacon"/></svg>
+      <figcaption><span>岬角余晖</span><small>02 / 03</small></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 960 480" role="img" aria-label="列车穿过明黄色的田野，远处是夏日积云"><use href="#train"/></svg>
+      <figcaption><span>夏日支线</span><small>03 / 03</small></figcaption>
+    </figure>
+  </section>
+
+  <div id="stage" hidden>
+    <section id="origin" aria-label="参考复现，边轴翻面">
+      <div class="window"></div><span class="tag">参考 · 边轴</span>
+    </section>
+    <section id="fixed" aria-label="改进版，中心翻面">
+      <div class="window"></div><span class="tag">改进 · 中轴</span>
+    </section>
+  </div>
+
+  <div id="controls" hidden>
+    <div class="transport">
+      <button id="play" class="primary">下一张</button>
+      <button id="again" aria-label="从头重播这次换图" title="重播">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .6 6"/></svg>
+      </button>
+      <label class="timeline">
+        <span class="visually-hidden">换图进度</span>
+        <input type="range" id="time" min="0" max="950" step="1" value="0">
+        <output id="stamp" aria-live="off">0 / 950 ms</output>
+      </label>
+      <label class="speed">
+        <span class="visually-hidden">播放速度</span>
+        <select id="speed">
+          <option value="1">1×</option>
+          <option value=".5">0.5×</option>
+          <option value=".25">0.25×</option>
+        </select>
+      </label>
+    </div>
+    <div class="segments" id="motion" role="group" aria-label="翻转方式">
+      <button value="wave" aria-pressed="true">依次翻转</button>
+      <button value="sync" aria-pressed="false">同步翻转</button>
+      <button value="center" aria-pressed="false">中心展开</button>
+      <button value="rows" aria-pressed="false">横向百叶</button>
+    </div>
+    <div class="study">
+      <p id="guide">看右侧的灯塔，留意它在画面拼合时的位置。</p>
+      <button id="inspect">停在收尾前</button>
+    </div>
+    <p id="reduced" hidden>已减少动态。可拖动进度查看静帧。</p>
+    <div id="status" class="visually-hidden" role="status"></div>
+  </div>
+  <noscript>上方是三张原画。启用脚本后可拖动时间轴，对照每片从边缘和中心翻面的区别。</noscript>
+</main>
+</body>
+</html>

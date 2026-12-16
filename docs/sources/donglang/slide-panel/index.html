@@ -1,8 +1,205 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>侧边滑入滑出 · 动效墙 · Design Vault</title><style>motion-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}motion-preview[compact]{display:block;border:0;border-radius:0}.motion-display{min-width:0;display:flex;flex-direction:column}.motion-canvas{position:relative;overflow:hidden;display:grid;place-content:center;background:#f0f3ff;color:var(--muted);padding:0;min-height:418px;flex:1;font-size:13px}[compact] .motion-canvas{min-height:0;aspect-ratio:8 / 5;flex:none}.motion-canvas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;background:#f0f3ff}.motion-footer,.control-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px}.motion-footer{color:var(--muted);font-size:13px}.motion-footer span{margin-right:auto}.motion-footer button,.control-title button{display:inline-flex;align-items:center;gap:5px;justify-content:center;background:none;color:var(--accent);border:0;cursor:pointer;font:inherit;font-size:13px;min-height:44px;padding:0 3px;white-space:nowrap}.motion-footer button:hover,.control-title button:hover{text-decoration:underline}.motion-controls{padding:14px 24px 22px;border-left:1px solid var(--line);display:grid;align-content:start;gap:10px}.control-title{padding:0}.motion-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}.motion-controls output{color:var(--accent);font-variant-numeric:tabular-nums}.motion-controls input,.motion-controls select{grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;min-width:0}.motion-controls input{height:32px}.motion-controls select{font:inherit;margin-top:6px;background:var(--surface);border:1px solid var(--line);padding:8px;border-radius:8px}.motion-controls small{color:var(--muted);font-size:12px}.motion-reduced{display:none}@media(prefers-reduced-motion:reduce){.motion-reduced{display:block}}@media(max-width:760px){motion-preview{display:block}.motion-canvas{min-height:355px}.motion-controls{border:0;border-top:1px solid var(--line);padding:10px 16px 20px}.motion-footer{gap:6px;padding:4px 12px}.motion-controls input,.motion-controls select{min-height:44px}}
-</style>
-<link rel="stylesheet" href="/design-vault-demo/_astro/index.D234IyrR.css"></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">聚焦专题</a> <a href="/design-vault-demo/#patterns">原子模式</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>入场与退场</span> </div> <section class="hero"> <h1>侧边滑入滑出 <span class="card-en">Slide in / out</span></h1> <p>点一下菜单，侧栏从屏幕边上滑进来，再点一下滑回去</p> </section> <motion-preview data-effect="slide-panel" data-title="侧边滑入滑出"><div class="motion-display"><div class="motion-canvas"><span data-message role="status">交互演示</span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>点按画面中的控件</span><button type="button" data-replay aria-label="重播侧边滑入滑出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>侧边滑入滑出 · 动效墙 · Design Vault</title><link rel="stylesheet" href="/design-vault-demo/_astro/index.B2V3yN_a.css">
+<link rel="stylesheet" href="/design-vault-demo/_astro/index.C1q5aRGb.css">
+<style>nav[data-astro-cid-meus4auq]{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 16px;color:var(--muted);font-size:13px}a[data-astro-cid-meus4auq]{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;color:var(--accent)}a[data-astro-cid-meus4auq]:hover{text-decoration:underline}
+.study[data-astro-cid-aoumx64w]{margin:24px 0 10px;padding:0 clamp(0px,1vw,12px)}h2[data-astro-cid-aoumx64w]{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}h2[data-astro-cid-aoumx64w] span[data-astro-cid-aoumx64w]{font-weight:500}dl[data-astro-cid-aoumx64w]{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.7}dt[data-astro-cid-aoumx64w],p[data-astro-cid-aoumx64w]{color:var(--muted)}dd[data-astro-cid-aoumx64w]{margin:0}a[data-astro-cid-aoumx64w]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px}details[data-astro-cid-aoumx64w]{margin:14px 0}summary[data-astro-cid-aoumx64w]{min-height:44px;padding:10px 0}h3[data-astro-cid-aoumx64w]{margin:12px 0 6px;font-size:14px}p[data-astro-cid-aoumx64w]{margin:6px 0;line-height:1.65;font-size:14px}
+</style></head> <body id="top"> <header class="site-header"> <div class="site-header-inner"> <a class="brand" href="/design-vault-demo/"> <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26" fill="currentColor"> <path fill="#264ed7" d="M0 3h8l6 10-6 10H0l6-10z"></path> <path fill="#f27f45" d="M12 3h8l6 10-6 10h-8l6-10z"></path> </svg> <span>Design Vault</span> <span class="brand-sub">设计资料库</span> </a> <nav class="nav" aria-label="主导航"> <a href="/design-vault-demo/">总览</a> <a href="/design-vault-demo/#topics">专题</a> <a href="/design-vault-demo/#patterns">原型</a> <a href="/design-vault-demo/sources/donglang/" aria-current="page">动效墙</a> </nav> </div> </header> <main class="container">  <div class="breadcrumb"> <a href="/design-vault-demo/">总览</a> <span>/</span> <a href="/design-vault-demo/sources/donglang/">动效墙</a> <span>/</span> <span>动廊参考 · 本站适配</span> </div> <section class="hero"> <h1>侧边滑入滑出 <span class="card-en">Slide in / out</span></h1> <p>点一下菜单，侧栏从屏幕边上滑进来，再点一下滑回去</p> </section> <motion-preview data-effect="slide-panel" data-title="侧边滑入滑出"><div class="edition-switch"><div role="group" aria-label="切换演示版本"><button type="button" data-edition="improved" aria-pressed="true">改进版</button><button type="button" data-edition="reference" aria-pressed="false">参考版</button><button type="button" data-edition="pair" aria-pressed="false">同屏对照</button></div></div><div class="motion-display" id="compare"><div class="pair-tools"><button type="button" data-cue="#menu-button[aria-expanded=false], #drawer[data-open=true] #drawer-close" disabled>开合侧栏</button><button type="button" data-slower aria-pressed="false" title="两版的毫秒参数同时加倍">时长 ×2</button></div><div class="motion-canvas"><div class="motion-views"></div><span data-message role="status"></span><noscript>开启脚本后可交互，原文与代码可直接阅读。</noscript></div><div class="motion-footer"><span>打开菜单，改进版可选栏目切换正文</span><button type="button" data-replay aria-label="重播侧边滑入滑出" title="从头重播"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg>
 重播
-</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滑动时长</span><output>320ms</output><input type="range" name="duration" min="150" max="800" value="320" step="1" aria-label="滑动时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
+</button></div></div><form class="motion-controls"><div class="control-title"><strong>实时调参</strong><button type="button" data-reset>恢复默认</button></div><label><span>滑动时长</span><output>320ms</output><input type="range" name="duration" min="150" max="800" value="320" step="1" aria-label="滑动时长" data-unit="ms"></label><label><span>缓动</span><select name="easing" aria-label="缓动"><option value="cubic-bezier(0.32, 0.72, 0, 1)">默认 · cubic-bezier(0.32, 0.72, 0, 1)</option><option value="linear">匀速</option><option value="ease-in">先慢后快</option><option value="ease-out">先快后慢</option><option value="ease-in-out">两端放慢</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">弹性回落</option></select></label><small>调参后演示会重新开始，原文代码保持不变。</small><small class="motion-reduced">系统已开启减少动态，部分变化将直接完成。</small></form></motion-preview> <aside class="study" aria-label="本站设计观察" data-astro-cid-aoumx64w><h2 data-astro-cid-aoumx64w>设计观察 <span class="chip" data-astro-cid-aoumx64w>参考版建议 · 精修</span></h2><dl data-astro-cid-aoumx64w><dt data-astro-cid-aoumx64w>试一试</dt><dd data-astro-cid-aoumx64w>打开「菜单」，点「文章」再按 Esc。留意哪一步能让你确定已换栏目。</dd><dt data-astro-cid-aoumx64w>参考版</dt><dd data-astro-cid-aoumx64w>面板从左侧滑入，宽度上限为视口的 85%。三项链接均为占位，适配器拦截空跳转。</dd><dt data-astro-cid-aoumx64w>用在哪</dt><dd data-astro-cid-aoumx64w>窄屏阅读页把不常用的栏目放进左侧抽屉，可以把整页宽度留给正文。</dd><dt data-astro-cid-aoumx64w>取舍</dt><dd data-astro-cid-aoumx64w>保留侧边进出，选中栏目后收起抽屉并更新正文标题，让用户知道自己到了哪里。</dd></dl></aside><details class="code-disclosure" id="source" data-astro-cid-aoumx64w><summary data-astro-cid-aoumx64w>本站改动与源码</summary><p data-astro-cid-aoumx64w>参考版在本地运行归档示例，图片和演示内容经过适配。这里列出本站改动，动廊原文与参考代码保留在后面。</p><p data-astro-cid-aoumx64w>本站用适配器调整交互。复用时，把下方动廊原文中的参考函数作为 run 传给 enhance。</p><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>slide-panel.html</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>&lt;div class=&quot;sp-page&quot;&gt;
+  &lt;header class=&quot;sp-topbar&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;menu-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;drawer&quot;&gt;菜单&lt;/button&gt;
+    &lt;span class=&quot;sp-crumb&quot; role=&quot;status&quot;&gt;海岸来信 · 首页&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;main class=&quot;sp-card&quot;&gt;
+    &lt;h1 class=&quot;sp-title&quot;&gt;每周一幅海岸&lt;/h1&gt;
+    &lt;p class=&quot;sp-summary&quot;&gt;这一站是退潮的栈桥。打开菜单，到「文章」读这次散步的手记。&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sp-backdrop&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;aside class=&quot;sp-panel&quot; id=&quot;drawer&quot; aria-label=&quot;站点菜单&quot;&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;#&quot; aria-current=&quot;page&quot;&gt;首页&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;文章&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;关于&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;button type=&quot;button&quot; id=&quot;drawer-close&quot;&gt;关闭&lt;/button&gt;
+&lt;/aside&gt;
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>slide-panel.css</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>/* 窄屏阅读页上下文与侧边抽屉遮罩，切换栏目后即时反馈当前位置。 */
+body {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: clamp(10px, 4vmin, 18px);
+  gap: 10px;
+}
+
+.sp-page {
+  width: min(100%, 380px);
+  margin: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.sp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#menu-button {
+  background: var(--blue);
+  color: #fff;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px #2d46bc18;
+  flex: none;
+}
+
+.sp-crumb {
+  font-size: 13px;
+  color: #465371;
+  font-weight: 500;
+}
+
+.sp-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 24px #3544630d;
+  display: grid;
+  gap: 6px;
+}
+
+.sp-title {
+  font-size: clamp(19px, 5.5vw, 24px);
+  line-height: 1.25;
+}
+
+.sp-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #465371;
+}
+
+.sp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(20 26 44 / 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sp-duration, 320ms) var(--sp-easing, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+.sp-backdrop[data-open=&quot;true&quot;] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#drawer.sp-panel[data-sp-ready] {
+  width: min(260px, 82vw);
+  padding: 14px 16px;
+  border-radius: 0 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 12px 0 32px rgb(20 26 44 / 0.16);
+}
+
+#drawer.sp-panel[data-sp-ready][data-open=&quot;false&quot;] {
+  box-shadow: none;
+}
+
+#drawer nav {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+#drawer nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+#drawer nav a:hover {
+  background: #f0f3ff;
+}
+
+#drawer nav a[aria-current=&quot;page&quot;] {
+  background: #e6ecff;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+#drawer-close {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-backdrop {
+    transition: none;
+  }
+}
+</code></pre></section><section data-astro-cid-aoumx64w><h3 data-astro-cid-aoumx64w>slide-panel.adapter.js</h3><pre data-astro-cid-aoumx64w><code data-astro-cid-aoumx64w>function enhance(root, options, run) {
+  const button = document.querySelector(&#39;#menu-button&#39;);
+  const backdrop = document.querySelector(&#39;.sp-backdrop&#39;);
+  const page = document.querySelector(&#39;.sp-page&#39;);
+  const title = page.querySelector(&#39;h1&#39;);
+  const summary = page.querySelector(&#39;p&#39;);
+  const crumb = page.querySelector(&#39;.sp-crumb&#39;);
+  const links = root.querySelectorAll(&#39;nav a&#39;);
+  const articles = {
+    首页: [title.textContent, summary.textContent],
+    文章: [&#39;赶在潮水前出发&#39;, &#39;退潮后，旧栈桥的木桩露出水面。沿着它们走，可以一直走到白塔下。&#39;],
+    关于: [&#39;写信的人&#39;, &#39;我们沿着海岸散步，轮流用一张照片、一段文字，记下一周里的某一刻。&#39;],
+  };
+
+  const panel = run(root, { ...options, side: &#39;left&#39; });
+  backdrop.style.setProperty(&#39;--sp-duration&#39;, options.duration + &#39;ms&#39;);
+  backdrop.style.setProperty(&#39;--sp-easing&#39;, options.easing);
+  const events = new AbortController();
+  const { signal } = events;
+  button.addEventListener(&#39;click&#39;, () =&gt; panel.toggle(), { signal });
+  document.querySelector(&#39;#drawer-close&#39;).addEventListener(&#39;click&#39;, () =&gt; panel.close(), { signal });
+  backdrop.addEventListener(&#39;click&#39;, () =&gt; panel.close(), { signal });
+  root.addEventListener(&#39;panelchange&#39;, ({ detail: { open } }) =&gt; {
+    page.inert = open;
+    button.setAttribute(&#39;aria-expanded&#39;, String(open));
+    backdrop.dataset.open = String(open);
+    // 参考函数关门时正文仍不可聚焦，在这里归还焦点。
+    if (!open) button.focus({ preventScroll: true });
+  }, { signal });
+
+  for (const link of links) {
+    link.addEventListener(&#39;click&#39;, event =&gt; {
+      event.preventDefault();
+      const name = link.textContent.trim();
+      [title.textContent, summary.textContent] = articles[name];
+      crumb.textContent = &#39;海岸来信 · &#39; + name;
+      root.querySelector(&#39;[aria-current]&#39;)?.removeAttribute(&#39;aria-current&#39;);
+      link.setAttribute(&#39;aria-current&#39;, &#39;page&#39;);
+      panel.close();
+    }, { signal });
+  }
+  return {
+    destroy() {
+      events.abort();
+      panel.destroy();
+      page.inert = false;
+      button.setAttribute(&#39;aria-expanded&#39;, &#39;false&#39;);
+      backdrop.dataset.open = &#39;false&#39;;
+    },
+  };
+}
+</code></pre></section></details>  <p class="source-hint">演示使用内置素材和模拟数据，表单不会提交。下方保留动廊原文与代码。<a href="/design-vault-demo/NOTICE.txt">来源与许可</a></p> <div class="notice">
 来源备份文档：<code>sources/donglang/effects/slide-panel.md</code>（版本 v1，更新于 2026-11-05）。
  <a href="https://donglang.linter.top/lab/slide-panel/" target="_blank" rel="noreferrer" style="color: var(--accent); text-decoration: underline;">
 打开动廊在线交互演示 ↗
@@ -217,4 +414,4 @@ export function slidePanel(panel, {
 <ul>
 <li>参考 StyleKit slide-in-left / slide-in-right / slide-out-right、Animation Handbook slide-in、Motion Lexicon slide-in 的做法（侧栏从屏幕边上滑进滑出），自己实现，没有复制代码；非模态、inert、焦点的去和回、Esc、只过渡 translate、没有脚本时是普通内容是本站自己定的</li>
 </ul>
-</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.B6nTO79h.js"></script> </body> </html>
+</article>  </main> <script type="module" src="/design-vault-demo/_astro/Base.astro_astro_type_script_index_0_lang.CD1PSB4F.js"></script> </body> </html>

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>移动端顶部栏 · 六模式交互对照原型</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./model.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="icons">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.4A5.2 5.2 0 0 1 21 11c-2 4.5-9 9-9 9z"/></symbol>
+  </svg>
+  <noscript>
+    <p class="noscript-banner">当前为静态预览。可以阅读全部地点，启用脚本后可切换六种顶栏。</p>
+  </noscript>
+
+  <div class="workspace">
+    <!-- 左侧（窄屏顶部）控制与对比台 -->
+    <aside class="console" aria-label="顶部栏模式控制台">
+      <div class="console-head">
+        <div>
+          <h2 class="console-title">移动端顶部栏 · 6 模式对照</h2>
+          <p class="console-sub">切换模式时保留阅读位置，点「重置演示」回到顶部。</p>
+        </div>
+      </div>
+
+      <div class="mode-list" role="group" aria-label="选择顶部栏交互模式">
+        <button type="button" class="mode-btn" data-mode="glass" data-guide="慢慢滑过封面，观察顶栏底色和图标怎样变亮或变暗。" aria-pressed="true">
+          <span class="mode-num">01</span>
+          <span class="mode-name">透明沉浸渐进毛玻璃</span>
+          <span class="mode-tag">封面反色</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="hide" data-guide="向下读几张卡片，再稍微往回滑，看顶栏何时回来。" aria-pressed="false">
+          <span class="mode-num">02</span>
+          <span class="mode-name">下滑隐藏上滑回弹</span>
+          <span class="mode-tag">死区防抖</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="collapse" data-guide="回到顶部慢慢滑动，观察大标题何时收进顶栏。" aria-pressed="false">
+          <span class="mode-num">03</span>
+          <span class="mode-name">大标题折叠</span>
+          <span class="mode-tag">连续收敛</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="capsule" data-guide="点开黑色胶囊，试试暂停和切站。滑动列表收起导览。" aria-pressed="false">
+          <span class="mode-num">04</span>
+          <span class="mode-name">胶囊点按展开</span>
+          <span class="mode-tag">原地变形</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="search" data-guide="点右上角搜「手冲」，再点取消，回到刚才阅读的位置。" aria-pressed="false">
+          <span class="mode-num">05</span>
+          <span class="mode-name">搜索展开筛选</span>
+          <span class="mode-tag">输入取消</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="segmented" data-guide="滑到分类栏吸顶后，点按或用左右方向键切换分类。" aria-pressed="false">
+          <span class="mode-num">06</span>
+          <span class="mode-name">分段吸顶可切换</span>
+          <span class="mode-tag">弹性滑块</span>
+        </button>
+      </div>
+
+      <section class="guide-card" id="guideCard">
+        <div class="guide-head">
+          <span class="guide-badge" id="guideBadge">操作引导 · 01</span>
+          <span class="guide-metric">滚动 <strong id="posVal">0px</strong></span>
+        </div>
+        <p class="guide-text" id="guideText" aria-live="polite">慢慢滑过封面，观察顶栏底色和图标怎样变亮或变暗。</p>
+        <div class="status-strip">
+          <span>当前状态</span>
+          <strong id="stateVal">透明覆图 · 亮色反白</strong>
+        </div>
+      </section>
+
+      <div class="util-row">
+        <button type="button" class="util-btn" id="guideToggle" aria-controls="guideCard" aria-expanded="false">引导</button>
+        <button type="button" class="util-btn" id="resetBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>重置演示</span>
+        </button>
+        <label class="toggle-pill" for="reduceMotion">
+          <input type="checkbox" id="reduceMotion" />
+          <span>模拟减少动态</span>
+        </label>
+      </div>
+
+      <div class="sys-motion-note" id="sysMotionNote" role="status">
+        当前预览环境已启用减少动态。
+      </div>
+    </aside>
+
+    <!-- 右侧（窄屏下方）手机交互画布 -->
+    <div class="stage-col">
+      <div class="phone" id="phone" data-mode="glass" role="region" aria-label="手机交互预览画布">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="status-icons">
+            <span>5G</span>
+            <svg width="18" height="10" viewBox="0 0 20 11" fill="none">
+              <rect x="0.75" y="1" width="15.5" height="9" rx="2.2" stroke="currentColor" stroke-width="1.3" />
+              <rect x="2.5" y="2.8" width="11" height="5.4" rx="1" fill="currentColor" />
+              <path d="M18 3.6v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="viewport">
+          <!-- 顶部栏 -->
+          <header class="app-header" id="appHeader">
+            <button type="button" class="hdr-btn" id="backBtn" aria-label="返回顶部">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+
+            <div class="hdr-center">
+              <span class="hdr-title">漫游志 · 城市散步</span>
+
+              <!-- 模式 4 胶囊按钮 -->
+              <button
+                type="button"
+                class="capsule-trigger"
+                id="capsuleTrigger"
+                aria-expanded="false"
+                aria-controls="capsuleSheet"
+                aria-label="展开语音导览胶囊"
+              >
+                <span class="capsule-dot" id="capsuleDot" aria-hidden="true"></span>
+                <span class="capsule-label" id="capsuleShortTitle">安福路清晨声景</span>
+                <span class="capsule-time" id="capsuleShortState">播放中</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="hdr-btn"
+              id="searchToggleBtn"
+              aria-label="展开搜索"
+              aria-expanded="false"
+              aria-controls="searchLayer"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.6-3.6" />
+              </svg>
+            </button>
+
+            <!-- 模式 5 搜索展开层 -->
+            <div class="search-layer" id="searchLayer" inert role="search" aria-hidden="true">
+              <div class="search-field">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#686760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.6-3.6" />
+                </svg>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="搜咖啡、书店、建筑或街区…"
+                  autocomplete="off"
+                  aria-label="搜索城市地点"
+                  tabindex="-1"
+                />
+                <button type="button" class="search-clear" id="searchClearBtn" aria-label="清空关键词" tabindex="-1">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="search-cancel" id="searchCancelBtn" tabindex="-1">取消</button>
+            </div>
+          </header>
+
+          <!-- 模式 5 搜索热词快捷条 -->
+          <div class="search-suggest-bar" id="searchSuggestBar" inert aria-hidden="true">
+            <span class="suggest-label">热词</span>
+            <button type="button" class="suggest-chip" data-keyword="手冲" tabindex="-1">手冲</button>
+            <button type="button" class="suggest-chip" data-keyword="书店" tabindex="-1">书店</button>
+            <button type="button" class="suggest-chip" data-keyword="建筑" tabindex="-1">建筑</button>
+            <button type="button" class="suggest-chip" data-keyword="微醺" tabindex="-1">微醺</button>
+            <button type="button" class="suggest-chip" data-keyword="老洋房" tabindex="-1">老洋房</button>
+          </div>
+
+          <!-- 模式 4 胶囊展开卡片 -->
+          <div class="capsule-backdrop" aria-hidden="true"></div>
+          <section class="capsule-sheet" id="capsuleSheet" inert aria-label="语音导览详情" aria-hidden="true">
+            <div class="capsule-top">
+              <div class="capsule-art" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <div class="capsule-meta">
+                <div class="capsule-meta-kicker" id="capsuleKicker">街区语音导览 · 第 1 / 3 站</div>
+                <div class="capsule-meta-title" id="capsuleFullTitle">安福路清晨声景与骑楼光影</div>
+                <div class="capsule-meta-sub" id="capsuleSubtitle">梧桐街区 · 预计步行 14 分钟</div>
+              </div>
+              <button type="button" class="capsule-close" id="capsuleCloseBtn" aria-label="收起胶囊" tabindex="-1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="capsule-progress-bar" aria-hidden="true">
+              <div class="capsule-progress-fill" id="capsuleProgressFill"></div>
+            </div>
+            <div class="capsule-actions">
+              <button type="button" class="capsule-act-btn primary" id="capsulePlayBtn" tabindex="-1">暂停导览</button>
+              <button type="button" class="capsule-act-btn" id="capsuleNextBtn" tabindex="-1">下一站</button>
+            </div>
+          </section>
+
+          <!-- 可真实滚动正文区域 -->
+          <main class="scroller" id="scroller" tabindex="0" aria-label="漫游志地点列表滚动区域">
+            <!-- 模式 1 沉浸封面 -->
+            <section class="immersive-hero" aria-label="封面专题">
+              <svg class="hero-arch-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path d="M35 190V96C35 58 65 28 103 28C141 28 171 58 171 96V190" stroke="white" stroke-width="2.5" />
+                <path d="M62 190V104C62 81 80 63 103 63C126 63 144 81 144 104V190" stroke="white" stroke-width="1.5" />
+                <circle cx="103" cy="102" r="18" stroke="white" stroke-width="1.5" />
+                <line x1="16" y1="190" x2="188" y2="190" stroke="white" stroke-width="1.5" />
+              </svg>
+              <div class="immersive-hero-inner">
+                <span class="hero-eyebrow">秋日街区特辑 · 示例地点</span>
+                <h1>漫游志 · 城市散步</h1>
+                <p>沿着老街梧桐与红砖拱廊，收集手冲吧台、独立书店与夜色微醺角落。</p>
+              </div>
+            </section>
+
+            <!-- 常规与大标题首屏 -->
+            <section class="standard-intro" id="standardIntro">
+              <div class="intro-kicker">城市策展 · 示例地点</div>
+              <h1 class="large-title" id="largeTitle">漫游志 · 城市散步</h1>
+              <p class="intro-sub">从街边咖啡馆到独立书店，沿着街区慢慢逛。</p>
+            </section>
+
+            <!-- 模式 6 吸顶分段条（同时在其他模式也可筛选） -->
+            <div class="seg-sticky-wrap" id="segStickyWrap">
+              <div class="seg-scroll-shell" id="segScrollShell">
+                <div class="seg-track" id="segTrack" role="tablist" aria-label="空间分类筛选">
+                  <div class="seg-indicator" id="segIndicator" aria-hidden="true"></div>
+                  <button type="button" class="seg-tab" role="tab" aria-controls="feedList" data-cat="all" aria-selected="true" tabindex="0">全部</button>
+                  <button type="button" class="seg-tab" role="tab" aria-controls="feedList" data-cat="coffee" aria-selected="false" tabindex="-1">咖啡馆</button>
+                  <button type="button" class="seg-tab" role="tab" aria-controls="feedList" data-cat="book" aria-selected="false" tabindex="-1">书店与展</button>
+                  <button type="button" class="seg-tab" role="tab" aria-controls="feedList" data-cat="arch" aria-selected="false" tabindex="-1">建筑散步</button>
+                  <button type="button" class="seg-tab" role="tab" aria-controls="feedList" data-cat="bar" aria-selected="false" tabindex="-1">夜间酒馆</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="feed-meta-row" aria-live="polite">
+              <span>地点 · <strong id="resultCount">全部</strong></span>
+              <button type="button" class="feed-clear-link" id="clearFilterLink">恢复全部</button>
+            </div>
+
+            <!-- 真实内容列表 -->
+            <div class="feed" id="feedList" role="tabpanel" aria-label="地点列表">
+              <article class="place-card" data-cat="coffee" data-search="白昼烘焙所 安福路 手冲 浅烘 咖啡馆 老洋房 阳光天井">
+                <div class="place-cover tone-coffee">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <circle cx="282" cy="26" r="46" fill="rgba(255,255,255,0.34)" />
+                    <path d="M18 96 L92 34 L172 96 Z" fill="rgba(120,76,40,0.12)" />
+                    <path d="M138 96 L220 22 L316 96 Z" fill="rgba(120,76,40,0.08)" />
+                  </svg>
+                  <span class="cover-pill">咖啡馆 · 安福路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏白昼烘焙所" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">白昼烘焙所 Daylight</h3>
+                    <span class="place-dist">步行 4 分钟 · 营业中</span>
+                  </div>
+                  <p class="place-desc">老洋房天井改建的浅烘手冲吧台，上午十点阳光刚好斜切过木质冲煮台。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">手冲单品</span>
+                    <span class="place-tag">老洋房天井</span>
+                    <span class="place-tag">靠窗办公</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="book" data-search="梯田独立书店 永康路 书店 建筑画册 展览 纸质杂志 摄影集">
+                <div class="place-cover tone-book">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="220" y="14" width="90" height="68" rx="10" fill="rgba(29,78,216,0.1)" />
+                    <line x1="28" y1="74" x2="188" y2="74" stroke="rgba(29,78,216,0.22)" stroke-width="2" />
+                    <line x1="28" y1="58" x2="148" y2="58" stroke="rgba(29,78,216,0.15)" stroke-width="2" />
+                  </svg>
+                  <span class="cover-pill">书店与展 · 永康路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏梯田独立书店" aria-pressed="true">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">梯田独立书店 Terrace Books</h3>
+                    <span class="place-dist">步行 7 分钟 · 展期中</span>
+                  </div>
+                  <p class="place-desc">专注建筑画册、城市刊物与独立摄影集，二楼小展厅每月更新小型纸本装置。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">独立书店</span>
+                    <span class="place-tag">建筑画册</span>
+                    <span class="place-tag">免费小展</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="arch" data-search="红砖弧廊邮局旧址 苏州河 建筑散步 装饰艺术 历史建筑 拱廊">
+                <div class="place-cover tone-arch">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M40 96V48a34 34 0 0 1 68 0v48" stroke="rgba(22,22,20,0.18)" stroke-width="2.5" fill="none" />
+                    <path d="M132 96V48a34 34 0 0 1 68 0v48" stroke="rgba(22,22,20,0.18)" stroke-width="2.5" fill="none" />
+                    <path d="M224 96V48a34 34 0 0 1 68 0v48" stroke="rgba(22,22,20,0.18)" stroke-width="2.5" fill="none" />
+                  </svg>
+                  <span class="cover-pill">建筑散步 · 苏州河畔</span>
+                  <button type="button" class="fav-btn" aria-label="收藏红砖弧廊旧址" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">红砖弧廊邮局旧址</h3>
+                    <span class="place-dist">步行 11 分钟 · 全天开放</span>
+                  </div>
+                  <p class="place-desc">1930 年代折衷主义转角立面与连绵拱廊，黄昏时河面反光会打亮整面红砖墙。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">历史建筑</span>
+                    <span class="place-tag">滨河散步</span>
+                    <span class="place-tag">日落机位</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="bar" data-search="黑胶夜航室 巨鹿路 夜间酒馆 微醺 爵士 鸡尾酒 音响">
+                <div class="place-cover tone-bar">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <circle cx="268" cy="48" r="36" stroke="rgba(60,40,95,0.22)" stroke-width="2" fill="rgba(60,40,95,0.06)" />
+                    <circle cx="268" cy="48" r="18" stroke="rgba(60,40,95,0.2)" stroke-width="1.5" fill="none" />
+                    <circle cx="268" cy="48" r="5" fill="rgba(60,40,95,0.3)" />
+                  </svg>
+                  <span class="cover-pill">夜间酒馆 · 巨鹿路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏黑胶夜航室" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">黑胶夜航室 Vinyl Lounge</h3>
+                    <span class="place-dist">步行 9 分钟 · 19:00 营业</span>
+                  </div>
+                  <p class="place-desc">只有十二个吧台座位的爵士聆听室，主打低度茶酒与复古号角音响。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">爵士黑胶</span>
+                    <span class="place-tag">微醺特调</span>
+                    <span class="place-tag">安静聊天</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="coffee" data-search="苔藓庭院咖啡 乌鲁木齐中路 咖啡馆 手冲 冷萃 抹茶 社区店">
+                <div class="place-cover tone-coffee">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <circle cx="64" cy="78" r="44" fill="rgba(43,110,85,0.14)" />
+                    <circle cx="122" cy="84" r="32" fill="rgba(43,110,85,0.1)" />
+                    <rect x="226" y="18" width="84" height="60" rx="30" fill="rgba(255,255,255,0.32)" />
+                  </svg>
+                  <span class="cover-pill">咖啡馆 · 乌鲁木齐中路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏苔藓庭院咖啡" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">苔藓庭院咖啡 Moss Yard</h3>
+                    <span class="place-dist">步行 6 分钟 · 营业中</span>
+                  </div>
+                  <p class="place-desc">藏在沿街门洞后的微缩植物院子，招牌水洗埃塞手冲与宇治焙茶拿铁稳定在线。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">庭院外摆</span>
+                    <span class="place-tag">手冲</span>
+                    <span class="place-tag">宠物友好</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="book" data-search="印刷实验室与画廊 莫干山路 书店 展览 孔版印刷 Risograph 艺术书">
+                <div class="place-cover tone-book">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <circle cx="84" cy="48" r="28" fill="rgba(29,78,216,0.14)" />
+                    <circle cx="114" cy="48" r="28" fill="rgba(194,94,42,0.14)" />
+                    <line x1="184" y1="26" x2="306" y2="26" stroke="rgba(22,22,20,0.14)" stroke-width="2" />
+                    <line x1="184" y1="46" x2="274" y2="46" stroke="rgba(22,22,20,0.14)" stroke-width="2" />
+                  </svg>
+                  <span class="cover-pill">书店与展 · 莫干山路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏印刷实验室" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">斑点印刷实验室 Risograph Lab</h3>
+                    <span class="place-dist">步行 15 分钟 · 需预约工坊</span>
+                  </div>
+                  <p class="place-desc">兼具孔版印刷工坊与独立小志展售，能现场翻阅限量编号版画与手工装帧册。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">艺术书展</span>
+                    <span class="place-tag">孔版印刷</span>
+                    <span class="place-tag">文创小志</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="arch" data-search="清水混凝土阶梯美术馆 徐汇滨江 建筑散步 清水混凝土 光影 步道">
+                <div class="place-cover tone-arch">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M20 82 H110 V58 H200 V34 H320" stroke="rgba(22,22,20,0.2)" stroke-width="2.5" fill="none" />
+                    <rect x="218" y="46" width="96" height="36" fill="rgba(22,22,20,0.07)" />
+                  </svg>
+                  <span class="cover-pill">建筑散步 · 滨江步道</span>
+                  <button type="button" class="fav-btn" aria-label="收藏阶梯美术馆" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">清水混凝土阶梯美术馆</h3>
+                    <span class="place-dist">步行 18 分钟 · 开放中</span>
+                  </div>
+                  <p class="place-desc">由旧煤料码头改造的大跨度几何空间，沿户外长阶可以俯瞰整段滨江骑行线。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">建筑光影</span>
+                    <span class="place-tag">工业改造</span>
+                    <span class="place-tag">免费广场</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="bar" data-search="桂花自然酒馆 延庆路 夜间酒馆 微醺 自然酒 露台 宵夜">
+                <div class="place-cover tone-bar">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M24 72 Q96 18 176 58 T324 38" stroke="rgba(194,94,42,0.28)" stroke-width="2.5" fill="none" />
+                    <circle cx="176" cy="58" r="14" fill="rgba(194,94,42,0.16)" />
+                  </svg>
+                  <span class="cover-pill">夜间酒馆 · 延庆路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏桂花自然酒馆" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">桂花自然酒馆 Osmanthus</h3>
+                    <span class="place-dist">步行 8 分钟 · 18:30 营业</span>
+                  </div>
+                  <p class="place-desc">街角老洋房二层小露台，按杯供应果香明亮的自然酒与现烤酸种面包小食。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">自然酒</span>
+                    <span class="place-tag">微醺夜游</span>
+                    <span class="place-tag">老洋房露台</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="coffee" data-search="折纸咖啡亭 建国西路 咖啡馆 意式 冰博克 极简 社区拐角">
+                <div class="place-cover tone-coffee">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points="36,84 118,16 196,84" fill="rgba(255,255,255,0.34)" />
+                    <polygon points="164,84 246,24 316,84" fill="rgba(120,76,40,0.12)" />
+                  </svg>
+                  <span class="cover-pill">咖啡馆 · 建国西路</span>
+                  <button type="button" class="fav-btn" aria-label="收藏折纸咖啡亭" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">折纸咖啡亭 Origami Bar</h3>
+                    <span class="place-dist">步行 10 分钟 · 营业中</span>
+                  </div>
+                  <p class="place-desc">十平米极简立饮窗口，以干净利落的浅烘澳白与季节柑橘特调闻名街区。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">立饮窗口</span>
+                    <span class="place-tag">季节特调</span>
+                    <span class="place-tag">极简设计</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="place-card" data-cat="book" data-search="旧地图与航海书室 外滩源 书店 历史地图 复古印刷 策展">
+                <div class="place-cover tone-book">
+                  <svg class="geo" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M18 30 Q120 74 220 26 T330 62" stroke="rgba(29,78,216,0.22)" stroke-width="2" fill="none" />
+                    <circle cx="220" cy="26" r="10" stroke="rgba(29,78,216,0.26)" stroke-width="1.6" fill="none" />
+                  </svg>
+                  <span class="cover-pill">书店与展 · 外滩源</span>
+                  <button type="button" class="fav-btn" aria-label="收藏旧地图书室" aria-pressed="false">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#heart"/></svg>
+                  </button>
+                </div>
+                <div class="place-body">
+                  <div class="place-head">
+                    <h3 class="place-title">旧地图与航海书室 Atlas Room</h3>
+                    <span class="place-dist">步行 13 分钟 · 营业中</span>
+                  </div>
+                  <p class="place-desc">收录东亚城市老地图、建筑测绘图与旅行文学，木质阅览长桌自带安静气场。</p>
+                  <div class="place-tags">
+                    <span class="place-tag">旧地图集</span>
+                    <span class="place-tag">阅览长桌</span>
+                    <span class="place-tag">复古装帧</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+              <p id="emptyText">没有找到匹配的地点，试试换个关键词。</p>
+              <button type="button" class="empty-reset" id="emptyResetBtn">清空筛选条件</button>
+            </div>
+
+            <div class="feed-end">— 已浏览全部推荐地点 · 点左上角返回顶部 —</div>
+          </main>
+
+          <div class="mini-toast" id="miniToast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
